@@ -10,12 +10,14 @@ describe('game no-participation grace period', () => {
   it('closes the unanswered question and starts a five-minute hold', () => {
     const now = 1_000_000;
     const game = { active: true, questionClosed: false, matchExpiresAt: now + 60_000 };
-    const held = startNoParticipationGrace(game, now);
+    const patch = startNoParticipationGrace(game, now);
+    const held = Object.assign(game, patch);
 
     expect(held.questionClosed).toBe(true);
     expect(held.noParticipationExpiresAt).toBe(now + 5 * 60_000);
     expect(held.matchExpiresAt).toBeGreaterThan(held.noParticipationExpiresAt);
     expect(held.active).toBe(true);
+    expect(Object.keys(patch)).toEqual(['questionClosed', 'noParticipationExpiresAt', 'matchExpiresAt']);
     expect(NO_PARTICIPATION_GRACE_MS).toBe(5 * 60_000);
   });
 

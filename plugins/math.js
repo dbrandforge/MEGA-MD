@@ -142,7 +142,7 @@ async function closeQuestion(sock, chatId, roundToken) {
         const latest = await readGame(chatId);
         if (!latest || latest.roundToken !== roundToken || !latest.questionClosed || !latest.active) return;
         await postNextQuestion(sock, chatId, latest);
-      }).catch(error => console.error('[MATH] Next-question continuation failed:', error.message));
+      }).catch(error => console.error('[MATH] Next-question continuation failed:', error.stack || error));
     }, 1800);
     nextTimers.set(chatId, nextTimer);
     nextTimer.unref?.();
@@ -159,12 +159,12 @@ function armTimer(sock, chatId, game) {
       const latest = await readGame(chatId);
       if (!latest || latest.roundToken !== token || !latest.questionClosed || !latest.noParticipationExpiresAt || latest.noParticipationExpiresAt > Date.now()) return;
       await endMatch(sock, chatId, latest, 'no-participation');
-    }).catch(error => console.error('[MATH] No-participation timer error:', error.message)), delay));
+    }).catch(error => console.error('[MATH] No-participation timer error:', error.stack || error)), delay));
     return;
   }
   if (game.questionClosed || !game.expiresAt) return;
   const delay = Math.max(0, game.expiresAt - Date.now());
-  timers.set(chatId, setTimeout(() => closeQuestion(sock, chatId, token).catch(error => console.error('[MATH] Timer error:', error.message)), delay));
+  timers.set(chatId, setTimeout(() => closeQuestion(sock, chatId, token).catch(error => console.error('[MATH] Timer error:', error.stack || error)), delay));
 }
 
 async function postNextQuestion(sock, chatId, game) {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { startNoParticipationGrace } from '../../lib/gameTimeouts.js';
 import {
   GAME_SESSION_SETTING_KEYS,
   isCurrentGameSessionValue,
@@ -6,6 +7,7 @@ import {
   claimGameSessionValue,
   restoreGameSessionValue,
   rotateGameSessionRuntime,
+  serializeGameSessionValue,
   stampGameSessionValue
 } from '../../lib/gameSessionRuntime.js';
 
@@ -83,6 +85,67 @@ describe('global game-session runtime fence', () => {
     const claimed = claimGameSessionValue('mathGame', persisted);
     expect(isCurrentGameSessionValue('mathGame', claimed)).toBe(true);
     expect(claimed.round).toBe(3);
+  });
+
+  it('allows same-runtime Symbol copies during Object.assign but rejects stale runtime replacement', () => {
+    const key = 'mathGame';
+    const session = stampGameSessionValue(key, { active: true, round: 1 });
+    const runtimeSymbol = Symbol.for('forge.gameSessionRuntimeId');
+    const runtime = session[runtimeSymbol];
+
+    expect(() => Object.assign(session, { [runtimeSymbol]: runtime, round: 2 })).not.toThrow();
+    expect(session.round).toBe(2);
+    expect(session[runtimeSymbol]).toBe(runtime);
+
+    expect(() => Object.assign(session, { [runtimeSymbol]: 'stale-runtime' })).toThrow(
+      'Cannot replace a game session runtime ID.'
+    );
+    expect(session[runtimeSymbol]).toBe(runtime);
+    expect(isCurrentGameSessionValue(key, session)).toBe(true);
+  });
+
+  it.each(['mathGame', 'triviaArenaV2'])('%s survives 12 successive answered and unanswered round transitions', key => {
+    const runtimeSymbol = Symbol.for('forge.gameSessionRuntimeId');
+    const runRounds = unanswered => {
+      let game = stampGameSessionValue(key, {
+        active: true,
+        round: 0,
+        questionClosed: false,
+        matchExpiresAt: 1_900_000_000_000,
+        attemptedBy: {},
+        answers: {}
+      });
+
+      for (let round = 1; round <= 12; round++) {
+        const runtime = game[runtimeSymbol];
+        const roundPatch = {
+          ...game,
+          round,
+          questionClosed: false,
+          attemptedBy: unanswered ? {} : { 'player@s.whatsapp.net': 1 },
+          answers: unanswered ? {} : { 'player@s.whatsapp.net': { correct: true } },
+          [runtimeSymbol]: runtime
+        };
+        expect(() => Object.assign(game, roundPatch)).not.toThrow();
+
+        if (unanswered) {
+          expect(() => Object.assign(game, startNoParticipationGrace(game, round * 1000))).not.toThrow();
+          expect(game.questionClosed).toBe(true);
+        } else {
+          expect(game.questionClosed).toBe(false);
+          expect(Object.keys(game.attemptedBy)).toHaveLength(1);
+        }
+
+        const persisted = serializeGameSessionValue(key, game);
+        game = restoreGameSessionValue(key, persisted);
+        expect(isCurrentGameSessionValue(key, game)).toBe(true);
+        expect(game.round).toBe(round);
+        expect(game[runtimeSymbol]).toBe(runtime);
+      }
+    };
+
+    runRounds(false);
+    runRounds(true);
   });
 
   it('fences only live game state, not durable scores or history', () => {
