@@ -13,7 +13,7 @@ export function scrabbleIdentitySet(message, context = {}) {
     context.senderId, context.senderIdAlt, context.participantAlt,
     message?.key?.participant, message?.key?.participantAlt,
     message?.participant, message?.participantAlt
-  ].filter(Boolean).map(value => String(value).replace(/:\\d+@/, '@'));
+  ].filter(Boolean).map(value => String(value).replace(/:([0-9]+)@/, '@'));
   return [...new Set(values)];
 }
 const isSamePlayer = (stored, identities = []) =>
