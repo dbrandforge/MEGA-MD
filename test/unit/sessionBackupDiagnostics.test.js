@@ -39,6 +39,7 @@ describe('incremental session backup batching', () => {
         const batches = chunkOperations(operations);
         expect(batches.map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
         expect(batches.flat()).toEqual(operations);
+        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
     });
 
     it('returns no batches for invalid input and handles an empty change set', () => {
