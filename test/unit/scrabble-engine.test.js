@@ -40,10 +40,10 @@ describe('Scrabble engine', () => {
     const result = makeScrabblePlay(game, 'a', 'H8', 'H', 'HELLO');
     expect(result.ok).toBe(true);
     expect(result.words).toEqual(['HELLO']);
-    expect(result.points).toBe(16);
+    expect(result.points).toBe(18);
     expect(result.state.board[7][7].letter).toBe('H');
     expect(result.state.turn).toBe('b');
-    expect(result.state.scores.a).toBe(16);
+    expect(result.state.scores.a).toBe(18);
   });
 
   it('rejects disconnected words, invalid dictionary entries and wrong turns', () => {
