@@ -45,6 +45,7 @@ const MANUAL_GAMES = {
   sudoku: 'Mini Sudoku',
   chess: 'Chess',
   checkers: 'Checkers',
+  scrabble: 'Scrabble',
 };
 
 export function getManualLockableGames() {

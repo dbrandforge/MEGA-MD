@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
+  parseScrabbleSquare, SCRABBLE_TILE_COUNT
+} from '../../lib/scrabbleEngine.js';
+import scrabblePlugin from '../../plugins/scrabble.js';
+
+const tile = letter => ({
+  letter, blank: false,
+  points: ({ A:1, C:3, E:1, H:4, L:1, O:1, T:1 }[letter] || 1)
+});
+
+describe('Scrabble command registration', () => {
+  it('registers a group-and-DM capable game command', () => {
+    expect(scrabblePlugin).toMatchObject({ command: 'scrabble', category: 'games', groupOnly: false });
+  });
+});
+
+describe('Scrabble engine', () => {
+  it('uses the standard 100-tile distribution and deals seven tiles to each player', () => {
+    const game = createScrabbleGame('a@s.whatsapp.net', 'b@s.whatsapp.net', () => 0.5);
+    expect(SCRABBLE_TILE_COUNT).toBe(100);
+    expect(game.racks['a@s.whatsapp.net']).toHaveLength(7);
+    expect(game.racks['b@s.whatsapp.net']).toHaveLength(7);
+    expect(game.bag).toHaveLength(86);
+    expect(game.board).toHaveLength(15);
+    expect(game.board.every(row => row.length === 15)).toBe(true);
+  });
+
+  it('parses standard board coordinates', () => {
+    expect(parseScrabbleSquare('H8')).toEqual({ row: 7, col: 7 });
+    expect(parseScrabbleSquare('O15')).toEqual({ row: 14, col: 14 });
+    expect(parseScrabbleSquare('P16')).toBeNull();
+  });
+
+  it('requires the opening word to cover H8 and scores the centre double-word square', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    game.racks.a = ['H','E','L','L','O'].map(tile);
+    game.bag = Array.from({ length: 30 }, () => tile('A'));
+    const result = makeScrabblePlay(game, 'a', 'H8', 'H', 'HELLO');
+    expect(result.ok).toBe(true);
+    expect(result.words).toEqual(['HELLO']);
+    expect(result.points).toBe(18);
+    expect(result.state.board[7][7].letter).toBe('H');
+    expect(result.state.turn).toBe('b');
+    expect(result.state.scores.a).toBe(18);
+  });
+
+  it('rejects disconnected words, invalid dictionary entries and wrong turns', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    game.racks.a = ['C','A','T'].map(tile);
+    expect(makeScrabblePlay(game, 'a', 'A1', 'H', 'CAT').ok).toBe(false);
+    expect(makeScrabblePlay(game, 'a', 'H8', 'H', 'ZZZ').ok).toBe(false);
+    expect(makeScrabblePlay(game, 'b', 'H8', 'H', 'CAT')).toMatchObject({ ok: false });
+  });
+
+  it('forms connected words through existing tiles and validates the resulting word', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    game.racks.a = ['H','E','L','L','O'].map(tile);
+    game.racks.b = ['A','T'].map(tile);
+    game.bag = Array.from({ length: 30 }, () => tile('A'));
+    const first = makeScrabblePlay(game, 'a', 'H8', 'H', 'HELLO');
+    const second = makeScrabblePlay(first.state, 'b', 'H9', 'V', 'AT');
+    expect(first.ok).toBe(true);
+    expect(second.ok).toBe(true);
+    expect(second.words).toContain('HAT');
+    expect(second.state.board[8][7].letter).toBe('A');
+  });
+
+  it('supports passing and tile exchange while enforcing turn order', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    const rackBefore = game.racks.a.map(item => item.letter).join('');
+    const exchanged = exchangeScrabbleTiles(game, 'a', rackBefore.slice(0, 2));
+    expect(exchanged.ok).toBe(true);
+    expect(exchanged.state.racks.a).toHaveLength(7);
+    expect(exchanged.state.turn).toBe('b');
+    expect(passScrabbleTurn(exchanged.state, 'a').ok).toBe(false);
+    let state = game;
+    for (let i = 0; i < 6; i++) {
+      const player = state.turn;
+      const result = passScrabbleTurn(state, player);
+      expect(result.ok).toBe(true);
+      state = result.state;
+    }
+    expect(state.status).toBe('finished');
+  });
+
+  it('uses a blank tile as a zero-point substitute', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    game.racks.a = [{ ...tile('Q') }, { ...tile('U') }, { ...tile('I') }, { letter: 'Z', points: 0, blank: true }];
+    game.bag = [];
+    const result = makeScrabblePlay(game, 'a', 'H8', 'H', 'QUIZ');
+    expect(result.ok).toBe(true);
+    expect(result.state.board[7][10]).toMatchObject({ letter: 'Z', points: 0, blank: true });
+  });
+});
