@@ -1,4 +1,5 @@
 import { sendGroupAll } from '../lib/groupMentions.js';
+import { scheduleGameRoundContinuation } from '../lib/gameRoundContinuation.js';
 import store from '../lib/lightweight_store.js';
 import { isFeatureGroup } from '../lib/featureGroups.js';
 import { isGameAllowed } from './daylock.js';
@@ -136,16 +137,15 @@ async function closeQuestion(sock, chatId, roundToken) {
       await endMatch(sock, chatId, game, 'completed');
       return true;
     }
-    const nextTimer = setTimeout(() => {
-      nextTimers.delete(chatId);
-      withChatLock(chatId, async () => {
-        const latest = await readGame(chatId);
-        if (!latest || latest.roundToken !== roundToken || !latest.questionClosed || !latest.active) return;
-        await postNextQuestion(sock, chatId, latest);
-      }).catch(error => console.error('[MATH] Next-question continuation failed:', error.stack || error));
-    }, 1800);
-    nextTimers.set(chatId, nextTimer);
-    nextTimer.unref?.();
+    scheduleGameRoundContinuation({
+      chatId,
+      roundToken,
+      nextTimers,
+      withChatLock,
+      readGame: () => readGame(chatId),
+      postNextQuestion: latest => postNextQuestion(sock, chatId, latest),
+      onError: error => console.error('[MATH] Next-question continuation failed:', error.stack || error)
+    });
     return true;
   });
 }
