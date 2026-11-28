@@ -3,7 +3,7 @@ import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
-import scrabblePlugin from '../../plugins/scrabble.js';
+import scrabblePlugin, { scrabbleIdentitySet } from '../../plugins/scrabble.js';
 
 const tile = letter => ({
   letter, blank: false,
@@ -11,6 +11,13 @@ const tile = letter => ({
 });
 
 describe('Scrabble command registration', () => {
+  it('recognizes both WhatsApp participant JID forms for the same sender', () => {
+    const identities = scrabbleIdentitySet({
+      key: { participant: '12345@s.whatsapp.net', participantAlt: '98765@lid' }
+    }, { senderId: '12345@s.whatsapp.net' });
+    expect(identities).toContain('12345@s.whatsapp.net');
+    expect(identities).toContain('98765@lid');
+  });
   it('registers a group-and-DM capable game command', () => {
     expect(scrabblePlugin).toMatchObject({ command: 'scrabble', category: 'games', groupOnly: false });
   });
