@@ -309,12 +309,12 @@ function armTimer(sock, chatId, game) {
       const latest = await readGame(chatId);
       if (!latest || latest.roundToken !== token || !latest.questionClosed || !latest.noParticipationExpiresAt || latest.noParticipationExpiresAt > Date.now()) return;
       await endMatch(sock, chatId, latest, 'no-participation');
-    }).catch(error => console.error('[TRIVIA] No-participation timer error:', error.message)), delay));
+    }).catch(error => console.error('[TRIVIA] No-participation timer error:', error.stack || error)), delay));
     return;
   }
   if (game.questionClosed || !game.closesAt) return;
   const delay = Math.max(0, game.closesAt - Date.now());
-  timers.set(chatId, setTimeout(() => closeQuestion(sock, chatId, token).catch(error => console.error('[TRIVIA] Timer error:', error.message)), delay));
+  timers.set(chatId, setTimeout(() => closeQuestion(sock, chatId, token).catch(error => console.error('[TRIVIA] Timer error:', error.stack || error)), delay));
 }
 
 async function postNextQuestion(sock, chatId, game) {
