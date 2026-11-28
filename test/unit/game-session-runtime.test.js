@@ -102,6 +102,50 @@ describe('global game-session runtime fence', () => {
     expect(isCurrentGameSessionValue(key, session)).toBe(true);
   });
 
+  it.each(['mathGame', 'triviaArenaV2'])('%s survives 12 successive answered and unanswered round transitions', key => {
+    const runtimeSymbol = Symbol.for('forge.gameSessionRuntimeId');
+    const runRounds = unanswered => {
+      let game = stampGameSessionValue(key, {
+        active: true,
+        round: 0,
+        questionClosed: false,
+        matchExpiresAt: 1_900_000_000_000,
+        attemptedBy: {},
+        answers: {}
+      });
+
+      for (let round = 1; round <= 12; round++) {
+        const runtime = game[runtimeSymbol];
+        const roundPatch = {
+          ...game,
+          round,
+          questionClosed: false,
+          attemptedBy: unanswered ? {} : { 'player@s.whatsapp.net': 1 },
+          answers: unanswered ? {} : { 'player@s.whatsapp.net': { correct: true } },
+          [runtimeSymbol]: runtime
+        };
+        expect(() => Object.assign(game, roundPatch)).not.toThrow();
+
+        if (unanswered) {
+          expect(() => Object.assign(game, startNoParticipationGrace(game, round * 1000))).not.toThrow();
+          expect(game.questionClosed).toBe(true);
+        } else {
+          expect(game.questionClosed).toBe(false);
+          expect(Object.keys(game.attemptedBy)).toHaveLength(1);
+        }
+
+        const persisted = serializeGameSessionValue(key, game);
+        game = restoreGameSessionValue(key, persisted);
+        expect(isCurrentGameSessionValue(key, game)).toBe(true);
+        expect(game.round).toBe(round);
+        expect(game[runtimeSymbol]).toBe(runtime);
+      }
+    };
+
+    runRounds(false);
+    runRounds(true);
+  });
+
   it('fences only live game state, not durable scores or history', () => {
     expect(isGameSessionSetting('pendingGenderGame')).toBe(true);
     expect(isGameSessionSetting('pickYourSinSelection')).toBe(true);
