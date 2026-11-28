@@ -93,7 +93,8 @@ export default {
       const sessions = (await store.getSetting(groupId, STATE_KEY)) || { matches: {}, challenges: {} };
       const match = matchForPlayer(sessions, senderIdentities);
       if (!match) return send('You are not a participant in an active Scrabble match in that group.');
-      const rack = (match.state.racks[senderId] || []).map(tile => tile.blank ? '?' : tile.letter).join(' ');
+      const playerId = match.players.find(player => isSamePlayer(player, senderIdentities));
+      const rack = (match.state.racks[playerId] || []).map(tile => tile.blank ? '?' : tile.letter).join(' ');
       return send('🔤 *YOUR SCRABBLE RACK*\n\n' + (rack || 'No tiles') + '\n\nGroup: ' + groupId);
     }
 
@@ -150,7 +151,7 @@ export default {
       if (activeMatch) return send('You are already in an active Scrabble match.');
       const challenge = args[1]
         ? sessions.challenges[String(args[1]).toUpperCase()]
-        : Object.values(sessions.challenges).find(item => item.to === senderId && item.expiresAt > now);
+        : Object.values(sessions.challenges).find(item => isSamePlayer(item.to, senderIdentities) && item.expiresAt > now);
       if (!challenge || !isSamePlayer(challenge.to, senderIdentities) || challenge.expiresAt <= now) return send('No pending Scrabble challenge addressed to you.');
       if (matchForPlayer(sessions, [challenge.from])) return send('The challenger is already playing another match.');
       delete sessions.challenges[challenge.id];
@@ -162,7 +163,7 @@ export default {
       await save();
       await sendRacks(sock, match, chatId);
       return send('🔤 *SCRABBLE MATCH ' + id + ' STARTED*\n\n' +
-        mention(challenge.from) + ' vs ' + mention(senderId) +
+        mention(challenge.from) + ' vs ' + mention(acceptedPlayerId) +
         '\n\n' + scoreText(state) +
         '\n\nA private rack has been sent to each player. First word must cover H8. ' +
         'Play with *.scrabble play H8 H WORD* or *.scrabble play H8 V WORD*.\n\n' +
