@@ -85,6 +85,23 @@ describe('global game-session runtime fence', () => {
     expect(claimed.round).toBe(3);
   });
 
+  it('allows same-runtime Symbol copies during Object.assign but rejects stale runtime replacement', () => {
+    const key = 'mathGame';
+    const session = stampGameSessionValue(key, { active: true, round: 1 });
+    const runtimeSymbol = Symbol.for('forge.gameSessionRuntimeId');
+    const runtime = session[runtimeSymbol];
+
+    expect(() => Object.assign(session, { [runtimeSymbol]: runtime, round: 2 })).not.toThrow();
+    expect(session.round).toBe(2);
+    expect(session[runtimeSymbol]).toBe(runtime);
+
+    expect(() => Object.assign(session, { [runtimeSymbol]: 'stale-runtime' })).toThrow(
+      'Cannot replace a game session runtime ID.'
+    );
+    expect(session[runtimeSymbol]).toBe(runtime);
+    expect(isCurrentGameSessionValue(key, session)).toBe(true);
+  });
+
   it('fences only live game state, not durable scores or history', () => {
     expect(isGameSessionSetting('pendingGenderGame')).toBe(true);
     expect(isGameSessionSetting('pickYourSinSelection')).toBe(true);
