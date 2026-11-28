@@ -20,7 +20,7 @@ import pino from 'pino';
 import config from './config.js';
 import store from './lib/lightweight_store.js';
 import SaveCreds from './lib/session.js';
-import { restoreSessionFromMongo, backupSessionToMongo, isMongoBackupEnabled, clearMongoSessionBackup, claimSessionBackupLeadership, getAuthStateInventory, getAuthKeyModel, canWriteAuthState } from './lib/sessionBackup.js';
+import { restoreSessionFromMongo, backupSessionToMongo, isMongoBackupEnabled, clearMongoSessionBackup, claimSessionBackupLeadership, getAuthStateInventory, getAuthKeyModel, getAuthKeyBackupModel, canWriteAuthState } from './lib/sessionBackup.js';
 import { createMongoKeyStore } from './lib/mongoAuthKeys.js';
 import { startCpuProbe } from './lib/cpuProbe.js';
 import { MEMBER_FEATURES_ENABLED } from './lib/memberFeatures.js';
@@ -496,6 +496,7 @@ function getMongoKeyStore() {
     if (!mongoKeyStore) {
         mongoKeyStore = createMongoKeyStore({
             getModel: getAuthKeyModel,
+            getBackupModel: getAuthKeyBackupModel,
             canWrite: canWriteAuthState,
             BufferJSON,
             proto,
