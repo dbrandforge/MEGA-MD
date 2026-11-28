@@ -587,13 +587,19 @@ async function startQasimDev() {
             printLog('warning', '[AuthState Inventory] unavailable; no auth contents were inspected or logged');
         }
         startSessionBackupWatcher();
-        const _saveCreds = async () => {
-            ensureSessionDirectory();
-            await saveCreds();
-            // Coalesce credential writes with other auth-file events.
-            queueSessionBackup('creds.json');
-            // Keys are persisted within seconds in MongoDB mode, so keep creds close behind.
-            if (useMongoAuthKeys) queueCredsBackupSoon();
+        // Baileys may emit creds.update rapidly during reconnects. Serialize
+        // credential writes so an older asynchronous save cannot finish last.
+        let credsSaveQueue = Promise.resolve();
+        const _saveCreds = () => {
+            credsSaveQueue = credsSaveQueue.then(async () => {
+                ensureSessionDirectory();
+                await saveCreds();
+                // Coalesce credential writes with other auth-file events.
+                queueSessionBackup('creds.json');
+                // Keep credentials close behind in Mongo key-store mode as well.
+                if (useMongoAuthKeys) queueCredsBackupSoon();
+            });
+            return credsSaveQueue;
         };
         const msgRetryCounterCache = new NodeCache({ stdTTL: 300, checkperiod: 60, useClones: false });
         // Keep the Signal-key cache bounded. The default Baileys cache has a TTL
