@@ -292,7 +292,7 @@ async function closeQuestion(sock, chatId, roundToken, reason = 'timeout') {
         const latest = await readGame(chatId);
         if (!latest || latest.roundToken !== roundToken || !latest.questionClosed || !latest.active) return;
         await postNextQuestion(sock, chatId, latest);
-      }).catch(error => console.error('[TRIVIA] Next-question continuation failed:', error.message));
+      }).catch(error => console.error('[TRIVIA] Next-question continuation failed:', error.stack || error));
     }, 1800);
     nextTimers.set(chatId, nextTimer);
     nextTimer.unref?.();
