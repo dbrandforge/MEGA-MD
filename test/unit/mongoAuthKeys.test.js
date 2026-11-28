@@ -22,6 +22,49 @@ function fakeModel() {
 }
 
 describe('mongo auth key store', () => {
+    it('backs up changed Signal sessions separately and restores a missing primary key from backup', async () => {
+        const primary = fakeModel();
+        const backup = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
+        });
+        await store.set({ session: { recipient: { ratchet: 7 } }, 'pre-key': { 1: { key: true } } });
+        await store.flush();
+        expect(primary.db.has('session-recipient.json')).toBe(true);
+        expect(backup.db.has('session-recipient.json')).toBe(true);
+        expect(backup.db.has('pre-key-1.json')).toBe(false);
+
+        primary.db.delete('session-recipient.json');
+        const recovered = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
+        });
+        const values = await recovered.get('session', ['recipient']);
+        expect(values.recipient.ratchet).toBe(7);
+        expect(recovered.pendingCount()).toBe(1);
+        await recovered.flush();
+        expect(primary.db.has('session-recipient.json')).toBe(true);
+        expect(backup.db.has('session-recipient.json')).toBe(true);
+        store.close(); recovered.close();
+    });
+
+    it('does not report a session flush as durable when its secondary backup fails', async () => {
+        const primary = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => ({ bulkWrite: async () => { throw new Error('backup unavailable'); } }),
+            BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
+        });
+        await store.set({ session: { recipient: { ratchet: 9 } } });
+        await store.flush();
+        expect(primary.db.has('session-recipient.json')).toBe(true);
+        expect(store.pendingCount()).toBe(1);
+        store.close();
+    });
+
     it('uses the same filenames as the multi-file auth state', () => {
         expect(authKeyFilename('session', '123:4/5')).toBe('session-123-4__5.json');
     });
