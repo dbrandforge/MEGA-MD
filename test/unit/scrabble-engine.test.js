@@ -3,7 +3,7 @@ import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
-import scrabblePlugin, { scrabbleIdentitySet } from '../../plugins/scrabble.js';
+import scrabblePlugin, { scrabbleIdentitySet, scoreText } from '../../plugins/scrabble.js';
 
 const tile = letter => ({
   letter, blank: false,
@@ -23,7 +23,7 @@ describe('Scrabble command registration', () => {
   });
 });
 
-describe('Scrabble engine', () => {
+describe('Scrabble score formatting', () => {\n  it('formats scores from the game state object used by match creation and board display', () => {\n    const state = { players: ['a@s.whatsapp.net', 'b@s.whatsapp.net'], scores: { 'a@s.whatsapp.net': 0, 'b@s.whatsapp.net': 0 } };\n    expect(scoreText(state)).toContain('0 pts');\n    expect(scoreText(state).split('\\n')).toHaveLength(2);\n  });\n});\n\ndescribe('Scrabble engine', () => {
   it('uses the standard 100-tile distribution and deals seven tiles to each player', () => {
     const game = createScrabbleGame('a@s.whatsapp.net', 'b@s.whatsapp.net', () => 0.5);
     expect(SCRABBLE_TILE_COUNT).toBe(100);
