@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { startNoParticipationGrace } from '../../lib/gameTimeouts.js';
 import {
   GAME_SESSION_SETTING_KEYS,
   isCurrentGameSessionValue,
@@ -6,6 +7,7 @@ import {
   claimGameSessionValue,
   restoreGameSessionValue,
   rotateGameSessionRuntime,
+  serializeGameSessionValue,
   stampGameSessionValue
 } from '../../lib/gameSessionRuntime.js';
 
