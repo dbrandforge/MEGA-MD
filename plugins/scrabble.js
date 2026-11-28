@@ -113,8 +113,8 @@ export default {
       if (!activeMatch) return send('No saved Scrabble match is available for you to resume.');
       await save();
       await sendRacks(sock, activeMatch, chatId);
-      return send('▶️ *SCRABBLE MATCH ' + activeMatch.id + ' RESUMED*\\n\\n' +
-        boardMessage(activeMatch) + '\\n\\nYour board, scores and rack have been restored.',
+      return send('▶️ *SCRABBLE MATCH ' + activeMatch.id + ' RESUMED*\n\n' +
+        boardMessage(activeMatch) + '\n\nYour board, scores and rack have been restored.',
         { mentions: activeMatch.players });
     }
     if (action === 'rack') {
