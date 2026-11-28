@@ -38,7 +38,7 @@ async function sendRack(sock, player, game, groupId) {
 async function sendRacks(sock, game, groupId) {
   for (const player of game.players) await sendRack(sock, player, game, groupId);
 }
-function scoreText(state) {
+export function scoreText(state) {
   return state.players.map((player, index) => (index + 1) + '. ' + mention(player) + ' — ' + state.scores[player] + ' pts').join('\n');
 }
 function matchForPlayer(sessions, identities) {
