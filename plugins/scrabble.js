@@ -52,6 +52,7 @@ function helpText(prefix = '.') {
     '• ' + prefix + 'scrabble pass — pass your turn\n' +
     '• ' + prefix + 'scrabble exchange ABC — exchange rack tiles\n' +
     '• ' + prefix + 'scrabble status — scores and turn\n' +
+    '• ' + prefix + 'scrabble resume — restore your saved match after reconnect\n' +
     '• ' + prefix + 'scrabble resign — resign the match\n\n' +
     'The first word must cover H8. Every new play must connect to the board. Cross-words are checked and scored. Premium squares, blanks, seven-tile bonuses and end-game rack values are applied.';
 }
@@ -86,7 +87,9 @@ export default {
 
     const access = await isGameAllowed(chatId, 'scrabble');
     if (!access.ok && !['help', 'rack', 'status', 'board'].includes(action)) return send(access.msg);
-    const sessions = (await store.getSetting(chatId, STATE_KEY)) || { challenges: {}, matches: {} };
+    const sessions = ((action === 'resume' && store.getSettingForGameResume)
+      ? await store.getSettingForGameResume(chatId, STATE_KEY)
+      : await store.getSetting(chatId, STATE_KEY)) || { challenges: {}, matches: {} };
     sessions.challenges ||= {};
     sessions.matches ||= {};
     const now = Date.now();
@@ -106,6 +109,14 @@ export default {
     const activeMatch = matchForPlayer(sessions, senderId);
 
     if (['help', ''].includes(action)) return send(helpText(context.config?.prefix || '.'));
+    if (action === 'resume') {
+      if (!activeMatch) return send('No saved Scrabble match is available for you to resume.');
+      await save();
+      await sendRacks(sock, activeMatch, chatId);
+      return send('▶️ *SCRABBLE MATCH ' + activeMatch.id + ' RESUMED*\\n\\n' +
+        boardMessage(activeMatch) + '\\n\\nYour board, scores and rack have been restored.',
+        { mentions: activeMatch.players });
+    }
     if (action === 'rack') {
       if (!activeMatch) return send('You are not in an active Scrabble match.');
       return send('For privacy, retrieve your rack in a direct message:\n.scrabble rack ' + chatId);
