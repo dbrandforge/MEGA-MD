@@ -36,7 +36,7 @@ describe('Scrabble engine', () => {
   it('requires the opening word to cover H8 and scores the centre double-word square', () => {
     const game = createScrabbleGame('a', 'b', () => 0.5);
     game.racks.a = ['H','E','L','L','O'].map(tile);
-    game.bag = [];
+    game.bag = Array.from({ length: 30 }, () => tile('A'));
     const result = makeScrabblePlay(game, 'a', 'H8', 'H', 'HELLO');
     expect(result.ok).toBe(true);
     expect(result.words).toEqual(['HELLO']);
@@ -58,7 +58,7 @@ describe('Scrabble engine', () => {
     const game = createScrabbleGame('a', 'b', () => 0.5);
     game.racks.a = ['H','E','L','L','O'].map(tile);
     game.racks.b = ['A','T'].map(tile);
-    game.bag = [];
+    game.bag = Array.from({ length: 30 }, () => tile('A'));
     const first = makeScrabblePlay(game, 'a', 'H8', 'H', 'HELLO');
     const second = makeScrabblePlay(first.state, 'b', 'H9', 'V', 'AT');
     expect(first.ok).toBe(true);
