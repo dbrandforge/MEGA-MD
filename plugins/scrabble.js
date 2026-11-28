@@ -90,8 +90,8 @@ export default {
     const sessions = ((action === 'resume' && store.getSettingForGameResume)
       ? await store.getSettingForGameResume(chatId, STATE_KEY)
       : await store.getSetting(chatId, STATE_KEY)) || { challenges: {}, matches: {} };
-    sessions.challenges ||= {};
-    sessions.matches ||= {};
+    if (!sessions.challenges) sessions.challenges = {};
+    if (!sessions.matches) sessions.matches = {};
     const now = Date.now();
     let dirty = false;
     for (const [id, challenge] of Object.entries(sessions.challenges)) {
