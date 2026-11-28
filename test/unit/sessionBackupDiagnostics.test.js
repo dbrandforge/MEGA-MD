@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chunkOperations, DEFAULT_LEADERSHIP_WAIT_MS, summarizeAuthStateInventory } from '../../lib/sessionBackup.js';
-import { AUTH_WRITE_BATCH_SIZE, AUTH_WRITE_BATCH_COOLDOWN_MS, runPacedAuthBulkWrites } from '../../lib/authPersistence.js';
+import { AUTH_WRITE_BATCH_SIZE, AUTH_WRITE_BATCH_COOLDOWN_MS, runPacedAuthBulkWrites, runPacedAuthReads } from '../../lib/authPersistence.js';
 
 describe('session-backup leadership takeover', () => {
     it('waits longer than the full five-minute snapshot lease before aborting startup', () => {
@@ -62,5 +62,16 @@ describe('global auth persistence policy', () => {
         const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
         expect(sizes).toEqual([200, 200, 60]);
         expect(result).toEqual({ batchCount: 3, operationCount: 460 });
+    });
+
+    it('bounds primary and recovery read queries to the same 200-key ceiling', async () => {
+        const sizes = [];
+        const items = Array.from({ length: 460 }, (_, index) => index);
+        const result = await runPacedAuthReads(items, async batch => {
+            sizes.push(batch.length);
+            return batch;
+        }, { cooldownMs: 0 });
+        expect(sizes).toEqual([200, 200, 60]);
+        expect(result).toEqual(items);
     });
 });
