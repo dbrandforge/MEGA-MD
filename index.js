@@ -591,7 +591,9 @@ async function startQasimDev() {
         // credential writes so an older asynchronous save cannot finish last.
         let credsSaveQueue = Promise.resolve();
         const _saveCreds = () => {
-            credsSaveQueue = credsSaveQueue.then(async () => {
+            credsSaveQueue = credsSaveQueue.catch(error => {
+                printLog('warning', `Previous credential save failed; retrying the latest update: ${error.message}`);
+            }).then(async () => {
                 ensureSessionDirectory();
                 await saveCreds();
                 // Coalesce credential writes with other auth-file events.
