@@ -5,12 +5,14 @@ import { checkersInitialState, checkersLegalMoves, makeCheckersMove, checkersSta
 import chessPlugin from '../../plugins/chess.js';
 import checkersPlugin from '../../plugins/checkers.js';
 import sudokuPlugin from '../../plugins/sudoku.js';
+import scrabblePlugin from '../../plugins/scrabble.js';
 
 describe('Game command registration', () => {
   it('registers all three games in the games category', () => {
     expect(chessPlugin).toMatchObject({ command: 'chess', category: 'games', groupOnly: true });
     expect(checkersPlugin).toMatchObject({ command: 'checkers', category: 'games', groupOnly: true, aliases: ['draughts'] });
     expect(sudokuPlugin).toMatchObject({ command: 'sudoku', category: 'games' });
+    expect(scrabblePlugin).toMatchObject({ command: 'scrabble', category: 'games', groupOnly: false });
   });
 });
 
