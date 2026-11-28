@@ -3,7 +3,7 @@ import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
-import scrabblePlugin, { scrabbleIdentitySet } from '../../plugins/scrabble.js';
+import scrabblePlugin, { scrabbleIdentitySet, scoreText } from '../../plugins/scrabble.js';
 
 const tile = letter => ({
   letter, blank: false,
@@ -20,6 +20,14 @@ describe('Scrabble command registration', () => {
   });
   it('registers a group-and-DM capable game command', () => {
     expect(scrabblePlugin).toMatchObject({ command: 'scrabble', category: 'games', groupOnly: false });
+  });
+});
+
+describe('Scrabble score formatting', () => {
+  it('formats scores from the game state object used by match creation and board display', () => {
+    const state = { players: ['a@s.whatsapp.net', 'b@s.whatsapp.net'], scores: { 'a@s.whatsapp.net': 0, 'b@s.whatsapp.net': 0 } };
+    expect(scoreText(state)).toContain('0 pts');
+    expect(scoreText(state).split('\n')).toHaveLength(2);
   });
 });
 
