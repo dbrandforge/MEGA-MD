@@ -65,6 +65,24 @@ describe('mongo auth key store', () => {
         store.close();
     });
 
+    it('keeps both primary and recovery session writes within the global batch ceiling', async () => {
+        const primarySizes = [];
+        const backupSizes = [];
+        const primary = { bulkWrite: async operations => { primarySizes.push(operations.length); } };
+        const backup = { bulkWrite: async operations => { backupSizes.push(operations.length); } };
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
+        });
+        const sessions = Object.fromEntries(Array.from({ length: 460 }, (_, index) => [String(index), { ratchet: index }]));
+        await store.set({ session: sessions });
+        await store.flush();
+        store.close();
+        expect(primarySizes).toEqual([200, 200, 60]);
+        expect(backupSizes).toEqual([200, 200, 60]);
+    });
+
     it('uses the same filenames as the multi-file auth state', () => {
         expect(authKeyFilename('session', '123:4/5')).toBe('session-123-4__5.json');
     });
