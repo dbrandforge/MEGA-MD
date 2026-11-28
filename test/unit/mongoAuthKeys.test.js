@@ -101,7 +101,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('keeps a 460-recipient session update inside one bounded Mongo batch', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -109,7 +109,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([460]);
+        expect(batchSizes).toEqual([200, 200, 60]);
         expect(store.pendingCount()).toBe(0);
     });
 
@@ -222,9 +222,9 @@ describe('mongo auth key store', () => {
         await firstFlush;
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([250]);
+        expect(batchSizes).toEqual([200, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 2 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
@@ -299,17 +299,17 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, cacheMax: 25, flushMs: 10000, batchCooldownMs: 0 });
         await store.set({ session: keys });
         await store.flush();
-        expect(model.stats.bulk).toBe(1);
+        expect(model.stats.bulk).toBe(2);
         await store.set({ session: keys });
         expect(store.pendingCount()).toBe(0);
         await store.flush();
         store.close();
-        expect(model.stats.bulk).toBe(1);
+        expect(model.stats.bulk).toBe(2);
         // A genuine ratchet change must still be persisted after cache eviction.
         await store.set({ session: { '299': { ratchet: 'advanced' } } });
         expect(store.pendingCount()).toBe(1);
         await store.flush();
-        expect(model.stats.bulk).toBe(2);
+        expect(model.stats.bulk).toBe(3);
         expect(JSON.parse(model.db.get('session-299.json')).ratchet).toBe('advanced');
     });
 
