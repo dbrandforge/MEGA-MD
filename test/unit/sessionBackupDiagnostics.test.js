@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chunkOperations, DEFAULT_LEADERSHIP_WAIT_MS, summarizeAuthStateInventory } from '../../lib/sessionBackup.js';
+import { AUTH_WRITE_BATCH_SIZE, AUTH_WRITE_BATCH_COOLDOWN_MS, runPacedAuthBulkWrites } from '../../lib/authPersistence.js';
 
 describe('session-backup leadership takeover', () => {
     it('waits longer than the full five-minute snapshot lease before aborting startup', () => {
@@ -44,5 +45,21 @@ describe('incremental session backup batching', () => {
         expect(chunkOperations([], 250)).toEqual([]);
         expect(chunkOperations(null, 250)).toEqual([]);
         expect(chunkOperations([{ updateOne: {} }], 0)).toEqual([]);
+    });
+});
+
+describe('global auth persistence policy', () => {
+    it('uses the shared 200-operation and 75ms defaults', () => {
+        expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(75);
+    });
+
+    it('never sends more than 200 operations in a bulk write', async () => {
+        const sizes = [];
+        const model = { bulkWrite: async operations => { sizes.push(operations.length); } };
+        const operations = Array.from({ length: 460 }, (_, index) => ({ updateOne: { filter: { filename: String(index) } } }));
+        const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
+        expect(sizes).toEqual([200, 200, 60]);
+        expect(result).toEqual({ batchCount: 3, operationCount: 460 });
     });
 });
