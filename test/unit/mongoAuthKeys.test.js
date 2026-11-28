@@ -101,7 +101,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('keeps a 460-recipient session update inside one bounded Mongo batch', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -109,7 +109,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([460]);
+        expect(batchSizes).toEqual([200, 200, 60]);
         expect(store.pendingCount()).toBe(0);
     });
 
