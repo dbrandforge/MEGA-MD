@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chunkOperations, DEFAULT_LEADERSHIP_WAIT_MS, summarizeAuthStateInventory } from '../../lib/sessionBackup.js';
+import { AUTH_WRITE_BATCH_SIZE, AUTH_WRITE_BATCH_COOLDOWN_MS, runPacedAuthBulkWrites, runPacedAuthReads } from '../../lib/authPersistence.js';
 
 describe('session-backup leadership takeover', () => {
     it('waits longer than the full five-minute snapshot lease before aborting startup', () => {
@@ -35,14 +36,42 @@ describe('auth-state inventory diagnostics', () => {
 describe('incremental session backup batching', () => {
     it('splits large recipient-session updates into bounded bulk-write batches', () => {
         const operations = Array.from({ length: 981 }, (_, index) => ({ updateOne: { filter: { filename: `session-${index}.json` } } }));
-        const batches = chunkOperations(operations, 250);
-        expect(batches.map(batch => batch.length)).toEqual([250, 250, 250, 231]);
+        const batches = chunkOperations(operations);
+        expect(batches.map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
         expect(batches.flat()).toEqual(operations);
+        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
     });
 
     it('returns no batches for invalid input and handles an empty change set', () => {
-        expect(chunkOperations([], 250)).toEqual([]);
-        expect(chunkOperations(null, 250)).toEqual([]);
+        expect(chunkOperations([])).toEqual([]);
+        expect(chunkOperations(null)).toEqual([]);
         expect(chunkOperations([{ updateOne: {} }], 0)).toEqual([]);
+    });
+});
+
+describe('global auth persistence policy', () => {
+    it('uses the shared 200-operation and 75ms defaults', () => {
+        expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(75);
+    });
+
+    it('never sends more than 200 operations in a bulk write', async () => {
+        const sizes = [];
+        const model = { bulkWrite: async operations => { sizes.push(operations.length); } };
+        const operations = Array.from({ length: 460 }, (_, index) => ({ updateOne: { filter: { filename: String(index) } } }));
+        const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
+        expect(sizes).toEqual([200, 200, 60]);
+        expect(result).toEqual({ batchCount: 3, operationCount: 460 });
+    });
+
+    it('bounds primary and recovery read queries to the same 200-key ceiling', async () => {
+        const sizes = [];
+        const items = Array.from({ length: 460 }, (_, index) => index);
+        const result = await runPacedAuthReads(items, async batch => {
+            sizes.push(batch.length);
+            return batch;
+        }, { cooldownMs: 0 });
+        expect(sizes).toEqual([200, 200, 60]);
+        expect(result).toEqual(items);
     });
 });
