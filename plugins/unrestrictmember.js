@@ -1,4 +1,4 @@
-import { removeRestrictedMember, expandRestrictedMemberIdentifiers } from '../lib/restrictedMembers.js';
+import { removeRestrictedMember } from '../lib/restrictedMembers.js';
 import { getRoleCommandTargets } from '../lib/roleCommandTargets.js';
 
 export default {
@@ -13,8 +13,7 @@ export default {
         const chatId = context.chatId || message.key.remoteJid;
         const targets = await getRoleCommandTargets(sock, chatId, message);
         if (!targets.length) return sock.sendMessage(chatId, { text: 'Mention or reply to the restricted member you want to restore.' }, { quoted: message });
-        const expanded = await expandRestrictedMemberIdentifiers(sock, chatId, targets);
-        const removed = await removeRestrictedMember(chatId, expanded);
+        const removed = await removeRestrictedMember(chatId, targets);
         return sock.sendMessage(chatId, { text: removed ? '✅ Normal bot access restored for that member.' : 'No restricted-member role was found for that account.' }, { quoted: message });
     }
 };
