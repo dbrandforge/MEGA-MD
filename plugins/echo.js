@@ -16,6 +16,11 @@ export default {
         }
         args.pop();
         const text = args.join(' ').trim();
+        const quotaRole = context?.quotaRole || 'member';
+        const restrictedRole = ['member', 'restrictedAdmin', 'restrictedCreator'].includes(quotaRole);
+        if (restrictedRole && count > 5) {
+            return await sock.sendMessage(chatId, { text: 'Non-admin accounts can repeat a message up to 5 times per command.' }, { quoted: message });
+        }
         const repeated = Array(count).fill(text).join('\n');
         await sock.sendMessage(chatId, { text: repeated }, { quoted: message });
     }
