@@ -17,7 +17,7 @@ export default {
             const image = config.globalLimits.image ? config.globalLimits.image + '/day' : 'role defaults';
             return sock.sendMessage(chatId, { text: '📊 *Global daily quotas*\n• Echo: ' + echo + '\n• Image generation: ' + image + '\n\nSet: .quotaglobal echo 10\nSet images: .quotaglobal image 5\nClear: .quotaglobal echo off\n\nThe override raises allowances for members and restricted roles. Root creators, creators and normal WhatsApp admins retain their independent access.' }, { quoted: message });
         }
-        if (value !== 'off' && (!/^\\d+$/.test(value) || Number(value) < 1 || Number(value) > 1000)) {
+        if (value !== 'off' && (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > 1000)) {
             return sock.sendMessage(chatId, { text: 'Use a whole number from 1 to 1000, or off to clear the override.' }, { quoted: message });
         }
         const limit = await setGlobalDailyQuotaLimit(quota, value === 'off' ? null : Number(value));
