@@ -40,9 +40,10 @@ async function getParticipants(sock, chatId) {
         metaCache.set(chatId, { participants, fetchedAt: Date.now() });
         return participants;
     }
-    catch (_e) {
-        // Return cached even if stale, better than nothing
-        return cached?.participants || [];
+    catch (error) {
+        // Never apply destructive anti-spam actions using stale or unverified roles.
+        console.error('[ANTISPAM] Group roles could not be verified:', error.message);
+        throw error;
     }
 }
 function isParticipantAdmin(participants, jid) {
