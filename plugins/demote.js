@@ -1,3 +1,5 @@
+import { removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
+
 async function handleDemotionEvent(sock, groupId, participants, author) {
     try {
         if (!Array.isArray(participants) || participants.length === 0) {
@@ -72,6 +74,7 @@ export default {
         try {
             await new Promise(resolve => setTimeout(resolve, 1000));
             await sock.groupParticipantsUpdate(chatId, userToDemote, "demote");
+            await removeRestrictedAdmin(chatId, await expandRestrictedAdminIdentifiers(sock, chatId, userToDemote));
             const usernames = await Promise.all(userToDemote.map(async (jid) => {
                 return `@${jid.split('@')[0]}`;
             }));
