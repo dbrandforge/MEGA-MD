@@ -23,7 +23,7 @@ async function getAntilink(chatId, _type) {
     }
     catch (error) {
         console.error('Error getting antilink:', error);
-        return null;
+        throw error;
     }
 }
 async function removeAntilink(chatId, _type) {
