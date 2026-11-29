@@ -78,6 +78,16 @@ describe('restricted WhatsApp admin role', () => {
             .rejects.toThrow(/Restricted-admin identity could not be verified/);
     });
 
+    it('fails closed when group metadata is incomplete or omits the sender identity', async () => {
+        state.groups['group-h@g.us'] = ['99887766554433'];
+        metadataMock.mockResolvedValueOnce({ participants: [] });
+        await expect(isRestrictedAdmin('group-h@g.us', '2348000000009@s.whatsapp.net', { groupMetadata: vi.fn() }))
+            .rejects.toThrow(/participant metadata is incomplete/);
+        metadataMock.mockResolvedValueOnce({ participants: [{ id: '2348000000010@s.whatsapp.net' }] });
+        await expect(isRestrictedAdmin('group-h@g.us', '2348000000009@s.whatsapp.net', { groupMetadata: vi.fn() }))
+            .rejects.toThrow(/Sender identity is missing/);
+    });
+
     it('removes the role only after a verified persistent update', async () => {
         state.groups['group-d@g.us'] = ['2348000000004', '2348000000005'];
         expect(await removeRestrictedAdmin('group-d@g.us', ['2348000000004@s.whatsapp.net'])).toBe(true);
