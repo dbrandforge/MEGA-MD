@@ -59,8 +59,11 @@ const staleMessageReportTimer = setInterval(() => {
 }, 60000);
 staleMessageReportTimer.unref?.();
 
+let lastQueueBackpressureLogAt = 0;
 const incomingMessageQueue = createPerChatMessageQueue({
     maxConcurrentChats: 4,
+    maxPendingPerChat: 150,
+    maxPendingTotal: 600,
     processMessage: async ({ sock, update, queuedAt }, _chatId, queueContext) => {
         const mek = update.messages?.[0];
         try {
@@ -902,7 +905,8 @@ async function startQasimDev() {
                         update: singleUpdate,
                         queuedAt: Date.now()
                     });
-                    if (!accepted) {
+                    if (!accepted && Date.now() - lastQueueBackpressureLogAt >= 5000) {
+                        lastQueueBackpressureLogAt = Date.now();
                         printLog('warning', `Inbound message rejected by queue backpressure: jid=${mek.key.remoteJid} id=${mek.key.id || 'unknown'} stats=${JSON.stringify(incomingMessageQueue.getStats())}`);
                     }
                 }
