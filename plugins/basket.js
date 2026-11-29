@@ -16,7 +16,7 @@ function numMatch(a, b) {
     return x && y && (x === y || x.endsWith(y) || y.endsWith(x));
 }
 async function getUsed(chatId) {
-    const saved = (await store.getSetting(chatId, USED_KEY)) || {};
+    const saved = (await store.getSettingOrThrow(chatId, USED_KEY)) || {};
     return { guys: saved.guys || [], ladies: saved.ladies || [] };
 }
 async function saveUsed(chatId, used) {
@@ -86,7 +86,7 @@ export async function resumeBasketSessions(sock, chatId) {
 
 export async function hasActiveBasketSession(chatId, senderId) {
     if (!chatId?.endsWith('@g.us') || !senderId) return false;
-    const sessions = (await store.getSetting(chatId, SESSION_KEY)) || {};
+    const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
     return Boolean(sessions[senderId]?.questionMessageId && sessions[senderId]?.currentDare);
 }
 
@@ -123,7 +123,7 @@ export async function handleBasketContinuity(sock, chatId, message, senderId) {
     const tagged = botMentioned(sock, message);
     if (!ctx.stanzaId && !tagged) return false;
 
-    const sessions = (await store.getSetting(chatId, SESSION_KEY)) || {};
+    const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
     const session = sessions[senderId];
     if (!session) return false;
     const replied = !!(ctx.stanzaId && session.questionMessageId && ctx.stanzaId === session.questionMessageId);
@@ -185,7 +185,7 @@ export default {
         try {
             const input = (args[0] || '').toLowerCase();
             if (['stop', 'end', 'cancel'].includes(input)) {
-                const sessions = (await store.getSetting(chatId, SESSION_KEY)) || {};
+                const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
                 if (!sessions[senderId]) {
                     return sock.sendMessage(chatId, { text: "You don't have an active Devil's Basket run to end.", ...channelInfo }, { quoted: message });
                 }
@@ -254,7 +254,7 @@ export default {
                 text: `*Devil’s Basket — ${gender === 'lady' ? 'Ladies' : 'Guys'} #${selected.number}* 🎰\n\n@${senderId.split('@')[0]}\n\n${selected.dare}\n\nComplete this. Failure = 10h mute.\n\n_Reply to this dare or tag the bot for another._`,
                 mentions: [senderId], ...channelInfo
             }, { quoted: message });
-            const sessions = (await store.getSetting(chatId, SESSION_KEY)) || {};
+            const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
             sessions[senderId] = { questionMessageId: sent?.key?.id || null, currentDare: selected.dare, updatedAt: Date.now(), attempts: (sessions[senderId]?.attempts || 0), lastAttemptAt: sessions[senderId]?.lastAttemptAt || null };
             if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket session state could not be persisted.');
             return;
