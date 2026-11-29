@@ -11,12 +11,10 @@ vi.mock('../../lib/lightweight_store.js', () => ({
     }
 }));
 
-import {
-    consumeDailyCommandQuota,
-    getDailyQuotaLimit,
-    getDailyQuotaConfiguration,
-    setGlobalDailyQuotaLimit
-} from '../../lib/dailyCommandQuota.js';
+async function loadQuotaModule() {
+    vi.resetModules();
+    return import('../../lib/dailyCommandQuota.js');
+}
 
 describe('daily command quotas', () => {
     beforeEach(() => {
@@ -24,9 +22,13 @@ describe('daily command quotas', () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-11-29T12:00:00.000Z'));
     });
-    afterEach(() => vi.useRealTimers());
+    afterEach(() => {
+        vi.clearAllTimers();
+        vi.useRealTimers();
+    });
 
-    it('applies the default daily echo and image allowances by role', () => {
+    it('applies the default daily echo and image allowances by role', async () => {
+        const { getDailyQuotaLimit } = await loadQuotaModule();
         expect(getDailyQuotaLimit('echo', 'member')).toBe(3);
         expect(getDailyQuotaLimit('image', 'member')).toBe(2);
         expect(getDailyQuotaLimit('echo', 'restrictedAdmin')).toBe(3);
@@ -39,13 +41,16 @@ describe('daily command quotas', () => {
     });
 
     it('enforces a sender-wide daily allowance across chats and command aliases', async () => {
+        const { consumeDailyCommandQuota } = await loadQuotaModule();
         await expect(consumeDailyCommandQuota({ command: 'echo', senderId: '2348000000001@s.whatsapp.net' })).resolves.toMatchObject({ allowed: true, remaining: 2 });
         await expect(consumeDailyCommandQuota({ command: 'echo', senderId: '2348000000001@s.whatsapp.net' })).resolves.toMatchObject({ allowed: true, remaining: 1 });
         await expect(consumeDailyCommandQuota({ command: 'echo', senderId: '2348000000001@s.whatsapp.net' })).resolves.toMatchObject({ allowed: true, remaining: 0 });
         await expect(consumeDailyCommandQuota({ command: 'echo', senderId: '2348000000001@s.whatsapp.net' })).resolves.toMatchObject({ allowed: false, limit: 3 });
+        await expect(consumeDailyCommandQuota({ command: 'dalle', aliases: ['d'], senderId: 'user-2' })).resolves.toMatchObject({ allowed: true, limit: 2 });
     });
 
     it('applies global overrides to members and restricted roles but preserves independent admin/creator access', async () => {
+        const { getDailyQuotaLimit, getDailyQuotaConfiguration, setGlobalDailyQuotaLimit } = await loadQuotaModule();
         await setGlobalDailyQuotaLimit('echo', 12);
         await setGlobalDailyQuotaLimit('image', 7);
         await expect(getDailyQuotaConfiguration()).resolves.toMatchObject({ globalLimits: { echo: 12, image: 7 } });
@@ -57,6 +62,7 @@ describe('daily command quotas', () => {
     });
 
     it('resets usage on the Africa/Lagos calendar day boundary', async () => {
+        const { consumeDailyCommandQuota } = await loadQuotaModule();
         await consumeDailyCommandQuota({ command: 'echo', senderId: 'user-1' });
         vi.setSystemTime(new Date('2026-11-29T23:01:00.000Z'));
         await expect(consumeDailyCommandQuota({ command: 'echo', senderId: 'user-1' })).resolves.toMatchObject({ allowed: true, remaining: 2 });
