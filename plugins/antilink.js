@@ -120,9 +120,11 @@ export async function handleLinkDetection(sock, chatId, message, userMessage, se
                 });
             }
         }
+        return true;
     }
     catch (error) {
         console.error('Error in link detection:', error);
+        return true;
     }
 }
 export default {
