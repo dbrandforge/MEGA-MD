@@ -19,6 +19,7 @@ describe('restricted role command boundaries', () => {
             expect(canRestrictedAdminUseCommand(pickSin, `picksin ${action} @user`)).toBe(false);
         }
         expect(canRestrictedAdminUseCommand({ command: 'chess', category: 'games' }, 'chess')).toBe(true);
+        expect(canRestrictedAdminUseCommand({ command: 'endbasket', category: 'games' }, 'endbasket')).toBe(false);
         expect(canRestrictedAdminUseCommand({ command: 'mute', category: 'admin' }, 'mute @user')).toBe(false);
     });
 
