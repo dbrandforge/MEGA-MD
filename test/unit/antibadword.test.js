@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
         ok: true, found: true, value: { enabled: true, action: 'delete', words: ['secret phrase'] }
     })),
     saveSetting: vi.fn(async () => {}),
-    isAdmin: vi.fn(async () => ({ isSenderAdmin: false, isBotAdmin: true }))
+    isAdmin: vi.fn(async () => ({ isSenderAdmin: false, isBotAdmin: true, metadataVerified: true }))
 }));
 
 vi.mock('../../lib/lightweight_store.js', () => ({
@@ -37,7 +37,7 @@ describe('custom antibadword detection', () => {
     });
 
     it('does not delete messages from a sender recognized as a group admin', async () => {
-        mocks.isAdmin.mockResolvedValueOnce({ isSenderAdmin: true, isBotAdmin: true });
+        mocks.isAdmin.mockResolvedValueOnce({ isSenderAdmin: true, isBotAdmin: true, metadataVerified: true });
         const message = {
             key: { id: 'admin-message', remoteJid: GROUP, participant: SENDER, fromMe: false }
         };
