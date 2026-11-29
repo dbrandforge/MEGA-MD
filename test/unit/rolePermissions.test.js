@@ -25,6 +25,9 @@ describe('restricted role command boundaries', () => {
         expect(canRestrictedAdminUseCommand({ command: 'hotseat', category: 'admin', gameCommand: true }, 'hotseat add @user')).toBe(true);
         expect(canRestrictedAdminUseCommand({ command: 'endbasket', category: 'games' }, 'endbasket')).toBe(false);
         expect(canRestrictedAdminUseCommand({ command: 'endhotseat', category: 'games' }, 'endhotseat')).toBe(false);
+        expect(canRestrictedAdminUseCommand({ command: 'endtod', category: 'games' }, 'endtod')).toBe(false);
+        expect(canRestrictedAdminUseCommand({ command: 'gamelock', category: 'admin', gameCommand: true }, 'gamelock on')).toBe(false);
+        expect(canRestrictedAdminUseCommand({ command: 'gamerescue', category: 'admin', gameCommand: true }, 'gamerescue replace @removed @replacement')).toBe(false);
         for (const command of ['wyr', 'trivia', 'math']) {
             expect(canRestrictedAdminUseCommand({ command, category: 'games' }, `${command} status`)).toBe(true);
             for (const action of ['stop', 'end']) {
