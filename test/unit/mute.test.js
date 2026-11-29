@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     getSetting: vi.fn(async () => null),
+    getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     trackGroup: vi.fn(async () => true),
     softMuteUser: vi.fn(async () => 900000),
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         getSetting: mocks.getSetting,
+        getSettingOrThrow: mocks.getSettingOrThrow,
         saveSettingVerified: mocks.saveSettingVerified
     }
 }));
@@ -35,7 +37,7 @@ const message = { key: { remoteJid: GROUP }, message: {} };
 describe('.mute timed group persistence', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        mocks.getSetting.mockResolvedValue(null);
+        mocks.getSettingOrThrow.mockResolvedValue(null);
         mocks.saveSettingVerified.mockResolvedValue(true);
         mocks.softMuteUser.mockResolvedValue(900000);
     });
