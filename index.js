@@ -897,11 +897,14 @@ async function startQasimDev() {
                     // Preserve Baileys retry counters. Queue each chat independently:
                     // FIFO ordering is retained within a chat while unrelated chats
                     // can progress concurrently under a bounded global worker limit.
-                    incomingMessageQueue.enqueue(mek.key.remoteJid, {
+                    const accepted = incomingMessageQueue.enqueue(mek.key.remoteJid, {
                         sock: QasimDev,
                         update: singleUpdate,
                         queuedAt: Date.now()
                     });
+                    if (!accepted) {
+                        printLog('warning', `Inbound message rejected by queue backpressure: jid=${mek.key.remoteJid} id=${mek.key.id || 'unknown'} stats=${JSON.stringify(incomingMessageQueue.getStats())}`);
+                    }
                 }
                 catch (err) {
                     printLog('error', `Error processing individual messages.upsert item: ${err?.message || 'Unknown processing error'}`);
