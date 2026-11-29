@@ -347,6 +347,51 @@ describe('mongo auth key store', () => {
         expect(logs.some(line => line.includes('kinds=session=2'))).toBe(true);
     });
 
+    it('drops a deferred session update when the newest value matches the persisted primary and backup', async () => {
+        const primary = fakeModel();
+        const backup = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10000, sessionFlushMs: 60000,
+        });
+        await store.set({ session: { recipient: { ratchet: 1 } } });
+        await store.flush();
+        expect(primary.stats.bulk).toBe(1);
+        expect(backup.stats.bulk).toBe(1);
+
+        await store.set({ session: { recipient: { ratchet: 2 } } });
+        expect(store.pendingCount()).toBe(1);
+        await store.set({ session: { recipient: { ratchet: 1 } } });
+        expect(store.pendingCount()).toBe(0);
+        await store.flush();
+
+        expect(primary.stats.bulk).toBe(1);
+        expect(backup.stats.bulk).toBe(1);
+        expect(JSON.parse(primary.db.get('session-recipient.json')).ratchet).toBe(1);
+        expect(JSON.parse(backup.db.get('session-recipient.json')).ratchet).toBe(1);
+        store.close();
+    });
+
+    it('persists only the newest deferred session value to both stores', async () => {
+        const primary = fakeModel();
+        const backup = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10000, sessionFlushMs: 60000,
+        });
+        await store.set({ session: { recipient: { ratchet: 1 } } });
+        await store.flush();
+        await store.set({ session: { recipient: { ratchet: 2 } } });
+        await store.set({ session: { recipient: { ratchet: 3 } } });
+        expect(store.pendingCount()).toBe(1);
+        await store.flush();
+        expect(JSON.parse(primary.db.get('session-recipient.json')).ratchet).toBe(3);
+        expect(JSON.parse(backup.db.get('session-recipient.json')).ratchet).toBe(3);
+        store.close();
+    });
+
     it('batches rewrites of already-stored sessions and flushes them on demand', async () => {
         const model = fakeModel();
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10, sessionFlushMs: 60_000 });
