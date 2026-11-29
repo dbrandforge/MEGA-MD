@@ -58,6 +58,7 @@ function parseTime(input) {
         let hour = parseInt(clockMatch[1], 10);
         const minute = parseInt(clockMatch[2], 10);
         const meridiem = clockMatch[3]?.toLowerCase();
+        if (minute > 59 || (meridiem && (hour < 1 || hour > 12)) || (!meridiem && hour > 23)) return null;
         if (meridiem === 'pm' && hour < 12) hour += 12;
         if (meridiem === 'am' && hour === 12) hour = 0;
         // Clock-form schedules are interpreted in the bot's canonical
