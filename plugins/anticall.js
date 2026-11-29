@@ -1,6 +1,7 @@
 import store from '../lib/lightweight_store.js';
 import fs from 'fs';
 import { shouldBlockCaller, getAnticallOverride } from '../lib/anticallAccess.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -10,20 +11,18 @@ const HAS_DB = !!(MONGO_URL || POSTGRES_URL || MYSQL_URL || SQLITE_URL);
 const ANTICALL_PATH = './data/anticall.json';
 
 async function readState() {
-  try {
-    let settings;
-    if (HAS_DB) {
-      settings = await store.getSetting('global', 'anticall');
-    } else {
-      if (!fs.existsSync(ANTICALL_PATH)) return { enabled: false, users: {} };
-      settings = JSON.parse(fs.readFileSync(ANTICALL_PATH, 'utf8') || '{}');
-    }
-    if (typeof settings === 'boolean') settings = { enabled: settings };
-    if (!settings || typeof settings !== 'object') settings = {};
-    return { enabled: settings.enabled === true, users: settings.users && typeof settings.users === 'object' ? settings.users : {} };
-  } catch {
-    return { enabled: false, users: {} };
+  let settings;
+  if (HAS_DB) {
+    const result = await store.getSettingResult('global', 'anticall');
+    if (!result?.ok) throw new Error('AntiCall state could not be read; refusing to disable call protection.');
+    settings = result.found ? result.value : null;
+  } else {
+    if (!fs.existsSync(ANTICALL_PATH)) return { enabled: false, users: {} };
+    settings = JSON.parse(fs.readFileSync(ANTICALL_PATH, 'utf8') || '{}');
   }
+  if (typeof settings === 'boolean') settings = { enabled: settings };
+  if (!settings || typeof settings !== 'object') settings = {};
+  return { enabled: settings.enabled === true, users: settings.users && typeof settings.users === 'object' ? settings.users : {} };
 }
 
 async function writeState(nextState) {
@@ -55,9 +54,12 @@ export default {
   category: 'owner',
   description: 'Control universal and individual incoming-call blocking.',
   usage: '.anticall on/off/status | .anticall on/off/status <phone number>',
-  strictOwnerOnly: true,
+  rootOnly: true,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
+    if (!context.senderIsRootCreator && !message.key.fromMe && !isRootCreator(context.senderId)) {
+      return sock.sendMessage(chatId, { text: '⛔ Only a protected root creator can change AntiCall settings.' }, { quoted: message });
+    }
     const [rawAction = 'help', rawTarget] = args || [];
     const action = String(rawAction).toLowerCase();
     const state = await readState();
