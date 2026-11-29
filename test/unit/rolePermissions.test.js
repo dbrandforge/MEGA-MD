@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canRestrictedCreatorUseCommand, canUseChatbotForRole, isGameCommand } from '../../lib/rolePermissions.js';
+import { canRestrictedAdminUseCommand, canRestrictedCreatorUseCommand, canUseChatbotForRole, isGameCommand } from '../../lib/rolePermissions.js';
 
 describe('restricted role command boundaries', () => {
     it('recognizes regular games-category commands', () => {
@@ -10,6 +10,16 @@ describe('restricted role command boundaries', () => {
         for (const command of ['hotseat', 'gamelock', 'gamerescue']) {
             expect(isGameCommand({ command, category: 'admin', gameCommand: true })).toBe(true);
         }
+    });
+
+    it('blocks PICK YOUR SIN administrative subcommands for restricted admins', () => {
+        const pickSin = { command: 'picksin', category: 'games' };
+        expect(canRestrictedAdminUseCommand(pickSin, 'picksin status')).toBe(true);
+        for (const action of ['end', 'stop', 'resetday', 'resetcount', 'clearcount', 'resume', 'replace', 'cancel', 'endselection']) {
+            expect(canRestrictedAdminUseCommand(pickSin, `picksin ${action} @user`)).toBe(false);
+        }
+        expect(canRestrictedAdminUseCommand({ command: 'chess', category: 'games' }, 'chess')).toBe(true);
+        expect(canRestrictedAdminUseCommand({ command: 'mute', category: 'admin' }, 'mute @user')).toBe(false);
     });
 
     it('keeps chatbot access for restricted members/admins but denies it to restricted creators', () => {
