@@ -1,4 +1,5 @@
 import store from '../lib/lightweight_store.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import { getUserGender } from './gender.js';
 import { buildPickYourSinBank, normalizePickYourSinPrompt } from '../data/pickYourSinBank.js';
 import { isGameAllowed } from './daylock.js';
@@ -158,7 +159,7 @@ async function saveSessions(chatId, sessions) {
 function scheduleReplacementExpiry(sock, chatId, sessionId, playerId, deadline) {
   const key = `${sessionId}:${playerId}:${deadline}`;
   if (replacementTimers.has(key)) return;
-  const timer = setTimeout(async () => {
+  const timer = scheduleGameSessionCallback(sock, async () => {
     replacementTimers.delete(key);
     try {
       await withChatLock(chatId, async () => {
@@ -200,7 +201,7 @@ async function schedulePlayerInactivity(sock, chatId, sessionId, playerId, token
   if (!token || inactivityTimers.has(token)) return;
   const reminderDelay = Math.max(0, waitingSince + NO_ANSWER_REMINDER_MS - Date.now());
   const removalDelay = Math.max(0, waitingSince + PLAYER_INACTIVITY_MS - Date.now());
-  const reminderTimer = setTimeout(async () => {
+  const reminderTimer = scheduleGameSessionCallback(sock, async () => {
     try {
       await withChatLock(chatId, async () => {
         const sessions = await getSessions(chatId);
@@ -211,7 +212,7 @@ async function schedulePlayerInactivity(sock, chatId, sessionId, playerId, token
       });
     } catch (error) { console.error('[PICK YOUR SIN] Reminder failed:', error); }
   }, reminderDelay);
-  const removalTimer = setTimeout(async () => {
+  const removalTimer = scheduleGameSessionCallback(sock, async () => {
     inactivityTimers.delete(token);
     try {
       await withChatLock(chatId, async () => {
@@ -565,7 +566,7 @@ async function startSelection(sock, chatId, senderId) {
   await sock.sendMessage(chatId, {
     text: '🎭 *PICK YOUR SIN — SELECTION OPEN*\n\nSelect 2–5 participants using *.picksin add @user1 @user2 @user3 @user4 @user5* (minimum 2, maximum 5).\n\nYou have 10 minutes to add, replace or rearrange participants.\n*.picksin list* · *.picksin change @current @replacement* · *.picksin arrange @user1 @user2 @user3 @user4 @user5* · *.picksin start*'
   });
-  setTimeout(async () => {
+  scheduleGameSessionCallback(sock, async () => {
     try {
       await withChatLock(chatId, async () => {
         const latest = await getSelection(chatId);
@@ -904,7 +905,7 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
     mentions: [playerId]
   }, { quoted: message });
 
-  setTimeout(async () => {
+  scheduleGameSessionCallback(sock, async () => {
     try {
       await withChatLock(chatId, async () => {
         const latest = await getSessions(chatId);
