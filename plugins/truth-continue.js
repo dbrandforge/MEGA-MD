@@ -28,7 +28,7 @@ const DARE_MARKER = '🔥 *DARE*';
 const SESSIONS_KEY = 'soloTruthDareSessions';
 
 async function getSessions(chatId) {
-    return (await store.getSetting(chatId, SESSIONS_KEY)) || {};
+    return (await store.getSettingOrThrow(chatId, SESSIONS_KEY)) || {};
 }
 
 async function saveSessions(chatId, sessions) {
