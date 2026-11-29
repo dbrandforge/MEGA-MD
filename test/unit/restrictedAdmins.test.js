@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { state, storeMock, metadataMock } = vi.hoisted(() => {
-    const state = { ids: [] };
+    const state = { groups: {} };
     return {
         state,
         storeMock: {
-            getSetting: vi.fn(async () => [...state.ids]),
+            getSetting: vi.fn(async (groupId) => [...(state.groups[groupId] || [])]),
             saveSettingVerified: vi.fn(async (_groupId, _key, value) => {
-                state.ids = [...value];
+                state.groups[_groupId] = [...value];
                 return true;
             }),
         },
@@ -26,7 +26,7 @@ import {
 
 describe('restricted WhatsApp admin role', () => {
     beforeEach(() => {
-        state.ids = [];
+        state.groups = {};
         storeMock.getSetting.mockClear();
         storeMock.saveSettingVerified.mockClear();
         metadataMock.mockReset();
@@ -45,7 +45,7 @@ describe('restricted WhatsApp admin role', () => {
     });
 
     it('resolves LID and phone aliases from group metadata', async () => {
-        state.ids = ['2348000000002'];
+        state.groups['group-b@g.us'] = ['2348000000002'];
         metadataMock.mockResolvedValue({
             participants: [{ id: '2348000000002@s.whatsapp.net', lid: '99887766554433@lid' }],
         });
@@ -53,15 +53,15 @@ describe('restricted WhatsApp admin role', () => {
     });
 
     it('does not block unrelated members when group metadata is unavailable', async () => {
-        state.ids = ['2348000000003'];
+        state.groups['group-c@g.us'] = ['2348000000003'];
         metadataMock.mockRejectedValue(new Error('metadata unavailable'));
         expect(await isRestrictedAdmin('group-c@g.us', '99887766554433@lid', { groupMetadata: vi.fn() })).toBe(false);
     });
 
     it('removes the role only after a verified persistent update', async () => {
-        state.ids = ['2348000000004', '2348000000005'];
+        state.groups['group-d@g.us'] = ['2348000000004', '2348000000005'];
         expect(await removeRestrictedAdmin('group-d@g.us', ['2348000000004@s.whatsapp.net'])).toBe(true);
-        expect(state.ids).toEqual(['2348000000005']);
+        expect(state.groups['group-d@g.us']).toEqual(['2348000000005']);
     });
 
     it('refuses promotion role assignment when persistence verification fails', async () => {
