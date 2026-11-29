@@ -17,8 +17,9 @@ async function setAntilink(chatId, type, action) {
 }
 async function getAntilink(chatId, _type) {
     try {
-        const settings = await store.getSetting(chatId, 'antilink');
-        return settings || null;
+        const result = await store.getSettingResult(chatId, 'antilink');
+        if (!result?.ok) throw new Error('Antilink configuration could not be read.');
+        return result.found ? result.value : null;
     }
     catch (error) {
         console.error('Error getting antilink:', error);
