@@ -5,7 +5,7 @@ export default {
     description: 'Repeats your message a specified number of times.',
     usage: '.echo <text> <count>',
     isPrefixless: true,
-    async handler(sock, message, args) {
+    async handler(sock, message, args, context) {
         const chatId = message.key.remoteJid;
         if (args.length < 2) {
             return await sock.sendMessage(chatId, { text: 'Usage: .echo <text> <count>' }, { quoted: message });
