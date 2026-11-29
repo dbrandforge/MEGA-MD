@@ -14,22 +14,22 @@ const HAS_DB = !!(MONGO_URL || POSTGRES_URL || MYSQL_URL || SQLITE_URL);
 const configPath = dataFile('schedules.json');
 
 async function loadSchedules() {
-    try {
-        if (HAS_DB) {
-            const data = await store.getSetting('global', 'schedules');
-            return data || [];
-        } else {
-            if (!fs.existsSync(configPath)) {
-                const dataDir = path.dirname(configPath);
-                if (!fs.existsSync(dataDir))
-                    fs.mkdirSync(dataDir, { recursive: true });
-                fs.writeFileSync(configPath, JSON.stringify([], null, 2));
-            }
-            return JSON.parse(fs.readFileSync(configPath, 'utf-8'));
-        }
-    } catch {
+    if (HAS_DB) {
+        const result = await store.getSettingResult('global', 'schedules');
+        if (!result?.ok) throw new Error('Scheduled-message queue could not be read; refusing to replace it with an empty queue.');
+        if (!result.found) return [];
+        if (!Array.isArray(result.value)) throw new Error('Scheduled-message queue has an invalid stored format.');
+        return result.value;
+    }
+    if (!fs.existsSync(configPath)) {
+        const dataDir = path.dirname(configPath);
+        if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+        fs.writeFileSync(configPath, JSON.stringify([], null, 2));
         return [];
     }
+    const data = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    if (!Array.isArray(data)) throw new Error('Scheduled-message queue has an invalid stored format.');
+    return data;
 }
 
 async function saveSchedules(data) {
@@ -60,12 +60,15 @@ function parseTime(input) {
         const meridiem = clockMatch[3]?.toLowerCase();
         if (meridiem === 'pm' && hour < 12) hour += 12;
         if (meridiem === 'am' && hour === 12) hour = 0;
-        const target = new Date(now);
-        target.setHours(hour, minute, 0, 0);
-        if (target.getTime() <= now.getTime()) {
-            target.setDate(target.getDate() + 1);
+        // Clock-form schedules are interpreted in the bot's canonical
+        // Africa/Lagos timezone, independent of the Render host timezone.
+        const lagosNow = new Date(now.getTime() + 60 * 60 * 1000);
+        const targetLagos = new Date(lagosNow);
+        targetLagos.setUTCHours(hour, minute, 0, 0);
+        if (targetLagos.getTime() <= lagosNow.getTime()) {
+            targetLagos.setUTCDate(targetLagos.getUTCDate() + 1);
         }
-        return target;
+        return new Date(targetLagos.getTime() - 60 * 60 * 1000);
     }
     return null;
 }
@@ -101,7 +104,9 @@ async function loadTrackedGroupsOnce() {
     if (_trackedGroupsLoaded) return;
     if (!_trackedGroupsLoadPromise) {
         _trackedGroupsLoadPromise = (async () => {
-            const persistedGroups = await store.getSetting('global', TRACKED_GROUPS_KEY);
+            const result = await store.getSettingResult('global', TRACKED_GROUPS_KEY);
+            if (!result?.ok) throw new Error('Tracked-group registry could not be read.');
+            const persistedGroups = result.found ? result.value : [];
             if (Array.isArray(persistedGroups)) {
                 persistedGroups.forEach(id => {
                     if (id?.endsWith('@g.us')) _trackedGroups.add(id);
@@ -132,14 +137,19 @@ export async function trackGroup(chatId) {
 }
 
 async function checkTimedGroupMute(sock, chatId) {
-    const mute = await store.getSetting(chatId, TIMED_GROUP_MUTE_KEY);
+    const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+    if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
+    const mute = muteRead.found ? muteRead.value : null;
     if (!mute?.until || Date.now() < mute.until) return;
     // A manual/scheduled feature-group lock takes precedence over a timed
     // group mute. Expiry must not accidentally reopen a group still locked
     // by the daily lifecycle schedule.
-    const scheduledLockState = await hasMaturedMindedFeatures(chatId)
-        ? await store.getSetting(chatId, 'groupLockState')
-        : null;
+    let scheduledLockState = null;
+    if (await hasMaturedMindedFeatures(chatId)) {
+        const lockRead = await store.getSettingResult(chatId, 'groupLockState');
+        if (!lockRead?.ok) throw new Error('Scheduled group-lock state could not be read; timed unlock cancelled.');
+        scheduledLockState = lockRead.found ? lockRead.value : null;
+    }
 
     // Clear first to prevent repeated unlock attempts/messages on every tick.
     const cleared = { until: null, clearedAt: Date.now() };
