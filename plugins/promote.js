@@ -62,6 +62,11 @@ export default {
             return;
         }
         const restricted = String(args?.[0] || '').toLowerCase() === 'restricted';
+        if (restricted && !context.senderIsRootCreator && !message.key.fromMe) {
+            return sock.sendMessage(chatId, {
+                text: '⛔ Only a protected root creator can assign restricted-admin access.'
+            }, { quoted: message });
+        }
         let restrictedRoleAdded = false;
         let restrictedIdentifiers = userToPromote;
         try {
