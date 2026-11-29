@@ -62,6 +62,37 @@ describe('root-creator authority for group role changes', () => {
         );
     });
 
+    it('keeps an existing restricted role if full WhatsApp promotion fails', async () => {
+        const sock = {
+            user: { id: '234899999999:1@s.whatsapp.net' },
+            groupParticipantsUpdate: vi.fn(async () => { throw new Error('WhatsApp promotion failed'); }),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        removeRestrictedAdmin.mockClear();
+        await promote.handler(sock, makeMessage('.promote'), [], {
+            chatId: GROUP, senderId: '2349034451454@s.whatsapp.net',
+            senderIsRootCreator: true, channelInfo: {}
+        });
+        expect(sock.groupParticipantsUpdate).toHaveBeenCalledWith(GROUP, [TARGET], 'promote');
+        expect(removeRestrictedAdmin).not.toHaveBeenCalled();
+    });
+
+    it('rolls back a newly assigned restricted role if WhatsApp promotion fails', async () => {
+        const sock = {
+            user: { id: '234899999999:1@s.whatsapp.net' },
+            groupParticipantsUpdate: vi.fn(async () => { throw new Error('WhatsApp promotion failed'); }),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        addRestrictedAdmin.mockResolvedValueOnce({ added: true });
+        removeRestrictedAdmin.mockClear();
+        await promote.handler(sock, makeMessage('.promote restricted'), ['restricted'], {
+            chatId: GROUP, senderId: '2349034451454@s.whatsapp.net',
+            senderIsRootCreator: true, channelInfo: {}
+        });
+        expect(addRestrictedAdmin).toHaveBeenCalled();
+        expect(removeRestrictedAdmin).toHaveBeenCalled();
+    });
+
     it('marks demotion as a root-only command at registration', () => {
         expect(demote.rootOnly).toBe(true);
     });
