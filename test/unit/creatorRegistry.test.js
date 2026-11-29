@@ -8,6 +8,12 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         saveSettingVerified: vi.fn(async (_chatId, _key, value) => {
             state.value = [...value];
             return true;
+        }),
+        updateSettingArrayMembersVerified: vi.fn(async (_chatId, _key, items, operation) => {
+            state.value = operation === 'add'
+                ? [...new Set([...state.value, ...items])]
+                : state.value.filter(value => !items.includes(value));
+            return true;
         })
     }
 }));
@@ -65,7 +71,7 @@ describe('protected Forge creator registry', () => {
 
     it('persists additions before granting access', async () => {
         const store = await import('../../lib/lightweight_store.js');
-        store.default.saveSettingVerified.mockResolvedValueOnce(false);
+        store.default.updateSettingArrayMembersVerified.mockResolvedValueOnce(false);
         await expect(registry.addCreatorAccount('2349034451454', '2348000000003'))
             .rejects.toThrow('could not be verified');
         expect(registry.isCreatorAccount('2348000000003')).toBe(false);
