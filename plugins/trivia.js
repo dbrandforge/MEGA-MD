@@ -1,4 +1,5 @@
 import store from '../lib/lightweight_store.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import { scheduleGameRoundContinuation } from '../lib/gameRoundContinuation.js';
 import { isFeatureGroup } from '../lib/featureGroups.js';
 import { isGameAllowed } from './daylock.js';
@@ -306,7 +307,7 @@ function armTimer(sock, chatId, game) {
   const token = game.roundToken;
   if (game.questionClosed && game.noParticipationExpiresAt) {
     const delay = Math.max(0, game.noParticipationExpiresAt - Date.now());
-    timers.set(chatId, setTimeout(() => withChatLock(chatId, async () => {
+    timers.set(chatId, scheduleGameSessionCallback(sock, () => withChatLock(chatId, async () => {
       const latest = await readGame(chatId);
       if (!latest || latest.roundToken !== token || !latest.questionClosed || !latest.noParticipationExpiresAt || latest.noParticipationExpiresAt > Date.now()) return;
       await endMatch(sock, chatId, latest, 'no-participation');
@@ -315,7 +316,7 @@ function armTimer(sock, chatId, game) {
   }
   if (game.questionClosed || !game.closesAt) return;
   const delay = Math.max(0, game.closesAt - Date.now());
-  timers.set(chatId, setTimeout(() => closeQuestion(sock, chatId, token).catch(error => console.error('[TRIVIA] Timer error:', error.stack || error)), delay));
+  timers.set(chatId, scheduleGameSessionCallback(sock, () => closeQuestion(sock, chatId, token).catch(error => console.error('[TRIVIA] Timer error:', error.stack || error)), delay));
 }
 
 async function postNextQuestion(sock, chatId, game) {
