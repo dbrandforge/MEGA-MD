@@ -1,4 +1,5 @@
 import store from '../lib/lightweight_store.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import config from '../config.js';
 import { isGameAllowed } from './daylock.js';
 import { getHotSeatQuestions } from '../data/hotseatQuestions.js';
@@ -89,7 +90,7 @@ async function scheduleHotSeatTimeout(sock, chatId, player, questionId) {
     await saveSession(chatId, latest);
     const elapsed = Math.max(0, Date.now() - Number(state.questionAskedAt || Date.now()));
     const remainingMs = Math.max(0, ANSWER_TIMEOUT_MS - elapsed);
-    setTimeout(async () => {
+    scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         if (!current || current.status !== 'active') return;
         const currentState = current.playerStates?.[player];
@@ -119,7 +120,7 @@ async function scheduleHotSeatTimeout(sock, chatId, player, questionId) {
 }
 
 async function scheduleHotSeatRecoveryExpiry(sock, chatId, player, deadline) {
-    setTimeout(async () => {
+    scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         const state = current?.playerStates?.[player];
         const archive = current?.recoveryArchives?.[player];
@@ -157,7 +158,7 @@ async function scheduleGenderDeadline(sock, chatId, player) {
     state.genderDeadlineToken = token;
     await saveSession(chatId, latest);
     const remainingMs = Math.max(0, Number(state.genderDeadlineAt || Date.now()) - Date.now());
-    setTimeout(async () => {
+    scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         const currentState = current?.playerStates?.[player];
         if (!current || current.status !== 'active' || !currentState || currentState.status !== 'active') return;
@@ -196,7 +197,7 @@ async function scheduleNextQuestion(sock, chatId, player, answeredAt) {
     if (!latest || latest.status !== 'active' || !state || state.status !== 'active' || state.waiting) return false;
     if (state.lastAnsweredAt !== answeredAt) return false;
     const remainingMs = Math.max(0, Number(state.nextQuestionAt || (answeredAt + NEXT_QUESTION_MS)) - Date.now());
-    setTimeout(async () => {
+    scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         const currentState = current?.playerStates?.[player];
         if (!current || current.status !== 'active' || !currentState || currentState.status !== 'active') return;
@@ -420,7 +421,7 @@ export async function resumeHotSeatSession(sock, chatId) {
             return 0;
         }
         const remaining = Number(session.adjustmentEndsAt) - now;
-        setTimeout(async () => {
+        scheduleGameSessionCallback(sock, async () => {
             const latest = await getSession(chatId);
             if (latest?.status === 'pending' && latest.createdAt === session.createdAt) {
                 if ((latest.players || []).length >= MIN_PLAYERS) await beginGame(sock, chatId, latest);
@@ -599,7 +600,7 @@ async function beginGame(sock, chatId, session) {
     });
     for (const player of session.players) {
         await sendPlayerQuestion(sock, chatId, player);
-        await new Promise(r => setTimeout(r, 800));
+        await new Promise(r => scheduleGameSessionCallback(sock, r, 800));
     }
 }
 
@@ -719,7 +720,7 @@ export default {
             text: `🎟️ *HOT SEAT SELECTION OPEN*\n\nAdmin: select 2–4 players using *.hotseat add @user1 @user2*.\n\nYou have 10 minutes to add, replace or rearrange players.\n*.hotseat list* · *.hotseat change @current @replacement* · *.hotseat arrange @user1 @user2* · *.hotseat start*`,
             mentions: session.players
         });
-        setTimeout(async () => {
+        scheduleGameSessionCallback(sock, async () => {
             const latest = await getSession(chatId);
             if (latest?.status === 'pending' && latest.createdAt === session.createdAt) {
                 if ((latest.players || []).length >= MIN_PLAYERS) await beginGame(sock, chatId, latest);
