@@ -103,6 +103,12 @@ function lagosDateKey() {
   }).format(new Date());
 }
 
+async function readObjectSetting(chatId, key, fallback = {}) {
+  const result = await store.getSettingResult(chatId, key);
+  if (!result?.ok) throw new Error(`PICK YOUR SIN setting could not be read: ${key}`);
+  return result.found && result.value && typeof result.value === 'object' ? result.value : fallback;
+}
+
 export async function resetPickYourSinDailyCount(chatId, playerId) {
   if (!chatId || !playerId) return { reset: false, count: 0 };
   const dailyRead = await store.getSettingResult(chatId, DAILY_KEY);
@@ -307,7 +313,7 @@ async function replaceInactivePlayer(sock, chatId, message, session) {
   const removedState = session.playerStates?.[removedId];
   if (!session.players.includes(removedId) || !removedState || removedState.status !== 'out' || !removedState.waitingForReplacement || Date.now() >= Number(removedState.replacementDeadlineAt || 0)) return fail('That participant is not within an active 15-minute recovery window.');
   if (session.players.includes(replacementId)) return fail('The replacement is already in this PICK YOUR SIN session.');
-  const daily = (await store.getSetting(chatId, DAILY_KEY)) || {};
+  const daily = await readObjectSetting(chatId, DAILY_KEY);
   if ((daily[lagosDateKey()] || []).includes(replacementId)) return fail('That replacement has already completed PICK YOUR SIN today and cannot take another daily slot.');
   const replacementTimerKey = `${session.id}:${removedId}:${removedState.replacementDeadlineAt}`;
   const replacementTimer = replacementTimers.get(replacementTimerKey);
@@ -444,7 +450,7 @@ async function sendPrompt(sock, chatId, session, playerId) {
   if (state.step >= 12) {
     state.status = 'complete';
     state.completedAt = Date.now();
-    const daily = (await store.getSetting(chatId, DAILY_KEY)) || {};
+    const daily = await readObjectSetting(chatId, DAILY_KEY);
     const dayKey = lagosDateKey();
     daily[dayKey] = [...new Set([...(daily[dayKey] || []), playerId])];
     await store.saveSettingVerified(chatId, DAILY_KEY, daily);
@@ -531,7 +537,7 @@ function getMentions(message) {
   return context.mentionedJid || [];
 }
 async function getSelection(chatId) {
-  return (await store.getSetting(chatId, SELECTION_KEY)) || null;
+  return await readObjectSetting(chatId, SELECTION_KEY, null);
 }
 async function saveSelection(chatId, selection) {
   if (!await store.saveSettingVerified(chatId, SELECTION_KEY, selection)) {
@@ -694,7 +700,7 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
     throw new Error('PICK YOUR SIN requires between two and five selected participants.');
   }
   const dayKey = lagosDateKey();
-  const daily = (await store.getSetting(chatId, DAILY_KEY)) || {};
+  const daily = await readObjectSetting(chatId, DAILY_KEY);
   const completedToday = new Set(daily[dayKey] || []);
   const alreadyPlayed = [];
   const states = {};
