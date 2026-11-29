@@ -15,7 +15,10 @@ async function readState() {
   let settings;
   if (HAS_DB) {
     const result = await store.getSettingResult('global', 'anticall');
-    if (!result?.ok) throw new Error('AntiCall state could not be read; refusing to disable call protection.');
+    if (!result?.ok) {
+      if (cachedAnticallState) return { ...cachedAnticallState, users: { ...cachedAnticallState.users } };
+      throw new Error('AntiCall state could not be read; refusing to disable call protection.');
+    }
     settings = result.found ? result.value : null;
   } else {
     if (!fs.existsSync(ANTICALL_PATH)) return { enabled: false, users: {} };
