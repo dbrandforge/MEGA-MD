@@ -614,6 +614,7 @@ export default {
     command: 'hotseat',
     aliases: ['hs', 'hot'],
     category: 'admin',
+    gameCommand: true,
     description: 'Start Hot Seat confession game',
     usage: '.hotseat | .hotseat list | .hotseat add @users | .hotseat change @current @replacement | .hotseat arrange @users | .hotseat start | .endhotseat',
     groupOnly: true,
