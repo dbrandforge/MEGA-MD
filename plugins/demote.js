@@ -58,7 +58,7 @@ export default {
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
-        if (!context.senderIsRootCreator && !message.key.fromMe) {
+        if (!context.senderIsRootCreator && !message.key.fromMe && !isRootCreator(context.senderId)) {
             return sock.sendMessage(chatId, {
                 text: '⛔ Only one of the two protected root creators can demote WhatsApp group admins.'
             }, { quoted: message });
