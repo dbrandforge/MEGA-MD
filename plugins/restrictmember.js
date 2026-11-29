@@ -1,4 +1,4 @@
-import { addRestrictedMember, expandRestrictedMemberIdentifiers } from '../lib/restrictedMembers.js';
+import { addRestrictedMember } from '../lib/restrictedMembers.js';
 import { getRoleCommandTargets } from '../lib/roleCommandTargets.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 
@@ -15,8 +15,7 @@ export default {
         const targets = await getRoleCommandTargets(sock, chatId, message);
         if (!targets.length) return sock.sendMessage(chatId, { text: 'Mention or reply to the member you want to restrict.' }, { quoted: message });
         if (targets.some(isRootCreator)) return sock.sendMessage(chatId, { text: 'Protected root creators cannot be restricted.' }, { quoted: message });
-        const expanded = await expandRestrictedMemberIdentifiers(sock, chatId, targets);
-        const result = await addRestrictedMember(chatId, expanded);
+        const result = await addRestrictedMember(chatId, targets);
         return sock.sendMessage(chatId, { text: result.added ? '🔒 Member restricted. They can interact with the chatbot only; bot commands and games are disabled.' : 'That member is already restricted.' }, { quoted: message });
     }
 };
