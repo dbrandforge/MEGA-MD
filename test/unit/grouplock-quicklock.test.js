@@ -5,6 +5,7 @@ const mockStore = vi.hoisted(() => {
     return {
         values,
         getSetting: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
+        getSettingOrThrow: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
         saveSettingVerified: vi.fn(async (chatId, key, value) => {
             values.set(`${chatId}:${key}`, value);
             return true;
@@ -84,13 +85,13 @@ describe('quicklock scheduler lifecycle', () => {
 
         await checkGroupLockSchedule(sock, GROUP);
 
-        const saved = await mockStore.getSetting(GROUP, QUICK_LOCK_KEY);
+        const saved = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
         expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
         expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'announcement');
         expect(saved.status).toBe('locked');
         expect(saved.lockedAt).toBe(Date.now());
         expect(saved.endAt).toBe(Date.now() + 120000);
-        expect(await mockStore.getSetting(GROUP, 'groupLockState')).toEqual(
+        expect(await mockStore.getSettingOrThrow(GROUP, 'groupLockState')).toEqual(
             expect.objectContaining({ locked: true, source: 'quicklock' })
         );
         expect(sock.sendMessage).toHaveBeenCalledTimes(1);
@@ -103,7 +104,7 @@ describe('quicklock scheduler lifecycle', () => {
         await vi.advanceTimersByTimeAsync(120000);
         await checkGroupLockSchedule(sock, GROUP);
 
-        const completed = await mockStore.getSetting(GROUP, QUICK_LOCK_KEY);
+        const completed = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
         expect(completed.status).toBe('completed');
         expect(completed.completedWithDailyLockPreserved).toBe(true);
         expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
