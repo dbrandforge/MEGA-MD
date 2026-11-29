@@ -263,8 +263,8 @@ export async function handleAntiSpam(sock, chatId, message, senderId, senderIsOw
         return false;
     }
     catch (e) {
-        console.error('[ANTISPAM] Error:', e.message);
-        return false;
+        console.error('[ANTISPAM] Error; group message processing blocked because anti-spam state could not be verified:', e.message);
+        return true;
     }
 }
 // Invalidate cache when group participants change (call this on group-participants.update)
