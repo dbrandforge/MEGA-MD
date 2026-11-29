@@ -170,6 +170,23 @@ describe('handleMessages', () => {
         expect(sock.sendMessage).not.toHaveBeenCalled();
     });
 
+    it('denies message processing when soft-mute state cannot be verified', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const { handleSoftMuteMessage } = await import('../../plugins/softmute.js');
+        vi.mocked(handleSoftMuteMessage).mockRejectedValueOnce(new Error('temporary storage failure'));
+        const msg = createMockMessage({
+            text: '.ping',
+            isGroup: true,
+            senderId: '923001111112@s.whatsapp.net'
+        });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        expect(handleSoftMuteMessage).toHaveBeenCalled();
+        expect(store.incrementMessageCount).not.toHaveBeenCalled();
+        expect(store.incrementWeeklyMessageCount).not.toHaveBeenCalled();
+        const { storeMessage } = await import('../../plugins/antidelete.js');
+        expect(storeMessage).not.toHaveBeenCalled();
+    });
+
     it('sends error response when command handler throws', async () => {
         const commandHandler = await import('../../lib/commandHandler.js');
         commandHandler.default.registerCommand({
