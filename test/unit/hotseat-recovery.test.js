@@ -5,6 +5,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
   default: {
     getSetting: vi.fn(async (_chatId, key) => state[key] ?? null),
     getSettingOrThrow: vi.fn(async (_chatId, key) => state[key] ?? null),
+    getSettingForGameResume: vi.fn(async (_chatId, key) => state[key] ?? null),
     saveSettingVerified: vi.fn(async (_chatId, key, value) => { state[key] = value; return true; })
   }
 }));
