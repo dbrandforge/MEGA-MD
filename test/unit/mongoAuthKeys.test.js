@@ -79,7 +79,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([200, 200, 60]);
+        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(backupSizes).toEqual([200, 200, 60]);
     });
 
@@ -119,7 +119,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 50', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -240,9 +240,9 @@ describe('mongo auth key store', () => {
         await firstFlush;
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([200, 50]);
+        expect(batchSizes).toEqual([50, 50, 50, 50, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 2 batch(es)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 5 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
@@ -317,7 +317,7 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, cacheMax: 25, flushMs: 10000, batchCooldownMs: 0 });
         await store.set({ session: keys });
         await store.flush();
-        expect(model.stats.bulk).toBe(2);
+        expect(model.stats.bulk).toBe(6);
         await store.set({ session: keys });
         expect(store.pendingCount()).toBe(0);
         await store.flush();
@@ -327,7 +327,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: { '299': { ratchet: 'advanced' } } });
         expect(store.pendingCount()).toBe(1);
         await store.flush();
-        expect(model.stats.bulk).toBe(3);
+        expect(model.stats.bulk).toBe(7);
         expect(JSON.parse(model.db.get('session-299.json')).ratchet).toBe('advanced');
     });
 
