@@ -62,10 +62,11 @@ describe('restricted WhatsApp admin role', () => {
         expect(await isRestrictedAdmin('group-b@g.us', '99887766554433@lid', { groupMetadata: vi.fn() })).toBe(true);
     });
 
-    it('does not block unrelated members when group metadata is unavailable', async () => {
+    it('fails closed when a LID cannot be resolved from group metadata', async () => {
         state.groups['group-c@g.us'] = ['2348000000003'];
         metadataMock.mockRejectedValue(new Error('metadata unavailable'));
-        expect(await isRestrictedAdmin('group-c@g.us', '99887766554433@lid', { groupMetadata: vi.fn() })).toBe(false);
+        await expect(isRestrictedAdmin('group-c@g.us', '99887766554433@lid', { groupMetadata: vi.fn() }))
+            .rejects.toThrow(/LID identity could not be verified/);
     });
 
     it('removes the role only after a verified persistent update', async () => {
