@@ -9,6 +9,7 @@ const MYSQL_URL = process.env.MYSQL_URL;
 const SQLITE_URL = process.env.DB_URL;
 const HAS_DB = !!(MONGO_URL || POSTGRES_URL || MYSQL_URL || SQLITE_URL);
 const ANTICALL_PATH = './data/anticall.json';
+let cachedAnticallState = null;
 
 async function readState() {
   let settings;
@@ -22,7 +23,8 @@ async function readState() {
   }
   if (typeof settings === 'boolean') settings = { enabled: settings };
   if (!settings || typeof settings !== 'object') settings = {};
-  return { enabled: settings.enabled === true, users: settings.users && typeof settings.users === 'object' ? settings.users : {} };
+  cachedAnticallState = { enabled: settings.enabled === true, users: settings.users && typeof settings.users === 'object' ? { ...settings.users } : {} };
+  return { ...cachedAnticallState, users: { ...cachedAnticallState.users } };
 }
 
 async function writeState(nextState) {
@@ -36,6 +38,7 @@ async function writeState(nextState) {
       if (!fs.existsSync('./data')) fs.mkdirSync('./data', { recursive: true });
       fs.writeFileSync(ANTICALL_PATH, JSON.stringify(state, null, 2));
     }
+    cachedAnticallState = { enabled: state.enabled === true, users: { ...state.users } };
     return true;
   } catch (error) {
     console.error('Error writing anticall state:', error);
