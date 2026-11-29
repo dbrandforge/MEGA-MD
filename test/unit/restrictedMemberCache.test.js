@@ -34,6 +34,13 @@ describe('restricted-member role cache', () => {
         expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
     });
 
+    it('refuses to restrict a protected root creator', async () => {
+        const group = '120363000000000003@g.us';
+        await expect(addRestrictedMember(group, ['2349034451454@s.whatsapp.net']))
+            .rejects.toThrow(/Protected root creators/);
+        expect(settings.has(group + ':forgeRestrictedMembers')).toBe(false);
+    });
+
     it('persists a new restriction and can remove it again', async () => {
         const group = '120363000000000002@g.us';
         await expect(addRestrictedMember(group, ['2348000000002@s.whatsapp.net'])).resolves.toMatchObject({ added: true });
