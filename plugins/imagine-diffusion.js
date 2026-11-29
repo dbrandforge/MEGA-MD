@@ -26,7 +26,7 @@ const generateImage = async (prompt) => {
 };
 export default {
     command: 'diffusion',
-    aliases: ['drawdiffusion'],
+    aliases: ['drawdiffusion', 'd'],
     category: 'ai',
     description: 'Generate an AI image based on your prompt',
     usage: '.diffusion <prompt>',
