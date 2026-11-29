@@ -4,7 +4,7 @@ import { createMockSock, createMockMessage } from '../mocks/baileys.js';
 process.env.CHATBOT_ENABLED = 'true';
 
 vi.mock('../../lib/print.js', () => ({ printMessage: vi.fn(async () => {}), printLog: vi.fn(() => {}) }));
-vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => null), saveSetting: vi.fn(async () => {}), saveSettingVerified: vi.fn(async () => true), getBotMode: vi.fn(async () => 'public'), incrementMessageCount: vi.fn(async () => {}), incrementWeeklyMessageCount: vi.fn(async () => {}), messages: {} } }));
+vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => null), getSettingResult: vi.fn(async () => ({ ok: true, found: false, value: null })), saveSetting: vi.fn(async () => {}), saveSettingVerified: vi.fn(async () => true), getBotMode: vi.fn(async () => 'public'), incrementMessageCount: vi.fn(async () => {}), incrementWeeklyMessageCount: vi.fn(async () => {}), messages: {} } }));
 vi.mock('../../lib/logger.js', () => ({ writeErrorLog: vi.fn(() => {}) }));
 vi.mock('../../lib/reactions.js', () => ({ addCommandReaction: vi.fn(async () => {}) }));
 vi.mock('../../plugins/autoread.js', () => ({ handleAutoread: vi.fn(async () => {}) }));
