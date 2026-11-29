@@ -8,7 +8,7 @@ export default {
     rootOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
-        await store.saveSetting('global', 'rankingLocked', true);
+        if (!await store.saveSettingVerified('global', 'rankingLocked', true)) throw new Error('Ranking lock could not be persisted.');
         return sock.sendMessage(chatId, { text: '🔒 Ranking system locked. No one can run ranking displays until the creator unlocks it.' }, { quoted: message });
     }
 };
