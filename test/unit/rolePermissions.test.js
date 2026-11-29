@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canRestrictedCreatorUseCommand, isGameCommand } from '../../lib/rolePermissions.js';
+import { canRestrictedCreatorUseCommand, canUseChatbotForRole, isGameCommand } from '../../lib/rolePermissions.js';
 
 describe('restricted role command boundaries', () => {
     it('recognizes regular games-category commands', () => {
@@ -10,6 +10,14 @@ describe('restricted role command boundaries', () => {
         for (const command of ['hotseat', 'gamelock', 'gamerescue']) {
             expect(isGameCommand({ command, category: 'admin', gameCommand: true })).toBe(true);
         }
+    });
+
+    it('keeps chatbot access for restricted members/admins but denies it to restricted creators', () => {
+        expect(canUseChatbotForRole('restrictedMember', false)).toBe(true);
+        expect(canUseChatbotForRole('restrictedAdmin', false)).toBe(true);
+        expect(canUseChatbotForRole('restrictedCreator', true)).toBe(false);
+        expect(canUseChatbotForRole('normal', true)).toBe(true);
+        expect(canUseChatbotForRole('normal', false)).toBe(false);
     });
 
     it('does not grant restricted roles unrelated admin or root-only commands', () => {
