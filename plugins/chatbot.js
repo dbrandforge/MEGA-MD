@@ -100,11 +100,17 @@ export async function loadUserGroupData() {
     if (userGroupDataLoadPromise) return cloneCachedData(await userGroupDataLoadPromise);
     userGroupDataLoadPromise = (async () => {
         let data;
-        try {
-            if (HAS_DB) data = await store.getSetting('global', 'userGroupData');
-            else data = JSON.parse(fs.readFileSync(USER_GROUP_DATA, 'utf-8'));
-        } catch {
-            data = null;
+        if (HAS_DB) {
+            const result = await store.getSettingResult('global', 'userGroupData');
+            if (!result?.ok) throw new Error('Chatbot access registry could not be read; refusing to replace it with defaults.');
+            data = result.found ? result.value : null;
+        } else {
+            try {
+                data = JSON.parse(fs.readFileSync(USER_GROUP_DATA, 'utf-8'));
+            } catch (error) {
+                if (error.code !== 'ENOENT') throw error;
+                data = null;
+            }
         }
         if (!data || typeof data !== 'object') data = { chatbot: {} };
         if (!data.chatbot || typeof data.chatbot !== 'object') data.chatbot = {};
