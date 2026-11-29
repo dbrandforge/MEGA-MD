@@ -103,11 +103,11 @@ export function getTriviaMatchQuestionCount(category = 'mixed', difficulty = nul
 }
 
 async function importLegacyGame(chatId, { allowResume = false } = {}) {
-  const imported = await store.getSetting(chatId, LEGACY_IMPORTED_KEY);
+  const imported = await store.getSettingOrThrow(chatId, LEGACY_IMPORTED_KEY);
   if (imported) return null;
   const legacy = allowResume && store.getSettingForGameResume
     ? await store.getSettingForGameResume(chatId, LEGACY_STATE_KEY)
-    : await store.getSetting(chatId, LEGACY_STATE_KEY);
+    : await store.getSettingOrThrow(chatId, LEGACY_STATE_KEY);
   const now = Date.now();
   if (legacy?.active && legacy.questionMessageId && Array.isArray(legacy.options) &&
       legacy.question && legacy.answer && (!legacy.expiresAt || legacy.expiresAt > now)) {
@@ -143,7 +143,7 @@ async function importLegacyGame(chatId, { allowResume = false } = {}) {
     return migrated;
   }
   if (legacy?.scores && Object.keys(legacy.scores).length) {
-    const records = (await store.getSetting(chatId, RECORD_KEY)) || {};
+    const records = (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
     for (const [jid, score] of Object.entries(legacy.scores)) {
       const previous = records[jid] || { points: 0, matches: 0, wins: 0 };
       records[jid] = {
@@ -161,7 +161,7 @@ async function importLegacyGame(chatId, { allowResume = false } = {}) {
 async function readGame(chatId, { allowResume = false } = {}) {
   let game = allowResume && store.getSettingForGameResume
     ? await store.getSettingForGameResume(chatId, STATE_KEY)
-    : await store.getSetting(chatId, STATE_KEY);
+    : await store.getSettingOrThrow(chatId, STATE_KEY);
   if (!game?.active) game = await importLegacyGame(chatId, { allowResume });
   if (allowResume && game?.active) await saveGame(chatId, game);
   if (!game?.active) return null;
@@ -222,7 +222,7 @@ function renderQuestion(game) {
 }
 
 async function saveMatchRecords(chatId, game) {
-  const records = (await store.getSetting(chatId, RECORD_KEY)) || {};
+  const records = (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
   const playerIds = new Set([...Object.keys(game.participants || {}), ...Object.keys(game.scores || {})]);
   for (const jid of playerIds) {
     const score = game.scores?.[jid] || 0;
@@ -536,7 +536,7 @@ export default {
       return sock.sendMessage(chatId, { text: statusText, ...channelInfo }, { quoted: message });
     }
     if (['score', 'scores', 'leaderboard'].includes(rawAction)) {
-      const records = (await store.getSetting(chatId, RECORD_KEY)) || {};
+      const records = (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
       const ranking = Object.entries(records).sort((a, b) => (b[1].points || 0) - (a[1].points || 0)).slice(0, 10);
       return sock.sendMessage(chatId, { text: `🏆 *TRIVIA ARENA — GROUP LEADERBOARD*\n\n${ranking.map(([jid, r], i) => `${i + 1}. ${mention(jid)} — ${r.points || 0} pts · ${r.wins || 0} wins`).join('\n') || 'No completed matches yet.'}`, mentions: ranking.map(([jid]) => jid), ...channelInfo }, { quoted: message });
     }
