@@ -93,6 +93,7 @@ export default {
                 `👥 *Promoted User${userToPromote.length > 1 ? 's' : ''}:*\n` +
                 `${usernames.map(name => `• ${name}`).join('\n')}\n\n` +
                 `👑 *Promoted By:* @${promoterJid.split('@')[0]}\n\n` +
+                (restricted ? `🔒 *Bot Access:* Restricted — games and chatbot only\n\n` : '') +
                 `📅 *Date:* ${new Date().toLocaleString()}`;
             await sock.sendMessage(chatId, {
                 text: promotionMessage,
