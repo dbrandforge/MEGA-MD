@@ -37,7 +37,7 @@ describe('incremental session backup batching', () => {
     it('splits large recipient-session updates into bounded bulk-write batches', () => {
         const operations = Array.from({ length: 981 }, (_, index) => ({ updateOne: { filter: { filename: `session-${index}.json` } } }));
         const batches = chunkOperations(operations);
-        expect(batches.map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
+        expect(batches.map(batch => batch.length)).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 31]);
         expect(batches.flat()).toEqual(operations);
         expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
     });
@@ -50,21 +50,21 @@ describe('incremental session backup batching', () => {
 });
 
 describe('global auth persistence policy', () => {
-    it('uses the shared 200-operation and 75ms defaults', () => {
-        expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
-        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(75);
+    it('uses the shared 50-operation and 300ms defaults', () => {
+        expect(AUTH_WRITE_BATCH_SIZE).toBe(50);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(300);
     });
 
-    it('never sends more than 200 operations in a bulk write', async () => {
+    it('never sends more than 50 operations in a bulk write', async () => {
         const sizes = [];
         const model = { bulkWrite: async operations => { sizes.push(operations.length); } };
         const operations = Array.from({ length: 460 }, (_, index) => ({ updateOne: { filter: { filename: String(index) } } }));
         const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
-        expect(sizes).toEqual([200, 200, 60]);
+        expect(sizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(result).toEqual({ batchCount: 3, operationCount: 460 });
     });
 
-    it('bounds primary and recovery read queries to the same 200-key ceiling', async () => {
+    it('bounds primary and recovery read queries to the same 50-key ceiling', async () => {
         const sizes = [];
         const items = Array.from({ length: 460 }, (_, index) => index);
         const result = await runPacedAuthReads(items, async batch => {
