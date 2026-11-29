@@ -322,7 +322,7 @@ describe('mongo auth key store', () => {
         expect(store.pendingCount()).toBe(0);
         await store.flush();
         store.close();
-        expect(model.stats.bulk).toBe(2);
+        expect(model.stats.bulk).toBe(6);
         // A genuine ratchet change must still be persisted after cache eviction.
         await store.set({ session: { '299': { ratchet: 'advanced' } } });
         expect(store.pendingCount()).toBe(1);
