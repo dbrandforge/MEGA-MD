@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-  default: { getSetting: vi.fn(), saveSettingVerified: vi.fn() }
+  default: { getSetting: vi.fn(), getSettingOrThrow: vi.fn(), saveSettingVerified: vi.fn() }
 }));
 vi.mock('../../plugins/gender.js', () => ({ getUserGender: vi.fn() }));
 vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn() }));
@@ -14,7 +14,7 @@ import basket, { basketResponseProblem } from '../../plugins/basket.js';
 describe('.basket session controls', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    store.getSetting.mockResolvedValue({ '234800000000@s.whatsapp.net': { questionMessageId: 'q1', attempts: 0 } });
+    store.getSettingOrThrow.mockResolvedValue({ '234800000000@s.whatsapp.net': { questionMessageId: 'q1', attempts: 0 } });
     store.saveSettingVerified.mockResolvedValue(true);
   });
 
