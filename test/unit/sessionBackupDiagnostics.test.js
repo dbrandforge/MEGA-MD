@@ -50,9 +50,9 @@ describe('incremental session backup batching', () => {
 });
 
 describe('global auth persistence policy', () => {
-    it('uses the shared 50-operation and 300ms defaults', () => {
+    it('uses the shared 50-operation and 350ms defaults', () => {
         expect(AUTH_WRITE_BATCH_SIZE).toBe(50);
-        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(300);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(350);
     });
 
     it('never sends more than 50 operations in a bulk write', async () => {

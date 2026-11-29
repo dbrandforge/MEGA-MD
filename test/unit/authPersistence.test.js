@@ -9,7 +9,7 @@ import {
 describe('shared auth persistence pacing', () => {
     it('uses smaller batches and a longer default cooldown', () => {
         expect(AUTH_WRITE_BATCH_SIZE).toBe(50);
-        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(300);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(350);
     });
 
     it('never allows a requested batch to exceed the shared maximum', () => {
