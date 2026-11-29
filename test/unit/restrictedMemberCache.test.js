@@ -32,7 +32,9 @@ describe('restricted-member role cache', () => {
         settings.set(group + ':forgeRestrictedMembers', ['2348000000001']);
         await expect(isRestrictedMember(group, '2348000000001@s.whatsapp.net')).resolves.toBe(true);
         vi.advanceTimersByTime(60 * 60 * 1000);
-        await expect(isRestrictedMember(group, '2348000000002@s.whatsapp.net')).resolves.toBe(false);
+        await expect(isRestrictedMember(group, '2348000000002@s.whatsapp.net', {
+            groupMetadata: vi.fn(async () => ({ participants: [] }))
+        })).resolves.toBe(false);
         expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
         await removeRestrictedMember(group, ['2348000000001@s.whatsapp.net']);
         await expect(isRestrictedMember(group, '2348000000001@s.whatsapp.net')).resolves.toBe(false);
