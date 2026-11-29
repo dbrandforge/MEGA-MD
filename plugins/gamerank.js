@@ -46,7 +46,9 @@ export default {
       }, { quoted: message });
     }
     try {
-      const records = (await store.getSetting(chatId, board.key)) || {};
+      const read = await store.getSettingResult(chatId, board.key);
+      if (!read?.ok) throw new Error('Game ranking data could not be read.');
+      const records = read.found && read.value && typeof read.value === 'object' ? read.value : {};
       const ranked = Object.entries(records)
         .filter(([id]) => !['groupRecord', 'groupRecordHolder'].includes(id))
         .map(([id, record]) => ({ id, record, ...recordStats(record, board) }))
