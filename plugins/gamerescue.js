@@ -16,6 +16,7 @@ export default {
   command: 'gamerescue',
   aliases: ['grescue'],
   category: 'admin',
+  gameCommand: true,
   description: 'Resume an auto-removed player or replace them within the 15-minute recovery window.',
   usage: '.gamerescue resume @player | .gamerescue replace @removed @replacement',
   groupOnly: true,

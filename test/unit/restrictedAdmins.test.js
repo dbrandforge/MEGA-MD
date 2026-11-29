@@ -64,6 +64,12 @@ describe('restricted WhatsApp admin role', () => {
         expect(state.groups['group-d@g.us']).toEqual(['2348000000005']);
     });
 
+    it('refuses to assign restricted status to a protected root creator', async () => {
+        await expect(addRestrictedAdmin('group-f@g.us', ['2349034451454@s.whatsapp.net']))
+            .rejects.toThrow(/Protected root creators/);
+        expect(storeMock.saveSettingVerified).not.toHaveBeenCalled();
+    });
+
     it('refuses promotion role assignment when persistence verification fails', async () => {
         storeMock.saveSettingVerified.mockResolvedValueOnce(false);
         await expect(addRestrictedAdmin('group-e@g.us', ['2348000000006@s.whatsapp.net']))

@@ -38,6 +38,7 @@ vi.mock('../../plugins/autostatus.js', () => ({ default: { handleStatusUpdate: v
 vi.mock('../../plugins/anticall.js', () => ({ default: { readState: vi.fn(async () => ({ enabled: true })) } }));
 
 import { setMessageProcessingCutoff } from '../../lib/messageEventPolicy.js';
+import { invalidateRestrictedAdminCache } from '../../lib/restrictedAdmins.js';
 
 describe('handleMessages', () => {
     let handleMessages;
@@ -276,6 +277,42 @@ describe('handleMessages', () => {
     it('does not crash on malformed message structure', async () => {
         await expect(handleMessages(sock, { messages: [{ key: {} }], type: 'notify' })).resolves.not.toThrow();
     });
+
+    it('routes restricted WhatsApp admins to chatbot responses before normal creator/admin routing', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const { handleChatbotResponse } = await import('../../plugins/chatbot.js');
+        const chatId = '120363000000000001@g.us';
+        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        );
+        invalidateRestrictedAdminCache(chatId);
+        const msg = createMockMessage({ text: 'Hello bot', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        expect(handleChatbotResponse).toHaveBeenCalled();
+    });
+
+    it('blocks non-game commands for restricted WhatsApp admins before plugin execution', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const handler = vi.fn(async () => {});
+        const commandHandler = await import('../../lib/commandHandler.js');
+        commandHandler.default.registerCommand({
+            command: 'restrictedadminprobe',
+            aliases: [],
+            category: 'general',
+            description: 'test',
+            async handler(...args) { return handler(...args); }
+        });
+        const chatId = '120363000000000001@g.us';
+        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        );
+        invalidateRestrictedAdminCache(chatId);
+        const msg = createMockMessage({ text: '.restrictedadminprobe', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        expect(handler).not.toHaveBeenCalled();
+        expect(sock._lastMessage()?.content?.text).toContain('restricted');
+    });
+
 });
 
 describe('handleGroupParticipantUpdate', () => {
@@ -357,4 +394,89 @@ describe('handleCall', () => {
     it('handles call without id gracefully', async () => {
         await expect(handleCall(sock, [{ from: '923001111111@s.whatsapp.net' }])).resolves.not.toThrow();
     });
+
+
+});
+
+describe('handleGroupParticipantUpdate', () => {
+    let handleGroupParticipantUpdate;
+    let sock;
+
+    beforeAll(async () => {
+        const mod = await import('../../lib/messageHandler.js');
+        handleGroupParticipantUpdate = mod.handleGroupParticipantUpdate;
+    });
+
+    beforeEach(() => { sock = createMockSock(); vi.clearAllMocks(); });
+
+    it('handles add without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'add', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles remove without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'remove', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles promote without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'promote', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles demote without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'demote', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('invalidates group cache on any update', async () => {
+        const { invalidateGroupCache } = await import('../../plugins/antispam.js');
+        await handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: [], action: 'add', author: '',
+        });
+        expect(invalidateGroupCache).toHaveBeenCalledWith('120363000000000001@g.us');
+    });
+});
+
+describe('handleCall', () => {
+    let handleCall;
+    let sock;
+
+    beforeAll(async () => {
+        const mod = await import('../../lib/messageHandler.js');
+        handleCall = mod.handleCall;
+    });
+
+    beforeEach(() => { sock = createMockSock(); vi.clearAllMocks(); });
+
+    it('warns caller when anticall enabled', async () => {
+        await handleCall(sock, [{ id: 'call-1', from: '923001111111@s.whatsapp.net' }]);
+        expect(sock.sendMessage).toHaveBeenCalledWith(
+            '923001111111@s.whatsapp.net',
+            expect.objectContaining({ text: expect.stringContaining('Anticall') })
+        );
+    });
+
+    it('rejects call via rejectCall', async () => {
+        await handleCall(sock, [{ id: 'call-1', from: '923001111111@s.whatsapp.net' }]);
+        expect(sock.rejectCall).toHaveBeenCalledWith('call-1', '923001111111@s.whatsapp.net');
+    });
+
+    it('does not crash on empty calls array', async () => {
+        await expect(handleCall(sock, [])).resolves.not.toThrow();
+    });
+
+    it('handles call without id gracefully', async () => {
+        await expect(handleCall(sock, [{ from: '923001111111@s.whatsapp.net' }])).resolves.not.toThrow();
+    });
+
+
 });

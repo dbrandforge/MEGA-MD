@@ -1,4 +1,6 @@
 import { removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
+import { getCachedGroupMetadata } from '../lib/isOwner.js';
 
 async function handleDemotionEvent(sock, groupId, participants, author) {
     try {
@@ -72,6 +74,22 @@ export default {
             return;
         }
         try {
+            const metadata = await getCachedGroupMetadata(sock, chatId);
+            const clean = value => String(value || '').split(':')[0].split('@')[0];
+            const targets = userToDemote.map(target => {
+                const participant = (metadata.participants || []).find(item =>
+                    [item.id, item.lid, item.phoneNumber].some(value =>
+                        value && (value === target || clean(value) === clean(target))
+                    )
+                );
+                return [target, participant?.id, participant?.lid, participant?.phoneNumber].filter(Boolean);
+            });
+            if (targets.some(identities => identities.some(isRootCreator))) {
+                await sock.sendMessage(chatId, {
+                    text: '🛡️ Protected root creators cannot be demoted by subordinate roles.'
+                }, { quoted: message });
+                return;
+            }
             await new Promise(resolve => setTimeout(resolve, 1000));
             await sock.groupParticipantsUpdate(chatId, userToDemote, "demote");
             await removeRestrictedAdmin(chatId, await expandRestrictedAdminIdentifiers(sock, chatId, userToDemote));

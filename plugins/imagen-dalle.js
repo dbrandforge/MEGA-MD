@@ -26,7 +26,7 @@ const generateImage = async (prompt) => {
 };
 export default {
     command: 'dalle',
-    aliases: ['aiimage', 'drawdalle'],
+    aliases: ['aiimage', 'drawdalle', 'd'],
     category: 'ai',
     description: 'Generate an AI image based on your prompt',
     usage: '.dalle <prompt>',

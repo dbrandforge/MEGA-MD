@@ -5,6 +5,7 @@ export default {
   command: 'gamelock',
   aliases: ['lockgame'],
   category: 'admin',
+  gameCommand: true,
   description: 'Admin controls for locking or unlocking any group game.',
   usage: '.gamelock on|off | .gamelock <game> on|off | .gamelock status',
   groupOnly: true,

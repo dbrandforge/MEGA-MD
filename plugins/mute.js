@@ -44,7 +44,8 @@ export default {
             if (!targetParticipant) {
                 return sock.sendMessage(chatId, { text: '❌ I could not confirm that the mentioned account is a current group member.', ...channelInfo }, { quoted: message });
             }
-            if (targetIsAdmin && !actorIsCreator) {
+            const actorCanMuteAdmin = actorIsCreator && !context.isRestrictedCreator;
+            if (targetIsAdmin && !actorCanMuteAdmin) {
                 return sock.sendMessage(chatId, { text: '⛔ Admins cannot soft-mute fellow admins. That authority is reserved for my Creator.', ...channelInfo }, { quoted: message });
             }
             const botId = `${sock.user?.id?.split(':')[0] || ''}@s.whatsapp.net`;
@@ -62,6 +63,10 @@ export default {
                 mentions: [userToMute],
                 ...channelInfo
             }, { quoted: message });
+        }
+
+        if (context.isRestrictedCreator) {
+            return sock.sendMessage(chatId, { text: '⛔ Restricted creators can mute or unmute individual ordinary members only; group-wide mute is not permitted.', ...channelInfo }, { quoted: message });
         }
 
         if (context.isBotAdmin === false) {
