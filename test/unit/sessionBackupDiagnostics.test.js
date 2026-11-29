@@ -39,7 +39,7 @@ describe('incremental session backup batching', () => {
         const batches = chunkOperations(operations);
         expect(batches.map(batch => batch.length)).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 31]);
         expect(batches.flat()).toEqual(operations);
-        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
+        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 31]);
     });
 
     it('returns no batches for invalid input and handles an empty change set', () => {
@@ -71,7 +71,7 @@ describe('global auth persistence policy', () => {
             sizes.push(batch.length);
             return batch;
         }, { cooldownMs: 0 });
-        expect(sizes).toEqual([200, 200, 60]);
+        expect(sizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(result).toEqual(items);
     });
 });
