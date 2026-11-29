@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(), saveSettingVerified: vi.fn() } }));
+vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(), getSettingOrThrow: vi.fn(), saveSettingVerified: vi.fn() } }));
 vi.mock('../../lib/featureGroups.js', () => ({ isFeatureGroup: vi.fn(() => true) }));
 vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn() }));
 vi.mock('../../lib/isAdmin.js', () => ({ default: vi.fn() }));
