@@ -86,7 +86,8 @@ describe('root-creator authority for group role changes', () => {
     });
 
     it('allows a protected root creator to kick another WhatsApp admin', async () => {
-        getCachedGroupMetadata.mockResolvedValueOnce({ participants: [{ id: TARGET, admin: 'admin' }] });
+        isRootCreator.mockReturnValue(false);
+        isConfiguredOwner.mockReturnValue(false);
         const sock = {
             user: { id: '234899999999:1@s.whatsapp.net' },
             groupMetadata: vi.fn(async () => ({ participants: [{ id: TARGET, admin: 'admin' }] })),
@@ -94,6 +95,7 @@ describe('root-creator authority for group role changes', () => {
             sendMessage: vi.fn(async () => ({}))
         };
         const message = makeMessage('.kick');
+        message.key.fromMe = true;
         await kick.handler(sock, message, [], {
             chatId: GROUP, senderId: '2349034451454@s.whatsapp.net',
             isBotAdmin: true, senderIsRootCreator: true
