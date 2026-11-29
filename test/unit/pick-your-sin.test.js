@@ -4,6 +4,11 @@ const state = vi.hoisted(() => ({}));
 vi.mock('../../lib/lightweight_store.js', () => ({
   default: {
     getSetting: vi.fn(async (_chatId, key) => state[key] ?? {}),
+    getSettingResult: vi.fn(async (_chatId, key) => ({
+      ok: true,
+      found: Object.prototype.hasOwnProperty.call(state, key),
+      value: Object.prototype.hasOwnProperty.call(state, key) ? state[key] : null
+    })),
     saveSettingVerified: vi.fn(async (_chatId, key, value) => { state[key] = value; return true; })
   }
 }));
