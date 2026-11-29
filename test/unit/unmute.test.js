@@ -3,13 +3,14 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 const mocks = vi.hoisted(() => ({
     saveSetting: vi.fn(async () => {}),
     getSetting: vi.fn(async () => null),
+    getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     setManualUnlock: vi.fn(async () => true),
     softUnmuteUser: vi.fn(async () => true)
 }));
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-    default: { saveSetting: mocks.saveSetting, getSetting: mocks.getSetting, saveSettingVerified: mocks.saveSettingVerified }
+    default: { saveSetting: mocks.saveSetting, getSetting: mocks.getSetting, getSettingOrThrow: mocks.getSettingOrThrow, saveSettingVerified: mocks.saveSettingVerified }
 }));
 vi.mock('../../lib/groupFeatureAccess.js', () => ({
     hasMaturedMindedFeatures: vi.fn(async () => true)
