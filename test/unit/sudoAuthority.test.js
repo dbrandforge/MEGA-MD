@@ -22,7 +22,7 @@ describe('.sudo direct handler authority', () => {
     it('denies list access to a non-owner before reading the sudo registry', async () => {
         const sock = { sendMessage: vi.fn(async () => ({})) };
         await sudo.handler(sock, { key: { remoteJid: 'chat@s.whatsapp.net' } }, ['list'], {
-            chatId: 'chat@s.whatsapp.net', senderIsOwnerOrSudo: false
+            chatId: 'chat@s.whatsapp.net', senderIsRootCreator: false
         });
         expect(mocks.getSudoList).not.toHaveBeenCalled();
         expect(sock.sendMessage).toHaveBeenCalledWith('chat@s.whatsapp.net',
@@ -50,7 +50,7 @@ describe('.sudo direct handler authority', () => {
             message: { conversation: '.sudo add 2348000000000' }
         };
         await sudo.handler(sock, message, ['add', '2348000000000'], {
-            chatId: 'chat@s.whatsapp.net', senderIsOwnerOrSudo: true
+            chatId: 'chat@s.whatsapp.net', senderIsRootCreator: true
         });
         expect(mocks.addSudo).toHaveBeenCalledWith('2348000000000@s.whatsapp.net');
     });
