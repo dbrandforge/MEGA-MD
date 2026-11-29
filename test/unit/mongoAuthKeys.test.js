@@ -80,7 +80,7 @@ describe('mongo auth key store', () => {
         await store.flush();
         store.close();
         expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(backupSizes).toEqual([200, 200, 60]);
+        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
     });
 
     it('uses the same filenames as the multi-file auth state', () => {
@@ -127,7 +127,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([200, 200, 60]);
+        expect(batchSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(store.pendingCount()).toBe(0);
     });
 
