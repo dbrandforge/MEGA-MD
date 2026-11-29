@@ -63,8 +63,10 @@ export default {
         }
         const restricted = String(args?.[0] || '').toLowerCase() === 'restricted';
         let restrictedRoleAdded = false;
+        let restrictedIdentifiers = userToPromote;
         try {
             const identifiers = await expandRestrictedAdminIdentifiers(sock, chatId, userToPromote);
+            restrictedIdentifiers = identifiers;
             if (restricted) {
                 const result = await addRestrictedAdmin(chatId, identifiers);
                 restrictedRoleAdded = result.added;
@@ -82,7 +84,6 @@ export default {
                 `${usernames.map(name => `• ${name}`).join('\n')}\n\n` +
                 `👑 *Promoted By:* @${promoterJid.split('@')[0]}\n\n` +
                 (restricted ? `🔒 *Bot Access:* Restricted — games and chatbot only\n\n` : '') +
-                (restricted ? `🔒 *Bot Access:* Restricted — games and chatbot only\n\n` : '') +
                 `📅 *Date:* ${new Date().toLocaleString()}`;
             await sock.sendMessage(chatId, {
                 text: promotionMessage,
@@ -92,7 +93,7 @@ export default {
         }
         catch (error) {
             if (restricted && restrictedRoleAdded) {
-                await removeRestrictedAdmin(chatId, userToPromote).catch(() => {});
+                await removeRestrictedAdmin(chatId, restrictedIdentifiers).catch(() => {});
             }
             console.error('Error in promote command:', error);
             await sock.sendMessage(chatId, {
