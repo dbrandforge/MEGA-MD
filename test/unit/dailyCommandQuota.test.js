@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { settings } = vi.hoisted(() => ({ settings: new Map() }));
+const { settings, saveFails } = vi.hoisted(() => ({ settings: new Map(), saveFails: { value: false } }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         async getSetting(chatId, key) { return settings.get(chatId + ':' + key) ?? null; },
         async saveSetting(chatId, key, value) {
+            if (saveFails.value) return false;
             settings.set(chatId + ':' + key, structuredClone(value));
             return true;
         }
@@ -19,6 +20,7 @@ async function loadQuotaModule() {
 describe('daily command quotas', () => {
     beforeEach(() => {
         settings.clear();
+        saveFails.value = false;
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-11-29T12:00:00.000Z'));
     });
@@ -59,6 +61,14 @@ describe('daily command quotas', () => {
         expect(getDailyQuotaLimit('image', 'restrictedCreator', { image: 7 })).toBe(7);
         expect(getDailyQuotaLimit('echo', 'admin', { echo: 12 })).toBe(Infinity);
         expect(getDailyQuotaLimit('echo', 'creator', { echo: 12 })).toBe(Infinity);
+    });
+
+    it('rolls back a global override when persistence fails', async () => {
+        const { getDailyQuotaConfiguration, setGlobalDailyQuotaLimit } = await loadQuotaModule();
+        await setGlobalDailyQuotaLimit('echo', 8);
+        saveFails.value = true;
+        await expect(setGlobalDailyQuotaLimit('echo', 12)).rejects.toThrow(/previous setting remains active/);
+        await expect(getDailyQuotaConfiguration()).resolves.toMatchObject({ globalLimits: { echo: 8 } });
     });
 
     it('resets usage on the Africa/Lagos calendar day boundary', async () => {
