@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-    default: { getSetting: mocks.getSetting, saveSetting: mocks.saveSetting }
+    default: { getSetting: mocks.getSetting, getSettingResult: mocks.getSettingResult, saveSetting: mocks.saveSetting, saveSettingVerified: mocks.saveSetting }
 }));
 vi.mock('../../lib/isAdmin.js', () => ({ default: mocks.isAdmin }));
 
