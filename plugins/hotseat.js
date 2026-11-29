@@ -120,13 +120,16 @@ async function scheduleHotSeatTimeout(sock, chatId, player, questionId) {
 }
 
 async function scheduleHotSeatRecoveryExpiry(sock, chatId, player, deadline) {
+    const scheduledSession = await getSession(chatId);
+    const scheduledSessionCreatedAt = scheduledSession?.createdAt;
     scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         const state = current?.playerStates?.[player];
         const archive = current?.recoveryArchives?.[player];
         const pendingState = state?.status === 'out' && Number(state.recoveryDeadlineAt) === Number(deadline);
         const pendingArchive = archive && Number(archive.recoveryDeadlineAt) === Number(deadline);
-        if (!current || (!pendingState && !pendingArchive) || Date.now() < Number(deadline)) return;
+        if (!current || (scheduledSessionCreatedAt != null && current.createdAt !== scheduledSessionCreatedAt)
+            || (!pendingState && !pendingArchive) || Date.now() < Number(deadline)) return;
         if (pendingState) {
             state.recoveryExpired = true;
             state.recoveryDeadlineAt = null;
@@ -196,11 +199,13 @@ async function scheduleNextQuestion(sock, chatId, player, answeredAt) {
     const state = latest?.playerStates?.[player];
     if (!latest || latest.status !== 'active' || !state || state.status !== 'active' || state.waiting) return false;
     if (state.lastAnsweredAt !== answeredAt) return false;
+    const scheduledSessionCreatedAt = latest.createdAt;
     const remainingMs = Math.max(0, Number(state.nextQuestionAt || (answeredAt + NEXT_QUESTION_MS)) - Date.now());
     scheduleGameSessionCallback(sock, async () => {
         const current = await getSession(chatId);
         const currentState = current?.playerStates?.[player];
-        if (!current || current.status !== 'active' || !currentState || currentState.status !== 'active') return;
+        if (!current || current.status !== 'active' || (scheduledSessionCreatedAt != null && current.createdAt !== scheduledSessionCreatedAt)
+            || !currentState || currentState.status !== 'active') return;
         if (currentState.lastAnsweredAt !== answeredAt || currentState.waiting) return;
         currentState.nextQuestionAt = null;
         await saveSession(chatId, current);
