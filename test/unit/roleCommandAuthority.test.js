@@ -66,6 +66,21 @@ describe('root-creator authority for group role changes', () => {
         expect(demote.rootOnly).toBe(true);
     });
 
+    it('rejects direct demote-handler calls from non-root admins', async () => {
+        const sock = {
+            groupParticipantsUpdate: vi.fn(),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        await demote.handler(sock, makeMessage('.demote'), [], {
+            chatId: GROUP, isBotAdmin: true, senderIsRootCreator: false
+        });
+        expect(sock.groupParticipantsUpdate).not.toHaveBeenCalled();
+        expect(sock.sendMessage).toHaveBeenCalledWith(GROUP,
+            expect.objectContaining({ text: expect.stringContaining('Only one of the two protected root creators') }),
+            { quoted: expect.anything() }
+        );
+    });
+
     it('does not allow an ordinary admin to kick another WhatsApp admin', async () => {
         const sock = {
             user: { id: '234899999999:1@s.whatsapp.net' },
