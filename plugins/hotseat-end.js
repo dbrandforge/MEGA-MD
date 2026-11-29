@@ -17,7 +17,7 @@ export default {
   async handler(sock, message, args, context) {
     const { chatId, senderId, channelInfo } = context;
     if (!isFeatureGroup(chatId)) return sock.sendMessage(chatId, { text: 'Hot Seat is enabled only in the authorized feature groups.', ...channelInfo }, { quoted: message });
-    const session = await store.getSetting(chatId, HOTSEAT_KEY);
+    const session = await store.getSettingOrThrow(chatId, HOTSEAT_KEY);
     if (!session || !['pending', 'active'].includes(session.status)) {
       return sock.sendMessage(chatId, { text: 'No active Hot Seat session.', ...channelInfo }, { quoted: message });
     }
