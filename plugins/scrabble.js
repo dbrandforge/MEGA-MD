@@ -90,7 +90,7 @@ export default {
         return send('For private rack access, send *.scrabble rack GROUP_ID* in this chat. Get GROUP_ID from the group game status.');
       }
       const groupId = String(args[1]);
-      const sessions = (await store.getSetting(groupId, STATE_KEY)) || { matches: {}, challenges: {} };
+      const sessions = (await store.getSettingOrThrow(groupId, STATE_KEY)) || { matches: {}, challenges: {} };
       const match = matchForPlayer(sessions, senderIdentities);
       if (!match) return send('You are not a participant in an active Scrabble match in that group.');
       const playerId = match.players.find(player => isSamePlayer(player, senderIdentities));
@@ -102,7 +102,7 @@ export default {
     if (!access.ok && !['help', 'rack', 'status', 'board'].includes(action)) return send(access.msg);
     const sessions = ((action === 'resume' && store.getSettingForGameResume)
       ? await store.getSettingForGameResume(chatId, STATE_KEY)
-      : await store.getSetting(chatId, STATE_KEY)) || { challenges: {}, matches: {} };
+      : await store.getSettingOrThrow(chatId, STATE_KEY)) || { challenges: {}, matches: {} };
     if (!sessions.challenges) sessions.challenges = {};
     if (!sessions.matches) sessions.matches = {};
     const now = Date.now();
