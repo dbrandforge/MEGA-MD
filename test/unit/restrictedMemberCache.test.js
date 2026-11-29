@@ -16,6 +16,15 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         async saveSettingVerified(chatId, key, value) {
             settings.set(chatId + ':' + key, structuredClone(value));
             return true;
+        },
+        async updateSettingArrayMembersVerified(chatId, key, items, operation) {
+            const id = chatId + ':' + key;
+            const current = [...(settings.get(id) || [])];
+            const next = operation === 'add'
+                ? [...new Set([...current, ...items])]
+                : current.filter(value => !items.includes(value));
+            settings.set(id, next);
+            return true;
         }
     }
 }));
@@ -37,7 +46,7 @@ describe('restricted-member role cache', () => {
         expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
         await removeRestrictedMember(group, ['2348000000001@s.whatsapp.net']);
         await expect(isRestrictedMember(group, '2348000000001@s.whatsapp.net')).resolves.toBe(false);
-        expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
+        expect(reads.get(group + ':forgeRestrictedMembers')).toBe(2);
     });
 
     it('fails closed when group metadata is incomplete or omits the sender identity', async () => {

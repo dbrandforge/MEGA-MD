@@ -15,6 +15,13 @@ const { state, storeMock, metadataMock } = vi.hoisted(() => {
                 state.groups[_groupId] = [...value];
                 return true;
             }),
+            updateSettingArrayMembersVerified: vi.fn(async (_groupId, _key, items, operation) => {
+                const current = [...(state.groups[_groupId] || [])];
+                state.groups[_groupId] = operation === 'add'
+                    ? [...new Set([...current, ...items])]
+                    : current.filter(value => !items.includes(value));
+                return true;
+            }),
         },
         metadataMock: vi.fn(),
     };
@@ -30,6 +37,16 @@ import {
 } from '../../lib/restrictedAdmins.js';
 
 describe('restricted WhatsApp admin role', () => {
+
+    it('refreshes persisted state for management commands and skips writes when unchanged', async () => {
+        state.groups['group-noop@g.us'] = ['2348000000099'];
+        await expect(addRestrictedAdmin('group-noop@g.us', ['2348000000099@s.whatsapp.net']))
+            .resolves.toMatchObject({ added: false });
+        await expect(removeRestrictedAdmin('group-noop@g.us', ['2348000000098@s.whatsapp.net']))
+            .resolves.toBe(false);
+        expect(storeMock.getSettingResult).toHaveBeenCalledTimes(2);
+        expect(storeMock.updateSettingArrayMembersVerified).not.toHaveBeenCalled();
+    });
     beforeEach(() => {
         state.groups = {};
         storeMock.getSetting.mockClear();
@@ -39,16 +56,18 @@ describe('restricted WhatsApp admin role', () => {
             value: [...(state.groups[groupId] || [])]
         }));
         storeMock.saveSettingVerified.mockClear();
+        storeMock.updateSettingArrayMembersVerified.mockClear();
         metadataMock.mockReset();
     });
 
     it('persists group-scoped identifiers before granting the role', async () => {
         const result = await addRestrictedAdmin('group-a@g.us', ['2348000000001@s.whatsapp.net']);
         expect(result.added).toBe(true);
-        expect(storeMock.saveSettingVerified).toHaveBeenCalledWith(
+        expect(storeMock.updateSettingArrayMembersVerified).toHaveBeenCalledWith(
             'group-a@g.us',
             'forgeRestrictedAdmins',
             ['2348000000001'],
+            'add'
         );
         expect(await isRestrictedAdmin('group-a@g.us', '2348000000001@s.whatsapp.net')).toBe(true);
         expect(await isRestrictedAdmin('other@g.us', '2348000000001@s.whatsapp.net')).toBe(false);
@@ -103,11 +122,11 @@ describe('restricted WhatsApp admin role', () => {
     it('refuses to assign restricted status to a protected root creator', async () => {
         await expect(addRestrictedAdmin('group-f@g.us', ['2349034451454@s.whatsapp.net']))
             .rejects.toThrow(/Protected root creators/);
-        expect(storeMock.saveSettingVerified).not.toHaveBeenCalled();
+        expect(storeMock.updateSettingArrayMembersVerified).not.toHaveBeenCalled();
     });
 
     it('refuses promotion role assignment when persistence verification fails', async () => {
-        storeMock.saveSettingVerified.mockResolvedValueOnce(false);
+        storeMock.updateSettingArrayMembersVerified.mockResolvedValueOnce(false);
         await expect(addRestrictedAdmin('group-e@g.us', ['2348000000006@s.whatsapp.net']))
             .rejects.toThrow(/promotion cancelled/);
     });
