@@ -38,6 +38,7 @@ vi.mock('../../plugins/autostatus.js', () => ({ default: { handleStatusUpdate: v
 vi.mock('../../plugins/anticall.js', () => ({ default: { readState: vi.fn(async () => ({ enabled: true })) } }));
 
 import { setMessageProcessingCutoff } from '../../lib/messageEventPolicy.js';
+import { invalidateRestrictedAdminCache } from '../../lib/restrictedAdmins.js';
 
 describe('handleMessages', () => {
     let handleMessages;
@@ -357,4 +358,40 @@ describe('handleCall', () => {
     it('handles call without id gracefully', async () => {
         await expect(handleCall(sock, [{ from: '923001111111@s.whatsapp.net' }])).resolves.not.toThrow();
     });
+
+    it('routes restricted WhatsApp admins to chatbot responses before normal creator/admin routing', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const { handleChatbotResponse } = await import('../../plugins/chatbot.js');
+        const chatId = '120363000000000001@g.us';
+        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        );
+        invalidateRestrictedAdminCache(chatId);
+        const msg = createMockMessage({ text: 'Hello bot', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        expect(handleChatbotResponse).toHaveBeenCalled();
+    });
+
+    it('blocks non-game commands for restricted WhatsApp admins before plugin execution', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const handler = vi.fn(async () => {});
+        const commandHandler = await import('../../lib/commandHandler.js');
+        commandHandler.default.registerCommand({
+            command: 'restrictedadminprobe',
+            aliases: [],
+            category: 'general',
+            description: 'test',
+            async handler(...args) { return handler(...args); }
+        });
+        const chatId = '120363000000000001@g.us';
+        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        );
+        invalidateRestrictedAdminCache(chatId);
+        const msg = createMockMessage({ text: '.restrictedadminprobe', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        expect(handler).not.toHaveBeenCalled();
+        expect(sock._lastMessage()?.content?.text).toContain('restricted');
+    });
+
 });
