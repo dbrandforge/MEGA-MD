@@ -16,6 +16,7 @@ describe.each([
   it('continues through twelve persisted rounds without losing the runtime fence', async () => {
     vi.useFakeTimers();
     const nextTimers = new Map();
+    const sock = { sendMessage: vi.fn().mockResolvedValue({ key: { id: 'sent' } }) };
     let game = stampGameSessionValue(key, {
       active: true, round: 0, totalRounds: 12, questionClosed: true,
       roundToken: 'round-0', matchExpiresAt: Date.now() + 60 * 60 * 1000,
@@ -47,6 +48,7 @@ describe.each([
         delete game.noParticipationExpiresAt;
       }
       scheduleGameRoundContinuation({
+        sock,
         chatId: 'test@g.us',
         roundToken: game.roundToken,
         nextTimers,
@@ -67,10 +69,12 @@ describe.each([
   it('ignores stale callbacks and inactive matches', async () => {
     vi.useFakeTimers();
     const nextTimers = new Map();
+    const sock = { sendMessage: vi.fn() };
     const onError = vi.fn();
     const postNextQuestion = vi.fn();
     const game = { active: true, roundToken: 'new-token', questionClosed: true };
     scheduleGameRoundContinuation({
+      sock,
       chatId: 'stale@g.us', roundToken: 'old-token', nextTimers,
       withChatLock: async (_chatId, task) => task(),
       readGame: async () => game, postNextQuestion, onError

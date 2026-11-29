@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { runWithMessageScope, invalidateSocketMessageScope } from '../../lib/messageScopedSocket.js';
+import { runWithMessageScope, runWithOutboundGuard, invalidateSocketMessageScope } from '../../lib/messageScopedSocket.js';
 import { markMessageRevoked } from '../../lib/messageEventPolicy.js';
 
 function makeMessage({ ageMs = 0, id = 'source-1' } = {}) {
@@ -118,6 +118,24 @@ describe('message-scoped outbound protection', () => {
 
         expect(oldSend).not.toHaveBeenCalled();
         expect(newSend).not.toHaveBeenCalled();
+    });
+
+    it('rechecks the game-session guard immediately before each outbound send', async () => {
+        const sendMessage = vi.fn();
+        const sock = { sendMessage };
+        let current = true;
+        const guard = vi.fn(async () => current);
+
+        await runWithOutboundGuard(sock, guard, async () => {
+            await sock.sendMessage('12345@g.us', { text: 'current prompt' });
+            current = false;
+            const result = await sock.sendMessage('12345@g.us', { text: 'obsolete prompt' });
+            expect(result).toBeUndefined();
+        });
+
+        expect(guard).toHaveBeenCalledTimes(2);
+        expect(sendMessage).toHaveBeenCalledOnce();
+        expect(sendMessage.mock.calls[0][1].text).toBe('current prompt');
     });
 
     it('still allows independent scheduled sends outside a message scope', async () => {

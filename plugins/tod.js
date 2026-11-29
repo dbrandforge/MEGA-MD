@@ -1,4 +1,5 @@
 import store from '../lib/lightweight_store.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import { getUserGender } from './gender.js';
 import { getTruths, getDares, randomFrom } from '../data/todLists.js';
 import { isGameAllowed } from './daylock.js';
@@ -229,11 +230,13 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
         mentions: session.players
     }, options.message ? { quoted: options.message } : undefined);
 
-    setTimeout(async () => {
+    const scheduledSessionCreatedAt = session.createdAt;
+    scheduleGameSessionCallback(sock, async () => {
         try {
             const latestSessions = await getSessions(chatId);
             const latest = latestSessions[session.id];
-            if (!latest || latest.status !== 'active') return;
+            if (!latest || latest.status !== 'active'
+                || (scheduledSessionCreatedAt != null && latest.createdAt !== scheduledSessionCreatedAt)) return;
             await startRound(sock, chatId, latest);
         } catch (error) {
             console.error('TOD next-round error:', error);
@@ -489,12 +492,14 @@ export async function resumeTodSessions(sock, chatId) {
     for (const session of active) {
         if (session.nextQuestionAt) {
             const scheduledAt = Number(session.nextQuestionAt);
+            const scheduledSessionCreatedAt = session.createdAt;
             const delayMs = Math.max(0, scheduledAt - Date.now());
-            setTimeout(async () => {
+            scheduleGameSessionCallback(sock, async () => {
                 try {
                     const latestSessions = await getSessions(chatId);
                     const latest = latestSessions[session.id];
-                    if (!latest || latest.status !== 'active' || Number(latest.nextQuestionAt) !== scheduledAt) return;
+                    if (!latest || latest.status !== 'active' || Number(latest.nextQuestionAt) !== scheduledAt
+                        || (scheduledSessionCreatedAt != null && latest.createdAt !== scheduledSessionCreatedAt)) return;
                     await startRound(sock, chatId, latest);
                 } catch (error) {
                     console.error('[TOD] Recovered next-round timer failed:', error.message);
