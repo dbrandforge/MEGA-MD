@@ -70,6 +70,7 @@ export default {
         }
         let restrictedRoleAdded = false;
         let restrictedIdentifiers = userToPromote;
+        let whatsappPromotionCompleted = false;
         try {
             const identifiers = await expandRestrictedAdminIdentifiers(sock, chatId, userToPromote);
             restrictedIdentifiers = identifiers;
@@ -78,6 +79,7 @@ export default {
                 restrictedRoleAdded = result.added;
             }
             await sock.groupParticipantsUpdate(chatId, userToPromote, "promote");
+            whatsappPromotionCompleted = true;
             // Remove the restriction only after WhatsApp confirms promotion.
             // If the API call fails, the member must remain restricted.
             if (!restricted) {
@@ -100,7 +102,7 @@ export default {
             });
         }
         catch (error) {
-            if (restricted && restrictedRoleAdded) {
+            if (restricted && restrictedRoleAdded && !whatsappPromotionCompleted) {
                 await removeRestrictedAdmin(chatId, restrictedIdentifiers).catch(() => {});
             }
             console.error('Error in promote command:', error);
