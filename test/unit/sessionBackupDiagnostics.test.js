@@ -61,7 +61,7 @@ describe('global auth persistence policy', () => {
         const operations = Array.from({ length: 460 }, (_, index) => ({ updateOne: { filter: { filename: String(index) } } }));
         const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
         expect(sizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(result).toEqual({ batchCount: 3, operationCount: 460 });
+        expect(result).toEqual({ batchCount: 10, operationCount: 460 });
     });
 
     it('bounds primary and recovery read queries to the same 50-key ceiling', async () => {
