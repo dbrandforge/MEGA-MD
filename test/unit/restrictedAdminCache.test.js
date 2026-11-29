@@ -19,7 +19,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         }
     }
 }));
-vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: vi.fn() }));
+vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: vi.fn(async () => ({ participants: [] })) }));
 
 import { isRestrictedAdmin, invalidateRestrictedAdminCache } from '../../lib/restrictedAdmins.js';
 
@@ -30,9 +30,9 @@ describe('restricted-admin role cache', () => {
         const group = '120363000000000001@g.us';
         settings.set(group + ':forgeRestrictedAdmins', ['2348000000001']);
         vi.useFakeTimers();
-        await expect(isRestrictedAdmin(group, '2348000000001@s.whatsapp.net')).resolves.toBe(true);
+        await expect(isRestrictedAdmin(group, '2348000000001@s.whatsapp.net', {})).resolves.toBe(true);
         vi.advanceTimersByTime(60 * 60 * 1000);
-        await expect(isRestrictedAdmin(group, '2348000000002@s.whatsapp.net')).resolves.toBe(false);
+        await expect(isRestrictedAdmin(group, '2348000000002@s.whatsapp.net', {})).resolves.toBe(false);
         expect(reads.get(group + ':forgeRestrictedAdmins')).toBe(1);
         invalidateRestrictedAdminCache(group);
         await expect(isRestrictedAdmin(group, '2348000000001@s.whatsapp.net')).resolves.toBe(true);
