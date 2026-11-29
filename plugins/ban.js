@@ -45,6 +45,9 @@ export default {
     ownerOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
+        if (!context.senderIsOwnerOrSudo && !message.key.fromMe) {
+            return sock.sendMessage(chatId, { text: '⛔ Only the protected owner/root or sudo role can ban bot users.' }, { quoted: message });
+        }
         const channelInfo = context.channelInfo || {};
         const _isGroup = context.isGroup;
         let userToBan;
