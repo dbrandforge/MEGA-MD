@@ -25,6 +25,16 @@ const { state, storeMock, metadataMock } = vi.hoisted(() => {
         },
         metadataMock: vi.fn(),
     };
+    it('refreshes persisted state for management commands and skips writes when unchanged', async () => {
+        state.groups['group-noop@g.us'] = ['2348000000099'];
+        await expect(addRestrictedAdmin('group-noop@g.us', ['2348000000099@s.whatsapp.net']))
+            .resolves.toMatchObject({ added: false });
+        await expect(removeRestrictedAdmin('group-noop@g.us', ['2348000000098@s.whatsapp.net']))
+            .resolves.toBe(false);
+        expect(storeMock.getSettingResult).toHaveBeenCalledTimes(2);
+        expect(storeMock.updateSettingArrayMembersVerified).not.toHaveBeenCalled();
+    });
+
 });
 
 vi.mock('../../lib/lightweight_store.js', () => ({ default: storeMock }));
