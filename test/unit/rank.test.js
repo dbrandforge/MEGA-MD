@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
-const { getAllMessageCounts, getSetting, getUserGender } = vi.hoisted(() => ({
+const { getAllMessageCounts, getSettingResult, getUserGender } = vi.hoisted(() => ({
     getAllMessageCounts: vi.fn(),
-    getSetting: vi.fn(async () => false),
+    getSettingResult: vi.fn(async () => ({ ok: true, found: false, value: null })),
     getUserGender: vi.fn(async () => 'guy')
 }));
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-    default: { getAllMessageCounts: (...args) => getAllMessageCounts(...args), getSetting: (...args) => getSetting(...args) }
+    default: { getAllMessageCounts: (...args) => getAllMessageCounts(...args), getSettingResult: (...args) => getSettingResult(...args) }
 }));
 vi.mock('../../plugins/gender.js', () => ({
     getUserGender: (...args) => getUserGender(...args)
