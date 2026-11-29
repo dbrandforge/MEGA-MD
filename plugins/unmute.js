@@ -2,6 +2,7 @@ import { softUnmuteUser } from './softmute.js';
 import store from '../lib/lightweight_store.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { setManualGroupUnlockOverride } from './grouplock.js';
+import { getCachedGroupMetadata } from '../lib/isOwner.js';
 
 function mention(jid) {
     return `@${(jid || '').split('@')[0]}`;
@@ -23,6 +24,36 @@ export default {
         if (mentioned.length > 0) user = mentioned[0];
         else if (message.message?.extendedTextMessage?.contextInfo?.participant) {
             user = message.message.extendedTextMessage.contextInfo.participant;
+        }
+
+        if (context.isRestrictedCreator && !user) {
+            return sock.sendMessage(chatId, {
+                text: '⛔ Restricted creators can unmute individual ordinary members only; group-wide unlock is not permitted.',
+                ...channelInfo
+            }, { quoted: message });
+        }
+
+        if (context.isRestrictedCreator && user) {
+            try {
+                const metadata = await getCachedGroupMetadata(sock, chatId);
+                const clean = value => String(value || '').split(':')[0].split('@')[0];
+                const participant = (metadata.participants || []).find(item =>
+                    [item.id, item.lid, item.phoneNumber].some(value =>
+                        value && (value === user || clean(value) === clean(user))
+                    )
+                );
+                if (!participant || participant.admin === 'admin' || participant.admin === 'superadmin') {
+                    return sock.sendMessage(chatId, {
+                        text: '⛔ Restricted creators can only unmute confirmed ordinary members.',
+                        ...channelInfo
+                    }, { quoted: message });
+                }
+            } catch {
+                return sock.sendMessage(chatId, {
+                    text: '❌ I could not verify the target member role. No unmute was applied.',
+                    ...channelInfo
+                }, { quoted: message });
+            }
         }
 
         if (!user) {
