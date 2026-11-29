@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         getSetting: vi.fn(),
+        getSettingOrThrow: vi.fn(),
         saveSettingVerified: vi.fn()
     }
 }));
@@ -27,7 +28,7 @@ describe('Forge Guard user-controlled profile facts', () => {
         clearUserProfileCache();
         settings = new Map();
         vi.clearAllMocks();
-        store.getSetting.mockImplementation(async (key, setting) => settings.get(key + ':' + setting) || null);
+        store.getSettingOrThrow.mockImplementation(async (key, setting) => settings.get(key + ':' + setting) || null);
         store.saveSettingVerified.mockImplementation(async (key, setting, value) => {
             settings.set(key + ':' + setting, value);
             return true;
@@ -38,7 +39,7 @@ describe('Forge Guard user-controlled profile facts', () => {
         const ordinaryMember = '2348011111111@s.whatsapp.net';
         expect(await getUserProfile(ordinaryMember)).toBeNull();
         expect(await updateUserProfileFromMessage(ordinaryMember, 'My business is Example Studio.')).toBeNull();
-        expect(store.getSetting).not.toHaveBeenCalled();
+        expect(store.getSettingOrThrow).not.toHaveBeenCalled();
         expect(store.saveSettingVerified).not.toHaveBeenCalled();
     });
 
