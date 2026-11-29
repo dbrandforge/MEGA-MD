@@ -1,10 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { settings, saveFails } = vi.hoisted(() => ({ settings: new Map(), saveFails: { value: false } }));
+const { settings, saveFails, readFails } = vi.hoisted(() => ({ settings: new Map(), saveFails: { value: false }, readFails: { value: false } }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         async getSetting(chatId, key) { return settings.get(chatId + ':' + key) ?? null; },
-        async saveSetting(chatId, key, value) {
+        async getSettingResult(chatId, key) {
+            if (readFails.value) return { ok: false, found: false, value: null };
+            const id = chatId + ':' + key;
+            return { ok: true, found: settings.has(id), value: settings.has(id) ? structuredClone(settings.get(id)) : null };
+        },
+        async saveSettingVerified(chatId, key, value) {
             if (saveFails.value) return false;
             settings.set(chatId + ':' + key, structuredClone(value));
             return true;
@@ -21,12 +26,20 @@ describe('daily command quotas', () => {
     beforeEach(() => {
         settings.clear();
         saveFails.value = false;
+        readFails.value = false;
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-11-29T12:00:00.000Z'));
     });
     afterEach(() => {
         vi.clearAllTimers();
         vi.useRealTimers();
+    });
+
+    it('does not reset quotas when the stored quota state cannot be read', async () => {
+        readFails.value = true;
+        const { consumeDailyCommandQuota } = await loadQuotaModule();
+        await expect(consumeDailyCommandQuota({ command: 'echo', senderId: 'user-1' }))
+            .rejects.toThrow(/could not be read/);
     });
 
     it('applies the default daily echo and image allowances by role', async () => {
