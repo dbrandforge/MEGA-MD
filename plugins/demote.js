@@ -50,6 +50,7 @@ export default {
     usage: '.demote @user or reply to message',
     groupOnly: true,
     adminOnly: true,
+    rootOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
