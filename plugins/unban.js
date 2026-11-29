@@ -40,32 +40,11 @@ export default {
     usage: '.unban [@user] or reply to message',
     ownerOnly: true,
     async handler(sock, message, args, context) {
-        const { chatId, isGroup, channelInfo, senderIsOwnerOrSudo, isSenderAdmin, isBotAdmin } = context;
-        if (isGroup) {
-            if (!isBotAdmin) {
-                await sock.sendMessage(chatId, {
-                    text: 'Please make the bot an admin to use .unban',
-                    ...channelInfo
-                }, { quoted: message });
-                return;
-            }
-            if (!isSenderAdmin && !message.key.fromMe && !senderIsOwnerOrSudo) {
-                await sock.sendMessage(chatId, {
-                    text: 'Only group admins can use .unban',
-                    ...channelInfo
-                }, { quoted: message });
-                return;
-            }
+        const { chatId, isGroup, channelInfo, senderIsOwnerOrSudo } = context;
+        if (!senderIsOwnerOrSudo && !message.key.fromMe) {
+            return sock.sendMessage(chatId, { text: '⛔ Only the protected owner/root or sudo role can unban bot users.' }, { quoted: message });
         }
-        else {
-            if (!message.key.fromMe && !senderIsOwnerOrSudo) {
-                await sock.sendMessage(chatId, {
-                    text: 'Only owner/sudo can use .unban in private chat',
-                    ...channelInfo
-                }, { quoted: message });
-                return;
-            }
-        }
+
         let userToUnban;
         if (message.message?.extendedTextMessage?.contextInfo?.mentionedJid?.length > 0) {
             userToUnban = message.message.extendedTextMessage.contextInfo.mentionedJid[0];
