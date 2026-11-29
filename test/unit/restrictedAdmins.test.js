@@ -6,6 +6,11 @@ const { state, storeMock, metadataMock } = vi.hoisted(() => {
         state,
         storeMock: {
             getSetting: vi.fn(async (groupId) => [...(state.groups[groupId] || [])]),
+            getSettingResult: vi.fn(async (groupId) => ({
+                ok: true,
+                found: Object.prototype.hasOwnProperty.call(state.groups, groupId),
+                value: [...(state.groups[groupId] || [])]
+            })),
             saveSettingVerified: vi.fn(async (_groupId, _key, value) => {
                 state.groups[_groupId] = [...value];
                 return true;
@@ -28,6 +33,11 @@ describe('restricted WhatsApp admin role', () => {
     beforeEach(() => {
         state.groups = {};
         storeMock.getSetting.mockClear();
+        storeMock.getSettingResult.mockReset().mockImplementation(async (groupId) => ({
+            ok: true,
+            found: Object.prototype.hasOwnProperty.call(state.groups, groupId),
+            value: [...(state.groups[groupId] || [])]
+        }));
         storeMock.saveSettingVerified.mockClear();
         metadataMock.mockReset();
     });
@@ -62,6 +72,12 @@ describe('restricted WhatsApp admin role', () => {
         state.groups['group-d@g.us'] = ['2348000000004', '2348000000005'];
         expect(await removeRestrictedAdmin('group-d@g.us', ['2348000000004@s.whatsapp.net'])).toBe(true);
         expect(state.groups['group-d@g.us']).toEqual(['2348000000005']);
+    });
+
+    it('fails closed when the permission record cannot be read', async () => {
+        storeMock.getSettingResult.mockResolvedValueOnce({ ok: false, found: false, value: null });
+        await expect(isRestrictedAdmin('group-f@g.us', '2348000000007@s.whatsapp.net'))
+            .rejects.toThrow(/could not be read/);
     });
 
     it('refuses to assign restricted status to a protected root creator', async () => {
