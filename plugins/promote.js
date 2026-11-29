@@ -77,6 +77,8 @@ export default {
                 restrictedRoleAdded = result.added;
             }
             await sock.groupParticipantsUpdate(chatId, userToPromote, "promote");
+            // Remove the restriction only after WhatsApp confirms promotion.
+            // If the API call fails, the member must remain restricted.
             if (!restricted) {
                 await removeRestrictedAdmin(chatId, identifiers);
             }
