@@ -1,4 +1,5 @@
 import store from '../lib/lightweight_store.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import { getUserGender } from './gender.js';
 import { getTruths, getDares, randomFrom } from '../data/todLists.js';
 import { isGameAllowed } from './daylock.js';
@@ -229,7 +230,7 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
         mentions: session.players
     }, options.message ? { quoted: options.message } : undefined);
 
-    setTimeout(async () => {
+    scheduleGameSessionCallback(sock, async () => {
         try {
             const latestSessions = await getSessions(chatId);
             const latest = latestSessions[session.id];
@@ -490,7 +491,7 @@ export async function resumeTodSessions(sock, chatId) {
         if (session.nextQuestionAt) {
             const scheduledAt = Number(session.nextQuestionAt);
             const delayMs = Math.max(0, scheduledAt - Date.now());
-            setTimeout(async () => {
+            scheduleGameSessionCallback(sock, async () => {
                 try {
                     const latestSessions = await getSessions(chatId);
                     const latest = latestSessions[session.id];
