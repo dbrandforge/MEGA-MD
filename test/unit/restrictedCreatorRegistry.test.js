@@ -1,0 +1,43 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const { settings } = vi.hoisted(() => ({ settings: new Map() }));
+vi.mock('../../lib/lightweight_store.js', () => ({
+    default: {
+        async getSetting(chatId, key) { return settings.get(chatId + ':' + key) ?? null; },
+        async saveSettingVerified(chatId, key, value) {
+            settings.set(chatId + ':' + key, structuredClone(value));
+            return true;
+        }
+    }
+}));
+
+import {
+    addRestrictedCreator,
+    initializeRestrictedCreatorRegistry,
+    isRestrictedCreator,
+    removeRestrictedCreator
+} from '../../lib/restrictedCreators.js';
+
+describe('restricted creator registry', () => {
+    beforeEach(() => settings.clear());
+    afterEach(() => vi.resetModules());
+
+    it('allows only root creators to assign and remove restricted creator access', async () => {
+        await initializeRestrictedCreatorRegistry();
+        await expect(addRestrictedCreator('2349034451454@s.whatsapp.net', '2348000000001@s.whatsapp.net'))
+            .resolves.toMatchObject({ added: true });
+        expect(isRestrictedCreator('2348000000001@s.whatsapp.net')).toBe(true);
+        await expect(removeRestrictedCreator('2349034451454@s.whatsapp.net', '2348000000001@s.whatsapp.net'))
+            .resolves.toMatchObject({ removed: true });
+        expect(isRestrictedCreator('2348000000001@s.whatsapp.net')).toBe(false);
+        await expect(addRestrictedCreator('2348000000001@s.whatsapp.net', '2348000000002@s.whatsapp.net'))
+            .rejects.toThrow(/protected root creator/);
+    });
+
+    it('never assigns restricted status to a protected root creator', async () => {
+        await initializeRestrictedCreatorRegistry();
+        await expect(addRestrictedCreator('2349034451454@s.whatsapp.net', ['2349034451454@s.whatsapp.net']))
+            .resolves.toMatchObject({ added: false, reason: 'protected-root' });
+        expect(isRestrictedCreator('2349034451454@s.whatsapp.net')).toBe(false);
+    });
+});
