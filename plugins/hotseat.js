@@ -57,7 +57,7 @@ async function getNormalizedMentions(sock, message) {
 async function getSession(chatId, { allowResume = false } = {}) {
     const value = allowResume && store.getSettingForGameResume
         ? await store.getSettingForGameResume(chatId, HOTSEAT_KEY)
-        : await store.getSetting(chatId, HOTSEAT_KEY);
+        : await store.getSettingOrThrow(chatId, HOTSEAT_KEY);
     return value || null;
   }
 async function saveGameState(chatId, key, value) {
