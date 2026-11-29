@@ -58,9 +58,16 @@ describe('daily command quotas', () => {
         await expect(getDailyQuotaConfiguration()).resolves.toMatchObject({ globalLimits: { echo: 12, image: 7 } });
         expect(getDailyQuotaLimit('echo', 'member', { echo: 12 })).toBe(12);
         expect(getDailyQuotaLimit('echo', 'restrictedAdmin', { echo: 12 })).toBe(12);
+        expect(getDailyQuotaLimit('echo', 'restrictedCreator', { echo: 12 })).toBe(12);
         expect(getDailyQuotaLimit('image', 'restrictedCreator', { image: 7 })).toBe(7);
         expect(getDailyQuotaLimit('echo', 'admin', { echo: 12 })).toBe(Infinity);
         expect(getDailyQuotaLimit('echo', 'creator', { echo: 12 })).toBe(Infinity);
+    });
+
+    it('rejects a global override that would reduce a role default', async () => {
+        const { setGlobalDailyQuotaLimit } = await loadQuotaModule();
+        await expect(setGlobalDailyQuotaLimit('echo', 4)).rejects.toThrow(/at least 5 per day/);
+        await expect(setGlobalDailyQuotaLimit('image', 1)).rejects.toThrow(/at least 2 per day/);
     });
 
     it('rolls back a global override when persistence fails', async () => {
