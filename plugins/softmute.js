@@ -179,10 +179,13 @@ function invalidateGroupCount(chatId) { groupCountCache.delete(chatId); }
 async function getActiveCount(chatId) {
     const cached = groupCountCache.get(chatId);
     if (cached && Date.now() - cached.at < GROUP_COUNT_CACHE_TTL_MS) return cached.value;
-    const [storedCount, storedUntil] = await Promise.all([
-        store.getSetting(chatId, ACTIVE_COUNT_KEY),
-        store.getSetting(chatId, ACTIVE_UNTIL_KEY)
+    const [countRead, untilRead] = await Promise.all([
+        store.getSettingResult(chatId, ACTIVE_COUNT_KEY),
+        store.getSettingResult(chatId, ACTIVE_UNTIL_KEY)
     ]);
+    if (!countRead?.ok || !untilRead?.ok) throw new Error('Soft-mute enforcement state could not be read.');
+    const storedCount = countRead.found ? countRead.value : 0;
+    const storedUntil = untilRead.found ? untilRead.value : 0;
     const value = Number(storedUntil) > 0 && Number(storedUntil) <= Date.now()
         ? 0
         : Math.max(0, Number(storedCount) || 0);
@@ -259,11 +262,15 @@ async function ensureLegacyMuteMigration(chatId) {
     if (migratedGroups.has(chatId)) return;
     if (migrationPromises.has(chatId)) return migrationPromises.get(chatId);
     const promise = (async () => {
-        if (await store.getSetting(chatId, MIGRATION_KEY) === true) {
+        const migrationRead = await store.getSettingResult(chatId, MIGRATION_KEY);
+        if (!migrationRead?.ok) throw new Error('Soft-mute migration state could not be read.');
+        if (migrationRead.found && migrationRead.value === true) {
             migratedGroups.add(chatId);
             return;
         }
-        const legacy = (await store.getSetting(chatId, LEGACY_MUTE_KEY)) || {};
+        const legacyRead = await store.getSettingResult(chatId, LEGACY_MUTE_KEY);
+        if (!legacyRead?.ok) throw new Error('Legacy soft-mute state could not be read.');
+        const legacy = legacyRead.found && legacyRead.value && typeof legacyRead.value === 'object' ? legacyRead.value : {};
         const migrated = new Map();
         for (const [key, entry] of Object.entries(legacy)) {
             if (!entry || !Number.isFinite(Number(entry.until)) || Number(entry.until) <= Date.now()) continue;
@@ -297,7 +304,9 @@ async function ensureLegacyMuteMigration(chatId) {
 async function getRecord(chatId, userId) {
     const cached = cachedMember(chatId, userId);
     if (cached !== undefined) return cached;
-    const value = await store.getSetting(chatId, recordKey(userId));
+    const result = await store.getSettingResult(chatId, recordKey(userId));
+    if (!result?.ok) throw new Error('Soft-mute member record could not be read.');
+    const value = result.found ? result.value : null;
     cacheMember(chatId, userId, value || null);
     return value || null;
 }
@@ -429,8 +438,8 @@ export async function handleSoftMuteMessage(sock, chatId, message, senderId) {
         }
         return true;
     } catch (error) {
-        console.error('[SOFTMUTE] Mute check failed:', error.message);
-        return false;
+        console.error('[SOFTMUTE] Mute check failed; message processing blocked because enforcement could not be verified:', error.message);
+        return true;
     }
 }
 
