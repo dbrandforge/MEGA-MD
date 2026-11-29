@@ -4,18 +4,15 @@ import isAdmin from '../lib/isAdmin.js';
 export async function handleTagDetection(sock, chatId, message, senderId) {
     try {
         const antitagSetting = await getAntitag(chatId, 'on');
-        if (!antitagSetting || !antitagSetting.enabled) return;
+        if (!antitagSetting || !antitagSetting.enabled) return false;
         // Never moderate privileged senders. If role verification fails, fail open.
-        if (await isOwnerOrSudo(senderId, sock, chatId)) return;
-        let senderAdmin = false;
-        try {
-            const status = await isAdmin(sock, chatId, senderId);
-            senderAdmin = !!status?.isSenderAdmin;
-        } catch (error) {
-            console.warn('[ANTITAG] Could not verify sender role; skipping enforcement:', error.message);
-            return;
+        if (await isOwnerOrSudo(senderId, sock, chatId)) return false;
+        const status = await isAdmin(sock, chatId, senderId);
+        if (!status?.metadataVerified) {
+            console.warn('[ANTITAG] Could not verify sender role; message processing stopped.');
+            return true;
         }
-        if (senderAdmin) return;
+        if (status.isSenderAdmin) return false;
         const mentionedJids = message.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
         const messageText = (message.message?.conversation ||
             message.message?.extendedTextMessage?.text ||
@@ -78,11 +75,14 @@ export async function handleTagDetection(sock, chatId, message, senderId) {
                         });
                     }
                 }
+                return true;
             }
         }
+        return false;
     }
     catch (error) {
-        console.error('Error in tag detection:', error);
+        console.error('Error in tag detection; message processing stopped:', error);
+        return true;
     }
 }
 export default {
@@ -130,12 +130,13 @@ export default {
                         : '❌ *Failed to enable antitag*'
                 }, { quoted: message });
                 break;
-            case 'off':
-                await removeAntitag(chatId, 'on');
+            case 'off': {
+                const saved = await removeAntitag(chatId, 'on');
                 await sock.sendMessage(chatId, {
-                    text: '❌ *Antitag disabled*\n\nUsers can now tag all members.'
+                    text: saved ? '❌ *Antitag disabled*\n\nUsers can now tag all members.' : '⚠️ Antitag could not be disabled because persistence failed.'
                 }, { quoted: message });
                 break;
+            }
             case 'set':
                 if (args.length < 2) {
                     await sock.sendMessage(chatId, {
