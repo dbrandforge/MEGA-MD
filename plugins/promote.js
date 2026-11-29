@@ -1,4 +1,4 @@
-import { addRestrictedAdmin, removeRestrictedAdmin } from '../lib/restrictedAdmins.js';
+import { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
 
 async function handlePromotionEvent(sock, groupId, participants, author) {
@@ -64,26 +64,14 @@ export default {
         const restricted = String(args?.[0] || '').toLowerCase() === 'restricted';
         let restrictedRoleAdded = false;
         try {
+            const identifiers = await expandRestrictedAdminIdentifiers(sock, chatId, userToPromote);
             if (restricted) {
-                const identifiers = [...userToPromote];
-                try {
-                    const metadata = await getCachedGroupMetadata(sock, chatId);
-                    for (const target of userToPromote) {
-                        const participant = (metadata.participants || []).find(item =>
-                            item.id === target || item.lid === target
-                        );
-                        if (participant?.id) identifiers.push(participant.id);
-                        if (participant?.lid) identifiers.push(participant.lid);
-                    }
-                } catch (metadataError) {
-                    // Mentioned JIDs remain valid identifiers when metadata is temporarily unavailable.
-                }
                 const result = await addRestrictedAdmin(chatId, identifiers);
                 restrictedRoleAdded = result.added;
             }
             await sock.groupParticipantsUpdate(chatId, userToPromote, "promote");
             if (!restricted) {
-                await removeRestrictedAdmin(chatId, userToPromote);
+                await removeRestrictedAdmin(chatId, identifiers);
             }
             const usernames = await Promise.all(userToPromote.map(async (jid) => {
                 return `@${jid.split('@')[0]}`;
@@ -93,6 +81,7 @@ export default {
                 `👥 *Promoted User${userToPromote.length > 1 ? 's' : ''}:*\n` +
                 `${usernames.map(name => `• ${name}`).join('\n')}\n\n` +
                 `👑 *Promoted By:* @${promoterJid.split('@')[0]}\n\n` +
+                (restricted ? `🔒 *Bot Access:* Restricted — games and chatbot only\n\n` : '') +
                 (restricted ? `🔒 *Bot Access:* Restricted — games and chatbot only\n\n` : '') +
                 `📅 *Date:* ${new Date().toLocaleString()}`;
             await sock.sendMessage(chatId, {
