@@ -288,6 +288,7 @@ async function closeQuestion(sock, chatId, roundToken, reason = 'timeout') {
       return true;
     }
     scheduleGameRoundContinuation({
+      sock,
       chatId,
       roundToken,
       nextTimers,
