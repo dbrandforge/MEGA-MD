@@ -105,7 +105,9 @@ function lagosDateKey() {
 
 export async function resetPickYourSinDailyCount(chatId, playerId) {
   if (!chatId || !playerId) return { reset: false, count: 0 };
-  const daily = (await store.getSetting(chatId, DAILY_KEY)) || {};
+  const dailyRead = await store.getSettingResult(chatId, DAILY_KEY);
+  if (!dailyRead?.ok) throw new Error('PICK YOUR SIN daily completion state could not be read.');
+  const daily = dailyRead.found && dailyRead.value && typeof dailyRead.value === 'object' ? dailyRead.value : {};
   const dayKey = lagosDateKey();
   const completed = Array.isArray(daily[dayKey]) ? daily[dayKey] : [];
   const remaining = completed.filter(id => id !== playerId);
@@ -134,10 +136,13 @@ async function sendColorPrompt(sock, chatId, session, playerId) {
 }
 
 async function getSessions(chatId, { allowResume = false } = {}) {
-  const value = allowResume && store.getSettingForGameResume
-    ? await store.getSettingForGameResume(chatId, KEY)
-    : await store.getSetting(chatId, KEY);
-  return value || {};
+  if (allowResume && store.getSettingForGameResume) {
+    const value = await store.getSettingForGameResume(chatId, KEY);
+    return value || {};
+  }
+  const result = await store.getSettingResult(chatId, KEY);
+  if (!result?.ok) throw new Error('PICK YOUR SIN session state could not be read.');
+  return result.found && result.value && typeof result.value === 'object' ? result.value : {};
 }
 async function saveSessions(chatId, sessions) {
   if (!await store.saveSettingVerified(chatId, KEY, sessions)) {
