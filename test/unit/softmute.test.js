@@ -9,6 +9,14 @@ const mockStore = vi.hoisted(() => {
             const id = `${chatId}:${key}`;
             return { ok: true, found: values.has(id), value: values.get(id) ?? null };
         }),
+        getAllSettingsResult: vi.fn(async chatId => {
+            const result = {};
+            for (const [id, value] of values) {
+                const prefix = `${chatId}:`;
+                if (id.startsWith(prefix)) result[id.slice(prefix.length)] = value;
+            }
+            return { ok: true, found: Object.keys(result).length > 0, value: result };
+        }),
         saveSetting: vi.fn(async (chatId, key, value) => { values.set(`${chatId}:${key}`, value); }),
         saveSettingVerified: vi.fn(async (chatId, key, value) => {
             values.set(`${chatId}:${key}`, value);
@@ -100,6 +108,28 @@ describe('per-member soft mute', () => {
                 text: expect.stringContaining('soft mute has expired'),
                 mentions: [USER]
             }));
+            expect(await store.getSetting(GROUP, `softMuteExpiryNotice:${USER}`)).toBeNull();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('retries a failed expiry announcement without waiting for a restart', async () => {
+        vi.useFakeTimers();
+        try {
+            let attempts = 0;
+            const sock = {
+                sendMessage: vi.fn(async () => {
+                    attempts++;
+                    if (attempts === 1) throw new Error('temporary WhatsApp send failure');
+                    return {};
+                })
+            };
+            await softMuteUser(sock, GROUP, USER, 1000);
+            await vi.advanceTimersByTimeAsync(1000);
+            expect(attempts).toBe(1);
+            await vi.advanceTimersByTimeAsync(30_000);
+            expect(attempts).toBe(2);
             expect(await store.getSetting(GROUP, `softMuteExpiryNotice:${USER}`)).toBeNull();
         } finally {
             vi.useRealTimers();
