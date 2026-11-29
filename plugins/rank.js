@@ -81,7 +81,9 @@ export default {
 };
 
 export async function isRankingLocked(chatId) {
-    return (await store.getSetting('global', 'rankingLocked')) === true;
+    const result = await store.getSettingResult('global', 'rankingLocked');
+    if (!result?.ok) throw new Error('Ranking lock state could not be verified.');
+    return result.found && result.value === true;
 }
 
 /** ISO-style Lagos week key; weeks run Monday through Sunday. */
