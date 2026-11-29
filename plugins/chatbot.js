@@ -178,38 +178,33 @@ async function loadChatHistory(memoryKey, legacyDirectChatId = null, allowPersis
     }
     const cachedHistory = getCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey);
     if (cachedHistory !== undefined) return cachedHistory;
-    try {
-        let history = [];
-        if (HAS_DB) {
-            const saved = await store.getSetting(memoryKey, MEMORY_SETTING);
-            history = Array.isArray(saved) ? saved : (Array.isArray(saved?.[memoryKey]) ? saved[memoryKey] : []);
-            // A one-to-one DM has an unambiguous legacy owner, so it can be migrated.
-            // Old group transcripts mixed several participants and must never be imported.
-            if (!history.length && legacyDirectChatId) {
-                const legacyDirect = await store.getSetting(legacyDirectChatId, MEMORY_SETTING);
-                history = Array.isArray(legacyDirect) ? legacyDirect
-                    : (Array.isArray(legacyDirect?.[legacyDirectChatId]) ? legacyDirect[legacyDirectChatId] : []);
-                if (!history.length) {
-                    const legacyGlobal = await store.getSetting('global', MEMORY_SETTING);
-                    if (Array.isArray(legacyGlobal?.[legacyDirectChatId])) history = legacyGlobal[legacyDirectChatId];
-                }
+    let history = [];
+    if (HAS_DB) {
+        const saved = await store.getSettingOrThrow(memoryKey, MEMORY_SETTING);
+        history = Array.isArray(saved) ? saved : (Array.isArray(saved?.[memoryKey]) ? saved[memoryKey] : []);
+        // A one-to-one DM has an unambiguous legacy owner, so it can be migrated.
+        // Old group transcripts mixed several participants and must never be imported.
+        if (!history.length && legacyDirectChatId) {
+            const legacyDirect = await store.getSettingOrThrow(legacyDirectChatId, MEMORY_SETTING);
+            history = Array.isArray(legacyDirect) ? legacyDirect
+                : (Array.isArray(legacyDirect?.[legacyDirectChatId]) ? legacyDirect[legacyDirectChatId] : []);
+            if (!history.length) {
+                const legacyGlobal = await store.getSettingOrThrow('global', MEMORY_SETTING);
+                if (Array.isArray(legacyGlobal?.[legacyDirectChatId])) history = legacyGlobal[legacyDirectChatId];
             }
-        } else if (fs.existsSync(CHAT_MEMORY_FILE)) {
-            const saved = JSON.parse(fs.readFileSync(CHAT_MEMORY_FILE, 'utf8'));
-            history = Array.isArray(saved?.[memoryKey]) ? saved[memoryKey]
-                : (legacyDirectChatId && Array.isArray(saved?.[legacyDirectChatId]) ? saved[legacyDirectChatId] : []);
         }
-        const fresh = history
-            .filter(item => item && typeof item.text === 'string' &&
-                (Number.isFinite(Number(item.at)) && Number(item.at) > 0 &&
-                Date.now() - Number(item.at) >= -60_000 && Date.now() - Number(item.at) <= MAX_HISTORY_AGE_MS))
-            .slice(-MAX_HISTORY_MESSAGES);
-        setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
-    } catch (error) {
-        console.warn('[Chatbot] Could not load persistent conversation memory:', error.message);
-        setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, [], MAX_CACHED_CONVERSATIONS);
+    } else if (fs.existsSync(CHAT_MEMORY_FILE)) {
+        const saved = JSON.parse(fs.readFileSync(CHAT_MEMORY_FILE, 'utf8'));
+        history = Array.isArray(saved?.[memoryKey]) ? saved[memoryKey]
+            : (legacyDirectChatId && Array.isArray(saved?.[legacyDirectChatId]) ? saved[legacyDirectChatId] : []);
     }
-    return getCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey) || [];
+    const fresh = history
+        .filter(item => item && typeof item.text === 'string' &&
+            (Number.isFinite(Number(item.at)) && Number(item.at) > 0 &&
+            Date.now() - Number(item.at) >= -60_000 && Date.now() - Number(item.at) <= MAX_HISTORY_AGE_MS))
+        .slice(-MAX_HISTORY_MESSAGES);
+    setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
+    return fresh;
 }
 
 async function saveChatHistory(memoryKey, history, allowPersistentMemory = true) {
@@ -222,9 +217,10 @@ async function saveChatHistory(memoryKey, history, allowPersistentMemory = true)
             .filter(item => item && typeof item.text === 'string' &&
                 (!item.at || Date.now() - item.at <= MAX_HISTORY_AGE_MS))
             .slice(-MAX_HISTORY_MESSAGES);
-        setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
         if (HAS_DB) {
-            await store.saveSetting(memoryKey, MEMORY_SETTING, fresh);
+            if (!await store.saveSettingVerified(memoryKey, MEMORY_SETTING, fresh)) {
+                throw new Error('Persistent conversation memory could not be verified after saving.');
+            }
         } else {
             // Different participants can save concurrently; serialize the shared JSON-file
             // read/modify/write so one person's update cannot overwrite another's.
@@ -238,7 +234,7 @@ async function saveChatHistory(memoryKey, history, allowPersistentMemory = true)
                         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) allGroups = parsed;
                     }
                 } catch (readError) {
-                    console.warn('[Chatbot] Existing memory file could not be parsed; rebuilding it:', readError.message);
+                    throw new Error(`Existing conversation memory file could not be read safely: ${readError.message}`);
                 }
                 allGroups[memoryKey] = fresh;
                 const tempFile = CHAT_MEMORY_FILE + '.tmp';
@@ -246,6 +242,7 @@ async function saveChatHistory(memoryKey, history, allowPersistentMemory = true)
                 fs.renameSync(tempFile, CHAT_MEMORY_FILE);
             });
         }
+        setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
     } catch (error) {
         console.warn('[Chatbot] Could not save persistent conversation memory:', error.message);
     }
@@ -406,7 +403,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const groupContinuityContext = '';
-        const groupProfile = isGroup ? await store.getSetting(chatId, 'forgeGuardGroupProfile').catch(() => null) : null;
+        const groupProfile = isGroup ? await store.getSettingOrThrow(chatId, 'forgeGuardGroupProfile').catch(() => null) : null;
         const conversationModeContext = buildGroupConversationModeContext(groupProfile, chatId);
         const forgeKnowledgeContext = buildForgeKnowledgeContext(chatbotQuery, identity);
         let registeredGender = null;
