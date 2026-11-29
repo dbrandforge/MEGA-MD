@@ -9,8 +9,9 @@ const HAS_DB = !!(MONGO_URL || POSTGRES_URL || MYSQL_URL || SQLITE_URL);
 const bannedFilePath = './data/banned.json';
 async function getBannedUsers() {
     if (HAS_DB) {
-        const banned = await store.getSetting('global', 'banned');
-        return banned || [];
+        const result = await store.getSettingResult('global', 'banned');
+        if (!result?.ok) throw new Error('Ban list could not be read; refusing to overwrite it.');
+        return result.found && Array.isArray(result.value) ? result.value : [];
     }
     else {
         if (fs.existsSync(bannedFilePath)) {
