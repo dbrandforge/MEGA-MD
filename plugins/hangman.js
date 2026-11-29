@@ -27,7 +27,7 @@ export function getInitialHangmanLetters(word, random = Math.random) {
   }
   return unique.slice(0, count);
 }
-const getRecords = async chatId => (await store.getSetting(chatId, RECORD_KEY)) || {};
+const getRecords = async chatId => (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
 const saveRecords = async (chatId, records) => {
   if (!await store.saveSettingVerified(chatId, RECORD_KEY, records)) throw new Error('Hangman records could not be persisted.');
 };
@@ -35,7 +35,7 @@ const saveRecords = async (chatId, records) => {
 async function readGame(chatId, { allowResume = false } = {}) {
   const game = allowResume && store.getSettingForGameResume
     ? await store.getSettingForGameResume(chatId, STATE_KEY)
-    : await store.getSetting(chatId, STATE_KEY);
+    : await store.getSettingOrThrow(chatId, STATE_KEY);
   if (!game || game.status !== 'active') return null;
   if (allowResume) await writeGame(chatId, game);
   if (game.expiresAt && game.expiresAt <= Date.now()) {
@@ -49,7 +49,7 @@ const writeGame = async (chatId, game) => {
 };
 
 async function selectRoundWords(chatId) {
-  let used = (await store.getSetting(chatId, USED_KEY)) || [];
+  let used = (await store.getSettingOrThrow(chatId, USED_KEY)) || [];
   let available = WORDS.filter(item => !used.includes(item.word));
   // Preserve the tail of a cycle instead of repeating unused words just to fill twenty.
   if (!available.length) {
