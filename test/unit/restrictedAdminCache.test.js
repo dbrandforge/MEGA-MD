@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { settings, reads } = vi.hoisted(() => ({ settings: new Map(), reads: new Map() }));
+const { settings, reads, metadataMock } = vi.hoisted(() => ({ settings: new Map(), reads: new Map(), metadataMock: vi.fn() }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         async getSetting(chatId, key) {
@@ -19,12 +19,12 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         }
     }
 }));
-vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: vi.fn(async () => ({ participants: [] })) }));
+vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: metadataMock }));
 
 import { isRestrictedAdmin, invalidateRestrictedAdminCache } from '../../lib/restrictedAdmins.js';
 
 describe('restricted-admin role cache', () => {
-    afterEach(() => { settings.clear(); reads.clear(); vi.useRealTimers(); });
+    afterEach(() => { settings.clear(); reads.clear(); metadataMock.mockReset(); vi.useRealTimers(); });
 
     it('loads a group restriction list once and keeps it cached until invalidated', async () => {
         const group = '120363000000000001@g.us';
@@ -32,6 +32,7 @@ describe('restricted-admin role cache', () => {
         vi.useFakeTimers();
         await expect(isRestrictedAdmin(group, '2348000000001@s.whatsapp.net', {})).resolves.toBe(true);
         vi.advanceTimersByTime(60 * 60 * 1000);
+        metadataMock.mockResolvedValue({ participants: [{ id: '2348000000002@s.whatsapp.net' }] });
         await expect(isRestrictedAdmin(group, '2348000000002@s.whatsapp.net', {})).resolves.toBe(false);
         expect(reads.get(group + ':forgeRestrictedAdmins')).toBe(1);
         invalidateRestrictedAdminCache(group);
