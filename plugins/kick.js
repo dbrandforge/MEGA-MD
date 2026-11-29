@@ -88,8 +88,8 @@ export default {
                 const pFullLid = p.lid || '';
                 const pLidNumeric = pLid.includes(':') ? pLid.split(':')[0] : pLid;
                 const isThisParticipantBot = (pFullId === botId ||
-                    pFullLid === botLid ||
-                    pLidNumeric === botLidNumeric ||
+                    (botLid && pFullLid === botLid) ||
+                    (botLidNumeric && pLidNumeric === botLidNumeric) ||
                     pPhoneNumber === botPhoneNumber ||
                     pId === botPhoneNumber ||
                     p.phoneNumber === botIdFormatted ||
