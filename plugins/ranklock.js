@@ -5,7 +5,7 @@ export default {
     aliases: ['rankinglock'],
     category: 'owner',
     description: 'Lock ranking commands globally.',
-    strictOwnerOnly: true,
+    rootOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         await store.saveSetting('global', 'rankingLocked', true);
