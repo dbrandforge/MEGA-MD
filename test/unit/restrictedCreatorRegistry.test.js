@@ -36,8 +36,9 @@ describe('restricted creator registry', () => {
 
     it('never assigns restricted status to a protected root creator', async () => {
         await initializeRestrictedCreatorRegistry();
-        await expect(addRestrictedCreator('2349034451454@s.whatsapp.net', ['2349034451454@s.whatsapp.net']))
+        await expect(addRestrictedCreator('2349034451454@s.whatsapp.net', ['2349034451454@s.whatsapp.net', '99887766554433@lid']))
             .resolves.toMatchObject({ added: false, reason: 'protected-root' });
+        expect(settings.has('global:forgeRestrictedCreators')).toBe(false);
         expect(isRestrictedCreator('2349034451454@s.whatsapp.net')).toBe(false);
     });
 });
