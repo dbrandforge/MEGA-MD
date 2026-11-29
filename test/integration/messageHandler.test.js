@@ -277,6 +277,90 @@ describe('handleMessages', () => {
     it('does not crash on malformed message structure', async () => {
         await expect(handleMessages(sock, { messages: [{ key: {} }], type: 'notify' })).resolves.not.toThrow();
     });
+
+});
+
+describe('handleGroupParticipantUpdate', () => {
+    let handleGroupParticipantUpdate;
+    let sock;
+
+    beforeAll(async () => {
+        const mod = await import('../../lib/messageHandler.js');
+        handleGroupParticipantUpdate = mod.handleGroupParticipantUpdate;
+    });
+
+    beforeEach(() => { sock = createMockSock(); vi.clearAllMocks(); });
+
+    it('handles add without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'add', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles remove without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'remove', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles promote without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'promote', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('handles demote without crashing', async () => {
+        await expect(handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: ['923001111111@s.whatsapp.net'],
+            action: 'demote', author: '923009999999@s.whatsapp.net',
+        })).resolves.not.toThrow();
+    });
+
+    it('invalidates group cache on any update', async () => {
+        const { invalidateGroupCache } = await import('../../plugins/antispam.js');
+        await handleGroupParticipantUpdate(sock, {
+            id: '120363000000000001@g.us', participants: [], action: 'add', author: '',
+        });
+        expect(invalidateGroupCache).toHaveBeenCalledWith('120363000000000001@g.us');
+    });
+});
+
+describe('handleCall', () => {
+    let handleCall;
+    let sock;
+
+    beforeAll(async () => {
+        const mod = await import('../../lib/messageHandler.js');
+        handleCall = mod.handleCall;
+    });
+
+    beforeEach(() => { sock = createMockSock(); vi.clearAllMocks(); });
+
+    it('warns caller when anticall enabled', async () => {
+        await handleCall(sock, [{ id: 'call-1', from: '923001111111@s.whatsapp.net' }]);
+        expect(sock.sendMessage).toHaveBeenCalledWith(
+            '923001111111@s.whatsapp.net',
+            expect.objectContaining({ text: expect.stringContaining('Anticall') })
+        );
+    });
+
+    it('rejects call via rejectCall', async () => {
+        await handleCall(sock, [{ id: 'call-1', from: '923001111111@s.whatsapp.net' }]);
+        expect(sock.rejectCall).toHaveBeenCalledWith('call-1', '923001111111@s.whatsapp.net');
+    });
+
+    it('does not crash on empty calls array', async () => {
+        await expect(handleCall(sock, [])).resolves.not.toThrow();
+    });
+
+    it('handles call without id gracefully', async () => {
+        await expect(handleCall(sock, [{ from: '923001111111@s.whatsapp.net' }])).resolves.not.toThrow();
+    });
+
+
 });
 
 describe('handleGroupParticipantUpdate', () => {
