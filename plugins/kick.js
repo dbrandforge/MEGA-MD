@@ -39,7 +39,7 @@ export default {
             return;
         }
         const participants = metadata.participants || [];
-        const actorIsRootCreator = Boolean(context.senderIsRootCreator || message.key.fromMe);
+        const actorIsRootCreator = Boolean(context.senderIsRootCreator || message.key.fromMe || isRootCreator(context.senderId));
         const cleanIdentity = value => String(value || '').split(':')[0].split('@')[0];
         const matchedTargets = usersToKick.map(userId => {
             const target = participants.find(p => [p.id, p.lid, p.phoneNumber].some(value =>
