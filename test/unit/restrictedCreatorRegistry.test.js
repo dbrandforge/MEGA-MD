@@ -4,6 +4,10 @@ const { settings } = vi.hoisted(() => ({ settings: new Map() }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         async getSetting(chatId, key) { return settings.get(chatId + ':' + key) ?? null; },
+        async getSettingResult(chatId, key) {
+            const id = chatId + ':' + key;
+            return { ok: true, found: settings.has(id), value: settings.has(id) ? structuredClone(settings.get(id)) : null };
+        },
         async saveSettingVerified(chatId, key, value) {
             settings.set(chatId + ':' + key, structuredClone(value));
             return true;

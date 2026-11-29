@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-    default: { getSetting: vi.fn(async () => null) }
+    default: { getSetting: vi.fn(async () => null), getSettingResult: vi.fn(async () => ({ ok: true, found: false, value: null })), getSettingOrThrow: vi.fn(async () => null) }
 }));
 
 import store from '../../lib/lightweight_store.js';
@@ -62,14 +62,24 @@ describe('gameplay-aware AI protection', () => {
     });
 
     it('checks persisted group game state only for group chats', async () => {
-        vi.mocked(store.getSetting).mockImplementation(async (_chatId, key) =>
+        vi.mocked(store.getSettingOrThrow).mockImplementation(async (_chatId, key) =>
             key === 'mathGame' ? { active: true, matchExpiresAt: Date.now() + 60_000 } : null
         );
         expect(await isGroupGameplayActive('120363000000000001@g.us')).toBe(true);
-        expect(store.getSetting).toHaveBeenCalled();
-        vi.mocked(store.getSetting).mockClear();
+        expect(store.getSettingOrThrow).toHaveBeenCalled();
+        vi.mocked(store.getSettingOrThrow).mockClear();
         expect(await isGroupGameplayActive('2348000000000@s.whatsapp.net')).toBe(false);
-        expect(store.getSetting).not.toHaveBeenCalled();
+        expect(store.getSettingOrThrow).not.toHaveBeenCalled();
+    });
+
+    it('fails closed when any game session cannot be read', async () => {
+        vi.mocked(store.getSettingOrThrow).mockRejectedValue(new Error('Mongo read failed'));
+        await expect(isGroupGameplayActive('120363000000000001@g.us')).resolves.toBe(true);
+    });
+
+    it('recognizes active PICK YOUR SIN and Scrabble sessions', () => {
+        expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active' } } })).toBe(true);
+        expect(hasActiveGameplayState({ scrabble: { one: { status: 'active' } } })).toBe(true);
     });
 
     it('recognizes explicit AI commands, direct bot questions and quoted answer requests', () => {

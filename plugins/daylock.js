@@ -22,7 +22,7 @@ export function getLagosDay(date = new Date()) {
   return ({ Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 })[day];
 }
 async function getBypasses(chatId) {
-  return (await store.getSetting(chatId, BYPASS_KEY)) || {};
+  return (await store.getSettingOrThrow(chatId, BYPASS_KEY)) || {};
 }
 async function saveBypasses(chatId, data) {
   const saved = await store.saveSettingVerified(chatId, BYPASS_KEY, data);
@@ -52,10 +52,10 @@ export function getManualLockableGames() {
   return { ...MANUAL_GAMES };
 }
 export async function getManualGameLocks(chatId) {
-  return (await store.getSetting(chatId, MANUAL_LOCK_KEY)) || {};
+  return (await store.getSettingOrThrow(chatId, MANUAL_LOCK_KEY)) || {};
 }
 export async function getGlobalGameLock(chatId) {
-  const state = await store.getSetting(chatId, GLOBAL_GAME_LOCK_KEY);
+  const state = await store.getSettingOrThrow(chatId, GLOBAL_GAME_LOCK_KEY);
   return state?.locked === true;
 }
 export async function setGlobalGameLock(chatId, locked) {

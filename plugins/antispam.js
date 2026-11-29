@@ -40,9 +40,10 @@ async function getParticipants(sock, chatId) {
         metaCache.set(chatId, { participants, fetchedAt: Date.now() });
         return participants;
     }
-    catch (_e) {
-        // Return cached even if stale, better than nothing
-        return cached?.participants || [];
+    catch (error) {
+        // Never apply destructive anti-spam actions using stale or unverified roles.
+        console.error('[ANTISPAM] Group roles could not be verified:', error.message);
+        throw error;
     }
 }
 function isParticipantAdmin(participants, jid) {
@@ -106,7 +107,9 @@ async function loadConfig() {
         let data;
         try {
             if (HAS_DB) {
-                data = await store.getSetting('global', 'antispam');
+                const result = await store.getSettingResult('global', 'antispam');
+                if (!result?.ok) throw new Error('Anti-spam configuration could not be read.');
+                data = result.found ? result.value : null;
             } else {
                 if (!fs.existsSync(configPath)) {
                     const dataDir = path.dirname(configPath);
@@ -115,8 +118,9 @@ async function loadConfig() {
                 }
                 data = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
             }
-        } catch {
-            data = { groups: {} };
+        } catch (error) {
+            console.error('[ANTISPAM] Configuration read failed; existing settings were not replaced:', error.message);
+            throw error;
         }
         cachedConfig = data || { groups: {} };
         cachedConfigAt = Date.now();
@@ -130,7 +134,7 @@ async function loadConfig() {
 }
 async function saveConfig(config) {
     if (HAS_DB) {
-        await store.saveSetting('global', 'antispam', config);
+        if (!await store.saveSettingVerified('global', 'antispam', config)) throw new Error('Anti-spam configuration could not be persisted.');
     } else {
         fs.writeFileSync(configPath, JSON.stringify(config, null, 2));
     }
@@ -260,8 +264,8 @@ export async function handleAntiSpam(sock, chatId, message, senderId, senderIsOw
         return false;
     }
     catch (e) {
-        console.error('[ANTISPAM] Error:', e.message);
-        return false;
+        console.error('[ANTISPAM] Error; group message processing blocked because anti-spam state could not be verified:', e.message);
+        return true;
     }
 }
 // Invalidate cache when group participants change (call this on group-participants.update)

@@ -4,6 +4,7 @@ const state = vi.hoisted(() => ({ value: [] }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         getSetting: vi.fn(async () => state.value),
+        getSettingResult: vi.fn(async () => ({ ok: true, found: state.value.length > 0, value: state.value })),
         saveSettingVerified: vi.fn(async (_chatId, _key, value) => {
             state.value = [...value];
             return true;
@@ -20,6 +21,14 @@ describe('protected Forge creator registry', () => {
         vi.resetModules();
         registry = await import('../../lib/creatorRegistry.js');
         await registry.initializeCreatorRegistry();
+    });
+
+    it('fails initialization when the creator registry cannot be read', async () => {
+        const store = await import('../../lib/lightweight_store.js');
+        store.default.getSettingResult.mockResolvedValueOnce({ ok: false, found: false, value: null });
+        vi.resetModules();
+        const failingRegistry = await import('../../lib/creatorRegistry.js');
+        await expect(failingRegistry.initializeCreatorRegistry()).rejects.toThrow(/could not be read/);
     });
 
     it('recognizes both original Forge accounts as protected roots', () => {

@@ -1,5 +1,6 @@
 import { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 
 async function handlePromotionEvent(sock, groupId, participants, author) {
     try {
@@ -62,6 +63,11 @@ export default {
             return;
         }
         const restricted = String(args?.[0] || '').toLowerCase() === 'restricted';
+        if (restricted && !context.senderIsRootCreator && !message.key.fromMe && !isRootCreator(context.senderId)) {
+            return sock.sendMessage(chatId, {
+                text: '⛔ Only a protected root creator can assign restricted-admin access.'
+            }, { quoted: message });
+        }
         let restrictedRoleAdded = false;
         let restrictedIdentifiers = userToPromote;
         try {
@@ -72,6 +78,8 @@ export default {
                 restrictedRoleAdded = result.added;
             }
             await sock.groupParticipantsUpdate(chatId, userToPromote, "promote");
+            // Remove the restriction only after WhatsApp confirms promotion.
+            // If the API call fails, the member must remain restricted.
             if (!restricted) {
                 await removeRestrictedAdmin(chatId, identifiers);
             }

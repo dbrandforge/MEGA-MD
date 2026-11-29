@@ -89,7 +89,7 @@ function recordGroupLockFailure(chatId, operation, error) {
 }
 
 async function getGroupLockSchedule(chatId) {
-    const saved = await store.getSetting(chatId, GROUP_LOCK_SCHEDULE_KEY);
+    const saved = await store.getSettingOrThrow(chatId, GROUP_LOCK_SCHEDULE_KEY);
     return {
         default: { ...lockSchedule.default, ...(saved?.default || {}) },
         sunday: { ...lockSchedule.sunday, ...(saved?.sunday || {}) }
@@ -144,7 +144,7 @@ export function buildDayUnlockGreeting(date = new Date()) {
 async function sendDayUnlockGreetingOnce(sock, chatId) {
     const { year, month, day } = getLagosCalendarParts();
     const dateKey = `${year}-${month}-${day}`;
-    if (await store.getSetting(chatId, DAY_UNLOCK_GREETING_KEY) === dateKey) return false;
+    if (await store.getSettingOrThrow(chatId, DAY_UNLOCK_GREETING_KEY) === dateKey) return false;
 
     const greeting = buildDayUnlockGreeting();
     if (!greeting) return false;
@@ -214,7 +214,7 @@ async function lockGroup(sock, chatId, { manual = false } = {}) {
         await sock.groupSettingUpdate(chatId, 'announcement');
         const lockedAt = Date.now();
         const dateKey = getCurrentDateKey();
-        const sentRecord = (await store.getSetting(chatId, GOODNIGHT_SENT_KEY)) || {};
+        const sentRecord = (await store.getSettingOrThrow(chatId, GOODNIGHT_SENT_KEY)) || {};
 
         // Persist the successful WhatsApp state change before attempting the
         // announcement. A failed @all send must never make a successful lock
@@ -226,7 +226,7 @@ async function lockGroup(sock, chatId, { manual = false } = {}) {
             if (manual) {
                 await sendGroupAll(sock, chatId, '🔒 *The group has been locked by an admin.*\n\nOnly admins can send messages until the group is unlocked.');
             } else if (sentRecord.date !== dateKey) {
-                const previousIndex = (await store.getSetting(chatId, GOODNIGHT_INDEX_KEY)) ?? -1;
+                const previousIndex = (await store.getSettingOrThrow(chatId, GOODNIGHT_INDEX_KEY)) ?? -1;
                 const selected = pickRotatingMessage(goodnightMessages, previousIndex);
                 await sendGroupAll(sock, chatId, `🔒 *Group locked for the night.*\n\n${selected.text}`);
                 await saveGroupSetting(chatId, GOODNIGHT_INDEX_KEY, selected.index);
@@ -272,7 +272,7 @@ async function sendDailyActivityOnceUnlocked(sock, chatId, day) {
     if ((groupForbiddenUntil.get(chatId) || 0) > Date.now()) return false;
 
     const dateKey = getCurrentDateKey();
-    const sentRecord = (await store.getSetting(chatId, ACTIVITY_SENT_KEY)) || {};
+    const sentRecord = (await store.getSettingOrThrow(chatId, ACTIVITY_SENT_KEY)) || {};
     if (sentRecord.date === dateKey) {
         if (sentRecord.status === 'sending') {
             console.warn(`[GroupLock] Daily activity reservation already exists for ${chatId} on ${dateKey}; skipping to prevent a duplicate send.`);
@@ -288,11 +288,11 @@ async function sendDailyActivityOnceUnlocked(sock, chatId, day) {
     }
 
     const activityText = getActivityText(day);
-    const morningRecord = (await store.getSetting(chatId, GOODMORNING_SENT_KEY)) || {};
+    const morningRecord = (await store.getSettingOrThrow(chatId, GOODMORNING_SENT_KEY)) || {};
     let greeting = '';
     let selectedGreeting = null;
     if (morningRecord.date !== dateKey) {
-        const previousIndex = (await store.getSetting(chatId, GOODMORNING_INDEX_KEY)) ?? -1;
+        const previousIndex = (await store.getSettingOrThrow(chatId, GOODMORNING_INDEX_KEY)) ?? -1;
         selectedGreeting = pickRotatingMessage(goodmorningMessages, previousIndex);
         greeting = selectedGreeting.text;
     }
@@ -400,7 +400,7 @@ export async function handleGroupSettingUpdate(sock, updates) {
         earlyUnlockInFlight.add(chatId);
         try {
             if (!await hasMaturedMindedFeatures(chatId)) continue;
-            const state = (await store.getSetting(chatId, LOCK_STATE_KEY)) || { locked: false };
+            const state = (await store.getSettingOrThrow(chatId, LOCK_STATE_KEY)) || { locked: false };
             const day = getCurrentDay();
             const schedules = await getGroupLockSchedule(chatId);
             const schedule = day === 'sunday' ? schedules.sunday : schedules.default;
@@ -443,9 +443,9 @@ async function runGroupLockSchedule(sock, chatId) {
         const schedules = await getGroupLockSchedule(chatId);
         const schedule = day === 'sunday' ? schedules.sunday : schedules.default;
 
-        const state = (await store.getSetting(chatId, LOCK_STATE_KEY)) || { locked: false };
-        const lastAction = (await store.getSetting(chatId, LAST_ACTION_KEY)) || {};
-        const manualOverride = (await store.getSetting(chatId, MANUAL_OVERRIDE_KEY)) || {};
+        const state = (await store.getSettingOrThrow(chatId, LOCK_STATE_KEY)) || { locked: false };
+        const lastAction = (await store.getSettingOrThrow(chatId, LAST_ACTION_KEY)) || {};
+        const manualOverride = (await store.getSettingOrThrow(chatId, MANUAL_OVERRIDE_KEY)) || {};
 
         const [lockH, lockM] = schedule.lock.split(':').map(Number);
         const [unlockH, unlockM] = schedule.unlock.split(':').map(Number);
@@ -455,7 +455,7 @@ async function runGroupLockSchedule(sock, chatId) {
         const unlockMinutes = unlockH * 60 + unlockM;
 
         // Durable one-off lock: evaluated by this existing scheduler and restored from MongoDB.
-        let quickLock = await store.getSetting(chatId, QUICK_LOCK_KEY);
+        let quickLock = await store.getSettingOrThrow(chatId, QUICK_LOCK_KEY);
 
         // A pending one-off lock owns this group's lifecycle until activation.
         // Do not let the recurring daily self-heal lock it before its requested time.
@@ -597,7 +597,7 @@ export default {
             : (['status', 'cancel'].includes(action) || parseQuickLockStartAt(action) ? args : null);
         if (quickLockArgs) {
             const subaction = String(quickLockArgs[0] || '').toLowerCase();
-            const existing = await store.getSetting(chatId, QUICK_LOCK_KEY);
+            const existing = await store.getSettingOrThrow(chatId, QUICK_LOCK_KEY);
             if (subaction === 'status') {
                 if (!existing || ['completed', 'cancelled'].includes(existing.status)) return sock.sendMessage(chatId, { text: 'No active one-off quick lock is scheduled.' }, { quoted: message });
                 const start = new Date(existing.startAt).toLocaleString('en-NG', { timeZone: 'Africa/Lagos' });
@@ -665,7 +665,7 @@ export default {
         const time = getCurrentTimeString();
         const schedules = await getGroupLockSchedule(chatId);
         const schedule = day === 'sunday' ? schedules.sunday : schedules.default;
-        const state = (await store.getSetting(chatId, LOCK_STATE_KEY)) || { locked: false };
+        const state = (await store.getSettingOrThrow(chatId, LOCK_STATE_KEY)) || { locked: false };
 
         await sock.sendMessage(chatId, {
             text: `*Group Lock Status*\n\n` +

@@ -81,7 +81,7 @@ export default {
         if (durationToken && !durationMs) {
             return sock.sendMessage(chatId, { text: 'Use `.mute` to lock the group, `.mute 30m` to lock it for 30 minutes, or `.mute @user 15m` to soft-mute one member.', ...channelInfo }, { quoted: message });
         }
-        const previousMuteState = await store.getSetting(chatId, 'timedGroupMute');
+        const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
         const nextMuteState = durationMs !== null
             ? { until: Date.now() + durationMs, startedAt: Date.now() }
             : { until: null, clearedAt: Date.now() };

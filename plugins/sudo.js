@@ -1,5 +1,6 @@
 import { addSudo, removeSudo, getSudoList } from '../lib/index.js';
-import isOwnerOrSudo, { cleanJid } from '../lib/isOwner.js';
+import { cleanJid } from '../lib/isOwner.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 function extractTargetJid(message, args) {
     if (message.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]) {
         return message.message.extendedTextMessage.contextInfo.mentionedJid[0];
@@ -19,13 +20,17 @@ export default {
     category: 'owner',
     description: 'Add or remove sudo users or list them',
     usage: '.sudo add|del|list <@user|number>',
-    strictOwnerOnly: true,
+    rootOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const config = context.config;
         const _senderJid = message.key.participant || message.key.remoteJid;
         const isGroup = chatId.endsWith('@g.us');
-        const isOwner = message.key.fromMe || isOwnerOrSudo;
+        const isOwner = Boolean(message.key.fromMe || context.senderIsRootCreator || isRootCreator(context.senderId));
+        if (!isOwner) {
+            await sock.sendMessage(chatId, { text: '❌ *Access Denied:* Only the protected owner/root or sudo role can manage sudo privileges.' }, { quoted: message });
+            return;
+        }
         const sub = (args[0] || '').toLowerCase();
         if (!sub || !['add', 'del', 'remove', 'list'].includes(sub)) {
             await sock.sendMessage(chatId, {
@@ -44,10 +49,6 @@ export default {
                 text: `╭━━〔 *SUDO USERS* 〕━━┈\n┃\n${textList}\n┃\n╰━━━━━━━━━━━━━━━┈`,
                 mentions: list
             }, { quoted: message });
-            return;
-        }
-        if (!isOwner) {
-            await sock.sendMessage(chatId, { text: '❌ *Access Denied:* Only the Main Owner can manage Sudo privileges.' }, { quoted: message });
             return;
         }
         const targetJid = extractTargetJid(message, args.slice(1));

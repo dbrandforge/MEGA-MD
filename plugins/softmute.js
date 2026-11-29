@@ -16,7 +16,9 @@ const EXPIRY_NOTICE_PREFIX = 'softMuteExpiryNotice:';
 const DEFAULT_MUTE_HOURS = Number(config.muteDurationHours) > 0 ? Number(config.muteDurationHours) : 10;
 
 export async function getSoftMuteDurationHours(chatId) {
-    const configured = Number(await store.getSetting(chatId, MUTE_DURATION_KEY));
+    const configuredRead = await store.getSettingResult(chatId, MUTE_DURATION_KEY);
+    if (!configuredRead?.ok) throw new Error('Soft-mute duration could not be read.');
+    const configured = Number(configuredRead.found ? configuredRead.value : null);
     return Number.isFinite(configured) && configured >= 1 && configured <= 168 ? configured : DEFAULT_MUTE_HOURS;
 }
 
@@ -67,6 +69,8 @@ const migratedGroups = new Set();
 const groupCountQueues = new Map();
 const softMuteExpiryTimers = new Map();
 const softMuteOperationQueues = new Map();
+const expiryNoticeRetryTimers = new Map();
+const expiryNoticeRetryAttempts = new Map();
 
 function withMuteLock(chatId, userId, operation) {
     const key = `${chatId}:${cleanId(userId)}`;
@@ -99,6 +103,33 @@ function armSoftMuteExpiry(chatId, userId, until, sock = global.__forgeSock) {
     softMuteExpiryTimers.set(key, timer);
 }
 
+function scheduleExpiryNoticeRetry(sock, chatId, userId) {
+    const key = `${chatId}:${cleanId(userId)}`;
+    if (expiryNoticeRetryTimers.has(key)) return;
+    const attempt = expiryNoticeRetryAttempts.get(key) || 0;
+    const delay = Math.min(30_000 * (2 ** Math.min(attempt, 5)), 15 * 60_000);
+    const timer = setTimeout(async () => {
+        expiryNoticeRetryTimers.delete(key);
+        try {
+            const noticeKey = EXPIRY_NOTICE_PREFIX + cleanId(userId);
+            const result = await store.getSettingResult(chatId, noticeKey);
+            if (!result?.ok) throw new Error('Pending expiry notice could not be read.');
+            if (!result.found || !result.value || result.value.status !== 'pending') {
+                expiryNoticeRetryAttempts.delete(key);
+                return;
+            }
+            await deliverSoftMuteExpiryNotice(global.__forgeSock || sock, chatId, userId, result.value);
+            expiryNoticeRetryAttempts.delete(key);
+        } catch (error) {
+            expiryNoticeRetryAttempts.set(key, attempt + 1);
+            console.error(`[SOFTMUTE] Expiry notice retry failed for ${cleanId(userId)} in ${chatId}: ${error.message}`);
+            scheduleExpiryNoticeRetry(sock, chatId, userId);
+        }
+    }, delay);
+    timer.unref?.();
+    expiryNoticeRetryTimers.set(key, timer);
+}
+
 async function deliverSoftMuteExpiryNotice(sock, chatId, userId, notice) {
     if (!sock || !notice || notice.status === 'sent') return false;
     const jid = notice.userId || userId;
@@ -121,6 +152,7 @@ async function queueSoftMuteExpiryNotice(sock, chatId, userId, entry) {
         await deliverSoftMuteExpiryNotice(sock, chatId, userId, notice);
     } catch (error) {
         console.error(`[SOFTMUTE] Expiry announcement remains queued for ${cleanId(userId)} in ${chatId}:`, error.message);
+        scheduleExpiryNoticeRetry(sock, chatId, userId);
     }
 }
 
@@ -179,10 +211,13 @@ function invalidateGroupCount(chatId) { groupCountCache.delete(chatId); }
 async function getActiveCount(chatId) {
     const cached = groupCountCache.get(chatId);
     if (cached && Date.now() - cached.at < GROUP_COUNT_CACHE_TTL_MS) return cached.value;
-    const [storedCount, storedUntil] = await Promise.all([
-        store.getSetting(chatId, ACTIVE_COUNT_KEY),
-        store.getSetting(chatId, ACTIVE_UNTIL_KEY)
+    const [countRead, untilRead] = await Promise.all([
+        store.getSettingResult(chatId, ACTIVE_COUNT_KEY),
+        store.getSettingResult(chatId, ACTIVE_UNTIL_KEY)
     ]);
+    if (!countRead?.ok || !untilRead?.ok) throw new Error('Soft-mute enforcement state could not be read.');
+    const storedCount = countRead.found ? countRead.value : 0;
+    const storedUntil = untilRead.found ? untilRead.value : 0;
     const value = Number(storedUntil) > 0 && Number(storedUntil) <= Date.now()
         ? 0
         : Math.max(0, Number(storedCount) || 0);
@@ -199,7 +234,9 @@ async function setActiveCount(chatId, value, until = null) {
             throw new Error('Soft-mute active expiry could not be cleared.');
         }
     } else if (Number.isFinite(Number(until)) && Number(until) > 0) {
-        const previousUntil = Number(await store.getSetting(chatId, ACTIVE_UNTIL_KEY)) || 0;
+        const previousRead = await store.getSettingResult(chatId, ACTIVE_UNTIL_KEY);
+        if (!previousRead?.ok) throw new Error('Soft-mute expiry could not be read.');
+        const previousUntil = Number(previousRead.found ? previousRead.value : 0) || 0;
         if (!await store.saveSettingVerified(chatId, ACTIVE_UNTIL_KEY, Math.max(previousUntil, Number(until)))) {
             throw new Error('Soft-mute active expiry could not be persisted.');
         }
@@ -259,11 +296,15 @@ async function ensureLegacyMuteMigration(chatId) {
     if (migratedGroups.has(chatId)) return;
     if (migrationPromises.has(chatId)) return migrationPromises.get(chatId);
     const promise = (async () => {
-        if (await store.getSetting(chatId, MIGRATION_KEY) === true) {
+        const migrationRead = await store.getSettingResult(chatId, MIGRATION_KEY);
+        if (!migrationRead?.ok) throw new Error('Soft-mute migration state could not be read.');
+        if (migrationRead.found && migrationRead.value === true) {
             migratedGroups.add(chatId);
             return;
         }
-        const legacy = (await store.getSetting(chatId, LEGACY_MUTE_KEY)) || {};
+        const legacyRead = await store.getSettingResult(chatId, LEGACY_MUTE_KEY);
+        if (!legacyRead?.ok) throw new Error('Legacy soft-mute state could not be read.');
+        const legacy = legacyRead.found && legacyRead.value && typeof legacyRead.value === 'object' ? legacyRead.value : {};
         const migrated = new Map();
         for (const [key, entry] of Object.entries(legacy)) {
             if (!entry || !Number.isFinite(Number(entry.until)) || Number(entry.until) <= Date.now()) continue;
@@ -297,7 +338,9 @@ async function ensureLegacyMuteMigration(chatId) {
 async function getRecord(chatId, userId) {
     const cached = cachedMember(chatId, userId);
     if (cached !== undefined) return cached;
-    const value = await store.getSetting(chatId, recordKey(userId));
+    const result = await store.getSettingResult(chatId, recordKey(userId));
+    if (!result?.ok) throw new Error('Soft-mute member record could not be read.');
+    const value = result.found ? result.value : null;
     cacheMember(chatId, userId, value || null);
     return value || null;
 }
@@ -386,14 +429,17 @@ export async function restoreSoftMuteTimers(sock, chatIds = []) {
     let restored = 0;
     for (const chatId of groups) {
         await ensureLegacyMuteMigration(chatId);
-        const settings = await store.getAllSettings(chatId);
+        const settingsRead = await store.getAllSettingsResult(chatId);
+        if (!settingsRead?.ok) throw new Error(`Soft-mute recovery settings could not be read for ${chatId}.`);
+        const settings = settingsRead.found ? settingsRead.value : {};
         for (const [key, entry] of Object.entries(settings || {})) {
             if (key.startsWith(EXPIRY_NOTICE_PREFIX) && entry?.status === 'pending') {
                 const userId = key.slice(EXPIRY_NOTICE_PREFIX.length);
                 try {
                     await deliverSoftMuteExpiryNotice(sock, chatId, userId, entry);
                 } catch (error) {
-                    console.error(`[SOFTMUTE] Pending expiry announcement will retry on next restart for ${chatId}/${userId}:`, error.message);
+                    console.error(`[SOFTMUTE] Pending expiry announcement will retry automatically for ${chatId}/${userId}:`, error.message);
+                    scheduleExpiryNoticeRetry(sock, chatId, userId);
                 }
                 continue;
             }
@@ -429,8 +475,8 @@ export async function handleSoftMuteMessage(sock, chatId, message, senderId) {
         }
         return true;
     } catch (error) {
-        console.error('[SOFTMUTE] Mute check failed:', error.message);
-        return false;
+        console.error('[SOFTMUTE] Mute check failed; message processing blocked because enforcement could not be verified:', error.message);
+        return true;
     }
 }
 

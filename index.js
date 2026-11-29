@@ -59,8 +59,11 @@ const staleMessageReportTimer = setInterval(() => {
 }, 60000);
 staleMessageReportTimer.unref?.();
 
+let lastQueueBackpressureLogAt = 0;
 const incomingMessageQueue = createPerChatMessageQueue({
     maxConcurrentChats: 4,
+    maxPendingPerChat: 150,
+    maxPendingTotal: 600,
     processMessage: async ({ sock, update, queuedAt }, _chatId, queueContext) => {
         const mek = update.messages?.[0];
         try {
@@ -133,7 +136,7 @@ const runtimeTelemetryTimer = setInterval(() => {
     const memory = process.memoryUsage();
     const mb = value => (value / 1024 / 1024).toFixed(1);
     const queue = global.__forgeIncomingQueueStats?.() || {};
-    printLog('info', 'Runtime pressure: ' + ['process_cpu_one_core_pct=' + cpuPercent.toFixed(1), 'rss_mb=' + mb(memory.rss), 'heap_used_mb=' + mb(memory.heapUsed), 'heap_total_mb=' + mb(memory.heapTotal), 'external_mb=' + mb(memory.external), 'array_buffers_mb=' + mb(memory.arrayBuffers || 0), 'event_loop_p95_ms=' + (eventLoopDelay.percentile(95) / 1e6).toFixed(1), 'event_loop_max_ms=' + (eventLoopDelay.max / 1e6).toFixed(1), 'queue_pending=' + (queue.pending ?? 'unknown'), 'queue_active=' + (queue.active ?? 'unknown')].join(' '));
+    printLog('info', 'Runtime pressure: ' + ['process_cpu_one_core_pct=' + cpuPercent.toFixed(1), 'rss_mb=' + mb(memory.rss), 'heap_used_mb=' + mb(memory.heapUsed), 'heap_total_mb=' + mb(memory.heapTotal), 'external_mb=' + mb(memory.external), 'array_buffers_mb=' + mb(memory.arrayBuffers || 0), 'event_loop_p95_ms=' + (eventLoopDelay.percentile(95) / 1e6).toFixed(1), 'event_loop_max_ms=' + (eventLoopDelay.max / 1e6).toFixed(1), 'queue_pending=' + (queue.pending ?? 'unknown'), 'queue_active=' + (queue.active ?? 'unknown'), 'queue_rejected=' + (queue.rejected ?? 'unknown')].join(' '));
     eventLoopDelay.reset();
 }, 120000);
 runtimeTelemetryTimer.unref?.();
@@ -897,11 +900,15 @@ async function startQasimDev() {
                     // Preserve Baileys retry counters. Queue each chat independently:
                     // FIFO ordering is retained within a chat while unrelated chats
                     // can progress concurrently under a bounded global worker limit.
-                    incomingMessageQueue.enqueue(mek.key.remoteJid, {
+                    const accepted = incomingMessageQueue.enqueue(mek.key.remoteJid, {
                         sock: QasimDev,
                         update: singleUpdate,
                         queuedAt: Date.now()
                     });
+                    if (!accepted && Date.now() - lastQueueBackpressureLogAt >= 5000) {
+                        lastQueueBackpressureLogAt = Date.now();
+                        printLog('warning', `Inbound message rejected by queue backpressure: jid=${mek.key.remoteJid} id=${mek.key.id || 'unknown'} stats=${JSON.stringify(incomingMessageQueue.getStats())}`);
+                    }
                 }
                 catch (err) {
                     printLog('error', `Error processing individual messages.upsert item: ${err?.message || 'Unknown processing error'}`);

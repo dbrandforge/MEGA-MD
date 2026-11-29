@@ -9,6 +9,12 @@ vi.mock('../../lib/lightweight_store.js', () => ({
       if (key === 'gameBypass') return {};
       return null;
     }),
+    getSettingOrThrow: vi.fn(async (_chatId, key) => {
+      if (key === 'allGamesLocked') return { locked: state.global };
+      if (key === 'manualGameLocks') return state.manual;
+      if (key === 'gameBypass') return {};
+      return null;
+    }),
     saveSettingVerified: vi.fn(async (_chatId, key, value) => {
       if (key === 'allGamesLocked') state.global = value.locked;
       if (key === 'manualGameLocks') state.manual = value;
@@ -32,6 +38,12 @@ describe('group-wide game lock', () => {
       expect(result.ok).toBe(false);
       expect(result.globalLock).toBe(true);
     }
+  });
+
+  it('fails closed when the global game-lock record cannot be read', async () => {
+    const store = (await import('../../lib/lightweight_store.js')).default;
+    store.getSettingOrThrow.mockRejectedValueOnce(new Error('Mongo read failed'));
+    await expect(isGameAllowed('120363000000000000@g.us', 'math')).rejects.toThrow(/Mongo read failed/);
   });
 
   it('preserves individual game locks while the global lock is switched off', async () => {

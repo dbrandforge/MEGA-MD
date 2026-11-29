@@ -37,11 +37,13 @@ describe('per-chat message queue', () => {
         expect(queue.getStats()).toMatchObject({ active: 0, pending: 0, chats: 0 });
     });
 
-    it('accepts and drains large bursts without rejecting messages due to queue depth', async () => {
+    it('rejects excess per-chat backlog while preserving FIFO for accepted messages', async () => {
         const gate = deferred();
         const processed = [];
         const queue = createPerChatMessageQueue({
             maxConcurrentChats: 1,
+            maxPendingPerChat: 150,
+            maxPendingTotal: 600,
             processMessage: async item => {
                 if (item.id === 0) await gate.promise;
                 processed.push(item.id);
@@ -52,14 +54,14 @@ describe('per-chat message queue', () => {
         await Promise.resolve();
         await Promise.resolve();
         for (let id = 1; id <= 1200; id++) {
-            expect(queue.enqueue('large-group', { id })).toBe(true);
+            expect(queue.enqueue('large-group', { id })).toBe(id <= 150);
         }
-        expect(queue.getStats().pending).toBe(1200);
+        expect(queue.getStats()).toMatchObject({ pending: 150, rejected: 1050 });
 
         gate.resolve();
-        await vi.waitFor(() => expect(processed).toHaveLength(1201));
-        expect(processed).toEqual(Array.from({ length: 1201 }, (_, id) => id));
-        expect(queue.getStats()).toMatchObject({ active: 0, pending: 0 });
+        await vi.waitFor(() => expect(processed).toHaveLength(151));
+        expect(processed).toEqual(Array.from({ length: 151 }, (_, id) => id));
+        expect(queue.getStats()).toMatchObject({ active: 0, pending: 0, rejected: 1050 });
     });
 
     it('continues draining after a message processor throws', async () => {

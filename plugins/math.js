@@ -49,7 +49,7 @@ export function getMathMatchQuestionCount(mode = 'normal') {
 async function readGame(chatId, { allowResume = false } = {}) {
   const game = allowResume && store.getSettingForGameResume
     ? await store.getSettingForGameResume(chatId, STATE_KEY)
-    : await store.getSetting(chatId, STATE_KEY);
+    : await store.getSettingOrThrow(chatId, STATE_KEY);
   if (!game?.active) return null;
   if (allowResume) await saveGame(chatId, game);
   // Let the persisted no-participation deadline win over the general match expiry after a restart.
@@ -74,7 +74,7 @@ function clearTimer(chatId) {
 }
 
 async function saveMatchRecords(chatId, game) {
-  const records = (await store.getSetting(chatId, RECORD_KEY)) || {};
+  const records = (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
   const playerIds = new Set([...Object.keys(game.participants || {}), ...Object.keys(game.scores || {})]);
   for (const jid of playerIds) {
     const score = game.scores?.[jid] || 0;
@@ -342,7 +342,7 @@ export default {
       return sock.sendMessage(chatId, { text: statusText, ...channelInfo }, { quoted: message });
     }
     if (action === 'score' || action === 'scores' || action === 'leaderboard') {
-      const records = (await store.getSetting(chatId, RECORD_KEY)) || {};
+      const records = (await store.getSettingOrThrow(chatId, RECORD_KEY)) || {};
       const ranking = Object.entries(records).sort((a, b) => (b[1].points || 0) - (a[1].points || 0)).slice(0, 10);
       return sock.sendMessage(chatId, { text: `🏆 *MATHS ARENA — GROUP LEADERBOARD*\n\n${ranking.map(([jid, r], i) => `${i + 1}. ${mention(jid)} — ${r.points || 0} pts · ${r.wins || 0} wins`).join('\n') || 'No completed matches yet.'}`, mentions: ranking.map(([jid]) => jid), ...channelInfo }, { quoted: message });
     }

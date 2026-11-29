@@ -71,14 +71,13 @@ async function loadAntideleteConfig() {
     if (cachedAntideleteConfig && now - cachedAntideleteConfigAt < 5000) return { ...cachedAntideleteConfig };
     if (antideleteConfigLoadPromise) return { ...(await antideleteConfigLoadPromise) };
     antideleteConfigLoadPromise = (async () => {
-        try {
-            let config;
-            if (HAS_DB) config = await store.getSetting('global', 'antidelete');
-            else if (fs.existsSync(CONFIG_PATH)) config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf-8'));
-            cachedAntideleteConfig = config && typeof config === 'object' ? config : { enabled: false };
-        } catch {
-            cachedAntideleteConfig = { enabled: false };
+        let config;
+        if (HAS_DB) {
+            config = await store.getSettingOrThrow('global', 'antidelete');
+        } else if (fs.existsSync(CONFIG_PATH)) {
+            config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf-8'));
         }
+        cachedAntideleteConfig = config && typeof config === 'object' ? config : { enabled: false };
         cachedAntideleteConfigAt = Date.now();
         return cachedAntideleteConfig;
     })();
@@ -95,9 +94,8 @@ async function saveAntideleteConfig(config) {
         cachedAntideleteConfig = { ...config };
         cachedAntideleteConfigAt = Date.now();
     } catch (err) {
-        cachedAntideleteConfig = null;
-        cachedAntideleteConfigAt = 0;
         console.error('Config save error:', err);
+        throw err;
     }
 }
 export async function storeMessage(sock, message) {
@@ -292,6 +290,9 @@ export default {
     ownerOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
+        if (!context.senderIsOwnerOrSudo && !message.key.fromMe) {
+            return sock.sendMessage(chatId, { text: '⛔ Only the protected owner/root or sudo role can change antidelete.' }, { quoted: message });
+        }
         const config = await loadAntideleteConfig();
         const action = args[0]?.toLowerCase();
         if (!action) {

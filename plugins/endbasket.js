@@ -12,7 +12,7 @@ export default {
   groupOnly: true,
   async handler(sock, message, args, context) {
     const { chatId, senderId, channelInfo } = context;
-    const sessions = (await store.getSetting(chatId, KEY)) || {};
+    const sessions = (await store.getSettingOrThrow(chatId, KEY)) || {};
     let admin = !!(context.isSenderAdmin || context.senderIsOwnerOrSudo || context.isOwnerOrSudoCheck || message.key.fromMe);
     if (!admin) {
       try { admin = !!(await isAdmin(sock, chatId, senderId)).isSenderAdmin; } catch {}

@@ -3,6 +3,7 @@ import { checkersInitialState, makeCheckersMove, checkersStatus, renderCheckers 
 
 export default createDuelPlugin({
   command: 'checkers',
+  category: 'games',
   aliases: ['draughts'],
   key: 'checkersSessions',
   rules: "Rules: captures are compulsory; continue multi-jumps with the same piece; men move and capture forward; kings move and capture in both directions; reaching the far edge promotes a king.",

@@ -57,7 +57,7 @@ export default {
         }
 
         if (!user) {
-            const previousMuteState = await store.getSetting(chatId, 'timedGroupMute');
+            const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
             if (!await store.saveSettingVerified(chatId, 'timedGroupMute', { until: null, clearedAt: Date.now() })) {
                 return sock.sendMessage(chatId, {
                     text: '❌ Could not persist the group-unlock state. The group was not changed.',
