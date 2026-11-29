@@ -7,10 +7,10 @@ async function handleDemotionEvent(sock, groupId, participants, author) {
         if (!Array.isArray(participants) || participants.length === 0) {
             return;
         }
-        for (const participant of participants) {
-            const jid = typeof participant === 'string' ? participant : (participant.id || participant.toString());
-            await removeRestrictedAdmin(groupId, await expandRestrictedAdminIdentifiers(sock, groupId, [jid]));
-        }
+        const demotedIds = participants.map(participant =>
+            typeof participant === 'string' ? participant : (participant.id || participant.toString())
+        );
+        await removeRestrictedAdmin(groupId, await expandRestrictedAdminIdentifiers(sock, groupId, demotedIds));
         await new Promise(resolve => setTimeout(resolve, 1000));
         const demotedUsernames = await Promise.all(participants.map(async (jid) => {
             const jidString = typeof jid === 'string' ? jid : (jid.id || jid.toString());
