@@ -1,5 +1,6 @@
 import config from '../config.js';
-import { isOwnerOnly, getCachedGroupMetadata } from '../lib/isOwner.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
+import { getCachedGroupMetadata } from '../lib/isOwner.js';
 import { getAnonymousSubmissionRecord, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
 
 function cleanNumber(value) {
@@ -27,7 +28,7 @@ async function isVerifiedCreator(sock, message, context) {
         message?.key?.remoteJidAlt
     ].filter(Boolean);
 
-    if (candidates.some(isOwnerOnly)) return true;
+    if (candidates.some(isRootCreator)) return true;
 
     const groupId = context?.chatId || message?.key?.remoteJid || '';
     if (!groupId.endsWith('@g.us')) return false;
@@ -40,7 +41,7 @@ async function isVerifiedCreator(sock, message, context) {
         const participant = (metadata?.participants || []).find(item =>
             item?.lid === lid || item?.id === lid
         );
-        return Boolean(participant?.id && isOwnerOnly(participant.id));
+        return Boolean(participant?.id && isRootCreator(participant.id));
     } catch {
         return false;
     }
@@ -60,7 +61,7 @@ export default {
     command: 'anontrace',
     aliases: ['anonlookup', 'anonforensics'],
     category: 'owner',
-    strictOwnerOnly: true,
+    rootOnly: true,
     description: 'Privately retrieve forensic metadata for an anonymous submission',
     usage: '.anontrace <WhatsApp-message-ID> (or reply to an anonymous image)',
     async handler(sock, message, args, context) {
