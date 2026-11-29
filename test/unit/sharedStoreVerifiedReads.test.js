@@ -18,6 +18,19 @@ describe('shared store verified setting reads', () => {
         expect(read).toHaveBeenCalledTimes(2);
     });
 
+
+    it('exposes the game-resume read method and rejects unreadable game state', async () => {
+        expect(typeof store.getSettingForGameResume).toBe('function');
+        vi.spyOn(store, 'getSettingResult').mockResolvedValue({
+            ok: false,
+            found: false,
+            value: null,
+            error: new Error('temporary database failure')
+        });
+        await expect(store.getSettingForGameResume('group@g.us', 'triviaArenaV2'))
+            .rejects.toThrow('Game session state could not be read for resume: triviaArenaV2');
+    });
+
     it('throws instead of treating a failed storage read as an absent setting', async () => {
         vi.spyOn(store, 'getSettingResult').mockResolvedValue({
             ok: false,
