@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { settings, reads } = vi.hoisted(() => ({ settings: new Map(), reads: new Map() }));
+const { settings, reads, metadataMock } = vi.hoisted(() => ({ settings: new Map(), reads: new Map(), metadataMock: vi.fn() }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: {
         async getSetting(chatId, key) {
@@ -19,12 +19,12 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         }
     }
 }));
-vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: vi.fn() }));
+vi.mock('../../lib/isOwner.js', () => ({ getCachedGroupMetadata: metadataMock }));
 
 import { isRestrictedMember, addRestrictedMember, removeRestrictedMember } from '../../lib/restrictedMembers.js';
 
 describe('restricted-member role cache', () => {
-    beforeEach(() => { settings.clear(); reads.clear(); vi.useFakeTimers(); });
+    beforeEach(() => { settings.clear(); reads.clear(); metadataMock.mockReset(); vi.useFakeTimers(); });
     afterEach(() => { vi.useRealTimers(); });
 
     it('loads the group list once and keeps it in memory until role mutation', async () => {
@@ -32,13 +32,23 @@ describe('restricted-member role cache', () => {
         settings.set(group + ':forgeRestrictedMembers', ['2348000000001']);
         await expect(isRestrictedMember(group, '2348000000001@s.whatsapp.net')).resolves.toBe(true);
         vi.advanceTimersByTime(60 * 60 * 1000);
-        await expect(isRestrictedMember(group, '2348000000002@s.whatsapp.net', {
-            groupMetadata: vi.fn(async () => ({ participants: [] }))
-        })).resolves.toBe(false);
+        metadataMock.mockResolvedValue({ participants: [{ id: '2348000000002@s.whatsapp.net' }] });
+        await expect(isRestrictedMember(group, '2348000000002@s.whatsapp.net', { groupMetadata: vi.fn() })).resolves.toBe(false);
         expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
         await removeRestrictedMember(group, ['2348000000001@s.whatsapp.net']);
         await expect(isRestrictedMember(group, '2348000000001@s.whatsapp.net')).resolves.toBe(false);
         expect(reads.get(group + ':forgeRestrictedMembers')).toBe(1);
+    });
+
+    it('fails closed when group metadata is incomplete or omits the sender identity', async () => {
+        const group = '120363000000000004@g.us';
+        settings.set(group + ':forgeRestrictedMembers', ['99887766554433']);
+        metadataMock.mockResolvedValueOnce({ participants: [] });
+        await expect(isRestrictedMember(group, '2348000000003@s.whatsapp.net', { groupMetadata: vi.fn() }))
+            .rejects.toThrow(/participant metadata is incomplete/);
+        metadataMock.mockResolvedValueOnce({ participants: [{ id: '2348000000004@s.whatsapp.net' }] });
+        await expect(isRestrictedMember(group, '2348000000003@s.whatsapp.net', { groupMetadata: vi.fn() }))
+            .rejects.toThrow(/Sender identity is missing/);
     });
 
     it('refuses to restrict a protected root creator', async () => {
