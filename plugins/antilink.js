@@ -49,12 +49,9 @@ export async function handleLinkDetection(sock, chatId, message, userMessage, se
         if (isOwnerSudo)
             return;
         // Check if sender is admin
-        try {
-            const { isSenderAdmin } = await isAdmin(sock, chatId, senderId);
-            if (isSenderAdmin)
-                return;
-        }
-        catch (e) { }
+        const adminStatus = await isAdmin(sock, chatId, senderId);
+        if (!adminStatus?.metadataVerified) throw new Error('Group roles could not be verified; antilink moderation skipped.');
+        if (adminStatus.isSenderAdmin) return;
         const action = config.action || 'delete';
         let shouldAct = false;
         let linkType = '';
