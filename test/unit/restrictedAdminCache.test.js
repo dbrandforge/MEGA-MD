@@ -8,6 +8,11 @@ vi.mock('../../lib/lightweight_store.js', () => ({
             reads.set(id, (reads.get(id) || 0) + 1);
             return settings.get(id) ?? null;
         },
+        async getSettingResult(chatId, key) {
+            const id = chatId + ':' + key;
+            reads.set(id, (reads.get(id) || 0) + 1);
+            return { ok: true, found: settings.has(id), value: settings.has(id) ? structuredClone(settings.get(id)) : null };
+        },
         async saveSettingVerified(chatId, key, value) {
             settings.set(chatId + ':' + key, structuredClone(value));
             return true;
