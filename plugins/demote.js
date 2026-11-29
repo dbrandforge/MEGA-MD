@@ -7,6 +7,10 @@ async function handleDemotionEvent(sock, groupId, participants, author) {
         if (!Array.isArray(participants) || participants.length === 0) {
             return;
         }
+        for (const participant of participants) {
+            const jid = typeof participant === 'string' ? participant : (participant.id || participant.toString());
+            await removeRestrictedAdmin(groupId, await expandRestrictedAdminIdentifiers(sock, groupId, [jid]));
+        }
         await new Promise(resolve => setTimeout(resolve, 1000));
         const demotedUsernames = await Promise.all(participants.map(async (jid) => {
             const jidString = typeof jid === 'string' ? jid : (jid.id || jid.toString());
@@ -54,6 +58,11 @@ export default {
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
+        if (!context.senderIsRootCreator && !message.key.fromMe) {
+            return sock.sendMessage(chatId, {
+                text: '⛔ Only one of the two protected root creators can demote WhatsApp group admins.'
+            }, { quoted: message });
+        }
         if (!isBotAdmin) {
             await sock.sendMessage(chatId, {
                 text: '❌ *Please make the bot an admin first*'
