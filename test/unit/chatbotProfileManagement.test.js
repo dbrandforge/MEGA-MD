@@ -140,13 +140,13 @@ describe('bounded user-profile read cache', () => {
 
         expect(first.businesses[0].value).toBe('Forge Studio');
         expect(second.businesses[0].value).toBe('Forge Studio');
-        expect(store.getSetting).toHaveBeenCalledTimes(1);
+        expect(store.getSettingOrThrow).toHaveBeenCalledTimes(1);
     });
 
     it('updates the cache immediately after an explicit privacy change', async () => {
         await setUserProfileGroupSharing(sender, true);
         const profile = await getUserProfile(sender);
         expect(profile.sharing.groupContext).toBe(true);
-        expect(store.getSetting).toHaveBeenCalledTimes(1);
+        expect(store.getSettingOrThrow).toHaveBeenCalledTimes(1);
     });
 });
