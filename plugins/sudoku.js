@@ -3,7 +3,7 @@ import { createMiniSudoku, setMiniSudokuCell, renderMiniSudoku, checkMiniSudoku,
 import { isGameAllowed } from './daylock.js';
 
 const KEY = 'sudokuSessions';
-const readSessions = async chatId => (await store.getSetting(chatId, KEY)) || {};
+const readSessions = async chatId => (await store.getSettingOrThrow(chatId, KEY)) || {};
 const readSessionsForResume = async chatId => (await store.getSettingForGameResume(chatId, KEY)) || {};
 const writeSessions = async (chatId, sessions) => {
   if (!await store.saveSettingVerified(chatId, KEY, sessions)) throw new Error('Sudoku session could not be saved.');
