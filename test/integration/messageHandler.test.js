@@ -282,13 +282,45 @@ describe('handleMessages', () => {
         const store = (await import('../../lib/lightweight_store.js')).default;
         const { handleChatbotResponse } = await import('../../plugins/chatbot.js');
         const chatId = '120363000000000001@g.us';
-        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
-            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        vi.mocked(store.getSettingResult).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins'
+                ? { ok: true, found: true, value: ['923001111111'] }
+                : { ok: true, found: false, value: null }
         );
         invalidateRestrictedAdminCache(chatId);
         const msg = createMockMessage({ text: 'Hello bot', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
         await handleMessages(sock, { messages: [msg], type: 'notify' });
         expect(handleChatbotResponse).toHaveBeenCalled();
+    });
+
+    it('blocks echo and mute handlers for restricted WhatsApp admins', async () => {
+        const store = (await import('../../lib/lightweight_store.js')).default;
+        const commandHandler = await import('../../lib/commandHandler.js');
+        const echoHandler = vi.fn(async () => {});
+        const muteHandler = vi.fn(async () => {});
+        commandHandler.default.registerCommand({
+            command: 'echo', aliases: [], category: 'general', description: 'test echo',
+            async handler(...args) { return echoHandler(...args); }
+        });
+        commandHandler.default.registerCommand({
+            command: 'mute', aliases: [], category: 'admin', description: 'test mute',
+            async handler(...args) { return muteHandler(...args); }
+        });
+        const chatId = '120363000000000001@g.us';
+        vi.mocked(store.getSettingResult).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins'
+                ? { ok: true, found: true, value: ['923001111111'] }
+                : { ok: true, found: false, value: null }
+        );
+        invalidateRestrictedAdminCache(chatId);
+
+        const echo = createMockMessage({ text: '.echo hello 2', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [echo], type: 'notify' });
+        const mute = createMockMessage({ text: '.mute @923009999999', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
+        await handleMessages(sock, { messages: [mute], type: 'notify' });
+
+        expect(echoHandler).not.toHaveBeenCalled();
+        expect(muteHandler).not.toHaveBeenCalled();
     });
 
     it('blocks non-game commands for restricted WhatsApp admins before plugin execution', async () => {
@@ -303,8 +335,10 @@ describe('handleMessages', () => {
             async handler(...args) { return handler(...args); }
         });
         const chatId = '120363000000000001@g.us';
-        vi.mocked(store.getSetting).mockImplementation(async (_id, key) =>
-            key === 'forgeRestrictedAdmins' ? ['923001111111'] : null
+        vi.mocked(store.getSettingResult).mockImplementation(async (_id, key) =>
+            key === 'forgeRestrictedAdmins'
+                ? { ok: true, found: true, value: ['923001111111'] }
+                : { ok: true, found: false, value: null }
         );
         invalidateRestrictedAdminCache(chatId);
         const msg = createMockMessage({ text: '.restrictedadminprobe', isGroup: true, chatId, senderId: '923001111111@s.whatsapp.net' });
