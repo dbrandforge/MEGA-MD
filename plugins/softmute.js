@@ -16,7 +16,9 @@ const EXPIRY_NOTICE_PREFIX = 'softMuteExpiryNotice:';
 const DEFAULT_MUTE_HOURS = Number(config.muteDurationHours) > 0 ? Number(config.muteDurationHours) : 10;
 
 export async function getSoftMuteDurationHours(chatId) {
-    const configured = Number(await store.getSetting(chatId, MUTE_DURATION_KEY));
+    const configuredRead = await store.getSettingResult(chatId, MUTE_DURATION_KEY);
+    if (!configuredRead?.ok) throw new Error('Soft-mute duration could not be read.');
+    const configured = Number(configuredRead.found ? configuredRead.value : null);
     return Number.isFinite(configured) && configured >= 1 && configured <= 168 ? configured : DEFAULT_MUTE_HOURS;
 }
 
@@ -202,7 +204,9 @@ async function setActiveCount(chatId, value, until = null) {
             throw new Error('Soft-mute active expiry could not be cleared.');
         }
     } else if (Number.isFinite(Number(until)) && Number(until) > 0) {
-        const previousUntil = Number(await store.getSetting(chatId, ACTIVE_UNTIL_KEY)) || 0;
+        const previousRead = await store.getSettingResult(chatId, ACTIVE_UNTIL_KEY);
+        if (!previousRead?.ok) throw new Error('Soft-mute expiry could not be read.');
+        const previousUntil = Number(previousRead.found ? previousRead.value : 0) || 0;
         if (!await store.saveSettingVerified(chatId, ACTIVE_UNTIL_KEY, Math.max(previousUntil, Number(until)))) {
             throw new Error('Soft-mute active expiry could not be persisted.');
         }
