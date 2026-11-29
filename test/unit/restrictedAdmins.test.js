@@ -62,6 +62,15 @@ describe('restricted WhatsApp admin role', () => {
         expect(await isRestrictedAdmin('group-b@g.us', '99887766554433@lid', { groupMetadata: vi.fn() })).toBe(true);
     });
 
+    it('resolves legacy LID-only records when the sender arrives as a phone JID', async () => {
+        state.groups['group-g@g.us'] = ['99887766554433'];
+        metadataMock.mockResolvedValue({
+            participants: [{ id: '2348000000008@s.whatsapp.net', lid: '99887766554433@lid', phoneNumber: '2348000000008@s.whatsapp.net' }]
+        });
+        await expect(isRestrictedAdmin('group-g@g.us', '2348000000008@s.whatsapp.net', { groupMetadata: vi.fn() }))
+            .resolves.toBe(true);
+    });
+
     it('fails closed when a LID cannot be resolved from group metadata', async () => {
         state.groups['group-c@g.us'] = ['2348000000003'];
         metadataMock.mockRejectedValue(new Error('metadata unavailable'));
