@@ -18,6 +18,15 @@ describe('scheduler clock interpretation', () => {
         expect(parseTime('11:00am').toISOString()).toBe('2026-11-30T10:00:00.000Z');
     });
 
+    it('rejects invalid 24-hour and meridiem clock values', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-11-29T12:00:00.000Z'));
+        expect(parseTime('25:90')).toBeNull();
+        expect(parseTime('13:30pm')).toBeNull();
+        expect(parseTime('0:30am')).toBeNull();
+        expect(parseTime('11:75am')).toBeNull();
+    });
+
     it('keeps relative schedules relative to the current instant', () => {
         vi.useFakeTimers();
         const now = new Date('2026-11-29T12:00:00.000Z');
