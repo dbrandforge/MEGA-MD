@@ -138,6 +138,7 @@ async function closeQuestion(sock, chatId, roundToken) {
       return true;
     }
     scheduleGameRoundContinuation({
+      sock,
       chatId,
       roundToken,
       nextTimers,
