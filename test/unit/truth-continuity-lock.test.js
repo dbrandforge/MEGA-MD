@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-  default: { getSetting: vi.fn(), saveSettingVerified: vi.fn() }
+  default: { getSetting: vi.fn(), getSettingOrThrow: vi.fn(), saveSettingVerified: vi.fn() }
 }));
 vi.mock('../../plugins/daylock.js', () => ({
   isGameAllowed: vi.fn(async () => ({ ok: false, msg: 'Truth or Dare is locked.' }))
@@ -16,7 +16,7 @@ import { handleTruthDareContinue } from '../../plugins/truth-continue.js';
 describe('solo Truth/Dare manual lock', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    store.getSetting.mockResolvedValue({
+    store.getSettingOrThrow.mockResolvedValue({
       '2348000000000@s.whatsapp.net': {
         type: 'truth',
         gender: 'guy',
