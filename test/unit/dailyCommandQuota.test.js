@@ -46,8 +46,8 @@ describe('daily command quotas', () => {
         const { getDailyQuotaLimit } = await loadQuotaModule();
         expect(getDailyQuotaLimit('echo', 'member')).toBe(3);
         expect(getDailyQuotaLimit('image', 'member')).toBe(2);
-        expect(getDailyQuotaLimit('echo', 'restrictedAdmin')).toBe(3);
-        expect(getDailyQuotaLimit('image', 'restrictedAdmin')).toBe(1);
+        expect(getDailyQuotaLimit('echo', 'restrictedAdmin')).toBe(0);
+        expect(getDailyQuotaLimit('image', 'restrictedAdmin')).toBe(0);
         expect(getDailyQuotaLimit('echo', 'restrictedCreator')).toBe(5);
         expect(getDailyQuotaLimit('image', 'restrictedCreator')).toBe(2);
         expect(getDailyQuotaLimit('echo', 'creator')).toBe(Infinity);
@@ -70,7 +70,7 @@ describe('daily command quotas', () => {
         await setGlobalDailyQuotaLimit('image', 7);
         await expect(getDailyQuotaConfiguration()).resolves.toMatchObject({ globalLimits: { echo: 12, image: 7 } });
         expect(getDailyQuotaLimit('echo', 'member', { echo: 12 })).toBe(12);
-        expect(getDailyQuotaLimit('echo', 'restrictedAdmin', { echo: 12 })).toBe(12);
+        expect(getDailyQuotaLimit('echo', 'restrictedAdmin', { echo: 12 })).toBe(0);
         expect(getDailyQuotaLimit('echo', 'restrictedCreator', { echo: 12 })).toBe(12);
         expect(getDailyQuotaLimit('image', 'restrictedCreator', { image: 7 })).toBe(7);
         expect(getDailyQuotaLimit('echo', 'admin', { echo: 12 })).toBe(Infinity);
