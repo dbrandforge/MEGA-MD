@@ -124,7 +124,7 @@ describe('bounded user-profile read cache', () => {
         clearUserProfileCache();
         settings = new Map();
         vi.clearAllMocks();
-        store.getSetting.mockImplementation(async (key, setting) => settings.get(key + ':' + setting) || null);
+        store.getSettingOrThrow.mockImplementation(async (key, setting) => settings.get(key + ':' + setting) || null);
         store.saveSettingVerified.mockImplementation(async (key, setting, value) => {
             settings.set(key + ':' + setting, value);
             return true;
