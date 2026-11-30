@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import store from '../lib/lightweight_store.js';
 import { isGameAllowed } from './daylock.js';
+import { resolveGameIdentity } from '../lib/gameIdentity.js';
 import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   getScrabbleBoardText
@@ -100,6 +101,8 @@ export default {
         return send('For private rack access, send *.scrabble rack GROUP_ID* in this chat. Get GROUP_ID from the group game status.');
       }
       const groupId = String(args[1]);
+      const resolvedIdentities = [...new Set(await Promise.all(senderIdentities.map(id => resolveGameIdentity(sock, groupId, id))))];
+      for (const identity of resolvedIdentities) if (!senderIdentities.includes(identity)) senderIdentities.push(identity);
       const sessions = (await store.getSettingOrThrow(groupId, STATE_KEY)) || { matches: {}, challenges: {} };
       const match = matchForPlayer(sessions, senderIdentities);
       if (!match) return send('You are not a participant in an active Scrabble match in that group.');
@@ -108,6 +111,8 @@ export default {
       return send('🔤 *YOUR SCRABBLE RACK*\n\n' + (rack || 'No tiles') + '\n\nGroup: ' + groupId);
     }
 
+    const resolvedSender = await resolveGameIdentity(sock, chatId, senderId);
+    if (resolvedSender && !senderIdentities.includes(resolvedSender)) senderIdentities.push(resolvedSender);
     const access = await isGameAllowed(chatId, 'scrabble');
     if (!access.ok && !['help', 'rack', 'status', 'board'].includes(action)) return send(access.msg);
     const sessions = ((action === 'resume' && store.getSettingForGameResume)
@@ -148,7 +153,7 @@ export default {
     if (action === 'challenge' || (!['accept', 'yes', 'play', 'board', 'status', 'rack', 'pass', 'exchange', 'resign', 'resume'].includes(action) && mentionsIn(message).length)) {
       if (!access.ok) return send(access.msg);
       if (activeMatch) return send('Finish or resign your current Scrabble match before challenging someone else.');
-      const target = mentionsIn(message)[0];
+      const target = await resolveGameIdentity(sock, chatId, mentionsIn(message)[0]);
       if (!target || target === senderId) return send('Mention one opponent: *.scrabble @player*.');
       if (matchForPlayer(sessions, [target])) return send('That player is already in an active Scrabble match.');
       const id = makeId();
