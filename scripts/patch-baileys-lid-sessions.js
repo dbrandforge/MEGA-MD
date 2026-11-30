@@ -278,13 +278,7 @@ export function patchOfflineBatchDrain(source) {
         return { source, changed: false };
     }
 
-    if (!source.includes('socketEndHandlers') || !source.includes("getBinaryNodeChild(node, 'offline_preview')")) {
-        // The compiled source must expose the same socket lifecycle and BinaryNode helpers.
-        // The second check is satisfied by the replacement below only on the patched source,
-        // so validate the stable upstream offline handler separately.
-    }
-
-    const offlinePreviewHandler = /ws\\.on\\('CB:ib,,offline_preview',\\s*async\\s*\\(node\\)\\s*=>\\s*\\{\\s*logger\\.info\\('offline preview received',\\s*JSON\\.stringify\\(node\\)\\)\\s*;?\\s*await sendNode\\(\\{\\s*tag:\\s*'ib',\\s*attrs:\\s*\\{\\},\\s*content:\\s*\\[\\{\\s*tag:\\s*'offline_batch',\\s*attrs:\\s*\\{\\s*count:\\s*'100'\\s*\\}\\s*\\}\\]\\s*\\}\\)\\s*;?\\s*\\}\\)/;
+    const offlinePreviewHandler = /ws\.on\('CB:ib,,offline_preview',\s*async\s*\(node\)\s*=>\s*\{\s*logger\.info\('offline preview received',\s*JSON\.stringify\(node\)\)\s*;?\s*await sendNode\(\{\s*tag:\s*'ib',\s*attrs:\s*\{\},\s*content:\s*\[\{\s*tag:\s*'offline_batch',\s*attrs:\s*\{\s*count:\s*'100'\s*\}\s*\}\]\s*\}\)\s*;?\s*\}\)/;
     if (!offlinePreviewHandler.test(source)) {
         throw new Error('Baileys offline_preview handler was not found; refusing an unsafe batch-drain patch.');
     }
