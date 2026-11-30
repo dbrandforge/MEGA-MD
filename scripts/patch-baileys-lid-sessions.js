@@ -21,7 +21,7 @@ export function patchMessagesSend(source) {
                 if (newLids.length) {
                     try {
                         await assertSessions(newLids, true);
-                    } catch (error) {
+        const legacyBlock = /\/\/ \[ForgeGuard\] refresh sessions only for newly mapped LIDs[\s\S]*?\n {16}\}/;
                         logger.warn({ error, count: newLids.length }, 'failed to assert sessions for newly mapped LIDs');
                     }
                 }`;
@@ -32,7 +32,7 @@ export function patchMessagesSend(source) {
             throw new Error('Previously patched Baileys LID refresh block was not found; refusing an unsafe update.');
         }
         source = source.replace(legacyBlock, replacement);
-    } else {
+        const refreshBlock = /try\s*\{\s*const lids = lidResults\.map\(a => a\.lid\)\s*;?\s*if\s*\(lids\.length\)\s*\{\s*await assertSessions\(lids(?:,\s*true)?\)\s*;?\s*\}\s*\}\s*catch\s*\((\w+)\)\s*\{\s*logger\.warn\(\{\s*\1,\s*count:\s*lidResults\.length\s*\},\s*(['"])failed to assert sessions for newly mapped LIDs\2\)\s*;?\s*\}/;
         if (!source.includes(storeCall)) {
             throw new Error('Baileys LID mapping store call was not found; refusing an unsafe patch.');
         }
