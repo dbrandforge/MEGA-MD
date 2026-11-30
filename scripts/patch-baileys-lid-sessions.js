@@ -176,7 +176,31 @@ export function patchLargeSessionDiagnostics(source) {
 
 export function patchMessagesReceive(source) {
     let changed = false;
-    const retryCall = /await sendRetryRequest\(node,\s*!encNode\)/;
+    const offlineFlagMarker = '[ForgeGuard] parse Baileys offline flag strictly';
+    if (!source.includes(offlineFlagMarker)) {
+        const upsertOffline = /node\.attrs\.offline\s*\?\s*'append'\s*:\s*'notify'/;
+        const queueOffline = /const isOffline = !!node\.attrs\.offline/;
+        const callOffline = /offline: !!attrs\.offline/;
+        if (!upsertOffline.test(source) || !queueOffline.test(source) || !callOffline.test(source)) {
+            throw new Error('Baileys offline message classification was not found; refusing an unsafe partial patch.');
+        }
+        source = `// ${offlineFlagMarker}
+const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offline === 'true';
+
+` + source;
+        source = source.replace(upsertOffline, "isOfflineNode(node) ? 'append' : 'notify'");
+        source = source.replace(queueOffline, 'const isOffline = isOfflineNode(node)');
+        source = source.replace(callOffline, 'offline: isOfflineNode({ attrs })');
+        changed = true;
+    } else if (
+        !source.includes("isOfflineNode(node) ? 'append' : 'notify'") ||
+        !source.includes('const isOffline = isOfflineNode(node)') ||
+        !source.includes('offline: isOfflineNode({ attrs })')
+    ) {
+        throw new Error('Baileys offline-flag patch is incomplete; refusing to continue.');
+    }
+
+    const retryCall = /await sendRetryRequest\\(node,\\s*!encNode\\)/;
     if (retryCall.test(source)) {
         source = source.replace(retryCall, 'await sendRetryRequest(node, true)');
         changed = true;
@@ -259,6 +283,7 @@ export function applyBaileysLidSessionPatches() {
         '[Baileys compatibility] LID session churn guard=' + (sendChurnResult.changed ? 'patched' : 'already patched') +
         '; LID mapping new-pair detection=' + (mappingResult.changed ? 'patched' : 'already patched') +
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
+        '; strict offline flag normalization=' + (receiveResult.source.includes('[ForgeGuard] parse Baileys offline flag strictly') ? 'active' : 'missing') +
         '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
     );
 }
