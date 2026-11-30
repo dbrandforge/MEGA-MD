@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createMongoKeyStore, authKeyFilename, DEFAULT_BACKUP_FLUSH_MS } from '../../lib/mongoAuthKeys.js';
+import { createMongoKeyStore, authKeyFilename } from '../../lib/mongoAuthKeys.js';
 
 const BufferJSON = {
     replacer: (_k, v) => (Buffer.isBuffer(v) || v?.type === 'Buffer') ? { type: 'Buffer', data: Buffer.from(v.data ?? v).toString('base64') } : v,
@@ -22,8 +22,7 @@ function fakeModel() {
 }
 
 describe('mongo auth key store', () => {
-    it('coalesces secondary recovery snapshots on a five-minute cadence without delaying primary durability', async () => {
-        expect(DEFAULT_BACKUP_FLUSH_MS).toBe(5 * 60 * 1000);
+    it('persists live keys only to the primary collection and does not mirror ratchets to the backup collection', async () => {
         vi.useFakeTimers();
         const primary = fakeModel();
         const backup = fakeModel();
@@ -37,19 +36,19 @@ describe('mongo auth key store', () => {
             await vi.advanceTimersByTimeAsync(10);
             expect(primary.db.has('session-recipient.json')).toBe(true);
             expect(backup.db.has('session-recipient.json')).toBe(false);
-            await vi.advanceTimersByTimeAsync(DEFAULT_BACKUP_FLUSH_MS - 1);
+            await vi.advanceTimersByTimeAsync(10 * 60 * 1000);
             expect(backup.db.has('session-recipient.json')).toBe(false);
-            await vi.advanceTimersByTimeAsync(1);
-            expect(backup.db.has('session-recipient.json')).toBe(true);
+            expect(store.backupPendingCount()).toBe(0);
         } finally {
             store.close();
             vi.useRealTimers();
         }
     });
 
-    it('backs up changed Signal sessions separately and restores a missing primary key from backup', async () => {
+    it('can still restore a missing primary key from an existing legacy backup snapshot', async () => {
         const primary = fakeModel();
         const backup = fakeModel();
+        backup.db.set('session-recipient.json', JSON.stringify({ ratchet: 7 }));
         const store = createMongoKeyStore({
             getModel: async () => primary,
             getBackupModel: async () => backup,
@@ -76,7 +75,7 @@ describe('mongo auth key store', () => {
         store.close(); recovered.close();
     });
 
-    it('keeps primary auth writes durable and queues a failed secondary backup independently', async () => {
+    it('keeps primary auth writes durable without invoking the secondary backup writer', async () => {
         const primary = fakeModel();
         const store = createMongoKeyStore({
             getModel: async () => primary,
@@ -84,14 +83,14 @@ describe('mongo auth key store', () => {
             BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
         });
         await store.set({ session: { recipient: { ratchet: 9 } } });
-        await expect(store.flush()).rejects.toThrow('backup unavailable');
+        await store.flush();
         expect(primary.db.has('session-recipient.json')).toBe(true);
         expect(store.pendingCount()).toBe(0);
-        expect(store.backupPendingCount()).toBe(1);
+        expect(store.backupPendingCount()).toBe(0);
         store.close();
     });
 
-    it('keeps both primary and recovery session writes within the global batch ceiling', async () => {
+    it('keeps primary session writes within the global batch ceiling without duplicate backup writes', async () => {
         const primarySizes = [];
         const backupSizes = [];
         const primary = { bulkWrite: async operations => { primarySizes.push(operations.length); } };
@@ -105,8 +104,8 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(primarySizes).toEqual([200, 200, 60]);
+        expect(backupSizes).toEqual([]);
     }, 15000);
 
     it('uses the same filenames as the multi-file auth state', () => {
@@ -145,7 +144,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('splits a 460-recipient session update into paced batches of at most 50', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -153,7 +152,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(batchSizes).toEqual([200, 200, 60]);
         expect(store.pendingCount()).toBe(0);
     });
 
@@ -266,9 +265,9 @@ describe('mongo auth key store', () => {
         await firstFlush;
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([50, 50, 50, 50, 50]);
+        expect(batchSizes).toEqual([200, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 5 batch(es)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 2 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
@@ -343,17 +342,17 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, cacheMax: 25, flushMs: 10000, batchCooldownMs: 0 });
         await store.set({ session: keys });
         await store.flush();
-        expect(model.stats.bulk).toBe(6);
+        expect(model.stats.bulk).toBe(2);
         await store.set({ session: keys });
         expect(store.pendingCount()).toBe(0);
         await store.flush();
         store.close();
-        expect(model.stats.bulk).toBe(6);
+        expect(model.stats.bulk).toBe(2);
         // A genuine ratchet change must still be persisted after cache eviction.
         await store.set({ session: { '299': { ratchet: 'advanced' } } });
         expect(store.pendingCount()).toBe(1);
         await store.flush();
-        expect(model.stats.bulk).toBe(7);
+        expect(model.stats.bulk).toBe(3);
         expect(JSON.parse(model.db.get('session-299.json')).ratchet).toBe('advanced');
     });
 
@@ -373,7 +372,7 @@ describe('mongo auth key store', () => {
         expect(logs.some(line => line.includes('kinds=session=2'))).toBe(true);
     });
 
-    it('drops a deferred session update when the newest value matches the persisted primary and backup', async () => {
+    it('drops a deferred session update when the newest value matches the persisted primary baseline', async () => {
         const primary = fakeModel();
         const backup = fakeModel();
         const store = createMongoKeyStore({
@@ -384,7 +383,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: { recipient: { ratchet: 1 } } });
         await store.flush();
         expect(primary.stats.bulk).toBe(1);
-        expect(backup.stats.bulk).toBe(1);
+        expect(backup.stats.bulk).toBe(0);
 
         await store.set({ session: { recipient: { ratchet: 2 } } });
         expect(store.pendingCount()).toBe(1);
@@ -393,13 +392,13 @@ describe('mongo auth key store', () => {
         await store.flush();
 
         expect(primary.stats.bulk).toBe(1);
-        expect(backup.stats.bulk).toBe(1);
+        expect(backup.stats.bulk).toBe(0);
         expect(JSON.parse(primary.db.get('session-recipient.json')).ratchet).toBe(1);
-        expect(JSON.parse(backup.db.get('session-recipient.json')).ratchet).toBe(1);
+        expect(backup.db.has('session-recipient.json')).toBe(false);
         store.close();
     });
 
-    it('persists only the newest deferred session value to both stores', async () => {
+    it('persists only the newest deferred session value to the primary store', async () => {
         const primary = fakeModel();
         const backup = fakeModel();
         const store = createMongoKeyStore({
@@ -414,7 +413,7 @@ describe('mongo auth key store', () => {
         expect(store.pendingCount()).toBe(1);
         await store.flush();
         expect(JSON.parse(primary.db.get('session-recipient.json')).ratchet).toBe(3);
-        expect(JSON.parse(backup.db.get('session-recipient.json')).ratchet).toBe(3);
+        expect(backup.db.has('session-recipient.json')).toBe(false);
         store.close();
     });
 
