@@ -174,6 +174,11 @@ export function patchLargeSessionDiagnostics(source) {
     return { source, changed: true };
 }
 
+export function isStaleBaileysMessageTimestamp(timestamp, now = Date.now(), maxAgeSeconds = 180) {
+    const sentAtSeconds = Number(timestamp);
+    return Number.isFinite(sentAtSeconds) && sentAtSeconds > 0 && (now / 1000 - sentAtSeconds) > maxAgeSeconds;
+}
+
 export function patchMessagesReceive(source) {
     let changed = false;
     const offlineFlagMarker = '[ForgeGuard] parse Baileys offline flag strictly';
@@ -198,6 +203,35 @@ const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offli
         !source.includes('offline: isOfflineNode({ attrs })')
     ) {
         throw new Error('Baileys offline-flag patch is incomplete; refusing to continue.');
+    }
+
+    const staleMessageMarker = '[ForgeGuard] reject stale messages before Signal decrypt';
+    if (!source.includes(staleMessageMarker)) {
+        const handleMessageStart = /const handleMessage = async \(node\) => \{\s*const encNode = getBinaryNodeChild\(node, 'enc'\)/;
+        if (!handleMessageStart.test(source)) {
+            throw new Error('Baileys handleMessage ingress was not found; refusing to skip decrypt unsafely.');
+        }
+        source = source.replace(handleMessageStart, match => match.replace(
+            "const encNode = getBinaryNodeChild(node, 'enc')",
+            `// ${staleMessageMarker}
+        const messageTimestampSeconds = Number(node?.attrs?.t);
+        if (Number.isFinite(messageTimestampSeconds) && messageTimestampSeconds > 0) {
+            const messageAgeSeconds = Date.now() / 1000 - messageTimestampSeconds;
+            if (messageAgeSeconds > 180) {
+                logger.debug({ messageId: node?.attrs?.id, ageSeconds: Math.floor(messageAgeSeconds) }, 'skipping stale inbound message before Signal decrypt');
+                await sendMessageAck(node);
+                return;
+            }
+        }
+        const encNode = getBinaryNodeChild(node, 'enc')`
+        ));
+        changed = true;
+    } else if (
+        !source.includes('messageAgeSeconds > 180') ||
+        !source.includes('skipping stale inbound message before Signal decrypt') ||
+        !source.includes('await sendMessageAck(node)')
+    ) {
+        throw new Error('Baileys stale-message ingress patch is incomplete; refusing to continue.');
     }
 
     const retryCall = /await sendRetryRequest\(node,\s*!encNode\)/;
@@ -284,6 +318,7 @@ export function applyBaileysLidSessionPatches() {
         '; LID mapping new-pair detection=' + (mappingResult.changed ? 'patched' : 'already patched') +
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
         '; strict offline flag normalization=' + (receiveResult.source.includes('[ForgeGuard] parse Baileys offline flag strictly') ? 'active' : 'missing') +
+        '; pre-decrypt stale-message guard=' + (receiveResult.source.includes('[ForgeGuard] reject stale messages before Signal decrypt') ? 'active' : 'missing') +
         '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
     );
 }

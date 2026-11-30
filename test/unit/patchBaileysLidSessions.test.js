@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { patchMessagesSend, patchMessagesReceive } from '../../scripts/patch-baileys-lid-sessions.js';
+import { patchMessagesSend, patchMessagesReceive, isStaleBaileysMessageTimestamp } from '../../scripts/patch-baileys-lid-sessions.js';
 
 const originalBlock = `await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))
 try {
@@ -64,7 +64,10 @@ describe('patchMessagesSend', () => {
 
 
 const originalReceiveSource = `import { makeMutex } from '../Utils/make-mutex';
-const handleMessage = async node => upsertMessage(msg, node.attrs.offline ? 'append' : 'notify');
+const handleMessage = async (node) => {
+    const encNode = getBinaryNodeChild(node, 'enc');
+    upsertMessage(msg, node.attrs.offline ? 'append' : 'notify');
+};
 const handleCall = async attrs => ({ offline: !!attrs.offline });
 const processNode = async node => {
     const isOffline = !!node.attrs.offline;
@@ -100,5 +103,27 @@ describe('patchMessagesReceive offline flag handling', () => {
         expect(isOfflineNode({ attrs: { offline: '1' } })).toBe(true);
         expect(isOfflineNode({ attrs: { offline: 'true' } })).toBe(true);
         expect(isOfflineNode({ attrs: {} })).toBe(false);
+    });
+});
+
+
+describe('pre-decrypt stale-message guard', () => {
+    it('rejects message-node timestamps older than the 180-second inbound policy', () => {
+        const now = 1_800_000_000_000;
+        expect(isStaleBaileysMessageTimestamp(now / 1000 - 179, now)).toBe(false);
+        expect(isStaleBaileysMessageTimestamp(now / 1000 - 180, now)).toBe(false);
+        expect(isStaleBaileysMessageTimestamp(now / 1000 - 181, now)).toBe(true);
+        expect(isStaleBaileysMessageTimestamp('not-a-timestamp', now)).toBe(false);
+        expect(isStaleBaileysMessageTimestamp(now / 1000 + 30, now)).toBe(false);
+    });
+
+    it('acks stale message nodes before calling Signal decrypt', () => {
+        const result = patchMessagesReceive(originalReceiveSource);
+        expect(result.source).toContain('[ForgeGuard] reject stale messages before Signal decrypt');
+        expect(result.source).toContain('const messageTimestampSeconds = Number(node?.attrs?.t)');
+        expect(result.source).toContain('messageAgeSeconds > 180');
+        expect(result.source).toContain('await sendMessageAck(node)');
+        expect(result.source.indexOf('skipping stale inbound message before Signal decrypt'))
+            .toBeLessThan(result.source.indexOf("const encNode = getBinaryNodeChild(node, 'enc')"));
     });
 });
