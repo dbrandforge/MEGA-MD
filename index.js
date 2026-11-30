@@ -823,7 +823,15 @@ async function startQasimDev() {
                 if (status !== undefined) {
                     printLog('info', `[Outbound ACK] status=${status}${context} id=${messageId.slice(0, 16)}`);
                 }
-          // A socket can report "open" while WhatsApp has not completed delivery of
+                const stubParameters = Array.isArray(item?.update?.messageStubParameters)
+                    ? item.update.messageStubParameters.length
+                    : 0;
+                if (item?.update?.messageStubType !== undefined || stubParameters) {
+                    printLog('warning', `[Outbound ACK] stubType=${item.update.messageStubType ?? 'none'} stubParameterCount=${stubParameters}${context} id=${messageId.slice(0, 16)}`);
+                }
+            }
+        });
+        // A socket can report "open" while WhatsApp has not completed delivery of
         // its pending notification queue. In that state sends may work but inbound
         // messages/receipts remain silent. Require the Baileys delivery marker.
         // Progress-aware watchdog: do not force reconnect while offline drain /
@@ -873,9 +881,7 @@ async function startQasimDev() {
                 forceDeafSocketRecovery(`stall=${reason} progress=${progressCount} elapsed_ms=${elapsedMs}`);
             },
         });
-        const clearPendingNotificationsTimer = () => {
-            pendingNotificationsWatchdog.dispose();
-        };
+        const clearPendingNotificationsTimer = () => pendingNotificationsWatchdog.dispose();
         const armPendingNotificationsWatchdog = () => {
             if (pendingNotificationsDelivered) return;
             pendingNotificationsWatchdog.arm();
