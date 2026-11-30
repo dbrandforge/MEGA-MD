@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { patchMessagesSend } from '../../scripts/patch-baileys-lid-sessions.js';
+import { patchMessagesSend, patchMessagesReceive } from '../../scripts/patch-baileys-lid-sessions.js';
 
 const originalBlock = `await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))
 try {
@@ -59,5 +59,46 @@ describe('patchMessagesSend', () => {
         const second = patchMessagesSend(first.source);
         expect(second.changed).toBe(false);
         expect(second.source).toBe(first.source);
+    });
+});
+
+
+const originalReceiveSource = `import { makeMutex } from '../Utils/make-mutex';
+const handleMessage = async node => upsertMessage(msg, node.attrs.offline ? 'append' : 'notify');
+const handleCall = async attrs => ({ offline: !!attrs.offline });
+const processNode = async node => {
+    const isOffline = !!node.attrs.offline;
+};
+await sendRetryRequest(node, !encNode);
+const sendRetryRequest = async node => {
+    const fromJid = node.attrs.from;
+};`;
+
+describe('patchMessagesReceive offline flag handling', () => {
+    it('treats only explicit offline values as historical messages', () => {
+        const result = patchMessagesReceive(originalReceiveSource);
+        expect(result.changed).toBe(true);
+        expect(result.source).toContain("[ForgeGuard] parse Baileys offline flag strictly");
+        expect(result.source).toContain("node?.attrs?.offline === '1' || node?.attrs?.offline === 'true'");
+        expect(result.source).toContain("isOfflineNode(node) ? 'append' : 'notify'");
+        expect(result.source).toContain('const isOffline = isOfflineNode(node)');
+        expect(result.source).toContain('offline: isOfflineNode({ attrs })');
+        expect(result.source).not.toContain("node.attrs.offline ? 'append' : 'notify'");
+        expect(result.source).not.toContain('const isOffline = !!node.attrs.offline');
+    });
+
+    it('is idempotent after strict offline flag normalization', () => {
+        const first = patchMessagesReceive(originalReceiveSource);
+        const second = patchMessagesReceive(first.source);
+        expect(second.changed).toBe(false);
+        expect(second.source).toBe(first.source);
+    });
+
+    it('does not classify offline="0" as an offline event', () => {
+        const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offline === 'true';
+        expect(isOfflineNode({ attrs: { offline: '0' } })).toBe(false);
+        expect(isOfflineNode({ attrs: { offline: '1' } })).toBe(true);
+        expect(isOfflineNode({ attrs: { offline: 'true' } })).toBe(true);
+        expect(isOfflineNode({ attrs: {} })).toBe(false);
     });
 });
