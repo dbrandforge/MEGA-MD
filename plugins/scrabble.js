@@ -7,6 +7,7 @@ import {
 } from '../lib/scrabbleEngine.js';
 
 const STATE_KEY = 'scrabbleSessions';
+const scrabbleSessionQueues = new Map();
 const mention = id => '@' + String(id || '').split('@')[0].split(':')[0];
 export function scrabbleIdentitySet(message, context = {}) {
   const values = [
@@ -77,6 +78,15 @@ export default {
   cooldown: 1200,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
+    const queueGroupId = String(chatId).endsWith('@g.us') ? chatId : String(args[1] || 'direct');
+    const queueKey = `${queueGroupId}:${STATE_KEY}`;
+    const previous = scrabbleSessionQueues.get(queueKey) || Promise.resolve();
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
+    const tail = previous.then(() => hold);
+    scrabbleSessionQueues.set(queueKey, tail);
+    await previous;
+    try {
     const senderId = context.senderId || message.key.participant || message.key.remoteJid;
     const senderIdentities = scrabbleIdentitySet(message, context);
     if (!senderIdentities.includes(senderId)) senderIdentities.unshift(senderId);
@@ -239,5 +249,9 @@ export default {
         '\nNext turn: ' + mention(activeMatch.state.turn), { mentions: activeMatch.players });
     }
     return send('Unknown Scrabble action. Use *.scrabble help*.');
+    } finally {
+      release();
+      if (scrabbleSessionQueues.get(queueKey) === tail) scrabbleSessionQueues.delete(queueKey);
+    }
   }
 };
