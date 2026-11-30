@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { patchMessagesSend, patchMessagesReceive, isStaleBaileysMessageTimestamp } from '../../scripts/patch-baileys-lid-sessions.js';
+import { patchMessagesSend, patchMessagesReceive, patchOfflineBatchDrain, isStaleBaileysMessageTimestamp } from '../../scripts/patch-baileys-lid-sessions.js';
 
 const originalBlock = `await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))
 try {
@@ -63,6 +63,21 @@ describe('patchMessagesSend', () => {
 });
 
 
+
+const originalOfflinePreviewSource = `const socketEndHandlers = [];
+ws.on('CB:ib,,offline_preview', async (node) => {
+    logger.info('offline preview received', JSON.stringify(node))
+    await sendNode({
+        tag: 'ib',
+        attrs: {},
+        content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
+    })
+})
+ws.on('CB:ib,,offline', (node) => {
+    const child = getBinaryNodeChild(node, 'offline')
+    ev.emit('connection.update', { receivedPendingNotifications: true })
+})`;
+
 const originalReceiveSource = `import { makeMutex } from '../Utils/make-mutex';
 const handleMessage = async (node) => {
     const encNode = getBinaryNodeChild(node, 'enc');
@@ -76,6 +91,33 @@ await sendRetryRequest(node, !encNode);
 const sendRetryRequest = async node => {
     const fromJid = node.attrs.from;
 };`;
+
+
+describe('patchOfflineBatchDrain', () => {
+    it('retries 100-item offline batches using the preview count and a bounded per-connection cap', () => {
+        const result = patchOfflineBatchDrain(originalOfflinePreviewSource);
+        expect(result.changed).toBe(true);
+        expect(result.source).toContain('[ForgeGuard] bounded offline batch drain');
+        expect(result.source).toContain('const OFFLINE_BATCH_RETRY_MS = 5000');
+        expect(result.source).toContain('Math.ceil(offlineBatchPreviewCount / 100) + 2');
+        expect(result.source).toContain('OFFLINE_BATCH_MAX_REQUESTS_PER_CONNECTION = 100');
+        expect(result.source).toContain("ws.on('CB:ib,,offline'");
+        expect(result.source).toContain('socketEndHandlers.push');
+        expect(result.source).toContain('offline batch drain completed');
+        expect(result.source).not.toContain("logger.info('offline preview received', JSON.stringify(node))");
+    });
+
+    it('is idempotent after the bounded offline batch drain is applied', () => {
+        const first = patchOfflineBatchDrain(originalOfflinePreviewSource);
+        const second = patchOfflineBatchDrain(first.source);
+        expect(second.changed).toBe(false);
+        expect(second.source).toBe(first.source);
+    });
+
+    it('fails safely when the upstream offline preview handler has changed', () => {
+        expect(() => patchOfflineBatchDrain('ws.on(\'CB:ib,,offline_preview\', () => {})')).toThrow(/offline_preview handler was not found/);
+    });
+});
 
 describe('patchMessagesReceive offline flag handling', () => {
     it('treats only explicit offline values as historical messages', () => {
