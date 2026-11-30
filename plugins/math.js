@@ -33,11 +33,11 @@ async function withChatLock(chatId, task) {
 export const MATH_MODES = Object.freeze({
   noob: { time: TRIVIA_DIFFICULTY_SECONDS.easy * 1000 },
   easy: { time: TRIVIA_DIFFICULTY_SECONDS.easy * 1000 },
-  normal: { time: TRIVIA_DIFFICULTY_SECONDS.normal * 1000 },
-  hard: { time: TRIVIA_DIFFICULTY_SECONDS.hard * 1000 },
-  extreme: { time: TRIVIA_DIFFICULTY_SECONDS.expert * 1000 },
-  impossible: { time: TRIVIA_DIFFICULTY_SECONDS.expert * 1000 },
-  impossible2: { time: TRIVIA_DIFFICULTY_SECONDS.expert * 1000 }
+  normal: { time: 30_000 },
+  hard: { time: 45_000 },
+  extreme: { time: 60_000 },
+  impossible: { time: 60_000 },
+  impossible2: { time: 60_000 }
 });
 const mention = jid => '@' + String(jid || '').split('@')[0].split(':')[0];
 export { generateMathQuestion, getMathNegativeQuestionCount };
