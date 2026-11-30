@@ -111,8 +111,8 @@ describe('root-creator authority for group role changes', () => {
         expect(removeRestrictedAdmin).toHaveBeenCalled();
     });
 
-    it('marks demotion as a root-only command at registration', () => {
-        expect(demote.rootOnly).toBe(true);
+    it('allows creator-tier demotion through command registration', () => {
+        expect(demote.rootOnly).toBe(false);
     });
 
     it('rejects direct demote-handler calls from non-root admins', async () => {
