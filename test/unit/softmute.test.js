@@ -187,6 +187,39 @@ describe('per-member soft mute', () => {
         expect(await store.getSetting(GROUP, 'softMutesMigratedToIndividual')).toBe(true);
     });
 
+    it('reuses verified active-count and member records for 30 seconds between messages', async () => {
+        vi.useFakeTimers();
+        try {
+            await store.saveSetting(GROUP, 'softMutesMigratedToIndividual', true);
+            await store.saveSetting(GROUP, 'softMuteActiveCount', 1);
+            await store.saveSetting(GROUP, 'softMuteActiveUntil', Date.now() + 60_000);
+            await store.saveSetting(GROUP, recordKey(USER), { until: Date.now() + 60_000 });
+            invalidateSoftMuteCache(GROUP);
+
+            await expect(isSoftMuted(GROUP, USER)).resolves.toBe(true);
+            const firstReadCount = store.getSettingResult.mock.calls.length;
+            await expect(isSoftMuted(GROUP, USER)).resolves.toBe(true);
+            expect(store.getSettingResult).toHaveBeenCalledTimes(firstReadCount);
+
+            await vi.advanceTimersByTimeAsync(30_001);
+            await expect(isSoftMuted(GROUP, USER)).resolves.toBe(true);
+            expect(store.getSettingResult.mock.calls.length).toBeGreaterThan(firstReadCount);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('updates the active-count cache immediately when a mute is applied', async () => {
+        await store.saveSetting(GROUP, 'softMutesMigratedToIndividual', true);
+        await store.saveSetting(GROUP, 'softMuteActiveCount', 0);
+        await store.saveSetting(GROUP, 'softMuteActiveUntil', 0);
+        invalidateSoftMuteCache(GROUP);
+
+        await expect(isSoftMuted(GROUP, USER)).resolves.toBe(false);
+        await softMuteUser({}, GROUP, USER, 60_000);
+        await expect(isSoftMuted(GROUP, USER)).resolves.toBe(true);
+    });
+
     it('does not scan the old group map during ordinary checks after migration', async () => {
         await store.saveSetting(GROUP, 'softMutesMigratedToIndividual', true);
         await store.saveSetting(GROUP, 'softMuteActiveCount', 1);
