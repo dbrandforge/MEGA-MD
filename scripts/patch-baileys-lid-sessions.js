@@ -207,7 +207,7 @@ const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offli
 
     const staleMessageMarker = '[ForgeGuard] reject stale messages before Signal decrypt';
     if (!source.includes(staleMessageMarker)) {
-        const handleMessageStart = /const handleMessage = async \\(node\\) => \\{\\s*const encNode = getBinaryNodeChild\\(node, 'enc'\\)/;
+        const handleMessageStart = /const handleMessage = async \(node\) => \{\s*const encNode = getBinaryNodeChild\(node, 'enc'\)/;
         if (!handleMessageStart.test(source)) {
             throw new Error('Baileys handleMessage ingress was not found; refusing to skip decrypt unsafely.');
         }
