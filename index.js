@@ -883,7 +883,8 @@ async function startQasimDev() {
         const noteReceiveProgress = (reason) => {
             if (!pendingNotificationsDelivered) pendingNotificationsWatchdog.markProgress(reason);
         };
-        receiveProgressBridge.note = noteReceiveProgress;== QasimDev) global.__forgeSock = null;
+        receiveProgressBridge.note = noteReceiveProgress;
+= QasimDev) global.__forgeSock = null;
                         global.__forgeWhatsAppConnected = false;
                         scheduleReconnect(5000, { reason: 'inbound notification delivery stalled' });
                     }
