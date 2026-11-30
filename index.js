@@ -704,12 +704,11 @@ async function startQasimDev() {
         });
         metadataSocket = QasimDev;
         const receiveProgressBridge = { note: (_reason) => {} };
-        const detachReceiveHandshakeDiagnostics = attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => {
-            printLog(level, message);
-            if (typeof message === 'string' && (message.includes('raw_event=offline') || message.includes('inbound_frame_after_offline_preview') || message.includes('outbound_frame_after_offline_preview'))) {
-                receiveProgressBridge.note('offline_handshake_frame');
-            }
-        });
+        const detachReceiveHandshakeDiagnostics = attachReceiveHandshakeDiagnostics(
+            QasimDev,
+            (level, message) => printLog(level, message),
+            (reason) => receiveProgressBridge.note(reason)
+        );
         activeSocket = QasimDev;
         global.__forgeSock = QasimDev;
         // Trace outbound message acceptance without logging message bodies or raw chat identifiers.
