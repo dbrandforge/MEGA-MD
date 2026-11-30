@@ -4,6 +4,7 @@ const { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifi
     addRestrictedAdmin: vi.fn(async () => ({ added: true })),
     removeRestrictedAdmin: vi.fn(async () => true),
     expandRestrictedAdminIdentifiers: vi.fn(async (_sock, _chatId, ids) => ids),
+    isRestrictedAdmin: vi.fn(async () => true),
     getCachedGroupMetadata: vi.fn(async () => ({ participants: [] })),
     isConfiguredOwner: vi.fn(() => false),
     isRootCreator: vi.fn(() => false),
@@ -13,7 +14,8 @@ const { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifi
 vi.mock('../../lib/restrictedAdmins.js', () => ({
     addRestrictedAdmin,
     removeRestrictedAdmin,
-    expandRestrictedAdminIdentifiers
+    expandRestrictedAdminIdentifiers,
+    isRestrictedAdmin
 }));
 vi.mock('../../lib/isOwner.js', () => ({
     getCachedGroupMetadata,
@@ -46,6 +48,7 @@ describe('root-creator authority for group role changes', () => {
         isConfiguredOwner.mockReturnValue(false);
         isRootCreator.mockReturnValue(false);
         isCreatorAccount.mockReturnValue(false);
+        isRestrictedAdmin.mockResolvedValue(true);
     });
 
     it('rejects restricted-admin promotion by a non-root WhatsApp admin', async () => {
@@ -128,6 +131,27 @@ describe('root-creator authority for group role changes', () => {
             expect.objectContaining({ text: expect.stringContaining('Only one of the two protected root creators') }),
             { quoted: expect.anything() }
         );
+    });
+
+    it('allows a restricted creator to demote a Restricted Admin but not an unrestricted Admin', async () => {
+        const sock = {
+            groupParticipantsUpdate: vi.fn(async () => ({})),
+            groupMetadata: vi.fn(async () => ({ participants: [{ id: TARGET, admin: 'admin' }] })),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        await demote.handler(sock, makeMessage('.demote'), [], {
+            chatId: GROUP, isBotAdmin: true, senderId: '2348000000003@s.whatsapp.net',
+            isRestrictedCreator: true, senderIsRootCreator: false
+        });
+        expect(sock.groupParticipantsUpdate).toHaveBeenCalledWith(GROUP, [TARGET], 'demote');
+
+        isRestrictedAdmin.mockResolvedValueOnce(false);
+        sock.groupParticipantsUpdate.mockClear();
+        await demote.handler(sock, makeMessage('.demote'), [], {
+            chatId: GROUP, isBotAdmin: true, senderId: '2348000000003@s.whatsapp.net',
+            isRestrictedCreator: true, senderIsRootCreator: false
+        });
+        expect(sock.groupParticipantsUpdate).not.toHaveBeenCalled();
     });
 
     it('allows an added creator to demote a non-root WhatsApp admin', async () => {
