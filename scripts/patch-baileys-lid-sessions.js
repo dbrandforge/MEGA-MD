@@ -318,6 +318,7 @@ export function applyBaileysLidSessionPatches() {
         '; LID mapping new-pair detection=' + (mappingResult.changed ? 'patched' : 'already patched') +
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
         '; strict offline flag normalization=' + (receiveResult.source.includes('[ForgeGuard] parse Baileys offline flag strictly') ? 'active' : 'missing') +
+        '; pre-decrypt stale-message guard=' + (receiveResult.source.includes('[ForgeGuard] reject stale messages before Signal decrypt') ? 'active' : 'missing') +
         '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
     );
 }
