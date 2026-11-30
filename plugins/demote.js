@@ -1,5 +1,5 @@
 import { removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
-import { isRootCreator } from '../lib/creatorRegistry.js';
+import { isRootCreator, isCreatorAccount } from '../lib/creatorRegistry.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
 
 async function handleDemotionEvent(sock, groupId, participants, author) {
@@ -54,13 +54,13 @@ export default {
     usage: '.demote @user or reply to message',
     groupOnly: true,
     adminOnly: true,
-    rootOnly: true,
+    rootOnly: false,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
-        if (!context.senderIsRootCreator && !message.key.fromMe && !isRootCreator(context.senderId)) {
+        if (!context.senderIsCreatorAccount && !context.senderIsRootCreator && !message.key.fromMe && !isCreatorAccount(context.senderId)) {
             return sock.sendMessage(chatId, {
-                text: '⛔ Only one of the two protected root creators can demote WhatsApp group admins.'
+                text: '⛔ Only a creator can demote WhatsApp group admins.'
             }, { quoted: message });
         }
         if (!isBotAdmin) {
