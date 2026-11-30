@@ -20,7 +20,7 @@ describe('shared auth persistence pacing', () => {
         expect(chunkAuthOperations(operations, 500).map(batch => batch.length)).toEqual([123]);
     });
 
-    it('applies the same hard 50-item and 350ms minimum policy to reads', async () => {
+    it('applies the same 200-item and 75ms minimum policy to reads', async () => {
         expect(AUTH_READ_BATCH_SIZE).toBe(200);
         expect(AUTH_READ_BATCH_COOLDOWN_MS).toBe(75);
         const seen = [];
