@@ -702,7 +702,7 @@ async function startQasimDev() {
             keepAliveIntervalMs: 10000,
         });
         metadataSocket = QasimDev;
-        attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => printLog(level, message));
+        const detachReceiveHandshakeDiagnostics = attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => printLog(level, message));
         activeSocket = QasimDev;
         global.__forgeSock = QasimDev;
         // Trace outbound message acceptance without logging message bodies or raw chat identifiers.
@@ -829,7 +829,7 @@ async function startQasimDev() {
         // messages/receipts remain silent. Require the Baileys delivery marker.
         let pendingNotificationsDelivered = false;
         let pendingNotificationsTimer = null;
-        const PENDING_NOTIFICATIONS_GRACE_MS = 45000;
+        const PENDING_NOTIFICATIONS_GRACE_MS = 90000; // Allow large offline batches and their session-key persistence to settle.
         const clearPendingNotificationsTimer = () => {
             if (pendingNotificationsTimer) clearTimeout(pendingNotificationsTimer);
             pendingNotificationsTimer = null;
@@ -1187,6 +1187,7 @@ async function startQasimDev() {
                 console.log();
             }
             if (connection === 'close') {
+                detachReceiveHandshakeDiagnostics();
                 clearPendingNotificationsTimer();
                 // Fence delayed timers/continuations before rotating the socket runtime.
                 // Any callback still holding this socket must not reply after disconnect.
