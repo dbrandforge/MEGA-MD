@@ -35,6 +35,7 @@ import { FEATURE_GROUPS } from './lib/featureGroups.js';
 import { getCachedGroupMetadata } from './lib/isOwner.js';
 
 import { installSignalDiagnosticGuard } from './lib/signalDiagnostics.js';
+import { attachReceiveHandshakeDiagnostics } from './lib/receiveHandshakeDiagnostics.js';
 import { parseGroupSenderKeyRecoveryTargets, resetGroupSenderKeyMemoryBeforeSend } from './lib/groupSenderKeyRecovery.js';
 import { createPerChatMessageQueue } from './lib/perChatMessageQueue.js';
 import { installNetworkDiagnostics } from './lib/networkDiagnostics.js';
@@ -701,6 +702,7 @@ async function startQasimDev() {
             keepAliveIntervalMs: 10000,
         });
         metadataSocket = QasimDev;
+        attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => printLog(level, message));
         activeSocket = QasimDev;
         global.__forgeSock = QasimDev;
         // Trace outbound message acceptance without logging message bodies or raw chat identifiers.
@@ -838,7 +840,21 @@ async function startQasimDev() {
                 pendingNotificationsTimer = null;
                 if (activeSocket !== QasimDev || currentSocket !== QasimDev || pendingNotificationsDelivered) return;
                 if (receiveStallRecoveryCount >= 2) {
-                    printLog('error', '[WhatsApp Receive Health] pending notifications still not delivered after two recovery attempts; leaving socket intact for diagnosis.');
+                    printLog('error', '[WhatsApp Receive Health] pending notifications still not delivered after two recovery attempts; recycling deaf socket with extended reconnect cooldown.');
+                    try {
+                        QasimDev.end(new Error('watchdog: inbound notification delivery stalled after bounded recovery'));
+                    } catch (error) {
+                        if (activeSocket === QasimDev) {
+                            clearPendingNotificationsTimer();
+                            cleanupSocketCaches();
+                            activeSocket = null;
+                            if (currentSocket === QasimDev) currentSocket = null;
+                            if (global.__forgeSock === QasimDev) global.__forgeSock = null;
+                            global.__forgeWhatsAppConnected = false;
+                            scheduleReconnect(60000, { reason: 'receive handshake stalled after bounded recovery' });
+                        }
+                        printLog('warning', `[WhatsApp Receive Health] forced socket recycle failed: ${error?.message || 'unknown error'}`);
+                    }
                     return;
                 }
                 receiveStallRecoveryCount++;
@@ -1209,7 +1225,8 @@ async function startQasimDev() {
                     printLog('error', `WhatsApp authentication rejected (status ${statusCode}). Session files preserved; automatic reconnect paused pending controlled relink.`);
                     return;
                 }
-                scheduleReconnect(5000, { reason: `connection closed (status ${statusCode ?? 'unknown'})` });
+                const reconnectDelay = receiveStallRecoveryCount >= 2 ? 60000 : 5000;
+                scheduleReconnect(reconnectDelay, { reason: receiveStallRecoveryCount >= 2 ? 'receive handshake stalled; cooldown before retry' : `connection closed (status ${statusCode ?? 'unknown'})` });
             }
         });
         QasimDev.ev.on('call', async (calls) => {
