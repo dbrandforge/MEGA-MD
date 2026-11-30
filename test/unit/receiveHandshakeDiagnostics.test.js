@@ -11,7 +11,8 @@ function createSocket(transport) {
 
 describe('receive handshake diagnostics', () => {
     it('traces the captured Baileys send function through the underlying transport without payloads', () => {
-        const transport = { send: vi.fn(() => true) };
+        const transportSend = vi.fn(() => true);
+        const transport = { send: transportSend };
         const ws = createSocket(transport);
         const capturedSend = ws.send;
         const log = vi.fn();
@@ -28,7 +29,7 @@ describe('receive handshake diagnostics', () => {
         expect(messages.some(message => message.includes('inbound_frame_after_offline_preview') && message.includes('bytes=12'))).toBe(true);
         expect(JSON.stringify(log.mock.calls)).not.toContain('offline-batch-frame');
         expect(JSON.stringify(log.mock.calls)).not.toContain('server-frame');
-        expect(transport.send).toHaveBeenCalledTimes(1);
+        expect(transportSend).toHaveBeenCalledTimes(1);
     });
 
     it('wraps the transport when it becomes available on open', () => {
