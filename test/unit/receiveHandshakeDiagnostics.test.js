@@ -2,23 +2,47 @@ import { describe, it, expect, vi } from 'vitest';
 import { EventEmitter } from 'events';
 import { attachReceiveHandshakeDiagnostics } from '../../lib/receiveHandshakeDiagnostics.js';
 
+function createSocket(transport) {
+    const ws = new EventEmitter();
+    ws.socket = transport;
+    ws.send = function(data, callback) { return this.socket.send(data, callback); };
+    return ws;
+}
+
 describe('receive handshake diagnostics', () => {
-    it('traces the offline preview, outbound acknowledgement frame, inbound frames and offline marker without payloads', () => {
-        const ws = new EventEmitter();
-        ws.send = vi.fn(() => true);
+    it('traces the captured Baileys send function through the underlying transport without payloads', () => {
+        const transport = { send: vi.fn(() => true) };
+        const ws = createSocket(transport);
+        const capturedSend = ws.send;
         const log = vi.fn();
         attachReceiveHandshakeDiagnostics({ ws }, log);
-        ws.emit('CB:ib,,offline_preview', { secret: 'must-not-be-logged' });
-        ws.send(Buffer.from('offline-batch-frame'));
+        ws.emit('CB:ib,,offline_preview', { content: [{ tag: 'offline_preview', attrs: { count: '100' } }] });
+        capturedSend.call(ws, Buffer.from('offline-batch-frame'));
         ws.emit('message', Buffer.from('server-frame'), true);
-        ws.emit('CB:ib,,offline', { secret: 'must-not-be-logged' });
+        ws.emit('CB:ib,,offline', { content: [] });
 
         const messages = log.mock.calls.map(([, message]) => message);
-        expect(messages).toContain('[WhatsApp Receive Trace] raw_event=offline_preview');
-        expect(messages).toContain('[WhatsApp Receive Trace] raw_event=offline');
+        expect(messages).toContain('[WhatsApp Receive Trace] raw_event=offline_preview preview_count=100');
+        expect(messages).toContain('[WhatsApp Receive Trace] raw_event=offline child_count=0');
         expect(messages.some(message => message.includes('outbound_frame_after_offline_preview') && message.includes('bytes=19'))).toBe(true);
         expect(messages.some(message => message.includes('inbound_frame_after_offline_preview') && message.includes('bytes=12'))).toBe(true);
-        expect(JSON.stringify(log.mock.calls)).not.toContain('must-not-be-logged');
+        expect(JSON.stringify(log.mock.calls)).not.toContain('offline-batch-frame');
+        expect(JSON.stringify(log.mock.calls)).not.toContain('server-frame');
+        expect(transport.send).toHaveBeenCalledTimes(1);
+    });
+
+    it('wraps the transport when it becomes available on open', () => {
+        const ws = createSocket(null);
+        const capturedSend = ws.send;
+        const log = vi.fn();
+        const detach = attachReceiveHandshakeDiagnostics({ ws }, log);
+        const transport = { send: vi.fn(() => true) };
+        ws.socket = transport;
+        ws.emit('open');
+        ws.emit('CB:ib,,offline_preview', { content: [{ tag: 'offline_preview', attrs: { count: '0' } }] });
+        capturedSend.call(ws, Buffer.from('ack'));
+        expect(log.mock.calls.some(([, message]) => message.includes('outbound_frame_after_offline_preview'))).toBe(true);
+        detach();
     });
 
     it('fails safely when the socket has no raw event emitter', () => {
@@ -27,16 +51,16 @@ describe('receive handshake diagnostics', () => {
         expect(log).toHaveBeenCalledWith('warning', expect.stringContaining('unavailable'));
     });
 
-    it('removes only its own listeners and restores the original send method', () => {
-        const ws = new EventEmitter();
+    it('removes only its own listeners and restores the original transport send method', () => {
+        const transport = { send: vi.fn(() => true) };
+        const ws = createSocket(transport);
         const other = vi.fn();
-        const originalSend = vi.fn(() => true);
-        ws.send = originalSend;
+        const originalSend = transport.send;
         ws.on('CB:ib,,offline_preview', other);
         const detach = attachReceiveHandshakeDiagnostics({ ws }, vi.fn());
-        expect(ws.send).not.toBe(originalSend);
+        expect(transport.send).not.toBe(originalSend);
         detach();
-        expect(ws.send).toBe(originalSend);
+        expect(transport.send).toBe(originalSend);
         ws.emit('CB:ib,,offline_preview');
         expect(other).toHaveBeenCalledTimes(1);
     });
