@@ -334,6 +334,9 @@ function scheduleReconnect(delayMs, { reason = '' } = {}) {
 // the current socket, which triggers the normal (now deduped) close
 // handler to reconnect automatically - no manual Render restart needed.
 let currentSocket = null;
+// Bounded receive-stall recovery: two automatic socket replacements per process.
+// A successful WhatsApp pending-notification delivery resets this counter.
+let receiveStallRecoveryCount = 0;
 let watchdogTimer = null;
 const WATCHDOG_INTERVAL_MS = 3 * 60 * 1000; // probe every 3 minutes
 const WATCHDOG_PROBE_TIMEOUT_MS = 15 * 1000; // give the probe 15s to respond
@@ -819,7 +822,54 @@ async function startQasimDev() {
                 }
             }
         });
+        // A socket can report "open" while WhatsApp has not completed delivery of
+        // its pending notification queue. In that state sends may work but inbound
+        // messages/receipts remain silent. Require the Baileys delivery marker.
+        let pendingNotificationsDelivered = false;
+        let pendingNotificationsTimer = null;
+        const PENDING_NOTIFICATIONS_GRACE_MS = 45000;
+        const clearPendingNotificationsTimer = () => {
+            if (pendingNotificationsTimer) clearTimeout(pendingNotificationsTimer);
+            pendingNotificationsTimer = null;
+        };
+        const armPendingNotificationsWatchdog = () => {
+            if (pendingNotificationsDelivered || pendingNotificationsTimer) return;
+            pendingNotificationsTimer = setTimeout(() => {
+                pendingNotificationsTimer = null;
+                if (activeSocket !== QasimDev || currentSocket !== QasimDev || pendingNotificationsDelivered) return;
+                if (receiveStallRecoveryCount >= 2) {
+                    printLog('error', '[WhatsApp Receive Health] pending notifications still not delivered after two recovery attempts; leaving socket intact for diagnosis.');
+                    return;
+                }
+                receiveStallRecoveryCount++;
+                printLog('error', `[WhatsApp Receive Health] socket open but receivedPendingNotifications was not received within ${PENDING_NOTIFICATIONS_GRACE_MS}ms; forcing reconnect attempt=${receiveStallRecoveryCount}/2.`);
+                try {
+                    QasimDev.end(new Error('watchdog: inbound notification delivery stalled'));
+                } catch (error) {
+                    if (activeSocket === QasimDev) {
+                        cleanupSocketCaches();
+                        activeSocket = null;
+                        if (currentSocket === QasimDev) currentSocket = null;
+                        if (global.__forgeSock === QasimDev) global.__forgeSock = null;
+                        global.__forgeWhatsAppConnected = false;
+                        scheduleReconnect(5000, { reason: 'inbound notification delivery stalled' });
+                    }
+                    printLog('warning', `[WhatsApp Receive Health] socket close request failed: ${error?.message || 'unknown error'}`);
+                }
+            }, PENDING_NOTIFICATIONS_GRACE_MS);
+            pendingNotificationsTimer.unref?.();
+        };
         QasimDev.ev.on('connection.update', (update = {}) => {
+            if (update?.receivedPendingNotifications === true) {
+                pendingNotificationsDelivered = true;
+                receiveStallRecoveryCount = 0;
+                clearPendingNotificationsTimer();
+                printLog('success', '[WhatsApp Receive Health] pending notification queue delivered; inbound stream is ready.');
+            }
+            if (update?.connection === 'open' && !pendingNotificationsDelivered) {
+                printLog('warning', '[WhatsApp Receive Health] socket opened; waiting for pending-notification delivery marker.');
+                armPendingNotificationsWatchdog();
+            }
             if (update?.connection || update?.lastDisconnect) {
                 const state = String(update?.connection || 'unchanged');
                 const disconnectError = update?.lastDisconnect?.error;
@@ -1121,6 +1171,7 @@ async function startQasimDev() {
                 console.log();
             }
             if (connection === 'close') {
+                clearPendingNotificationsTimer();
                 // Fence delayed timers/continuations before rotating the socket runtime.
                 // Any callback still holding this socket must not reply after disconnect.
                 invalidateSocketMessageScope(QasimDev);
