@@ -94,7 +94,7 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10 });
         await store.set({ session: { a: Buffer.from('hi') }, 'pre-key': { 1: { x: 1 } } });
         expect((await store.get('pre-key', ['1']))['1'].x).toBe(1);
-        expect(model.stats.finds).toBe(1); // one MongoDB verification query during the initial flush
+        expect(model.stats.finds).toBe(0);
         await store.flush();
         await store.flush();
         expect(model.stats.bulk).toBe(1);
@@ -123,7 +123,7 @@ describe('mongo auth key store', () => {
 
     it('splits a 460-recipient session update into paced batches of at most 50', async () => {
         const batchSizes = [];
-        const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
+        const model = { find: () => ({ select: () => ({ lean: async () => [] }) }), bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
         const keys = Object.fromEntries(Array.from({ length: 460 }, (_, i) => [String(i), { value: i }]));
         await store.set({ session: keys });
@@ -413,7 +413,7 @@ describe('mongo auth key store', () => {
         expect(JSON.parse(model.db.get('session-a.json')).v).toBe(1);
         // Memory stays authoritative.
         expect((await store.get('session', ['a']))['a'].v).toBe(2);
-        expect(model.stats.finds).toBe(0);
+        expect(model.stats.finds).toBe(1); // initial MongoDB verification query
         // New sessions are still written promptly.
         await store.set({ session: { c: { v: 1 } } });
         await new Promise(r => setTimeout(r, 40));
