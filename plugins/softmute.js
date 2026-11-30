@@ -60,10 +60,13 @@ const COUNTERPART_HIT_TTL_MS = 10 * 60 * 1000;
 const COUNTERPART_MISS_TTL_MS = 60 * 1000;
 const COUNTERPART_CACHE_MAX = 1000;
 const memberMuteCache = new Map();
-const MEMBER_CACHE_TTL_MS = 10000;
+// Local mute/unmute operations invalidate these caches immediately. A longer
+// read window avoids repeated Mongo round-trips on every busy-group message.
+// The active-count gate and per-member record remain fail-closed on cache misses.
+const MEMBER_CACHE_TTL_MS = 30_000;
 const MEMBER_CACHE_MAX = 3000;
 const groupCountCache = new Map();
-const GROUP_COUNT_CACHE_TTL_MS = 5000;
+const GROUP_COUNT_CACHE_TTL_MS = 30_000;
 const migrationPromises = new Map();
 const migratedGroups = new Set();
 const groupCountQueues = new Map();
