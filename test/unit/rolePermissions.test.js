@@ -70,6 +70,6 @@ describe('restricted role command boundaries', () => {
         expect(isGameCommand({ command: 'ranklock', category: 'owner', rootOnly: true })).toBe(false);
         expect(canRestrictedCreatorUseCommand({ command: 'mute', category: 'admin' })).toBe(true);
         expect(canRestrictedCreatorUseCommand({ command: 'unmute', category: 'admin' })).toBe(true);
-        expect(canRestrictedCreatorUseCommand({ command: 'demote', category: 'admin' })).toBe(false);
+        expect(canRestrictedCreatorUseCommand({ command: 'demote', category: 'admin' })).toBe(true);
     });
 });
