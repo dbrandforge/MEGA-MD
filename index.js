@@ -829,7 +829,7 @@ async function startQasimDev() {
         // messages/receipts remain silent. Require the Baileys delivery marker.
         let pendingNotificationsDelivered = false;
         let pendingNotificationsTimer = null;
-        const PENDING_NOTIFICATIONS_GRACE_MS = 90000; // Allow large offline batches and their session-key persistence to settle.
+        const PENDING_NOTIFICATIONS_GRACE_MS = 180000; // Allow large offline batches and app-state/session persistence to settle before bounded recovery.
         const clearPendingNotificationsTimer = () => {
             if (pendingNotificationsTimer) clearTimeout(pendingNotificationsTimer);
             pendingNotificationsTimer = null;
