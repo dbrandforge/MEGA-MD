@@ -5,7 +5,9 @@ on:
     paths:
       - "index.js"
       - "lib/receivePendingNotificationsWatchdog.js"
+      - "lib/receiveHandshakeDiagnostics.js"
       - "test/unit/receivePendingNotificationsWatchdog.test.js"
+      - "test/unit/receiveHandshakeDiagnostics.test.js"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/receive-watchdog-ci.yml"
@@ -25,4 +27,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --check index.js
-      - run: npm run test:unit -- test/unit/receivePendingNotificationsWatchdog.test.js
+      - run: npm run test:unit -- test/unit/receivePendingNotificationsWatchdog.test.js test/unit/receiveHandshakeDiagnostics.test.js
