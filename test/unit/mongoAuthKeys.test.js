@@ -392,7 +392,7 @@ describe('mongo auth key store', () => {
         await store.flush();
 
         expect(primary.stats.bulk).toBe(1);
-        expect(backup.stats.bulk).toBe(1);
+        expect(backup.stats.bulk).toBe(0);
         expect(JSON.parse(primary.db.get('session-recipient.json')).ratchet).toBe(1);
         expect(backup.db.has('session-recipient.json')).toBe(false);
         store.close();
