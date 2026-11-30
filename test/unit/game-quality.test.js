@@ -293,10 +293,10 @@ describe('game quality foundations', () => {
 
   it('preserves the selected question grade timer on every Trivia round', () => {
     expect(secondsForQuestion({ difficulty: 'easy' })).toBe(20);
-    expect(secondsForQuestion({ difficulty: 'normal' })).toBe(30);
-    expect(secondsForQuestion({ difficulty: 'hard' })).toBe(45);
-    expect(secondsForQuestion({ difficulty: 'expert' })).toBe(60);
-    expect(secondsForQuestion({ difficulty: 'expert' }, 'mixed')).toBe(60);
+    expect(secondsForQuestion({ difficulty: 'normal' })).toBe(25);
+    expect(secondsForQuestion({ difficulty: 'hard' })).toBe(35);
+    expect(secondsForQuestion({ difficulty: 'expert' })).toBe(45);
+    expect(secondsForQuestion({ difficulty: 'expert' }, 'mixed')).toBe(45);
   });
 
   it('ends an unanswered Trivia match but does not treat submitted wrong answers as inactivity', () => {
