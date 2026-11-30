@@ -68,8 +68,10 @@ describe('mongo auth key store', () => {
     it('keeps both primary and recovery session writes within the global batch ceiling', async () => {
         const primarySizes = [];
         const backupSizes = [];
-        const primary = { bulkWrite: async operations => { primarySizes.push(operations.length); } };
-        const backup = { bulkWrite: async operations => { backupSizes.push(operations.length); } };
+        const primary = { find: () => ({ select: () => ({ lean: async () => [] }) }),
+            bulkWrite: async operations => { primarySizes.push(operations.length); } };
+        const backup = { find: () => ({ select: () => ({ lean: async () => [] }) }),
+            bulkWrite: async operations => { backupSizes.push(operations.length); } };
         const store = createMongoKeyStore({
             getModel: async () => primary,
             getBackupModel: async () => backup,
@@ -92,7 +94,7 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10 });
         await store.set({ session: { a: Buffer.from('hi') }, 'pre-key': { 1: { x: 1 } } });
         expect((await store.get('pre-key', ['1']))['1'].x).toBe(1);
-        expect(model.stats.finds).toBe(0);
+        expect(model.stats.finds).toBe(1); // one MongoDB verification query during the initial flush
         await store.flush();
         await store.flush();
         expect(model.stats.bulk).toBe(1);
@@ -148,6 +150,7 @@ describe('mongo auth key store', () => {
         let attempts = 0;
         const persisted = [];
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async operations => {
                 attempts++;
                 if (attempts === 1) throw new Error('temporary MongoDB failure');
@@ -172,6 +175,7 @@ describe('mongo auth key store', () => {
         let calls = 0;
         const persisted = [];
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async operations => {
                 calls++;
                 if (calls === 1) { markStarted(); await blocked; }
@@ -195,6 +199,7 @@ describe('mongo auth key store', () => {
         let inFlight = 0;
         let maxInFlight = 0;
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async () => {
                 inFlight++;
                 maxInFlight = Math.max(maxInFlight, inFlight);
@@ -220,6 +225,7 @@ describe('mongo auth key store', () => {
         const batchSizes = [];
         const logs = [];
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async operations => {
                 batchSizes.push(operations.length);
                 if (batchSizes.length === 1) { markStarted(); await blocked; }
@@ -253,6 +259,7 @@ describe('mongo auth key store', () => {
         const started = new Promise(resolve => { markStarted = resolve; });
         const persisted = [];
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async operations => {
                 if (persisted.length === 0) { markStarted(); await blocked; }
                 persisted.push(...operations);
@@ -280,6 +287,7 @@ describe('mongo auth key store', () => {
         let calls = 0;
         const persisted = [];
         const model = {
+            find: () => ({ select: () => ({ lean: async () => [] }) }),
             bulkWrite: async operations => {
                 calls++;
                 if (calls === 2) {
