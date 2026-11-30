@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifiers, getCachedGroupMetadata, isConfiguredOwner, isRootCreator } = vi.hoisted(() => ({
+const { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifiers, isRestrictedAdmin, getCachedGroupMetadata, isConfiguredOwner, isRootCreator, isCreatorAccount } = vi.hoisted(() => ({
     addRestrictedAdmin: vi.fn(async () => ({ added: true })),
     removeRestrictedAdmin: vi.fn(async () => true),
     expandRestrictedAdminIdentifiers: vi.fn(async (_sock, _chatId, ids) => ids),
