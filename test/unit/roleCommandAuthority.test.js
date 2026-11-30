@@ -51,7 +51,7 @@ describe('root-creator authority for group role changes', () => {
         isRestrictedAdmin.mockResolvedValue(true);
     });
 
-    it('rejects restricted-admin promotion by a non-root WhatsApp admin', async () => {
+    it('rejects restricted-admin promotion by a non-creator WhatsApp admin', async () => {
         const sock = {
             user: { id: '234899999999:1@s.whatsapp.net' },
             groupParticipantsUpdate: vi.fn(),
@@ -63,7 +63,7 @@ describe('root-creator authority for group role changes', () => {
         expect(addRestrictedAdmin).not.toHaveBeenCalled();
         expect(sock.groupParticipantsUpdate).not.toHaveBeenCalled();
         expect(sock.sendMessage).toHaveBeenCalledWith(GROUP,
-            expect.objectContaining({ text: expect.stringContaining('Only a protected root creator') }),
+            expect.objectContaining({ text: expect.stringContaining('Only a creator') }),
             { quoted: expect.anything() }
         );
     });
@@ -118,7 +118,7 @@ describe('root-creator authority for group role changes', () => {
         expect(demote.rootOnly).toBe(false);
     });
 
-    it('rejects direct demote-handler calls from non-root admins', async () => {
+    it('rejects direct demote-handler calls from non-creators', async () => {
         const sock = {
             groupParticipantsUpdate: vi.fn(),
             sendMessage: vi.fn(async () => ({}))
@@ -128,7 +128,7 @@ describe('root-creator authority for group role changes', () => {
         });
         expect(sock.groupParticipantsUpdate).not.toHaveBeenCalled();
         expect(sock.sendMessage).toHaveBeenCalledWith(GROUP,
-            expect.objectContaining({ text: expect.stringContaining('Only one of the two protected root creators') }),
+            expect.objectContaining({ text: expect.stringContaining('Only a creator') }),
             { quoted: expect.anything() }
         );
     });
