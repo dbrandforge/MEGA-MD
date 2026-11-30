@@ -200,7 +200,7 @@ const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offli
         throw new Error('Baileys offline-flag patch is incomplete; refusing to continue.');
     }
 
-    const retryCall = /await sendRetryRequest\\(node,\\s*!encNode\\)/;
+    const retryCall = /await sendRetryRequest\(node,\s*!encNode\)/;
     if (retryCall.test(source)) {
         source = source.replace(retryCall, 'await sendRetryRequest(node, true)');
         changed = true;
