@@ -9,30 +9,34 @@ export function patchMessagesSend(source) {
 
     const legacyMarker = '[ForgeGuard] refresh sessions only for newly mapped LIDs';
     const storeCall = 'await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))';
-    const replacement = `// [ForgeGuard] avoid redundant known-LID session revalidation
-                const lids = lidResults.map(a => a.lid);
-                const newLidUsers = new Set(stored.map(pair => pair.lidUser));
-                const newLids = lids.filter(lid => newLidUsers.has(jidDecode(lid)?.user ?? ''));
-
-                // Existing mappings already have established Signal sessions. Revalidating
-                // every known LID on each send reserializes hundreds of unchanged sessions,
-                // creating sustained MongoDB write pressure and starving inbound handling.
-                // Only newly mapped LIDs need a forced session bootstrap here.
-                if (newLids.length) {
-                    try {
-                        await assertSessions(newLids, true);
-        const legacyBlock = /\/\/ \[ForgeGuard\] refresh sessions only for newly mapped LIDs[\s\S]*?\n {16}\}/;
-                        logger.warn({ error, count: newLids.length }, 'failed to assert sessions for newly mapped LIDs');
-                    }
-                }`;
+    const replacement = [
+        '// [ForgeGuard] avoid redundant known-LID session revalidation',
+        '                const lids = lidResults.map(a => a.lid);',
+        '                const newLidUsers = new Set(stored.map(pair => pair.lidUser));',
+        "                const newLids = lids.filter(lid => newLidUsers.has(jidDecode(lid)?.user ?? ''));",
+        '',
+        '                // Existing mappings already have established Signal sessions. Revalidating',
+        '                // every known LID on each send reserializes hundreds of unchanged sessions,',
+        '                // creating sustained MongoDB write pressure and starving inbound handling.',
+        '                // Only newly mapped LIDs need a forced session bootstrap here.',
+        '                if (newLids.length) {',
+        '                    try {',
+        '                        await assertSessions(newLids, true);',
+        '                    } catch (error) {',
+        "                        logger.warn({ error, count: newLids.length }, 'failed to assert sessions for newly mapped LIDs');",
+        '                    }',
+        '                }'
+    ].join('\n');
 
     if (source.includes(legacyMarker)) {
-        const legacyBlock = /\\/\\/ \\[ForgeGuard\\] refresh sessions only for newly mapped LIDs[\\s\\S]*?\\n {16}\\}/;
-        if (!legacyBlock.test(source)) {
+        const legacyStart = source.indexOf(legacyMarker);
+        const knownStart = source.indexOf('if (knownLids.length)', legacyStart);
+        const legacyEnd = source.indexOf('\n                }', knownStart);
+        if (legacyStart < 0 || knownStart < 0 || legacyEnd < 0) {
             throw new Error('Previously patched Baileys LID refresh block was not found; refusing an unsafe update.');
         }
-        source = source.replace(legacyBlock, replacement);
-        const refreshBlock = /try\s*\{\s*const lids = lidResults\.map\(a => a\.lid\)\s*;?\s*if\s*\(lids\.length\)\s*\{\s*await assertSessions\(lids(?:,\s*true)?\)\s*;?\s*\}\s*\}\s*catch\s*\((\w+)\)\s*\{\s*logger\.warn\(\{\s*\1,\s*count:\s*lidResults\.length\s*\},\s*(['"])failed to assert sessions for newly mapped LIDs\2\)\s*;?\s*\}/;
+        source = source.slice(0, legacyStart) + replacement + source.slice(legacyEnd + '\n                }'.length);
+    } else {
         if (!source.includes(storeCall)) {
             throw new Error('Baileys LID mapping store call was not found; refusing an unsafe patch.');
         }
@@ -40,7 +44,7 @@ export function patchMessagesSend(source) {
             storeCall,
             'const stored = await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))'
         );
-        const refreshBlock = /try\\s*\\{\\s*const lids = lidResults\\.map\\(a => a\\.lid\\)\\s*;?\\s*if\\s*\\(lids\\.length\\)\\s*\\{\\s*await assertSessions\\(lids(?:,\\s*true)?\\)\\s*;?\\s*\\}\\s*\\}\\s*catch\\s*\\((\\w+)\\)\\s*\\{\\s*logger\\.warn\\(\\{\\s*\\1,\\s*count:\\s*lidResults\\.length\\s*\\},\\s*(['"])failed to assert sessions for newly mapped LIDs\\2\\)\\s*;?\\s*\\}/;
+        const refreshBlock = /try\s*\{\s*const lids = lidResults\.map\(a => a\.lid\)\s*;?\s*if\s*\(lids\.length\)\s*\{\s*await assertSessions\(lids(?:,\s*true)?\)\s*;?\s*\}\s*\}\s*catch\s*\((\w+)\)\s*\{\s*logger\.warn\(\{\s*\1,\s*count:\s*lidResults\.length\s*\},\s*(['"])failed to assert sessions for newly mapped LIDs\2\)\s*;?\s*\}/;
         if (!refreshBlock.test(source)) {
             throw new Error('Baileys LID session-refresh block was not found; refusing an unsafe patch.');
         }
