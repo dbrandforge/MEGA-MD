@@ -1,5 +1,6 @@
 import { removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
 import { isRootCreator, isCreatorAccount } from '../lib/creatorRegistry.js';
+import { isRestrictedAdmin } from '../lib/restrictedAdmins.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
 
 async function handleDemotionEvent(sock, groupId, participants, author) {
@@ -58,7 +59,7 @@ export default {
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
-        if (!context.senderIsCreatorAccount && !context.senderIsRootCreator && !message.key.fromMe && !isCreatorAccount(context.senderId)) {
+        if (!context.isRestrictedCreator && !context.senderIsCreatorAccount && !context.senderIsRootCreator && !message.key.fromMe && !isCreatorAccount(context.senderId)) {
             return sock.sendMessage(chatId, {
                 text: '⛔ Only a creator can demote WhatsApp group admins.'
             }, { quoted: message });
@@ -96,9 +97,19 @@ export default {
             });
             if (targets.some(identities => identities.some(isRootCreator))) {
                 await sock.sendMessage(chatId, {
-                    text: '🛡️ Protected root creators cannot be demoted by subordinate roles.'
+                    text: '🛡️ Protected root creators cannot be demoted.'
                 }, { quoted: message });
                 return;
+            }
+            if (context.isRestrictedCreator) {
+                const protectedCreatorTarget = targets.some(identities => identities.some(isCreatorAccount));
+                const restrictedTargets = await Promise.all(userToDemote.map(target => isRestrictedAdmin(chatId, target, sock)));
+                if (protectedCreatorTarget || restrictedTargets.some(value => !value)) {
+                    await sock.sendMessage(chatId, {
+                        text: '⛔ Restricted Creators can demote Restricted Admins only; unrestricted Admins and Creator accounts are protected.'
+                    }, { quoted: message });
+                    return;
+                }
             }
             await new Promise(resolve => setTimeout(resolve, 1000));
             await sock.groupParticipantsUpdate(chatId, userToDemote, "demote");
