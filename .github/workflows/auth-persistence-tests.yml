@@ -1,6 +1,8 @@
 name: Auth Persistence Tests
 
 on:
+  push:
+    branches: [fix/auth-persistence-contention]
   pull_request:
     paths:
       - "lib/authPersistence.js"
