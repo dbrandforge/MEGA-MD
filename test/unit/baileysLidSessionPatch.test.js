@@ -70,6 +70,7 @@ describe('Baileys LID session compatibility patch', () => {
 
     it('sends key material on the first decrypt retry and targets the real group participant', () => {
         const input = [
+            'const handleMessage = async (node) => {',
             "upsertMessage(msg, node.attrs.offline ? 'append' : 'notify');",
             'const isOffline = !!node.attrs.offline;',
             'const callState = { offline: !!attrs.offline };',
