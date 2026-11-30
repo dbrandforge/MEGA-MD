@@ -9,6 +9,7 @@ import {
     runPacedAuthReads,
 } from '../../lib/authPersistence.js';
 
+// Regression tests for the bounded MongoDB auth/session persistence policy.
 describe('shared auth persistence pacing', () => {
     it('uses larger batches and a short default cooldown', () => {
         expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
