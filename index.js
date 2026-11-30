@@ -48,6 +48,10 @@ installNetworkDiagnostics();
 global.__forgeWhatsAppConnected = false;
 
 let staleMessageDropCount = 0;
+let inboundUpsertEvents = 0;
+let inboundUpsertItems = 0;
+let inboundUpsertAccepted = 0;
+let inboundUpsertFiltered = 0;
 function recordStaleMessageDrop() {
     staleMessageDropCount += 1;
 }
@@ -136,7 +140,9 @@ const runtimeTelemetryTimer = setInterval(() => {
     const memory = process.memoryUsage();
     const mb = value => (value / 1024 / 1024).toFixed(1);
     const queue = global.__forgeIncomingQueueStats?.() || {};
-    printLog('info', 'Runtime pressure: ' + ['process_cpu_one_core_pct=' + cpuPercent.toFixed(1), 'rss_mb=' + mb(memory.rss), 'heap_used_mb=' + mb(memory.heapUsed), 'heap_total_mb=' + mb(memory.heapTotal), 'external_mb=' + mb(memory.external), 'array_buffers_mb=' + mb(memory.arrayBuffers || 0), 'event_loop_p95_ms=' + (eventLoopDelay.percentile(95) / 1e6).toFixed(1), 'event_loop_max_ms=' + (eventLoopDelay.max / 1e6).toFixed(1), 'queue_pending=' + (queue.pending ?? 'unknown'), 'queue_active=' + (queue.active ?? 'unknown'), 'queue_rejected=' + (queue.rejected ?? 'unknown')].join(' '));
+    const inbound = `upsert_events=${inboundUpsertEvents} upsert_items=${inboundUpsertItems} upsert_queued=${inboundUpsertAccepted} upsert_filtered=${inboundUpsertFiltered}`;
+    inboundUpsertEvents = 0; inboundUpsertItems = 0; inboundUpsertAccepted = 0; inboundUpsertFiltered = 0;
+    printLog('info', 'Runtime pressure: ' + [inbound, 'process_cpu_one_core_pct=' + cpuPercent.toFixed(1), 'rss_mb=' + mb(memory.rss), 'heap_used_mb=' + mb(memory.heapUsed), 'heap_total_mb=' + mb(memory.heapTotal), 'external_mb=' + mb(memory.external), 'array_buffers_mb=' + mb(memory.arrayBuffers || 0), 'event_loop_p95_ms=' + (eventLoopDelay.percentile(95) / 1e6).toFixed(1), 'event_loop_max_ms=' + (eventLoopDelay.max / 1e6).toFixed(1), 'queue_pending=' + (queue.pending ?? 'unknown'), 'queue_active=' + (queue.active ?? 'unknown'), 'queue_rejected=' + (queue.rejected ?? 'unknown')].join(' '));
     eventLoopDelay.reset();
 }, 120000);
 runtimeTelemetryTimer.unref?.();
@@ -832,6 +838,8 @@ async function startQasimDev() {
             }
         });
         QasimDev.ev.on('messages.upsert', async (chatUpdate) => {
+            inboundUpsertEvents++;
+            inboundUpsertItems += Array.isArray(chatUpdate?.messages) ? chatUpdate.messages.length : 0;
             const debugEvents = process.env.DEBUG_WHATSAPP_EVENTS === 'true';
             if (debugEvents) {
                 printLog('info', `WhatsApp messages.upsert: type=${chatUpdate?.type || 'unknown'} count=${chatUpdate?.messages?.length || 0}`);
@@ -863,6 +871,7 @@ async function startQasimDev() {
                     // entered the per-chat queue and consumed CPU just to be discarded
                     // later by handleMessages().
                     if (!shouldProcessMessageUpsert(chatUpdate?.type, mek)) {
+                        inboundUpsertFiltered++;
                         if (isMessageTooOld(mek)) {
                             recordStaleMessageDrop();
                             const rawTimestamp = typeof mek.messageTimestamp?.toNumber === 'function' ? mek.messageTimestamp.toNumber() : Number(mek.messageTimestamp);
@@ -905,6 +914,7 @@ async function startQasimDev() {
                         update: singleUpdate,
                         queuedAt: Date.now()
                     });
+                    if (accepted) inboundUpsertAccepted++;
                     if (!accepted && Date.now() - lastQueueBackpressureLogAt >= 5000) {
                         lastQueueBackpressureLogAt = Date.now();
                         printLog('warning', `Inbound message rejected by queue backpressure: jid=${mek.key.remoteJid} id=${mek.key.id || 'unknown'} stats=${JSON.stringify(incomingMessageQueue.getStats())}`);

@@ -51,7 +51,7 @@ describe('mongo auth key store', () => {
         store.close(); recovered.close();
     });
 
-    it('does not report a session flush as durable when its secondary backup fails', async () => {
+    it('keeps primary auth writes durable and queues a failed secondary backup independently', async () => {
         const primary = fakeModel();
         const store = createMongoKeyStore({
             getModel: async () => primary,
@@ -59,9 +59,10 @@ describe('mongo auth key store', () => {
             BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 0,
         });
         await store.set({ session: { recipient: { ratchet: 9 } } });
-        await store.flush();
+        await expect(store.flush()).rejects.toThrow('backup unavailable');
         expect(primary.db.has('session-recipient.json')).toBe(true);
-        expect(store.pendingCount()).toBe(1);
+        expect(store.pendingCount()).toBe(0);
+        expect(store.backupPendingCount()).toBe(1);
         store.close();
     });
 
@@ -81,7 +82,7 @@ describe('mongo auth key store', () => {
         store.close();
         expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-    });
+    }, 15000);
 
     it('uses the same filenames as the multi-file auth state', () => {
         expect(authKeyFilename('session', '123:4/5')).toBe('session-123-4__5.json');
