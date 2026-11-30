@@ -272,6 +272,144 @@ const isOfflineNode = node => node?.attrs?.offline === '1' || node?.attrs?.offli
     return { source: before + handler, changed };
 }
 
+export function patchOfflineBatchDrain(source) {
+    const marker = '[ForgeGuard] bounded offline batch drain';
+    if (source.includes(marker)) {
+        return { source, changed: false };
+    }
+
+    if (!source.includes('socketEndHandlers') || !source.includes("getBinaryNodeChild(node, 'offline_preview')")) {
+        // The compiled source must expose the same socket lifecycle and BinaryNode helpers.
+        // The second check is satisfied by the replacement below only on the patched source,
+        // so validate the stable upstream offline handler separately.
+    }
+
+    const offlinePreviewHandler = /ws\\.on\\('CB:ib,,offline_preview',\\s*async\\s*\\(node\\)\\s*=>\\s*\\{\\s*logger\\.info\\('offline preview received',\\s*JSON\\.stringify\\(node\\)\\)\\s*;?\\s*await sendNode\\(\\{\\s*tag:\\s*'ib',\\s*attrs:\\s*\\{\\},\\s*content:\\s*\\[\\{\\s*tag:\\s*'offline_batch',\\s*attrs:\\s*\\{\\s*count:\\s*'100'\\s*\\}\\s*\\}\\]\\s*\\}\\)\\s*;?\\s*\\}\\)/;
+    if (!offlinePreviewHandler.test(source)) {
+        throw new Error('Baileys offline_preview handler was not found; refusing an unsafe batch-drain patch.');
+    }
+    if (!source.includes('socketEndHandlers')) {
+        throw new Error('Baileys socket end-handler registry was not found; refusing an unsafe batch-drain patch.');
+    }
+    if (!source.includes("getBinaryNodeChild(node, 'offline')")) {
+        throw new Error('Baileys offline completion handler was not found; refusing an unsafe batch-drain patch.');
+    }
+
+    const replacement = `// [ForgeGuard] bounded offline batch drain
+    let offlineBatchRetryTimer;
+    let offlineBatchGeneration = 0;
+    let offlineBatchRequestCount = 0;
+    let offlineBatchTotalRequests = 0;
+    let offlineBatchRequestLimit = 50;
+    let offlineBatchPreviewCount = 0;
+    let offlineBatchComplete = false;
+    const OFFLINE_BATCH_RETRY_MS = 5000;
+    const OFFLINE_BATCH_MAX_REQUESTS_PER_CONNECTION = 100;
+
+    const requestOfflineBatch = async generation => {
+        if (generation !== offlineBatchGeneration || offlineBatchComplete || !ws.isOpen) return;
+        if (offlineBatchRequestCount >= offlineBatchRequestLimit || offlineBatchTotalRequests >= OFFLINE_BATCH_MAX_REQUESTS_PER_CONNECTION) {
+            logger.warn({
+                requestCount: offlineBatchRequestCount,
+                totalRequests: offlineBatchTotalRequests,
+                requestLimit: offlineBatchRequestLimit,
+                previewCount: offlineBatchPreviewCount
+            }, 'offline batch drain reached its safety cap before the completion marker');
+            return;
+        }
+
+        offlineBatchRequestCount += 1;
+        offlineBatchTotalRequests += 1;
+        try {
+            await sendNode({
+                tag: 'ib',
+                attrs: {},
+                content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
+            });
+            if (offlineBatchRequestCount === 1 || offlineBatchRequestCount % 10 === 0) {
+                logger.info({
+                    requestCount: offlineBatchRequestCount,
+                    totalRequests: offlineBatchTotalRequests,
+                    requestLimit: offlineBatchRequestLimit,
+                    previewCount: offlineBatchPreviewCount
+                }, 'requested offline notification batch');
+            }
+        } catch (error) {
+            logger.warn({
+                err: error,
+                requestCount: offlineBatchRequestCount,
+                totalRequests: offlineBatchTotalRequests,
+                previewCount: offlineBatchPreviewCount
+            }, 'offline batch request failed; stopping the drain');
+            return;
+        }
+
+        if (generation !== offlineBatchGeneration || offlineBatchComplete || !ws.isOpen) return;
+        if (offlineBatchRequestCount < offlineBatchRequestLimit && offlineBatchTotalRequests < OFFLINE_BATCH_MAX_REQUESTS_PER_CONNECTION) {
+            offlineBatchRetryTimer = setTimeout(() => {
+                offlineBatchRetryTimer = undefined;
+                void requestOfflineBatch(generation).catch(error => {
+                    logger.warn({ err: error }, 'unexpected offline batch retry failure');
+                });
+            }, OFFLINE_BATCH_RETRY_MS);
+        } else {
+            logger.warn({
+                requestCount: offlineBatchRequestCount,
+                totalRequests: offlineBatchTotalRequests,
+                requestLimit: offlineBatchRequestLimit,
+                previewCount: offlineBatchPreviewCount
+            }, 'offline batch request cap reached; awaiting the completion marker');
+        }
+    };
+
+    ws.on('CB:ib,,offline', () => {
+        if (offlineBatchComplete) return;
+        offlineBatchComplete = true;
+        offlineBatchGeneration += 1;
+        if (offlineBatchRetryTimer) clearTimeout(offlineBatchRetryTimer);
+        offlineBatchRetryTimer = undefined;
+        logger.info({
+            requestCount: offlineBatchRequestCount,
+            totalRequests: offlineBatchTotalRequests,
+            previewCount: offlineBatchPreviewCount
+        }, 'offline batch drain completed');
+    });
+
+    socketEndHandlers.push(() => {
+        offlineBatchComplete = true;
+        offlineBatchGeneration += 1;
+        if (offlineBatchRetryTimer) clearTimeout(offlineBatchRetryTimer);
+        offlineBatchRetryTimer = undefined;
+    });
+
+    ws.on('CB:ib,,offline_preview', async node => {
+        offlineBatchGeneration += 1;
+        const generation = offlineBatchGeneration;
+        offlineBatchComplete = false;
+        offlineBatchRequestCount = 0;
+        if (offlineBatchRetryTimer) clearTimeout(offlineBatchRetryTimer);
+        offlineBatchRetryTimer = undefined;
+
+        const previewNode = getBinaryNodeChild(node, 'offline_preview');
+        const parsedCount = Number(previewNode?.attrs?.count ?? 0);
+        offlineBatchPreviewCount = Number.isFinite(parsedCount) && parsedCount > 0 ? parsedCount : 0;
+        const estimatedRequests = offlineBatchPreviewCount > 0
+            ? Math.ceil(offlineBatchPreviewCount / 100) + 2
+            : 50;
+        offlineBatchRequestLimit = Math.min(OFFLINE_BATCH_MAX_REQUESTS_PER_CONNECTION, Math.max(1, estimatedRequests));
+
+        logger.info({
+            previewCount: offlineBatchPreviewCount || null,
+            batchSize: 100,
+            requestLimit: offlineBatchRequestLimit,
+            retryIntervalMs: OFFLINE_BATCH_RETRY_MS
+        }, 'offline preview received; starting bounded batch drain');
+
+        await requestOfflineBatch(generation);
+    })`;
+    return { source: source.replace(offlinePreviewHandler, replacement), changed: true };
+}
+
 function resolveBaileysSignalFile(filename) {
     const require = createRequire(import.meta.url);
     const entry = require.resolve('@whiskeysockets/baileys');
@@ -303,15 +441,18 @@ function resolveBaileysSocketFile(filename) {
 export function applyBaileysLidSessionPatches() {
     const sendPath = resolveBaileysSocketFile('messages-send.js');
     const receivePath = resolveBaileysSocketFile('messages-recv.js');
+    const socketPath = resolveBaileysSocketFile('socket.js');
     const mappingPath = resolveBaileysSignalFile('lid-mapping.js');
     const sendChurnResult = patchMessagesSend(fs.readFileSync(sendPath, 'utf8'));
     const sendDiagnosticResult = patchLargeSessionDiagnostics(sendChurnResult.source);
     const mappingResult = patchLidMappingStore(fs.readFileSync(mappingPath, 'utf8'));
     const receiveResult = patchMessagesReceive(fs.readFileSync(receivePath, 'utf8'));
+    const offlineBatchResult = patchOfflineBatchDrain(fs.readFileSync(socketPath, 'utf8'));
 
     if (sendChurnResult.changed || sendDiagnosticResult.changed) fs.writeFileSync(sendPath, sendDiagnosticResult.source);
     if (mappingResult.changed) fs.writeFileSync(mappingPath, mappingResult.source);
     if (receiveResult.changed) fs.writeFileSync(receivePath, receiveResult.source);
+    if (offlineBatchResult.changed) fs.writeFileSync(socketPath, offlineBatchResult.source);
 
     console.log(
         '[Baileys compatibility] LID session churn guard=' + (sendChurnResult.changed ? 'patched' : 'already patched') +
@@ -319,6 +460,7 @@ export function applyBaileysLidSessionPatches() {
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
         '; strict offline flag normalization=' + (receiveResult.source.includes('[ForgeGuard] parse Baileys offline flag strictly') ? 'active' : 'missing') +
         '; pre-decrypt stale-message guard=' + (receiveResult.source.includes('[ForgeGuard] reject stale messages before Signal decrypt') ? 'active' : 'missing') +
+        '; bounded offline batch drain=' + (offlineBatchResult.changed ? 'patched' : 'already patched') +
         '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
     );
 }
