@@ -884,15 +884,6 @@ async function startQasimDev() {
             if (!pendingNotificationsDelivered) pendingNotificationsWatchdog.markProgress(reason);
         };
         receiveProgressBridge.note = noteReceiveProgress;
-= QasimDev) global.__forgeSock = null;
-                        global.__forgeWhatsAppConnected = false;
-                        scheduleReconnect(5000, { reason: 'inbound notification delivery stalled' });
-                    }
-                    printLog('warning', `[WhatsApp Receive Health] socket close request failed: ${error?.message || 'unknown error'}`);
-                }
-            }, PENDING_NOTIFICATIONS_GRACE_MS);
-            pendingNotificationsTimer.unref?.();
-        };
         QasimDev.ev.on('connection.update', (update = {}) => {
             if (update?.receivedPendingNotifications === true) {
                 pendingNotificationsDelivered = true;
