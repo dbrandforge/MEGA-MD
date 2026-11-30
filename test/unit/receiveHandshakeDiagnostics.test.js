@@ -32,6 +32,19 @@ describe('receive handshake diagnostics', () => {
         expect(transportSend).toHaveBeenCalledTimes(1);
     });
 
+
+    it('continues reporting raw inbound progress after the 30-frame diagnostic sample is capped', () => {
+        const ws = createSocket({ send: vi.fn(() => true) });
+        const log = vi.fn();
+        const onProgress = vi.fn();
+        attachReceiveHandshakeDiagnostics({ ws }, log, onProgress);
+        ws.emit('CB:ib,,offline_preview', { content: [{ tag: 'offline_preview', attrs: { count: '9000' } }] });
+        for (let i = 0; i < 45; i++) ws.emit('message', Buffer.from('frame'), true);
+
+        expect(onProgress).toHaveBeenCalledTimes(45);
+        expect(log.mock.calls.filter(([, message]) => message.includes('inbound_frame_after_offline_preview'))).toHaveLength(30);
+    });
+
     it('wraps the transport when it becomes available on open', () => {
         const ws = createSocket(null);
         const capturedSend = ws.send;
