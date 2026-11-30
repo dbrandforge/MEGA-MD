@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { patchLargeSessionDiagnostics, patchLidMappingStore, patchMessagesReceive, patchMessagesSend } from '../../scripts/patch-baileys-lid-sessions.js';
 
 describe('Baileys LID session compatibility patch', () => {
-    it('force-refreshes only newly stored LIDs and normally validates known LIDs', () => {
+    it('force-refreshes only newly mapped LIDs and skips redundant validation of known LIDs', () => {
         const input = [
             'const lidResults = result.list.filter(a => !!a.lid);',
             'if (lidResults.length > 0) {',
@@ -18,9 +18,10 @@ describe('Baileys LID session compatibility patch', () => {
         const result = patchMessagesSend(input);
         expect(result.changed).toBe(true);
         expect(result.source).toContain('const stored = await signalRepository.lidMapping.storeLIDPNMappings');
-        expect(result.source).toContain('const newLids = lids.filter(isNewlyMapped)');
+        expect(result.source).toContain('const newLids = lids.filter(lid => newLidUsers.has(jidDecode(lid)?.user ?? \'\'))');
         expect(result.source).toContain('await assertSessions(newLids, true)');
-        expect(result.source).toContain('await assertSessions(knownLids)');
+        expect(result.source).not.toContain('knownLids');
+        expect(result.source).not.toContain('assertSessions(knownLids)');
         expect(result.source).not.toContain('await assertSessions(lids, true)');
         expect(patchMessagesSend(result.source).changed).toBe(false);
     });
