@@ -4,51 +4,48 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 export function patchMessagesSend(source) {
-    const marker = '[ForgeGuard] refresh sessions only for newly mapped LIDs';
-    if (source.includes(marker)) return { source, changed: false };
+    const optimizedMarker = '[ForgeGuard] avoid redundant known-LID session revalidation';
+    if (source.includes(optimizedMarker)) return { source, changed: false };
 
+    const legacyMarker = '[ForgeGuard] refresh sessions only for newly mapped LIDs';
     const storeCall = 'await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))';
-    if (!source.includes(storeCall)) {
-        if (source.includes('const stored = await signalRepository.lidMapping.storeLIDPNMappings(')) {
-            throw new Error('Baileys LID mapping refresh block is partially patched; refusing an unsafe partial patch.');
-        }
-        throw new Error('Baileys LID mapping store call was not found; refusing an unsafe partial patch.');
-    }
-
-    source = source.replace(
-        storeCall,
-        'const stored = await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))'
-    );
-
-    const refreshBlock = /try\s*\{\s*const lids = lidResults\.map\(a => a\.lid\)\s*;?\s*if\s*\(lids\.length\)\s*\{\s*await assertSessions\(lids(?:,\s*true)?\)\s*;?\s*\}\s*\}\s*catch\s*\((\w+)\)\s*\{\s*logger\.warn\(\{\s*\1,\s*count:\s*lidResults\.length\s*\},\s*(['"])failed to assert sessions for newly mapped LIDs\2\)\s*;?\s*\}/;
-    if (!refreshBlock.test(source)) {
-        throw new Error('Baileys LID session-refresh block was not found; refusing an unsafe partial patch.');
-    }
-
-    const replacement = `// [ForgeGuard] refresh sessions only for newly mapped LIDs
+    const replacement = `// [ForgeGuard] avoid redundant known-LID session revalidation
                 const lids = lidResults.map(a => a.lid);
                 const newLidUsers = new Set(stored.map(pair => pair.lidUser));
-                const isNewlyMapped = lid => newLidUsers.has(jidDecode(lid)?.user ?? '');
-                const newLids = lids.filter(isNewlyMapped);
-                const knownLids = lids.filter(lid => !isNewlyMapped(lid));
+                const newLids = lids.filter(lid => newLidUsers.has(jidDecode(lid)?.user ?? ''));
 
-                // Force-refresh only new or changed PN↔LID mappings. Known LIDs use
-                // normal validation so existing sessions are reused rather than rebuilt.
+                // Existing mappings already have established Signal sessions. Revalidating
+                // every known LID on each send reserializes hundreds of unchanged sessions,
+                // creating sustained MongoDB write pressure and starving inbound handling.
+                // Only newly mapped LIDs need a forced session bootstrap here.
                 if (newLids.length) {
                     try {
                         await assertSessions(newLids, true);
                     } catch (error) {
                         logger.warn({ error, count: newLids.length }, 'failed to assert sessions for newly mapped LIDs');
                     }
-                }
-                if (knownLids.length) {
-                    try {
-                        await assertSessions(knownLids);
-                    } catch (error) {
-                        logger.warn({ error, count: knownLids.length }, 'failed to assert sessions for known LIDs');
-                    }
                 }`;
-    source = source.replace(refreshBlock, replacement);
+
+    if (source.includes(legacyMarker)) {
+        const legacyBlock = /\\/\\/ \\[ForgeGuard\\] refresh sessions only for newly mapped LIDs[\\s\\S]*?\\n {16}\\}/;
+        if (!legacyBlock.test(source)) {
+            throw new Error('Previously patched Baileys LID refresh block was not found; refusing an unsafe update.');
+        }
+        source = source.replace(legacyBlock, replacement);
+    } else {
+        if (!source.includes(storeCall)) {
+            throw new Error('Baileys LID mapping store call was not found; refusing an unsafe patch.');
+        }
+        source = source.replace(
+            storeCall,
+            'const stored = await signalRepository.lidMapping.storeLIDPNMappings(lidResults.map(a => ({ lid: a.lid, pn: a.id })))'
+        );
+        const refreshBlock = /try\\s*\\{\\s*const lids = lidResults\\.map\\(a => a\\.lid\\)\\s*;?\\s*if\\s*\\(lids\\.length\\)\\s*\\{\\s*await assertSessions\\(lids(?:,\\s*true)?\\)\\s*;?\\s*\\}\\s*\\}\\s*catch\\s*\\((\\w+)\\)\\s*\\{\\s*logger\\.warn\\(\\{\\s*\\1,\\s*count:\\s*lidResults\\.length\\s*\\},\\s*(['"])failed to assert sessions for newly mapped LIDs\\2\\)\\s*;?\\s*\\}/;
+        if (!refreshBlock.test(source)) {
+            throw new Error('Baileys LID session-refresh block was not found; refusing an unsafe patch.');
+        }
+        source = source.replace(refreshBlock, replacement);
+    }
     return { source, changed: true };
 }
 
