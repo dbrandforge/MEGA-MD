@@ -6,7 +6,8 @@ const { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifi
     expandRestrictedAdminIdentifiers: vi.fn(async (_sock, _chatId, ids) => ids),
     getCachedGroupMetadata: vi.fn(async () => ({ participants: [] })),
     isConfiguredOwner: vi.fn(() => false),
-    isRootCreator: vi.fn(() => false)
+    isRootCreator: vi.fn(() => false),
+    isCreatorAccount: vi.fn(() => false)
 }));
 
 vi.mock('../../lib/restrictedAdmins.js', () => ({
@@ -20,6 +21,7 @@ vi.mock('../../lib/isOwner.js', () => ({
 }));
 vi.mock('../../lib/creatorRegistry.js', () => ({
     isRootCreator,
+    isCreatorAccount,
     isRootCreatorIdentity: vi.fn(async () => false)
 }));
 
@@ -43,6 +45,7 @@ describe('root-creator authority for group role changes', () => {
         getCachedGroupMetadata.mockResolvedValue({ participants: [] });
         isConfiguredOwner.mockReturnValue(false);
         isRootCreator.mockReturnValue(false);
+        isCreatorAccount.mockReturnValue(false);
     });
 
     it('rejects restricted-admin promotion by a non-root WhatsApp admin', async () => {
@@ -60,6 +63,21 @@ describe('root-creator authority for group role changes', () => {
             expect.objectContaining({ text: expect.stringContaining('Only a protected root creator') }),
             { quoted: expect.anything() }
         );
+    });
+
+    it('allows an added creator to assign restricted-admin access', async () => {
+        const sock = {
+            user: { id: '234899999999:1@s.whatsapp.net' },
+            groupParticipantsUpdate: vi.fn(async () => ({})),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        isCreatorAccount.mockReturnValue(true);
+        await promote.handler(sock, makeMessage('.promote restricted'), ['restricted'], {
+            chatId: GROUP, senderId: '2348000000003@s.whatsapp.net',
+            senderIsCreatorAccount: true, channelInfo: {}
+        });
+        expect(addRestrictedAdmin).toHaveBeenCalled();
+        expect(sock.groupParticipantsUpdate).toHaveBeenCalledWith(GROUP, [TARGET], 'promote');
     });
 
     it('keeps an existing restricted role if full WhatsApp promotion fails', async () => {
@@ -110,6 +128,20 @@ describe('root-creator authority for group role changes', () => {
             expect.objectContaining({ text: expect.stringContaining('Only one of the two protected root creators') }),
             { quoted: expect.anything() }
         );
+    });
+
+    it('allows an added creator to demote a non-root WhatsApp admin', async () => {
+        const sock = {
+            groupParticipantsUpdate: vi.fn(async () => ({})),
+            groupMetadata: vi.fn(async () => ({ participants: [{ id: TARGET, admin: 'admin' }] })),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        isCreatorAccount.mockReturnValue(true);
+        await demote.handler(sock, makeMessage('.demote'), [], {
+            chatId: GROUP, isBotAdmin: true, senderId: '2348000000003@s.whatsapp.net',
+            senderIsCreatorAccount: true, senderIsRootCreator: false
+        });
+        expect(sock.groupParticipantsUpdate).toHaveBeenCalledWith(GROUP, [TARGET], 'demote');
     });
 
     it('does not allow an ordinary admin to kick another WhatsApp admin', async () => {
