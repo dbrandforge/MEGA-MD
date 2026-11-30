@@ -248,7 +248,7 @@ describe('mongo auth key store', () => {
         store.close();
         expect(batchSizes).toEqual([50, 50, 50, 50, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 5 batch(es)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed document(s) from 250 key(s) in 5 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
