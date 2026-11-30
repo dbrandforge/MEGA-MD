@@ -36,6 +36,7 @@ import { getCachedGroupMetadata } from './lib/isOwner.js';
 
 import { installSignalDiagnosticGuard } from './lib/signalDiagnostics.js';
 import { attachReceiveHandshakeDiagnostics } from './lib/receiveHandshakeDiagnostics.js';
+import { createReceivePendingNotificationsWatchdog } from './lib/receivePendingNotificationsWatchdog.js';
 import { parseGroupSenderKeyRecoveryTargets, resetGroupSenderKeyMemoryBeforeSend } from './lib/groupSenderKeyRecovery.js';
 import { createPerChatMessageQueue } from './lib/perChatMessageQueue.js';
 import { installNetworkDiagnostics } from './lib/networkDiagnostics.js';
@@ -702,7 +703,13 @@ async function startQasimDev() {
             keepAliveIntervalMs: 10000,
         });
         metadataSocket = QasimDev;
-        const detachReceiveHandshakeDiagnostics = attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => printLog(level, message));
+        const receiveProgressBridge = { note: (_reason) => {} };
+        const detachReceiveHandshakeDiagnostics = attachReceiveHandshakeDiagnostics(QasimDev, (level, message) => {
+            printLog(level, message);
+            if (typeof message === 'string' && (message.includes('raw_event=offline') || message.includes('inbound_frame_after_offline_preview') || message.includes('outbound_frame_after_offline_preview'))) {
+                receiveProgressBridge.note('offline_handshake_frame');
+            }
+        });
         activeSocket = QasimDev;
         global.__forgeSock = QasimDev;
         // Trace outbound message acceptance without logging message bodies or raw chat identifiers.
@@ -816,57 +823,67 @@ async function startQasimDev() {
                 if (status !== undefined) {
                     printLog('info', `[Outbound ACK] status=${status}${context} id=${messageId.slice(0, 16)}`);
                 }
-                const stubParameters = Array.isArray(item?.update?.messageStubParameters)
-                    ? item.update.messageStubParameters.length
-                    : 0;
-                if (item?.update?.messageStubType !== undefined || stubParameters) {
-                    printLog('warning', `[Outbound ACK] stubType=${item.update.messageStubType ?? 'none'} stubParameterCount=${stubParameters}${context} id=${messageId.slice(0, 16)}`);
-                }
-            }
-        });
-        // A socket can report "open" while WhatsApp has not completed delivery of
+          // A socket can report "open" while WhatsApp has not completed delivery of
         // its pending notification queue. In that state sends may work but inbound
         // messages/receipts remain silent. Require the Baileys delivery marker.
+        // Progress-aware watchdog: do not force reconnect while offline drain /
+        // inbound frames are still progressing (fixed 8-minute timers caused
+        // reconnect storms on large offline queues).
         let pendingNotificationsDelivered = false;
-        let pendingNotificationsTimer = null;
-        const PENDING_NOTIFICATIONS_GRACE_MS = 480000; // Allow the bounded 100-item offline batch drain to finish before socket recovery.
-        const clearPendingNotificationsTimer = () => {
-            if (pendingNotificationsTimer) clearTimeout(pendingNotificationsTimer);
-            pendingNotificationsTimer = null;
-        };
-        const armPendingNotificationsWatchdog = () => {
-            if (pendingNotificationsDelivered || pendingNotificationsTimer) return;
-            pendingNotificationsTimer = setTimeout(() => {
-                pendingNotificationsTimer = null;
-                if (activeSocket !== QasimDev || currentSocket !== QasimDev || pendingNotificationsDelivered) return;
-                if (receiveStallRecoveryCount >= 2) {
-                    printLog('error', '[WhatsApp Receive Health] pending notifications still not delivered after two recovery attempts; recycling deaf socket with extended reconnect cooldown.');
-                    try {
-                        QasimDev.end(new Error('watchdog: inbound notification delivery stalled after bounded recovery'));
-                    } catch (error) {
-                        if (activeSocket === QasimDev) {
-                            clearPendingNotificationsTimer();
-                            cleanupSocketCaches();
-                            activeSocket = null;
-                            if (currentSocket === QasimDev) currentSocket = null;
-                            if (global.__forgeSock === QasimDev) global.__forgeSock = null;
-                            global.__forgeWhatsAppConnected = false;
-                            scheduleReconnect(60000, { reason: 'receive handshake stalled after bounded recovery' });
-                        }
-                        printLog('warning', `[WhatsApp Receive Health] forced socket recycle failed: ${error?.message || 'unknown error'}`);
-                    }
-                    return;
-                }
-                receiveStallRecoveryCount++;
-                printLog('error', `[WhatsApp Receive Health] socket open but receivedPendingNotifications was not received within ${PENDING_NOTIFICATIONS_GRACE_MS}ms; forcing reconnect attempt=${receiveStallRecoveryCount}/2.`);
+        const forceDeafSocketRecovery = (reasonLabel) => {
+            if (activeSocket !== QasimDev || currentSocket !== QasimDev || pendingNotificationsDelivered) return;
+            if (receiveStallRecoveryCount >= 2) {
+                printLog('error', `[WhatsApp Receive Health] pending notifications still not delivered after two recovery attempts; recycling deaf socket with extended reconnect cooldown (${reasonLabel}).`);
                 try {
-                    QasimDev.end(new Error('watchdog: inbound notification delivery stalled'));
+                    QasimDev.end(new Error('watchdog: inbound notification delivery stalled after bounded recovery'));
                 } catch (error) {
                     if (activeSocket === QasimDev) {
                         cleanupSocketCaches();
                         activeSocket = null;
                         if (currentSocket === QasimDev) currentSocket = null;
                         if (global.__forgeSock === QasimDev) global.__forgeSock = null;
+                        global.__forgeWhatsAppConnected = false;
+                        scheduleReconnect(60000, { reason: 'receive handshake stalled after bounded recovery' });
+                    }
+                    printLog('warning', `[WhatsApp Receive Health] forced socket recycle failed: ${error?.message || 'unknown error'}`);
+                }
+                return;
+            }
+            receiveStallRecoveryCount++;
+            printLog('error', `[WhatsApp Receive Health] socket open but receivedPendingNotifications still missing (${reasonLabel}); forcing reconnect attempt=${receiveStallRecoveryCount}/2.`);
+            try {
+                QasimDev.end(new Error('watchdog: inbound notification delivery stalled'));
+            } catch (error) {
+                if (activeSocket === QasimDev) {
+                    cleanupSocketCaches();
+                    activeSocket = null;
+                    if (currentSocket === QasimDev) currentSocket = null;
+                    if (global.__forgeSock === QasimDev) global.__forgeSock = null;
+                    global.__forgeWhatsAppConnected = false;
+                    scheduleReconnect(5000, { reason: 'inbound notification delivery stalled' });
+                }
+                printLog('warning', `[WhatsApp Receive Health] socket close request failed: ${error?.message || 'unknown error'}`);
+            }
+        };
+        const pendingNotificationsWatchdog = createReceivePendingNotificationsWatchdog({
+            inactivityMs: 4 * 60 * 1000,
+            absoluteMaxMs: 20 * 60 * 1000,
+            log: (level, message) => printLog(level, message),
+            onStall: ({ reason, progressCount, elapsedMs }) => {
+                forceDeafSocketRecovery(`stall=${reason} progress=${progressCount} elapsed_ms=${elapsedMs}`);
+            },
+        });
+        const clearPendingNotificationsTimer = () => {
+            pendingNotificationsWatchdog.dispose();
+        };
+        const armPendingNotificationsWatchdog = () => {
+            if (pendingNotificationsDelivered) return;
+            pendingNotificationsWatchdog.arm();
+        };
+        const noteReceiveProgress = (reason) => {
+            if (!pendingNotificationsDelivered) pendingNotificationsWatchdog.markProgress(reason);
+        };
+        receiveProgressBridge.note = noteReceiveProgress;== QasimDev) global.__forgeSock = null;
                         global.__forgeWhatsAppConnected = false;
                         scheduleReconnect(5000, { reason: 'inbound notification delivery stalled' });
                     }
@@ -879,11 +896,9 @@ async function startQasimDev() {
             if (update?.receivedPendingNotifications === true) {
                 pendingNotificationsDelivered = true;
                 receiveStallRecoveryCount = 0;
-                clearPendingNotificationsTimer();
-                printLog('success', '[WhatsApp Receive Health] pending notification queue delivered; inbound stream is ready.');
+                pendingNotificationsWatchdog.markDelivered();
             }
             if (update?.connection === 'open' && !pendingNotificationsDelivered) {
-                printLog('warning', '[WhatsApp Receive Health] socket opened; waiting for pending-notification delivery marker.');
                 armPendingNotificationsWatchdog();
             }
             if (update?.connection || update?.lastDisconnect) {
@@ -906,6 +921,8 @@ async function startQasimDev() {
         QasimDev.ev.on('messages.upsert', async (chatUpdate) => {
             inboundUpsertEvents++;
             inboundUpsertItems += Array.isArray(chatUpdate?.messages) ? chatUpdate.messages.length : 0;
+            // Offline drain / backlog traffic is progress — keep the receive watchdog alive.
+            noteReceiveProgress(`messages.upsert:${chatUpdate?.type || 'unknown'}`);
             const debugEvents = process.env.DEBUG_WHATSAPP_EVENTS === 'true';
             if (debugEvents) {
                 printLog('info', `WhatsApp messages.upsert: type=${chatUpdate?.type || 'unknown'} count=${chatUpdate?.messages?.length || 0}`);

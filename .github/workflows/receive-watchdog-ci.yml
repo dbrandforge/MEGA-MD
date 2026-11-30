@@ -1,0 +1,28 @@
+name: Receive watchdog regression
+
+on:
+  pull_request:
+    paths:
+      - "index.js"
+      - "lib/receivePendingNotificationsWatchdog.js"
+      - "test/unit/receivePendingNotificationsWatchdog.test.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/receive-watchdog-ci.yml"
+  push:
+    branches:
+      - forge/receive-progress-watchdog-v2
+
+jobs:
+  receive-watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node --check index.js
+      - run: npm run test:unit -- test/unit/receivePendingNotificationsWatchdog.test.js
