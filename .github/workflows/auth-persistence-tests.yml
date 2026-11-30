@@ -1,0 +1,27 @@
+name: Auth Persistence Tests
+
+on:
+  pull_request:
+    paths:
+      - "lib/authPersistence.js"
+      - "lib/mongoAuthKeys.js"
+      - "test/unit/authPersistence.test.js"
+      - "test/unit/mongoAuthKeys.test.js"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/auth-persistence-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  auth-persistence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run test/unit/authPersistence.test.js test/unit/mongoAuthKeys.test.js
