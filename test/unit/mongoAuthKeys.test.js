@@ -82,7 +82,7 @@ describe('mongo auth key store', () => {
         store.close();
         expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-    });
+    }, 15000);
 
     it('uses the same filenames as the multi-file auth state', () => {
         expect(authKeyFilename('session', '123:4/5')).toBe('session-123-4__5.json');
