@@ -57,6 +57,13 @@ describe('restricted role command boundaries', () => {
         expect(canUseChatbotForRole('normal', false)).toBe(false);
     });
 
+    it('allows Restricted Admins to manage Restricted Members but not higher roles', () => {
+        expect(canRestrictedAdminUseCommand({ command: 'restrictmember', category: 'admin' })).toBe(true);
+        expect(canRestrictedAdminUseCommand({ command: 'unrestrictmember', category: 'admin' })).toBe(true);
+        expect(canRestrictedAdminUseCommand({ command: 'demote', category: 'admin' })).toBe(false);
+        expect(canRestrictedAdminUseCommand({ command: 'restrictcreator', category: 'owner' })).toBe(false);
+    });
+
     it('allows restricted creators to manage only lower restricted roles', () => {
         for (const command of ['restrictmember', 'unrestrictmember', 'demote']) {
             expect(canRestrictedCreatorUseCommand({ command, category: 'admin' })).toBe(true);
