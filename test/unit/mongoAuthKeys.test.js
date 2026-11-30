@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { createMongoKeyStore, authKeyFilename } from '../../lib/mongoAuthKeys.js';
+import { describe, it, expect, vi } from 'vitest';
+import { createMongoKeyStore, authKeyFilename, DEFAULT_BACKUP_FLUSH_MS } from '../../lib/mongoAuthKeys.js';
 
 const BufferJSON = {
     replacer: (_k, v) => (Buffer.isBuffer(v) || v?.type === 'Buffer') ? { type: 'Buffer', data: Buffer.from(v.data ?? v).toString('base64') } : v,
@@ -22,6 +22,31 @@ function fakeModel() {
 }
 
 describe('mongo auth key store', () => {
+    it('coalesces secondary recovery snapshots on a five-minute cadence without delaying primary durability', async () => {
+        expect(DEFAULT_BACKUP_FLUSH_MS).toBe(5 * 60 * 1000);
+        vi.useFakeTimers();
+        const primary = fakeModel();
+        const backup = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => primary,
+            getBackupModel: async () => backup,
+            BufferJSON, proto: null, flushMs: 10, batchCooldownMs: 0,
+        });
+        try {
+            await store.set({ session: { recipient: { ratchet: 1 } } });
+            await vi.advanceTimersByTimeAsync(10);
+            expect(primary.db.has('session-recipient.json')).toBe(true);
+            expect(backup.db.has('session-recipient.json')).toBe(false);
+            await vi.advanceTimersByTimeAsync(DEFAULT_BACKUP_FLUSH_MS - 1);
+            expect(backup.db.has('session-recipient.json')).toBe(false);
+            await vi.advanceTimersByTimeAsync(1);
+            expect(backup.db.has('session-recipient.json')).toBe(true);
+        } finally {
+            store.close();
+            vi.useRealTimers();
+        }
+    });
+
     it('backs up changed Signal sessions separately and restores a missing primary key from backup', async () => {
         const primary = fakeModel();
         const backup = fakeModel();
