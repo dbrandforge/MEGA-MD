@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { canRestrictedAdminUseCommand, canRestrictedCreatorUseCommand, canUseChatbotForRole, isGameCommand } from '../../lib/rolePermissions.js';
+import { canRestrictedAdminUseCommand, canRestrictedCreatorUseCommand, canUseChatbotForRole, isGameCommand, resolveEffectiveRestrictedRole } from '../../lib/rolePermissions.js';
+
+describe('restricted role precedence', () => {
+    it('lets a higher restricted role override lower restricted roles', () => {
+        expect(resolveEffectiveRestrictedRole({ restrictedCreator: true, restrictedAdmin: true })).toBe('restrictedCreator');
+        expect(resolveEffectiveRestrictedRole({ restrictedAdmin: true, restrictedMember: true })).toBe('restrictedAdmin');
+        expect(resolveEffectiveRestrictedRole({ restrictedMember: true })).toBe('restrictedMember');
+        expect(resolveEffectiveRestrictedRole({})).toBeNull();
+    });
+});
 
 describe('restricted role command boundaries', () => {
     it('recognizes regular games-category commands', () => {
