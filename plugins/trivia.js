@@ -14,9 +14,9 @@ const LEGACY_IMPORTED_KEY = 'triviaLegacyImportedV2';
 const RECORD_KEY = 'triviaRecords';
 const QUESTIONS_PER_MATCH = 10;
 const ANSWER_WINDOW_MS = 20000;
-export const TRIVIA_DIFFICULTY_SECONDS = Object.freeze({ easy: 20, normal: 30, medium: 30, hard: 45, expert: 60 });
-const MIXED_QUESTION_COUNTS = Object.freeze({ easy: 20, normal: 15, hard: 12, expert: 10 });
-const CATEGORY_QUESTION_COUNTS = Object.freeze({ easy: 15, normal: 13, hard: 10, expert: 8 });
+export const TRIVIA_DIFFICULTY_SECONDS = Object.freeze({ easy: 20, normal: 25, medium: 25, hard: 35, expert: 45, extreme: 45 });
+const MIXED_QUESTION_COUNTS = Object.freeze({ easy: 20, normal: 15, hard: 12, expert: 10, extreme: 10 });
+const CATEGORY_QUESTION_COUNTS = Object.freeze({ easy: 15, normal: 13, hard: 10, expert: 8, extreme: 8 });
 const CATEGORY_ALIASES = {
   football: ['sports', 'football'], movies: ['nollywood', 'movies', 'film', 'hollywood', 'bollywood', 'animation', 'series', 'entertainment'],
   lifestyle: ['everyday', 'lifestyle'], technology: ['tech', 'technology'],
@@ -25,7 +25,7 @@ const CATEGORY_ALIASES = {
   science: ['science'], gaming: ['gaming'], literature: ['literature'],
   'current-affairs': ['current-affairs'], forge: ['forge']
 };
-const DIFFICULTIES = ['easy', 'normal', 'hard', 'expert'];
+const DIFFICULTIES = ['easy', 'normal', 'hard', 'expert', 'extreme'];
 const MATCH_EXPIRY_MS = 45 * 60 * 1000;
 const timers = new Map();
 const nextTimers = new Map();

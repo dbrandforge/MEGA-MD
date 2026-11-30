@@ -1,6 +1,6 @@
 import { addRestrictedAdmin, removeRestrictedAdmin, expandRestrictedAdminIdentifiers } from '../lib/restrictedAdmins.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
-import { isRootCreator } from '../lib/creatorRegistry.js';
+import { isRootCreator, isCreatorAccount } from '../lib/creatorRegistry.js';
 
 async function handlePromotionEvent(sock, groupId, participants, author) {
     try {
@@ -63,9 +63,9 @@ export default {
             return;
         }
         const restricted = String(args?.[0] || '').toLowerCase() === 'restricted';
-        if (restricted && !context.senderIsRootCreator && !message.key.fromMe && !isRootCreator(context.senderId)) {
+        if (restricted && !context.senderIsCreatorAccount && !context.senderIsRootCreator && !message.key.fromMe && !isCreatorAccount(context.senderId)) {
             return sock.sendMessage(chatId, {
-                text: '⛔ Only a protected root creator can assign restricted-admin access.'
+                text: '⛔ Only a creator can assign restricted-admin access.'
             }, { quoted: message });
         }
         let restrictedRoleAdded = false;

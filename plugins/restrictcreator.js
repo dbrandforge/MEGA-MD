@@ -7,7 +7,7 @@ export default {
     category: 'owner',
     description: 'Assign restricted creator access to a user.',
     usage: '.restrictcreator @user',
-    rootOnly: true,
+    rootOnly: false,
     async handler(sock, message, args, context) {
         const targets = await getRoleCommandTargets(sock, context.chatId || message.key.remoteJid, message);
         if (!targets.length) return sock.sendMessage(context.chatId || message.key.remoteJid, { text: 'Mention or reply to the person you want to assign as a restricted creator.' }, { quoted: message });

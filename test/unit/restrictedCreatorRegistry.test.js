@@ -24,6 +24,8 @@ vi.mock('../../lib/lightweight_store.js', () => ({
     }
 }));
 
+import { addCreatorAccount, initializeCreatorRegistry } from '../../lib/creatorRegistry.js';
+
 import {
     addRestrictedCreator,
     initializeRestrictedCreatorRegistry,
@@ -35,7 +37,7 @@ describe('restricted creator registry', () => {
     beforeEach(() => settings.clear());
     afterEach(() => vi.resetModules());
 
-    it('allows only root creators to assign and remove restricted creator access', async () => {
+    it('allows root creators to assign and remove restricted creator access, but rejects non-creators', async () => {
         await initializeRestrictedCreatorRegistry();
         await expect(addRestrictedCreator('2349034451454@s.whatsapp.net', '2348000000001@s.whatsapp.net'))
             .resolves.toMatchObject({ added: true });
@@ -44,7 +46,17 @@ describe('restricted creator registry', () => {
             .resolves.toMatchObject({ removed: true });
         expect(isRestrictedCreator('2348000000001@s.whatsapp.net')).toBe(false);
         await expect(addRestrictedCreator('2348000000001@s.whatsapp.net', '2348000000002@s.whatsapp.net'))
-            .rejects.toThrow(/protected root creator/);
+            .rejects.toThrow(/Only a creator/);
+    });
+
+    it('allows an added creator to manage restricted creator roles', async () => {
+        await initializeCreatorRegistry({ refresh: true });
+        await addCreatorAccount('2349034451454@s.whatsapp.net', '2348000000003@s.whatsapp.net');
+        await initializeRestrictedCreatorRegistry();
+        await expect(addRestrictedCreator('2348000000003@s.whatsapp.net', '2348000000004@s.whatsapp.net'))
+            .resolves.toMatchObject({ added: true });
+        await expect(removeRestrictedCreator('2348000000003@s.whatsapp.net', '2348000000004@s.whatsapp.net'))
+            .resolves.toMatchObject({ removed: true });
     });
 
     it('never assigns restricted status to a protected root creator', async () => {

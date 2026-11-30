@@ -7,7 +7,7 @@ export default {
     category: 'owner',
     description: 'Remove restricted creator access from a user.',
     usage: '.unrestrictcreator @user',
-    rootOnly: true,
+    rootOnly: false,
     async handler(sock, message, args, context) {
         const targets = await getRoleCommandTargets(sock, context.chatId || message.key.remoteJid, message);
         if (!targets.length) return sock.sendMessage(context.chatId || message.key.remoteJid, { text: 'Mention or reply to the restricted creator you want to remove.' }, { quoted: message });
