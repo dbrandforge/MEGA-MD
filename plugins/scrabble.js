@@ -145,6 +145,12 @@ export default {
               delete match.state.scores[player];
             }
             if (match.state?.turn === player) match.state.turn = resolved;
+            if (Array.isArray(match.state?.players)) {
+              match.state.players = match.state.players.map(value => value === player ? resolved : value);
+            }
+            if (Array.isArray(match.state?.moves)) {
+              for (const move of match.state.moves) if (move.player === player) move.player = resolved;
+            }
             dirty = true;
           }
         }
