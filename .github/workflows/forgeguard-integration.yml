@@ -20,5 +20,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify live WhatsApp Web version API
+        run: |
+          node --check index.js
+          node --input-type=module -e "import { fetchLatestWaWebVersion } from '@whiskeysockets/baileys'; if (typeof fetchLatestWaWebVersion !== 'function') process.exit(1); console.log('Live WhatsApp Web version API is available');"
       - name: Run message-routing integration tests
         run: npm run test:integration
