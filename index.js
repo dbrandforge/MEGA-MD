@@ -14,7 +14,7 @@ const __dirname = dirname(__filename);
 import { smsg } from './lib/myfunc.js';
 import { rotateGameSessionRuntime } from './lib/gameSessionRuntime.js';
 import { compileAll } from './lib/compile.js';
-import makeWASocket, { BufferJSON, proto, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay } from '@whiskeysockets/baileys';
+import makeWASocket, { BufferJSON, proto, useMultiFileAuthState, DisconnectReason, fetchLatestWaWebVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay } from '@whiskeysockets/baileys';
 import NodeCache from 'node-cache';
 import pino from 'pino';
 import config from './config.js';
@@ -579,7 +579,14 @@ server.listen(PORT, () => {
 });
 async function startQasimDev() {
     try {
-        const { version } = await fetchLatestBaileysVersion();
+        const versionResult = await fetchLatestWaWebVersion();
+        if (!versionResult.isLatest) {
+            const reason = versionResult.error?.message || 'WhatsApp Web client revision could not be read';
+            printLog('error', `[WhatsApp Version] Live version lookup failed; refusing stale Baileys fallback: ${reason}`);
+            throw new Error(`Live WhatsApp Web version lookup failed: ${reason}`);
+        }
+        const { version } = versionResult;
+        printLog('info', `[WhatsApp Version] Using live WhatsApp Web revision ${version.join('.')}`);
         ensureSessionDirectory();
         await delay(1000);
         const { state, saveCreds } = await useMultiFileAuthState(`./session`);
