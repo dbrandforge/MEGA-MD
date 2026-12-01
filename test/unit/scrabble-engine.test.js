@@ -4,6 +4,7 @@ import {
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
 import scrabblePlugin, { scrabbleIdentitySet, scoreText } from '../../plugins/scrabble.js';
+import { isScrabbleWord } from '../../data/scrabbleDictionary.js';
 
 const tile = letter => ({
   letter, blank: false,
@@ -32,6 +33,31 @@ describe('Scrabble score formatting', () => {
 });
 
 describe('Scrabble engine', () => {
+  it('accepts common English plays that were rejected by the original word bank', () => {
+    expect(isScrabbleWord('TONE')).toBe(true);
+    expect(isScrabbleWord('NOTE')).toBe(true);
+    expect(isScrabbleWord('WAX')).toBe(true);
+    expect(isScrabbleWord('tone')).toBe(true);
+    expect(isScrabbleWord('XQZZ')).toBe(false);
+  });
+
+  it('accepts TONE from a valid rack and leaves the original state unchanged on rejection', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    game.racks.a = ['T', 'O', 'N', 'E'].map(tile);
+    game.bag = Array.from({ length: 20 }, () => tile('A'));
+    const accepted = makeScrabblePlay(game, 'a', 'H8', 'H', 'TONE');
+    expect(accepted.ok).toBe(true);
+    expect(accepted.words).toEqual(['TONE']);
+    expect(accepted.state.scores.a).toBeGreaterThan(0);
+
+    const invalidGame = createScrabbleGame('x', 'y', () => 0.5);
+    invalidGame.racks.x = ['C', 'A', 'T'].map(tile);
+    const before = JSON.stringify(invalidGame);
+    const rejected = makeScrabblePlay(invalidGame, 'x', 'H8', 'H', 'CAT', () => false);
+    expect(rejected.ok).toBe(false);
+    expect(JSON.stringify(invalidGame)).toBe(before);
+  });
+
   it('uses the standard 100-tile distribution and deals seven tiles to each player', () => {
     const game = createScrabbleGame('a@s.whatsapp.net', 'b@s.whatsapp.net', () => 0.5);
     expect(SCRABBLE_TILE_COUNT).toBe(100);
