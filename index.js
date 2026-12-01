@@ -618,7 +618,8 @@ async function startQasimDev() {
         // but no size ceiling; large restored auth states can otherwise retain
         // thousands of key objects in a 512 MiB container.
         const signalKeyCache = new Map();
-        const SIGNAL_KEY_CACHE_MAX_ENTRIES = 2500;
+        // Keep the hot group-session working set while bounding memory on Render's 512 MiB plan.
+        const SIGNAL_KEY_CACHE_MAX_ENTRIES = 640;
         global.__forgeSignalKeyCacheSize = () => signalKeyCache.size;
         const SIGNAL_KEY_CACHE_TTL_MS = 3 * 60 * 1000;
         const signalKeyCacheStore = {
