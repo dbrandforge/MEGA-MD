@@ -1,12 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import store from '../lib/lightweight_store.js';
 import { isGameAllowed } from './daylock.js';
+import { resolveGameIdentity } from '../lib/gameIdentity.js';
 import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   getScrabbleBoardText
 } from '../lib/scrabbleEngine.js';
 
 const STATE_KEY = 'scrabbleSessions';
+const scrabbleSessionQueues = new Map();
 const mention = id => '@' + String(id || '').split('@')[0].split(':')[0];
 export function scrabbleIdentitySet(message, context = {}) {
   const values = [
@@ -77,10 +79,21 @@ export default {
   cooldown: 1200,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
-    const senderId = context.senderId || message.key.participant || message.key.remoteJid;
+    const rawSenderId = context.senderId || message.key.participant || message.key.remoteJid;
+    const queueGroupId = String(chatId).endsWith('@g.us') ? chatId : String(args[1] || 'direct');
+    const queueKey = `${queueGroupId}:${STATE_KEY}`;
+    const previous = scrabbleSessionQueues.get(queueKey) || Promise.resolve();
+    let release;
+    const hold = new Promise(resolve => { release = resolve; });
+    const tail = previous.then(() => hold);
+    scrabbleSessionQueues.set(queueKey, tail);
+    await previous;
+    try {
     const senderIdentities = scrabbleIdentitySet(message, context);
-    if (!senderIdentities.includes(senderId)) senderIdentities.unshift(senderId);
+    if (!senderIdentities.includes(rawSenderId)) senderIdentities.unshift(rawSenderId);
     const isGroup = String(chatId).endsWith('@g.us');
+    const senderId = isGroup ? await resolveGameIdentity(sock, chatId, rawSenderId) : rawSenderId;
+    if (!senderIdentities.includes(senderId)) senderIdentities.push(senderId);
     const channelInfo = context.channelInfo || {};
     const send = (text, extra = {}) => sock.sendMessage(chatId, { text, ...extra, ...channelInfo }, message ? { quoted: message } : {});
     const action = String(args[0] || 'help').toLowerCase();
@@ -90,6 +103,8 @@ export default {
         return send('For private rack access, send *.scrabble rack GROUP_ID* in this chat. Get GROUP_ID from the group game status.');
       }
       const groupId = String(args[1]);
+      const resolvedSender = await resolveGameIdentity(sock, groupId, rawSenderId);
+      if (resolvedSender && !senderIdentities.includes(resolvedSender)) senderIdentities.push(resolvedSender);
       const sessions = (await store.getSettingOrThrow(groupId, STATE_KEY)) || { matches: {}, challenges: {} };
       const match = matchForPlayer(sessions, senderIdentities);
       if (!match) return send('You are not a participant in an active Scrabble match in that group.');
@@ -107,6 +122,34 @@ export default {
     if (!sessions.matches) sessions.matches = {};
     const now = Date.now();
     let dirty = false;
+    for (const challenge of Object.values(sessions.challenges)) {
+      for (const field of ['from', 'to']) {
+        if (String(challenge?.[field] || '').includes('@lid')) {
+          const resolved = await resolveGameIdentity(sock, chatId, challenge[field]);
+          if (resolved !== challenge[field]) { challenge[field] = resolved; dirty = true; }
+        }
+      }
+    }
+    for (const match of Object.values(sessions.matches)) {
+      for (const player of match?.players || []) {
+        if (String(player || '').includes('@lid')) {
+          const resolved = await resolveGameIdentity(sock, chatId, player);
+          if (resolved !== player) {
+            match.players = match.players.map(value => value === player ? resolved : value);
+            if (match.state?.racks?.[player]) {
+              match.state.racks[resolved] = match.state.racks[player];
+              delete match.state.racks[player];
+            }
+            if (match.state?.scores && Object.hasOwn(match.state.scores, player)) {
+              match.state.scores[resolved] = match.state.scores[player];
+              delete match.state.scores[player];
+            }
+            if (match.state?.turn === player) match.state.turn = resolved;
+            dirty = true;
+          }
+        }
+      }
+    }
     for (const [id, challenge] of Object.entries(sessions.challenges)) {
       if (!challenge || challenge.expiresAt <= now) { delete sessions.challenges[id]; dirty = true; }
     }
@@ -138,7 +181,7 @@ export default {
     if (action === 'challenge' || (!['accept', 'yes', 'play', 'board', 'status', 'rack', 'pass', 'exchange', 'resign', 'resume'].includes(action) && mentionsIn(message).length)) {
       if (!access.ok) return send(access.msg);
       if (activeMatch) return send('Finish or resign your current Scrabble match before challenging someone else.');
-      const target = mentionsIn(message)[0];
+      const target = await resolveGameIdentity(sock, chatId, mentionsIn(message)[0]);
       if (!target || target === senderId) return send('Mention one opponent: *.scrabble @player*.');
       if (matchForPlayer(sessions, [target])) return send('That player is already in an active Scrabble match.');
       const id = makeId();
@@ -239,5 +282,9 @@ export default {
         '\nNext turn: ' + mention(activeMatch.state.turn), { mentions: activeMatch.players });
     }
     return send('Unknown Scrabble action. Use *.scrabble help*.');
+    } finally {
+      release();
+      if (scrabbleSessionQueues.get(queueKey) === tail) scrabbleSessionQueues.delete(queueKey);
+    }
   }
 };
