@@ -47,6 +47,45 @@ describe('Chess engine', () => {
     expect(makeChessMove(state, 'e2', 'e5').ok).toBe(false);
   });
 
+  it('supports castling after the king and rook paths are cleared', () => {
+    let state = chessInitialState();
+    for (const [from, to] of [
+      ['e2', 'e4'], ['a7', 'a6'], ['g1', 'f3'], ['a6', 'a5'],
+      ['f1', 'e2'], ['b7', 'b6'], ['e1', 'g1']
+    ]) {
+      const result = makeChessMove(state, from, to);
+      expect(result.ok).toBe(true);
+      state = result.state;
+    }
+    expect(state.board[7][6]).toBe('K');
+    expect(state.board[7][5]).toBe('R');
+    expect(state.castling).not.toContain('K');
+  });
+
+  it('supports en passant and all four promotion choices', () => {
+    let state = chessInitialState();
+    for (const [from, to] of [
+      ['e2', 'e4'], ['a7', 'a6'], ['e4', 'e5'], ['d7', 'd5'], ['e5', 'd6']
+    ]) {
+      const result = makeChessMove(state, from, to);
+      expect(result.ok).toBe(true);
+      state = result.state;
+    }
+    expect(state.board[2][3]).toBe('P');
+    expect(state.board[3][3]).toBe('');
+
+    for (const promotion of ['q', 'r', 'b', 'n']) {
+      const board = Array.from({ length: 8 }, () => Array(8).fill(''));
+      board[7][7] = 'K';
+      board[0][7] = 'k';
+      board[1][0] = 'P';
+      const position = { board, turn: 'w', castling: '', enPassant: null, halfmove: 0, fullmove: 1, history: [] };
+      const result = makeChessMove(position, 'a7', 'a8', promotion);
+      expect(result.ok).toBe(true);
+      expect(result.state.board[0][0]).toBe(promotion.toUpperCase());
+    }
+  });
+
   it('detects checkmate (Fool’s Mate)', () => {
     let state = chessInitialState();
     for (const [from, to] of [['f2','f3'], ['e7','e5'], ['g2','g4'], ['d8','h4']]) {
@@ -75,6 +114,38 @@ describe('Checkers engine', () => {
     const result = makeCheckersMove(state, 'a3', 'c5');
     expect(result.ok).toBe(true);
     expect(result.state.board[4][1]).toBe('');
+  });
+
+  it('continues compulsory multi-jumps and promotes a man to king', () => {
+    const board = Array.from({ length: 8 }, () => Array(8).fill(''));
+    board[4][1] = 'w';
+    board[3][2] = 'b';
+    board[1][4] = 'b';
+    let state = { board, turn: 'w', forcedFrom: null, history: [] };
+
+    const first = makeCheckersMove(state, 'b4', 'd6');
+    expect(first.ok).toBe(true);
+    expect(first.state.forcedFrom).toEqual([2, 3]);
+    expect(first.state.turn).toBe('w');
+    expect(checkersLegalMoves(first.state)).toEqual([{ from: [2, 3], to: [0, 5], capture: [1, 4] }]);
+
+    const second = makeCheckersMove(first.state, 'd6', 'f8');
+    expect(second.ok).toBe(true);
+    expect(second.state.board[0][5]).toBe('W');
+    expect(second.state.turn).toBe('b');
+    expect(second.state.forcedFrom).toBeNull();
+    expect(second.state.board[3][2]).toBe('');
+    expect(second.state.board[1][4]).toBe('');
+
+    const promotionBoard = Array.from({ length: 8 }, () => Array(8).fill(''));
+    promotionBoard[1][0] = 'w';
+    promotionBoard[7][7] = 'b';
+    const promotion = makeCheckersMove(
+      { board: promotionBoard, turn: 'w', forcedFrom: null, history: [] },
+      'a7', 'b8'
+    );
+    expect(promotion.ok).toBe(true);
+    expect(promotion.state.board[0][1]).toBe('W');
   });
 
   it('detects a winner when a side has no pieces', () => {
