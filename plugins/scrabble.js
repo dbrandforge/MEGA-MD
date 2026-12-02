@@ -245,8 +245,34 @@ export default {
 
     if (action === 'play') {
       const result = makeScrabblePlay(activeMatch.state, playerId, args[1], args[2], args[3]);
-      if (!result.ok) return send('❌ ' + result.error);
+      if (!result.ok) {
+        activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
+        const errors = (Number(activeMatch.state.invalidAttempts[playerId]) || 0) + 1;
+        activeMatch.state.invalidAttempts[playerId] = errors;
+        if (errors >= 3) {
+          const opponent = activeMatch.players.find(player => player !== playerId);
+          const passed = passScrabbleTurn(activeMatch.state, playerId);
+          if (!passed.ok) return send('❌ ' + result.error);
+          activeMatch.state = passed.state;
+          activeMatch.state.invalidAttempts[playerId] = 0;
+          activeMatch.state.scores[opponent] = (activeMatch.state.scores[opponent] || 0) + 1;
+          activeMatch.updatedAt = Date.now();
+          if (activeMatch.state.status === 'finished') {
+            activeMatch.status = 'finished';
+            activeMatch.endedAt = Date.now();
+            activeMatch.result = 'three-strike-passes';
+          }
+          await save();
+          return send('⛔ *THREE INVALID PLAYS*\n' + mention(playerId) + ' has used all 3 attempts. Turn passed to ' + mention(opponent) + ', who receives *+1 bonus point*.\n\n' + scoreText(activeMatch.state) + '\n\nNext turn: ' + mention(activeMatch.state.turn), { mentions: activeMatch.players });
+        }
+        await save();
+        return send('❌ ' + result.error + '\n\nInvalid attempts: *' + errors + '/3*. ' + (3 - errors) + ' attempt(s) left before your turn is passed.');
+      }
+      activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
+      activeMatch.state.invalidAttempts[playerId] = 0;
       activeMatch.state = result.state;
+      activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
+      activeMatch.state.invalidAttempts[playerId] = 0;
       activeMatch.updatedAt = Date.now();
       if (activeMatch.state.status === 'finished') {
         activeMatch.status = 'finished';
@@ -281,6 +307,8 @@ export default {
       const result = exchangeScrabbleTiles(activeMatch.state, playerId, args[1]);
       if (!result.ok) return send('❌ ' + result.error);
       activeMatch.state = result.state;
+      activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
+      activeMatch.state.invalidAttempts[playerId] = 0;
       activeMatch.updatedAt = Date.now();
       await save();
       await sendRacks(sock, activeMatch, chatId);
