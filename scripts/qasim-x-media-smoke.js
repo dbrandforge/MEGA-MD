@@ -47,3 +47,6 @@ for (const fixture of fixtures) {
 
     console.log('[PASS] ' + fixture.name + ' — ' + media.mime + ', ' + media.buffer.length + ' bytes');
 }
+
+// Explicitly exit after both fixtures pass; imported bot modules may retain handles.
+process.exit(0);
