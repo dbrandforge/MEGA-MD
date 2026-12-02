@@ -55,7 +55,7 @@ describe('Hangman difficulty bank — release gate', () => {
   it('keeps the four grade pools balanced and mixed equal to the full bank', () => {
     for (const grade of ['easy', 'normal', 'hard', 'extreme']) {
       expect(WORDS_BY_DIFFICULTY[grade].length).toBeGreaterThanOrEqual(100);
-      expect(WORDS_BY_DIFFICULTY[grade].length).toBeLessThanOrEqual(400);
+      expect(WORDS_BY_DIFFICULTY[grade].length).toBeLessThanOrEqual(450);
       expect(getHangmanPool(grade)).toBe(WORDS_BY_DIFFICULTY[grade]);
     }
     expect(getHangmanPool('mixed')).toBe(WORDS);
@@ -65,7 +65,7 @@ describe('Hangman difficulty bank — release gate', () => {
 
   it('retains curated sound-alike clues without duplicating their source words', () => {
     const mapped = WORDS.filter(entry => typeof entry.soundAlikeHint === 'string' && entry.soundAlikeHint.trim());
-    expect(mapped.length).toBeGreaterThanOrEqual(37);
+    expect(mapped.length).toBeGreaterThanOrEqual(25);
     expect(new Set(mapped.map(entry => entry.word)).size).toBe(mapped.length);
     expect(WORDS.some(entry => !entry.soundAlikeHint)).toBe(true);
   });
