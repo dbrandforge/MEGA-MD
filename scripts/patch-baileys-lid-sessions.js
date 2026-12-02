@@ -213,6 +213,28 @@ export function patchMessagesReceive(source) {
     return { source: before + handler, changed };
 }
 
+export function patchMessagesStatusStanza(source) {
+    const marker = '[ForgeGuard] acknowledge top-level WhatsApp status stanzas';
+    if (source.includes(marker)) return { source, changed: false };
+
+    const notificationHandler = "ws.on('CB:notification'";
+    if (!source.includes(notificationHandler)) {
+        throw new Error('Baileys notification handler was not found; refusing an unsafe status-stanza patch.');
+    }
+
+    const statusHandler = `// [ForgeGuard] acknowledge top-level WhatsApp status stanzas
+    // WhatsApp can deliver status updates as top-level <status> nodes. They use the
+    // normal message decode/receipt path, but must be dispatched under CB:status so
+    // Baileys acknowledges the original stanza with class="status".
+    ws.on('CB:status', async (node) => {
+        await processNode('message', node, 'processing status', handleMessage);
+    });
+
+    `;
+    source = source.replace(notificationHandler, statusHandler + notificationHandler);
+    return { source, changed: true };
+}
+
 function resolveBaileysSignalFile(filename) {
     const require = createRequire(import.meta.url);
     const entry = require.resolve('@whiskeysockets/baileys');
@@ -249,16 +271,18 @@ export function applyBaileysLidSessionPatches() {
     const sendDiagnosticResult = patchLargeSessionDiagnostics(sendChurnResult.source);
     const mappingResult = patchLidMappingStore(fs.readFileSync(mappingPath, 'utf8'));
     const receiveResult = patchMessagesReceive(fs.readFileSync(receivePath, 'utf8'));
+    const statusReceiveResult = patchMessagesStatusStanza(receiveResult.source);
 
     if (sendChurnResult.changed || sendDiagnosticResult.changed) fs.writeFileSync(sendPath, sendDiagnosticResult.source);
     if (mappingResult.changed) fs.writeFileSync(mappingPath, mappingResult.source);
-    if (receiveResult.changed) fs.writeFileSync(receivePath, receiveResult.source);
+    if (receiveResult.changed || statusReceiveResult.changed) fs.writeFileSync(receivePath, statusReceiveResult.source);
 
     console.log(
         '[Baileys compatibility] LID session churn guard=' + (sendChurnResult.changed ? 'patched' : 'already patched') +
         '; LID mapping new-pair detection=' + (mappingResult.changed ? 'patched' : 'already patched') +
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
-        '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
+        '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched') +
+        '; top-level status stanza handling=' + (statusReceiveResult.changed ? 'patched' : 'already patched')
     );
 }
 
