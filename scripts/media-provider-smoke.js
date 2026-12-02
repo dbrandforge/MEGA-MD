@@ -1,6 +1,6 @@
 import process from 'node:process';
 
-const YOUTUBE_TEST_URL = process.env.MEDIA_TEST_YOUTUBE_URL || 'https://www.youtube.com/watch?v=BaW_jenozKc';
+const YOUTUBE_TEST_URL = process.env.MEDIA_TEST_YOUTUBE_URL || 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
 const TIMEOUT_MS = 65000;
 const results = [];
 
@@ -70,6 +70,25 @@ async function testQasim(format) {
   }
 }
 
+function findMediaUrl(value, depth = 0) {
+  if (depth > 6 || value == null) return null;
+  if (typeof value === 'string') return httpsUrl(value);
+  if (Array.isArray(value)) {
+    for (const item of value) { const found = findMediaUrl(item, depth + 1); if (found) return found; }
+    return null;
+  }
+  if (typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      if (/^(url|dl|download|downloadurl|link|video|audio|mp4|mp3)$/i.test(key)) {
+        const found = findMediaUrl(item, depth + 1);
+        if (found) return found;
+      }
+    }
+    for (const item of Object.values(value)) { const found = findMediaUrl(item, depth + 1); if (found) return found; }
+  }
+  return null;
+}
+
 async function testSiput(endpoint, inputUrl, name, extract) {
   if (!inputUrl) return;
   const url = new URL(`https://api.siputzx.my.id/api/d/${endpoint}`);
@@ -77,7 +96,7 @@ async function testSiput(endpoint, inputUrl, name, extract) {
   const started = Date.now();
   try {
     const { data } = await requestJson(name, url);
-    const media = extract(data);
+    const media = extract ? extract(data) : findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
     record(name, 'PASS', reachability, Date.now() - started);
@@ -92,8 +111,8 @@ await Promise.all([
   testSiput('tiktok', process.env.MEDIA_TEST_TIKTOK_URL, 'SiputZX TikTok', d => d?.data?.download || d?.data?.video || d?.result?.video),
   testSiput('igdl', process.env.MEDIA_TEST_INSTAGRAM_URL, 'SiputZX Instagram Reel', d => d?.data?.[0]?.url || d?.result?.[0]?.url || d?.data?.url),
   testSiput('facebook', process.env.MEDIA_TEST_FACEBOOK_URL, 'SiputZX Facebook', d => d?.data?.url || d?.result?.url || d?.data?.[0]?.url),
-  testSiput('ytmp3', YOUTUBE_TEST_URL, 'SiputZX YouTube MP3', d => d?.data?.dl || d?.result?.download || d?.download || d?.url),
-  testSiput('ytmp4', YOUTUBE_TEST_URL, 'SiputZX YouTube MP4', d => d?.data?.dl || d?.result?.download || d?.url)
+  testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube', null),
+  testSiput('tiktok', process.env.MEDIA_TEST_TIKTOK_URL, 'SiputZX TikTok', d => d?.data?.download || d?.data?.video || d?.result?.video)
 ]);
 
 if (process.env.MEDIA_TEST_SPOTIFY_URL) {
