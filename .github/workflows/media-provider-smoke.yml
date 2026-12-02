@@ -35,7 +35,6 @@ jobs:
       MEDIA_TEST_TWITTER_URL: ${{ secrets.MEDIA_TEST_TWITTER_URL }}
       MEDIA_TEST_FACEBOOK_URL: ${{ secrets.MEDIA_TEST_FACEBOOK_URL }}
       MEDIA_TEST_SPOTIFY_URL: ${{ secrets.MEDIA_TEST_SPOTIFY_URL }}
-      MEDIA_TEST_TWITTER_URL: ${{ secrets.MEDIA_TEST_TWITTER_URL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
