@@ -276,8 +276,6 @@ export default {
         await save();
         return send('❌ ' + result.error + '\n\nInvalid attempts: *' + penalty.attempts + '/3*. ' + (3 - penalty.attempts) + ' attempt(s) left before your turn is passed.');
       }
-      activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
-      activeMatch.state.invalidAttempts[playerId] = 0;
       activeMatch.state = result.state;
       activeMatch.state.invalidAttempts = activeMatch.state.invalidAttempts || {};
       activeMatch.state.invalidAttempts[playerId] = 0;
