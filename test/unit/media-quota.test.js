@@ -3,7 +3,13 @@ import { getMediaQuotaWindows, normalizeMediaQuotaJid, reserveMediaDownloadQuota
 import { getMediaJobState, withMediaJobLock } from '../../lib/mediaJobGate.js';
 import mediaQuotaPlugin from '../../plugins/mediaquota.js';
 
-describe('media quota administration command', () => {\n    it('is registered as a strict owner-only command', () => {\n        expect(mediaQuotaPlugin).toMatchObject({ command: 'mediaquota', category: 'downloader', strictOwnerOnly: true });\n    });\n});\n\ndescribe('media download quota identity and windows', () => {
+describe('media quota administration command', () => {
+    it('is registered as a strict owner-only command', () => {
+        expect(mediaQuotaPlugin).toMatchObject({ command: 'mediaquota', category: 'downloader', strictOwnerOnly: true });
+    });
+});
+
+describe('media download quota identity and windows', () => {
     it('normalizes device-qualified WhatsApp JIDs without using display names', () => {
         expect(normalizeMediaQuotaJid('2349034451454:12@s.whatsapp.net')).toBe('2349034451454@s.whatsapp.net');
         expect(normalizeMediaQuotaJid('987654321@lid')).toBe('987654321@lid');
