@@ -213,6 +213,60 @@ export function patchMessagesReceive(source) {
     return { source: before + handler, changed };
 }
 
+export function patchMessagesStatusStanza(source) {
+    const marker = '[ForgeGuard] acknowledge top-level WhatsApp status stanzas';
+    if (source.includes(marker)) return { source, changed: false };
+
+    const offlineProcessor = 'const offlineNodeProcessor = makeOfflineNodeProcessor(';
+    const notificationMapEntry = "['notification', handleNotification]";
+    const notificationHandler = "ws.on('CB:notification'";
+    const ackHandler = "ws.on('CB:ack,class:message'";
+    if (
+        !source.includes(offlineProcessor) ||
+        !source.includes(notificationMapEntry) ||
+        !source.includes(notificationHandler) ||
+        !source.includes(ackHandler) ||
+        !source.includes('const sendMessageAck =') ||
+        !source.includes('const processNode =')
+    ) {
+        throw new Error('Baileys status/offline receive pipeline was not found; refusing an unsafe status-stanza patch.');
+    }
+    if (source.includes("ws.on('CB:status'") || source.includes("['status', handleStatus]")) {
+        throw new Error('Baileys status handler is partially present; refusing an unsafe partial patch.');
+    }
+
+    // Status stanzas are acknowledged, not decoded as user messages. Registering
+    // the handler in the offline processor is essential: WhatsApp can deliver the
+    // same top-level node during both live traffic and offline synchronization.
+    const handleStatus = `// [ForgeGuard] acknowledge top-level WhatsApp status stanzas
+    const handleStatus = async (node) => {
+        try {
+            await sendMessageAck(node);
+        } catch (error) {
+            onUnexpectedError(error, 'acking status stanza');
+        }
+    };
+
+    `;
+    source = source.replace(offlineProcessor, handleStatus + offlineProcessor);
+    source = source.replace(
+        notificationMapEntry,
+        notificationMapEntry + ",\n\t\t\t['status', handleStatus]"
+    );
+    source = source.replace(
+        ackHandler,
+        `ws.on('CB:status', async (node) => {
+        await processNode('status', node, 'acking status stanza', handleStatus).catch(error =>
+            onUnexpectedError(error, 'acking status stanza')
+        );
+    });
+
+    ` + ackHandler
+    );
+
+    return { source, changed: true };
+}
+
 function resolveBaileysSignalFile(filename) {
     const require = createRequire(import.meta.url);
     const entry = require.resolve('@whiskeysockets/baileys');
@@ -249,16 +303,18 @@ export function applyBaileysLidSessionPatches() {
     const sendDiagnosticResult = patchLargeSessionDiagnostics(sendChurnResult.source);
     const mappingResult = patchLidMappingStore(fs.readFileSync(mappingPath, 'utf8'));
     const receiveResult = patchMessagesReceive(fs.readFileSync(receivePath, 'utf8'));
+    const statusReceiveResult = patchMessagesStatusStanza(receiveResult.source);
 
     if (sendChurnResult.changed || sendDiagnosticResult.changed) fs.writeFileSync(sendPath, sendDiagnosticResult.source);
     if (mappingResult.changed) fs.writeFileSync(mappingPath, mappingResult.source);
-    if (receiveResult.changed) fs.writeFileSync(receivePath, receiveResult.source);
+    if (receiveResult.changed || statusReceiveResult.changed) fs.writeFileSync(receivePath, statusReceiveResult.source);
 
     console.log(
         '[Baileys compatibility] LID session churn guard=' + (sendChurnResult.changed ? 'patched' : 'already patched') +
         '; LID mapping new-pair detection=' + (mappingResult.changed ? 'patched' : 'already patched') +
         '; session validation diagnostics=' + (sendDiagnosticResult.changed ? 'patched' : 'already patched') +
-        '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched')
+        '; first-retry key recovery=' + (receiveResult.changed ? 'patched' : 'already patched') +
+        '; top-level status stanza handling=' + (statusReceiveResult.changed ? 'patched' : 'already patched')
     );
 }
 
