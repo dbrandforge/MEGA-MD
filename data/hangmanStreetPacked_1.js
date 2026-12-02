@@ -1,0 +1,1 @@
+export const CHUNK1 = 'CHUNK1_PLACEHOLDER';
