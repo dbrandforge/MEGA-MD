@@ -1,0 +1,40 @@
+services:
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:11
+    container_name: forge-guard-media
+    init: true
+    read_only: true
+    restart: unless-stopped
+    expose:
+      - "9000"
+    environment:
+      API_URL: ${COBALT_PUBLIC_URL}
+      API_PORT: "9000"
+      API_AUTH_REQUIRED: "1"
+      API_KEY_URL: "file:///keys.json"
+      DISABLED_SERVICES: "youtube"
+      DURATION_LIMIT: "900"
+      TUNNEL_LIFESPAN: "60"
+      RATELIMIT_WINDOW: "60"
+      RATELIMIT_MAX: "20"
+      TUNNEL_RATELIMIT_WINDOW: "60"
+      TUNNEL_RATELIMIT_MAX: "10"
+      CORS_WILDCARD: "0"
+    volumes:
+      - ./keys.json:/keys.json:ro
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    mem_limit: 3g
+    cpus: "1.0"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: forge-guard-media-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    depends_on:
+      - cobalt
