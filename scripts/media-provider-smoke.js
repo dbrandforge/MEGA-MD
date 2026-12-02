@@ -193,7 +193,6 @@ async function testSiput(endpoint, inputUrl, name) {
   const started = Date.now();
   try {
     const { data } = await requestJson(name, url);
-    if (name.includes('QasimDev X/Twitter')) console.log('[INFO] ' + name + ' response shape: ' + JSON.stringify(describeShape(data)));
     const media = findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
@@ -210,6 +209,7 @@ async function testQasimPlatform(endpoint, inputUrl, name) {
   const started = Date.now();
   try {
     const { data } = await requestJson(name, url);
+    if (name.includes('QasimDev X/Twitter')) console.log('[INFO] ' + name + ' response shape: ' + JSON.stringify(describeShape(data)));
     const media = findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
