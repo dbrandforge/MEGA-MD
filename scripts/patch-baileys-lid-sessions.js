@@ -251,7 +251,7 @@ export function patchMessagesStatusStanza(source) {
     source = source.replace(offlineProcessor, handleStatus + offlineProcessor);
     source = source.replace(
         notificationMapEntry,
-        notificationMapEntry + ",\\n\\t\\t\\t['status', handleStatus]"
+        notificationMapEntry + ",\n\t\t\t['status', handleStatus]"
     );
     source = source.replace(
         ackHandler,
