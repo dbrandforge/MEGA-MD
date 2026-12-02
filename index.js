@@ -337,26 +337,31 @@ function startWatchdog() {
     watchdogTimer = setInterval(async () => {
         if (!currentSocket || isConnecting || reconnectTimer)
             return; // nothing to probe, or a (re)connect is already underway
+        const probeSocket = currentSocket;
+        const probeStartedAt = Date.now();
         let probeTimer = null;
         try {
             // sendPresenceUpdate() only confirms a local socket write; it does not
             // prove WhatsApp answered. A forced privacy IQ waits for a server reply,
             // detecting half-open sockets that silently stop delivering inbound events.
-            if (typeof currentSocket.fetchPrivacySettings !== 'function') {
+            if (typeof probeSocket.fetchPrivacySettings !== 'function') {
                 throw new Error('WhatsApp IQ health probe is unavailable');
             }
             await Promise.race([
-                currentSocket.fetchPrivacySettings(true),
+                probeSocket.fetchPrivacySettings(true),
                 new Promise((_resolve, reject) => {
                     probeTimer = setTimeout(() => reject(new Error('WhatsApp IQ probe timed out')), WATCHDOG_PROBE_TIMEOUT_MS);
                     probeTimer.unref?.();
                 }),
             ]);
+            if (currentSocket !== probeSocket) return;
+            printLog('info', `Watchdog: WhatsApp IQ round-trip succeeded duration_ms=${Date.now() - probeStartedAt} ws_is_open=${Boolean(probeSocket.ws?.isOpen)}`);
         }
         catch (err) {
             if (probeTimer) clearTimeout(probeTimer);
+            if (currentSocket !== probeSocket) return;
             printLog('warning', `Watchdog: connection looks dead (${err.message}) - forcing reconnect.`);
-            const dead = currentSocket;
+            const dead = probeSocket;
             currentSocket = null;
             try {
                 dead.end(new Error('watchdog: stale connection'));
@@ -720,6 +725,13 @@ async function startQasimDev() {
         // Privacy-safe inbound transport diagnostics. Count message stanzas before
         // Baileys decrypts/emits messages.upsert; never log stanza contents or IDs.
         const inboundTransport = {
+            rawFrames: 0,
+            rawFrameBytes: 0,
+            pingFrames: 0,
+            pongFrames: 0,
+            closeEvents: 0,
+            errorEvents: 0,
+            lastWsError: 'none',
             messageStanzas: 0,
             notifyUpserts: 0,
             appendUpserts: 0,
@@ -742,10 +754,36 @@ async function startQasimDev() {
             inboundTransport.messageStanzas += 1;
             inboundTransport.lastMessageStanzaAt = Date.now();
         };
+        // Count raw frames and WebSocket control traffic without retaining or
+        // logging payloads. This separates network ingress from Baileys stanza
+        // decoding and messages.upsert delivery.
+        const recordRawInboundFrame = (data) => {
+            let bytes = 0;
+            if (Buffer.isBuffer(data)) bytes = data.length;
+            else if (Array.isArray(data)) {
+                bytes = data.reduce((total, part) => total + (part?.byteLength || part?.length || 0), 0);
+            } else if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
+                bytes = data.byteLength;
+            }
+            inboundTransport.rawFrames += 1;
+            inboundTransport.rawFrameBytes += bytes;
+        };
+        const recordWsPing = () => { inboundTransport.pingFrames += 1; };
+        const recordWsPong = () => { inboundTransport.pongFrames += 1; };
+        const recordWsClose = () => { inboundTransport.closeEvents += 1; };
+        const recordWsError = (error) => {
+            inboundTransport.errorEvents += 1;
+            inboundTransport.lastWsError = String(error?.name || 'Error').slice(0, 40);
+        };
         // Baileys exposes its WebSocket event emitter as sock.ws. CB:message
         // fires at stanza ingress, before message decryption and event emission.
         try {
             if (inboundWsDiagnostics.supportsOn) {
+                inboundWs.on('message', recordRawInboundFrame);
+                inboundWs.on('ping', recordWsPing);
+                inboundWs.on('pong', recordWsPong);
+                inboundWs.on('close', recordWsClose);
+                inboundWs.on('error', recordWsError);
                 inboundWs.on('CB:message', recordInboundMessageStanza);
                 inboundWsDiagnostics.listenerAttached = true;
             }
@@ -766,6 +804,17 @@ async function startQasimDev() {
                 : 'never';
             printLog('info', '[WhatsApp Inbound Transport] ' + [
                 'window_seconds=60',
+                'raw_ws_frames=' + inboundTransport.rawFrames,
+                'raw_ws_bytes=' + inboundTransport.rawFrameBytes,
+                'ws_ping_frames=' + inboundTransport.pingFrames,
+                'ws_pong_frames=' + inboundTransport.pongFrames,
+                'ws_close_events=' + inboundTransport.closeEvents,
+                'ws_error_events=' + inboundTransport.errorEvents,
+                'ws_last_error=' + inboundTransport.lastWsError,
+                'ws_is_open=' + (typeof inboundWs?.isOpen === 'boolean' ? inboundWs.isOpen : 'unknown'),
+                'ws_is_closed=' + (typeof inboundWs?.isClosed === 'boolean' ? inboundWs.isClosed : 'unknown'),
+                'ws_is_closing=' + (typeof inboundWs?.isClosing === 'boolean' ? inboundWs.isClosing : 'unknown'),
+                'ws_is_connecting=' + (typeof inboundWs?.isConnecting === 'boolean' ? inboundWs.isConnecting : 'unknown'),
                 'ws_message_stanzas=' + inboundTransport.messageStanzas,
                 'notify_upserts=' + inboundTransport.notifyUpserts,
                 'append_upserts=' + inboundTransport.appendUpserts,
@@ -779,6 +828,12 @@ async function startQasimDev() {
                 'cb_listener_attached=' + inboundWsDiagnostics.listenerAttached,
                 'cb_listener_count=' + (typeof inboundWs?.listenerCount === 'function' ? inboundWs.listenerCount('CB:message') : 'unavailable'),
             ].join(' '));
+            inboundTransport.rawFrames = 0;
+            inboundTransport.rawFrameBytes = 0;
+            inboundTransport.pingFrames = 0;
+            inboundTransport.pongFrames = 0;
+            inboundTransport.closeEvents = 0;
+            inboundTransport.errorEvents = 0;
             inboundTransport.messageStanzas = 0;
             inboundTransport.notifyUpserts = 0;
             inboundTransport.appendUpserts = 0;
@@ -1221,6 +1276,11 @@ async function startQasimDev() {
             }
             if (connection === 'close') {
                 clearInterval(inboundTransportTimer);
+                QasimDev.ws?.off?.('message', recordRawInboundFrame);
+                QasimDev.ws?.off?.('ping', recordWsPing);
+                QasimDev.ws?.off?.('pong', recordWsPong);
+                QasimDev.ws?.off?.('close', recordWsClose);
+                QasimDev.ws?.off?.('error', recordWsError);
                 QasimDev.ws?.off?.('CB:message', recordInboundMessageStanza);
                 // Fence delayed timers/continuations before rotating the socket runtime.
                 // Any callback still holding this socket must not reply after disconnect.
