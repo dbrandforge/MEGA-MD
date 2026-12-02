@@ -24,6 +24,12 @@ describe('Audius music catalogue filtering', () => {
         expect(track.title).toBe('Test Track');
     });
 
+    it('normalizes repeated whitespace in track metadata', () => {
+        const track = normalizeAudiusTrack({ id: 'space-track', title: '  Track   Name  ', duration: 90, is_downloadable: true, user: { name: '  Artist   Name ' } });
+        expect(track.title).toBe('Track Name');
+        expect(track.artist).toBe('Artist Name');
+    });
+
     it('rejects tracks not marked downloadable', () => {
         expect(normalizeAudiusTrack({
             id: 'track-2',
