@@ -9,6 +9,13 @@ import { NEW_EXTREME_1 } from './hangmanNew_extreme_1.js';
 import { NEW_EXTREME_2 } from './hangmanNew_extreme_2.js';
 import { NEW_EXTREME_3 } from './hangmanNew_extreme_3.js';
 import { NEW_EXTREME_4 } from './hangmanNew_extreme_4.js';
+import { NEW_EASY_B2_1 } from './hangmanNew_easy_b2_1.js';
+import { NEW_EASY_B2_2 } from './hangmanNew_easy_b2_2.js';
+import { NEW_NORMAL_B2_1 } from './hangmanNew_normal_b2_1.js';
+import { NEW_NORMAL_B2_2 } from './hangmanNew_normal_b2_2.js';
+import { NEW_HARD_B2_1 } from './hangmanNew_hard_b2_1.js';
+import { NEW_EXTREME_B2_1 } from './hangmanNew_extreme_b2_1.js';
+import { NEW_EXTREME_B2_2 } from './hangmanNew_extreme_b2_2.js';
 
 const SOUND_ALIKES = {
   aftercare: 'affair',
@@ -121,11 +128,11 @@ const seen = new Set(base.seen);
 const by = { easy: [], normal: [], hard: [], extreme: [] };
 for (const entry of base.entries) by[entry.difficulty].push(entry);
 
-by.easy.push(...addNew(NEW_EASY, 'easy', seen));
-by.normal.push(...addNew(NEW_NORMAL, 'normal', seen));
-by.hard.push(...addNew(NEW_HARD, 'hard', seen));
+by.easy.push(...addNew([...NEW_EASY, ...NEW_EASY_B2_1, ...NEW_EASY_B2_2], 'easy', seen));
+by.normal.push(...addNew([...NEW_NORMAL, ...NEW_NORMAL_B2_1, ...NEW_NORMAL_B2_2], 'normal', seen));
+by.hard.push(...addNew([...NEW_HARD, ...NEW_HARD_B2_1], 'hard', seen));
 by.extreme.push(...addNew(
-  [...NEW_EXTREME_1, ...NEW_EXTREME_2, ...NEW_EXTREME_3, ...NEW_EXTREME_4],
+  [...NEW_EXTREME_1, ...NEW_EXTREME_2, ...NEW_EXTREME_3, ...NEW_EXTREME_4, ...NEW_EXTREME_B2_1, ...NEW_EXTREME_B2_2],
   'extreme',
   seen
 ));
