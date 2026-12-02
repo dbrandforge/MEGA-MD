@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { patchLargeSessionDiagnostics, patchLidMappingStore, patchMessagesReceive, patchMessagesSend } from '../../scripts/patch-baileys-lid-sessions.js';
+import { patchLargeSessionDiagnostics, patchLidMappingStore, patchMessagesReceive, patchMessagesSend, patchMessagesStatusStanza } from '../../scripts/patch-baileys-lid-sessions.js';
 
 describe('Baileys LID session compatibility patch', () => {
     it('force-refreshes only newly stored LIDs and normally validates known LIDs', () => {
@@ -82,6 +82,23 @@ describe('Baileys LID session compatibility patch', () => {
         expect(result.source).toContain('signalRepository.lidMapping.getLIDForPN(jidNormalizedUser(fromJid))');
         expect(result.changed).toBe(true);
         expect(patchMessagesReceive(result.source).changed).toBe(false);
+    });
+
+    it('routes top-level WhatsApp status stanzas through the normal message processor', () => {
+        const input = [
+            "ws.on('CB:message', async (node) => { await processNode('message', node, 'processing message', handleMessage); });",
+            "ws.on('CB:notification', async (node) => { await processNode('notification', node, 'handling notification', handleNotification); });"
+        ].join(' ');
+        const result = patchMessagesStatusStanza(input);
+        expect(result.changed).toBe(true);
+        expect(result.source).toContain("ws.on('CB:status', async (node) =>");
+        expect(result.source).toContain("processNode('message', node, 'processing status', handleMessage)");
+        expect(result.source.indexOf("ws.on('CB:status'")).toBeLessThan(result.source.indexOf("ws.on('CB:notification'"));
+        expect(patchMessagesStatusStanza(result.source).changed).toBe(false);
+    });
+
+    it('fails closed if the installed Baileys receive handler layout changes', () => {
+        expect(() => patchMessagesStatusStanza('unrecognized dependency source')).toThrow();
     });
 
     it('fails closed if the installed Baileys source shape changes unexpectedly', () => {
