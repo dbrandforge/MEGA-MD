@@ -74,5 +74,8 @@ describe('social media URL classification', () => {
         expect(() => classifyMediaUrl('http://www.instagram.com/reel/example/')).toThrow();
         expect(() => classifyMediaUrl('https://example.com/video')).toThrow();
         expect(() => classifyMediaUrl('https://127.0.0.1/private')).toThrow();
+        expect(() => classifyMediaUrl('https://[::ffff:7f00:1]/private')).toThrow();
+        expect(() => classifyMediaUrl('https://user:pass@www.instagram.com/reel/example/')).toThrow();
+        expect(() => classifyMediaUrl('https://www.instagram.com:8443/reel/example/')).toThrow();
     });
 });
