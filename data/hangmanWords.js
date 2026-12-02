@@ -46,6 +46,12 @@ function assignDifficulty(key, category) {
   return 'hard';
 }
 
+function safeClue(value, key, fallback) {
+  const clue = String(value || '').trim();
+  const letters = clue.toLowerCase().replace(/[^a-z]/g, '');
+  return key && letters.includes(key) ? fallback : clue;
+}
+
 function buildFromRows(rows) {
   const out = [];
   const seen = new Set();
@@ -54,7 +60,15 @@ function buildFromRows(rows) {
     const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
     if (!key || key.length < 3 || seen.has(key)) continue;
     seen.add(key);
-    out.push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty: assignDifficulty(key, category) });
+    const categoryLabel = String(category || 'this category');
+    out.push({
+      word: key, category,
+      hint: safeClue(hint, key, 'A clue connected to ' + categoryLabel + ', without naming the answer.'),
+      synonymHint: safeClue(synonymHint, key, 'A related term in the same category.'),
+      soundAlikeHint: safeClue(SOUND_ALIKES[key], key, '') || null,
+      extraHints: [e1, e2].filter(Boolean).map(value => safeClue(value, key, 'Another clue connected to ' + categoryLabel + '.')),
+      difficulty: assignDifficulty(key, category)
+    });
   }
   return { entries: out, seen };
 }
@@ -66,7 +80,15 @@ function addNew(rows, difficulty, seen) {
     const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
     if (!key || key.length < 3 || seen.has(key)) continue;
     seen.add(key);
-    extra.push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty });
+    const categoryLabel = String(category || 'this category');
+    extra.push({
+      word: key, category,
+      hint: safeClue(hint, key, 'A clue connected to ' + categoryLabel + ', without naming the answer.'),
+      synonymHint: safeClue(synonymHint, key, 'A related term in the same category.'),
+      soundAlikeHint: safeClue(SOUND_ALIKES[key], key, '') || null,
+      extraHints: [e1, e2].filter(Boolean).map(value => safeClue(value, key, 'Another clue connected to ' + categoryLabel + '.')),
+      difficulty
+    });
   }
   return extra;
 }
@@ -89,7 +111,15 @@ for (const row of STREET_ADD) {
   if (!key || key.length < 3 || seen.has(key)) continue;
   if (!by[difficulty]) continue;
   seen.add(key);
-  by[difficulty].push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty });
+  const categoryLabel = String(category || 'this category');
+  by[difficulty].push({
+    word: key, category,
+    hint: safeClue(hint, key, 'A clue connected to ' + categoryLabel + ', without naming the answer.'),
+    synonymHint: safeClue(synonymHint, key, 'A related term in the same category.'),
+    soundAlikeHint: safeClue(SOUND_ALIKES[key], key, '') || null,
+    extraHints: [e1, e2].filter(Boolean).map(value => safeClue(value, key, 'Another clue connected to ' + categoryLabel + '.')),
+    difficulty
+  });
 }
 
 // Prefer pure Naija answer WORDS (>=80%)

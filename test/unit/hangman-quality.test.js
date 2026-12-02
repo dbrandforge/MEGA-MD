@@ -32,11 +32,11 @@ describe('Hangman difficulty bank — release gate', () => {
     for (const entry of WORDS) {
       expect(entry.word).toMatch(/^[a-z]+$/);
       expect(entry.hint).toEqual(expect.any(String));
-      expect(entry.hint.trim().length).toBeGreaterThan(5);
+      expect(entry.hint.trim().length).toBeGreaterThan(5);\n      expect(entry.hint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(entry.synonymHint).toEqual(expect.any(String));
-      expect(entry.synonymHint.trim().length).toBeGreaterThan(0);
+      expect(entry.synonymHint.trim().length).toBeGreaterThan(0);\n      expect(entry.synonymHint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(entry.extraHints).toEqual(expect.any(Array));
-      expect(entry.extraHints.length).toBeGreaterThanOrEqual(1);
+      expect(entry.extraHints.length).toBeGreaterThanOrEqual(1);\n      for (const clue of entry.extraHints) expect(clue.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(['easy', 'normal', 'hard', 'extreme']).toContain(entry.difficulty);
     }
   });
