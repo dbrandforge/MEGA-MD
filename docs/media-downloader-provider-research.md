@@ -26,14 +26,14 @@ Best candidate for a secondary provider for YouTube and selected social platform
 - Local yt-dlp/ytdl: useful specialist fallback only; it shifts CPU, memory, disk and network work onto Forge Guard and may be unsuitable for the live Free instance.
 
 ## Validation matrix
-The accompanying workflow runs live API requests only on GitHub-hosted runners, never on Render. The current probes include QasimDev Loaderto YouTube MP3/MP4, QasimDev SDK-documented TikTok and Spotify routes, and SiputZX's documented TikTok, Spotify and SaveFrom routes. Instagram and Facebook probes remain available when explicit public test URLs are supplied through Actions secrets. MediaFire remains a direct-page extraction test and must be evaluated separately.
+The accompanying workflow runs live API requests only on GitHub-hosted runners, never on Render. The current probes include QasimDev Loaderto YouTube MP3/MP4, QasimDev SDK-documented TikTok and Spotify routes, and SiputZX's documented TikTok, Spotify and SaveFrom routes. The expanded matrix also checks SiputZX's documented Instagram alternatives (`igram`, `fastdl`, `sssinstagram`) and Facebook Reel route using public sample URLs; an optional X/Twitter route can be tested by supplying a public video-post URL through the `MEDIA_TEST_TWITTER_URL` Actions secret. MediaFire remains a direct-page extraction test and must be evaluated separately.
 
 For every provider response, the harness checks HTTP success and JSON parsing, extracts a candidate HTTPS media URL, then verifies the returned URL with a bounded HEAD request or a bounded ranged GET. The GET fallback is required because some CDNs reject HEAD. A response that resolves to HTML is rejected. Provider latency and the exact failure are recorded.
 
 A URL being returned is not proof of a valid media file or successful WhatsApp delivery. Final release validation must also check actual byte size, supported media format, 18 MB bot delivery ceiling, and a real WhatsApp send in a controlled test chat.
 
 ## Live test results — 2 December 2026
-Latest expanded provider smoke run: [GitHub Actions run #46835988638](https://github.com/dbrandforge/MEGA-MD/actions/runs/46835988638).
+Initial expanded provider smoke run: [GitHub Actions run #46835988638](https://github.com/dbrandforge/MEGA-MD/actions/runs/46835988638). The additional Instagram/Facebook route batch is recorded in the latest Actions run linked from PR #312.
 
 - QasimDev Loaderto YouTube MP3 and MP4: both returned HTTP 500, `Failed to download`.
 - QasimDev SDK-documented TikTok route: HTTP 500, `Failed to download TikTok video`.
