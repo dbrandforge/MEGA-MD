@@ -16,6 +16,7 @@ on:
       - 'test/unit/media-*.test.js'
       - 'package.json'
       - 'package-lock.json'
+      - 'deploy/cobalt/**'
       - '.github/workflows/media-engine-ci.yml'
 
 permissions:
@@ -47,3 +48,8 @@ jobs:
           node --check lib/cobaltMedia.js
           node --check lib/mediaQuota.js
           node --check lib/mediaJobGate.js
+
+      - name: Validate Cobalt Docker Compose configuration
+        env:
+          COBALT_HOSTNAME: media-203-0-113-10.nip.io
+        run: docker compose -f deploy/cobalt/docker-compose.yml config --quiet
