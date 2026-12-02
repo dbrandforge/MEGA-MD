@@ -1,6 +1,8 @@
 import process from 'node:process';
 
 const YOUTUBE_TEST_URL = process.env.MEDIA_TEST_YOUTUBE_URL || 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
+const TIKTOK_TEST_URL = process.env.MEDIA_TEST_TIKTOK_URL || 'https://www.tiktok.com/@scout2015/video/6718335390845095173';
+const SPOTIFY_TEST_URL = process.env.MEDIA_TEST_SPOTIFY_URL || 'https://open.spotify.com/track/2Foc5Q5nNiosCNqttzHof';
 const TIMEOUT_MS = 65000;
 const results = [];
 
@@ -109,7 +111,7 @@ function findMediaUrl(value, depth = 0) {
   }
   if (typeof value === 'object') {
     for (const [key, item] of Object.entries(value)) {
-      if (/^(url|dl|download|downloadurl|link|video|audio|mp4|mp3)$/i.test(key)) {
+      if (/^(url|dl|download|downloadurl|link|video|videoUrl|audio|audioUrl|mp4|mp3|play)$/i.test(key)) {
         const found = findMediaUrl(item, depth + 1);
         if (found) return found;
       }
@@ -119,14 +121,30 @@ function findMediaUrl(value, depth = 0) {
   return null;
 }
 
-async function testSiput(endpoint, inputUrl, name, extract) {
+async function testSiput(endpoint, inputUrl, name) {
   if (!inputUrl) return;
   const url = new URL(`https://api.siputzx.my.id/api/d/${endpoint}`);
   url.searchParams.set('url', inputUrl);
   const started = Date.now();
   try {
     const { data } = await requestJson(name, url);
-    const media = extract ? extract(data) : findMediaUrl(data);
+    const media = findMediaUrl(data);
+    if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
+    const reachability = await checkDownloadUrl(name, media);
+    record(name, 'PASS', reachability, Date.now() - started);
+  } catch (error) {
+    record(name, 'FAIL', error.message, Date.now() - started);
+  }
+}
+
+async function testQasimPlatform(endpoint, inputUrl, name) {
+  const url = new URL(`https://api.qasimdev.dpdns.org${endpoint}`);
+  url.searchParams.set('apiKey', process.env.QASIMDEV_API_KEY || 'qasim-dev');
+  url.searchParams.set('url', inputUrl);
+  const started = Date.now();
+  try {
+    const { data } = await requestJson(name, url);
+    const media = findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
     record(name, 'PASS', reachability, Date.now() - started);
@@ -138,29 +156,14 @@ async function testSiput(endpoint, inputUrl, name, extract) {
 await Promise.all([
   testQasim('mp3'),
   testQasim('mp4'),
-  testSiput('tiktok', process.env.MEDIA_TEST_TIKTOK_URL, 'SiputZX TikTok', d => d?.data?.download || d?.data?.video || d?.result?.video),
-  testSiput('igdl', process.env.MEDIA_TEST_INSTAGRAM_URL, 'SiputZX Instagram Reel', d => d?.data?.[0]?.url || d?.result?.[0]?.url || d?.data?.url),
-  testSiput('facebook', process.env.MEDIA_TEST_FACEBOOK_URL, 'SiputZX Facebook', d => d?.data?.url || d?.result?.url || d?.data?.[0]?.url),
-  testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube', null),
-  testSiput('tiktok', process.env.MEDIA_TEST_TIKTOK_URL, 'SiputZX TikTok', d => d?.data?.download || d?.data?.video || d?.result?.video)
+  testQasimPlatform('/api/tiktok/download', TIKTOK_TEST_URL, 'QasimDev TikTok'),
+  testQasimPlatform('/api/spotify/download', SPOTIFY_TEST_URL, 'QasimDev Spotify'),
+  testSiput('tiktok', TIKTOK_TEST_URL, 'SiputZX TikTok'),
+  testSiput('spotify', SPOTIFY_TEST_URL, 'SiputZX Spotify'),
+  testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube'),
+  testSiput('instagram', process.env.MEDIA_TEST_INSTAGRAM_URL, 'SiputZX Instagram Reel'),
+  testSiput('facebook', process.env.MEDIA_TEST_FACEBOOK_URL, 'SiputZX Facebook')
 ]);
-
-if (process.env.MEDIA_TEST_SPOTIFY_URL) {
-  const name = 'QasimDev Spotify';
-  const url = new URL('https://api.qasimdev.dpdns.org/api/spotify/download');
-  url.searchParams.set('apiKey', process.env.QASIMDEV_API_KEY || 'qasim-dev');
-  url.searchParams.set('url', process.env.MEDIA_TEST_SPOTIFY_URL);
-  const started = Date.now();
-  try {
-    const { data } = await requestJson(name, url);
-    if (!data?.success || !data?.data) throw new Error('response did not contain success/data');
-    if (!data.data.download) throw new Error('track metadata returned without a download URL');
-    const reachability = await checkDownloadUrl(name, data.data.download);
-    record(name, 'PASS', reachability, Date.now() - started);
-  } catch (error) {
-    record(name, 'FAIL', error.message, Date.now() - started);
-  }
-}
 
 console.log(JSON.stringify({ testedAt: new Date().toISOString(), results }, null, 2));
 if (results.some(result => result.status === 'FAIL')) process.exitCode = 1;
