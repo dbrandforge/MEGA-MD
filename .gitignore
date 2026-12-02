@@ -13,6 +13,7 @@ tmp/
 
 # Environment variables
 .env
+deploy/cobalt/keys.json
 
 # Database files
 *.db
