@@ -3,9 +3,9 @@ import process from 'node:process';
 const YOUTUBE_TEST_URL = process.env.MEDIA_TEST_YOUTUBE_URL || 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
 const TIKTOK_TEST_URL = process.env.MEDIA_TEST_TIKTOK_URL || 'https://www.tiktok.com/@scout2015/video/6718335390845095173';
 const SPOTIFY_TEST_URL = process.env.MEDIA_TEST_SPOTIFY_URL || 'https://open.spotify.com/track/2Foc5Q5nNiosCNqttzHof';
-const INSTAGRAM_TEST_URL = process.env.MEDIA_TEST_INSTAGRAM_URL || 'https://www.instagram.com/reel/DB0VCh0CvO4/';
-const FACEBOOK_TEST_URL = process.env.MEDIA_TEST_FACEBOOK_URL || 'https://www.facebook.com/reel/2141054613462232/';
-const TWITTER_TEST_URL = process.env.MEDIA_TEST_TWITTER_URL || '';
+const INSTAGRAM_TEST_URL = process.env.MEDIA_TEST_INSTAGRAM_URL || 'https://www.instagram.com/reel/DUNYuFajOrR/';
+const FACEBOOK_TEST_URL = process.env.MEDIA_TEST_FACEBOOK_URL || '';
+const TWITTER_TEST_URL = process.env.MEDIA_TEST_TWITTER_URL || 'https://x.com/i/status/2018122906304118948';
 const TIMEOUT_MS = 65000;
 const results = [];
 
@@ -114,7 +114,8 @@ function findMediaUrl(value, depth = 0) {
   }
   if (typeof value === 'object') {
     for (const [key, item] of Object.entries(value)) {
-      if (/^(url|dl|download|downloadurl|link|video|videoUrl|audio|audioUrl|mp4|mp3|play)$/i.test(key)) {
+      if (/thumbnail|avatar|cover|poster|profile|image|photo|preview/i.test(key)) continue;
+      if (/^(url|dl|download|downloadurl|link|video|videoUrl|audio|audioUrl|mp4|mp3|play|hd|sd|nowm)$/i.test(key)) {
         const found = findMediaUrl(item, depth + 1);
         if (found) return found;
       }
@@ -156,11 +157,42 @@ async function testQasimPlatform(endpoint, inputUrl, name) {
   }
 }
 
+
+async function testSipPost(endpoint, inputUrl, name) {
+  if (!inputUrl) return;
+  const url = `https://api.siputzx.my.id/api/d/${endpoint}`;
+  const started = Date.now();
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    let response, data;
+    try {
+      response = await fetch(url, {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'content-type': 'application/json', 'user-agent': 'ForgeGuard-provider-smoke/1.0' },
+        body: JSON.stringify({ url: inputUrl })
+      });
+      const raw = await response.text();
+      try { data = JSON.parse(raw); } catch { throw new Error(`non-JSON response (HTTP ${response.status})`); }
+      if (!response.ok) throw new Error(`HTTP ${response.status}: ${raw.slice(0,180)}`);
+    } finally { clearTimeout(timer); }
+    const media = findMediaUrl(data);
+    if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
+    const reachability = await checkDownloadUrl(name, media);
+    record(name, 'PASS', reachability, Date.now() - started);
+  } catch (error) {
+    record(name, 'FAIL', error.message, Date.now() - started);
+  }
+}
+
 await Promise.all([
   testQasim('mp3'),
   testQasim('mp4'),
   testQasimPlatform('/api/tiktok/download', TIKTOK_TEST_URL, 'QasimDev TikTok'),
   testQasimPlatform('/api/spotify/download', SPOTIFY_TEST_URL, 'QasimDev Spotify'),
+  testQasimPlatform('/api/instagram/download', INSTAGRAM_TEST_URL, 'QasimDev Instagram'),
+  testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL, 'QasimDev X/Twitter'),
   testSiput('tiktok', TIKTOK_TEST_URL, 'SiputZX TikTok'),
   testSiput('spotify', SPOTIFY_TEST_URL, 'SiputZX Spotify'),
   testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube'),
