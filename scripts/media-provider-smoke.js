@@ -149,8 +149,7 @@ async function testQasim(format) {
     const media = data?.data?.downloadUrl || data?.data?.download || data?.result?.downloadUrl;
     if (!media) throw new Error(`missing download URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
-    const full = name.includes('X/Twitter') ? await checkFullMediaDownload(name, media) : null;
-    record(name, 'PASS', [reachability, full].filter(Boolean).join('; '), Date.now() - started);
+    record(name, 'PASS', reachability, Date.now() - started);
   } catch (error) {
     record(name, 'FAIL', error.message, Date.now() - started);
   }
@@ -202,7 +201,8 @@ async function testQasimPlatform(endpoint, inputUrl, name) {
     const media = findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
-    record(name, 'PASS', reachability, Date.now() - started);
+    const full = name.includes('X/Twitter') ? await checkFullMediaDownload(name, media) : null;
+    record(name, 'PASS', [reachability, full].filter(Boolean).join('; '), Date.now() - started);
   } catch (error) {
     record(name, 'FAIL', error.message, Date.now() - started);
   }
