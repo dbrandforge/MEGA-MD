@@ -1,6 +1,12 @@
 name: Media provider smoke tests
 
 on:
+  push:
+    branches: [research/media-provider-smoke-v1]
+    paths:
+      - 'scripts/media-provider-smoke.js'
+      - '.github/workflows/media-provider-smoke.yml'
+      - 'docs/media-downloader-provider-research.md'
   pull_request:
     branches: [main]
     paths:
