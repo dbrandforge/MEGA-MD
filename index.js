@@ -700,6 +700,48 @@ async function startQasimDev() {
             keepAliveIntervalMs: 10000,
         });
         metadataSocket = QasimDev;
+        // Privacy-safe inbound transport diagnostics. Count message stanzas before
+        // Baileys decrypts/emits messages.upsert; never log stanza contents or IDs.
+        const inboundTransport = {
+            messageStanzas: 0,
+            notifyUpserts: 0,
+            appendUpserts: 0,
+            otherUpserts: 0,
+            notifyItems: 0,
+            lastMessageStanzaAt: 0,
+            pendingNotifications: null,
+        };
+        const recordInboundMessageStanza = () => {
+            inboundTransport.messageStanzas += 1;
+            inboundTransport.lastMessageStanzaAt = Date.now();
+        };
+        // Baileys exposes its WebSocket event emitter as sock.ws. CB:message
+        // fires at stanza ingress, before message decryption and event emission.
+        QasimDev.ws?.on?.('CB:message', recordInboundMessageStanza);
+        const inboundTransportTimer = setInterval(() => {
+            if (activeSocket !== QasimDev || !global.__forgeWhatsAppConnected) return;
+            const now = Date.now();
+            const lastMessageAgeSeconds = inboundTransport.lastMessageStanzaAt
+                ? Math.round((now - inboundTransport.lastMessageStanzaAt) / 1000)
+                : 'never';
+            printLog('info', '[WhatsApp Inbound Transport] ' + [
+                'window_seconds=60',
+                'ws_message_stanzas=' + inboundTransport.messageStanzas,
+                'notify_upserts=' + inboundTransport.notifyUpserts,
+                'append_upserts=' + inboundTransport.appendUpserts,
+                'other_upserts=' + inboundTransport.otherUpserts,
+                'notify_items=' + inboundTransport.notifyItems,
+                'last_message_stanza_age_seconds=' + lastMessageAgeSeconds,
+                'pending_notifications=' + (inboundTransport.pendingNotifications === null ? 'unknown' : inboundTransport.pendingNotifications),
+                'ws_ready_state=' + (QasimDev.ws?.readyState ?? 'unknown'),
+            ].join(' '));
+            inboundTransport.messageStanzas = 0;
+            inboundTransport.notifyUpserts = 0;
+            inboundTransport.appendUpserts = 0;
+            inboundTransport.otherUpserts = 0;
+            inboundTransport.notifyItems = 0;
+        }, 60000);
+        inboundTransportTimer.unref?.();
         activeSocket = QasimDev;
         global.__forgeSock = QasimDev;
         // Trace outbound message acceptance without logging message bodies or raw chat identifiers.
@@ -822,6 +864,10 @@ async function startQasimDev() {
             }
         });
         QasimDev.ev.on('connection.update', (update = {}) => {
+            if (Object.prototype.hasOwnProperty.call(update, 'receivedPendingNotifications')) {
+                inboundTransport.pendingNotifications = Boolean(update.receivedPendingNotifications);
+                printLog('info', `[WhatsApp Sync] received_pending_notifications=${inboundTransport.pendingNotifications}`);
+            }
             if (update?.connection || update?.lastDisconnect) {
                 const state = String(update?.connection || 'unchanged');
                 const disconnectError = update?.lastDisconnect?.error;
@@ -840,6 +886,15 @@ async function startQasimDev() {
             }
         });
         QasimDev.ev.on('messages.upsert', async (chatUpdate) => {
+            const upsertType = String(chatUpdate?.type || 'unknown');
+            if (upsertType === 'notify') {
+                inboundTransport.notifyUpserts += 1;
+                inboundTransport.notifyItems += chatUpdate?.messages?.length || 0;
+            } else if (upsertType === 'append') {
+                inboundTransport.appendUpserts += 1;
+            } else {
+                inboundTransport.otherUpserts += 1;
+            }
             const debugEvents = process.env.DEBUG_WHATSAPP_EVENTS === 'true';
             if (debugEvents) {
                 printLog('info', `WhatsApp messages.upsert: type=${chatUpdate?.type || 'unknown'} count=${chatUpdate?.messages?.length || 0}`);
@@ -1119,6 +1174,8 @@ async function startQasimDev() {
                 console.log();
             }
             if (connection === 'close') {
+                clearInterval(inboundTransportTimer);
+                QasimDev.ws?.off?.('CB:message', recordInboundMessageStanza);
                 // Fence delayed timers/continuations before rotating the socket runtime.
                 // Any callback still holding this socket must not reply after disconnect.
                 invalidateSocketMessageScope(QasimDev);
