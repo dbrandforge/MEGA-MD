@@ -1,0 +1,56 @@
+name: Isolated dependency security audit
+
+on:
+  push:
+    branches:
+      - audit/npm-dependency-report-20261202
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/isolated-dependency-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact branch snapshot
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Capture full dependency audit
+        shell: bash
+        run: |
+          npm audit --json > npm-audit-full.json || true
+          node -e "const r=require('./npm-audit-full.json'); console.log(JSON.stringify({metadata:r.metadata?.vulnerabilities, advisories:Object.entries(r.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable,affects:v.effects}))},null,2))" > npm-audit-full-summary.json
+
+      - name: Capture production-only dependency audit
+        shell: bash
+        run: |
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e "const r=require('./npm-audit-production.json'); console.log(JSON.stringify({metadata:r.metadata?.vulnerabilities, advisories:Object.entries(r.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable,affects:v.effects}))},null,2))" > npm-audit-production-summary.json
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-guard-npm-audit
+          path: |
+            npm-audit-full.json
+            npm-audit-full-summary.json
+            npm-audit-production.json
+            npm-audit-production-summary.json
+          if-no-files-found: error
+          retention-days: 7
