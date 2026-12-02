@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getMediaQuotaWindows, normalizeMediaQuotaJid } from '../../lib/mediaQuota.js';
+import { getMediaQuotaWindows, normalizeMediaQuotaJid, reserveMediaDownloadQuota } from '../../lib/mediaQuota.js';
 import { getMediaJobState, withMediaJobLock } from '../../lib/mediaJobGate.js';
 
 describe('media download quota identity and windows', () => {
@@ -14,6 +14,13 @@ describe('media download quota identity and windows', () => {
             dailyWindow: '2026-12-02',
             weeklyWindow: '2026-11-30',
         });
+    });
+
+    it('lets both root creators bypass persistent quotas without a database reservation', async () => {
+        await expect(reserveMediaDownloadQuota('2349034451454@s.whatsapp.net', { rootCreator: true }))
+            .resolves.toMatchObject({ allowed: true, bypassed: true });
+        await expect(reserveMediaDownloadQuota('2348124542393@s.whatsapp.net', { rootCreator: true }))
+            .resolves.toMatchObject({ allowed: true, bypassed: true });
     });
 
     it('starts the weekly allowance on Monday at midnight West Africa Time', () => {
