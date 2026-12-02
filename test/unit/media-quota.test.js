@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { getMediaQuotaWindows, normalizeMediaQuotaJid, reserveMediaDownloadQuota } from '../../lib/mediaQuota.js';
+import { getMediaQuotaWindows, normalizeMediaQuotaJid, reserveMediaDownloadQuota, validateMediaQuotaLimit } from '../../lib/mediaQuota.js';
 import { getMediaJobState, withMediaJobLock } from '../../lib/mediaJobGate.js';
 import mediaQuotaPlugin from '../../plugins/mediaquota.js';
 
 describe('media quota administration command', () => {
     it('is registered as a strict owner-only command', () => {
         expect(mediaQuotaPlugin).toMatchObject({ command: 'mediaquota', category: 'downloader', strictOwnerOnly: true });
+    });
+});
+
+describe('media download quota limit validation', () => {
+    it('accepts only whole-number overrides from zero through one thousand', () => {
+        expect(validateMediaQuotaLimit('0')).toBe(0);
+        expect(validateMediaQuotaLimit('5')).toBe(5);
+        expect(validateMediaQuotaLimit('1000')).toBe(1000);
+        for (const value of ['', ' ', '-1', '1.5', '1e2', '1001', 'abc']) {
+            expect(() => validateMediaQuotaLimit(value)).toThrow();
+        }
     });
 });
 
