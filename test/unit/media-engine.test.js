@@ -19,6 +19,11 @@ describe('Audius music catalogue filtering', () => {
         });
     });
 
+    it('strips control characters without dropping ordinary letters', () => {
+        const track = normalizeAudiusTrack({ id: 'clean-track', title: 'Test\u0000 Track', duration: 90, is_downloadable: true, user: { name: 'Test Artist' } });
+        expect(track.title).toBe('Test Track');
+    });
+
     it('rejects tracks not marked downloadable', () => {
         expect(normalizeAudiusTrack({
             id: 'track-2',
