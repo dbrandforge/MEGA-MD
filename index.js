@@ -526,7 +526,7 @@ async function initializeSession() {
     // multi-file store, a valid creds.json alone is NOT a complete session.
     // Detect that one-time migration state and restore the full verified
     // inventory before the file-backed key store is allowed to start.
-    if (isMongoBackupEnabled() && process.env.FORCE_RELINK !== 'true') {
+    if (process.env.PAIRING_MODE !== 'true' && isMongoBackupEnabled() && process.env.FORCE_RELINK !== 'true') {
         const inventory = getAuthStateInventory();
         const fileStoreNeedsRecovery = !useMongoAuthKeys && sessionValid &&
             (inventory.sessions === 0 || inventory.senderKeys === 0);
@@ -559,6 +559,10 @@ async function initializeSession() {
         }
     }
 
+    if (process.env.PAIRING_MODE === 'true') {
+        printLog('warning', '[auth-restore] PAIRING_MODE active; preserved auth snapshot is isolated in its original MongoDB namespace.');
+        return false;
+    }
     if (process.env.FORCE_RELINK === 'true') {
         printLog('info', '[auth-restore] FORCE_RELINK active; skipping MongoDB restoration and legacy SESSION_ID import for fresh pairing.');
         return false;
@@ -1301,6 +1305,37 @@ async function main() {
     await compileAll();
     await commandHandler.loadCommands();
     printLog('info', 'Starting MEGA MD BOT...');
+    // Non-destructive, one-shot pairing boot. The existing auth snapshot is
+    // retained in its original MongoDB collections; the new session writes to
+    // a separately namespaced collection selected by AUTH_BACKUP_NAMESPACE.
+    if (process.env.PAIRING_MODE === 'true') {
+        const namespace = process.env.AUTH_BACKUP_NAMESPACE || '';
+        const pairingNumber = String(process.env.PAIRING_NUMBER || config.pairingNumber || '').replace(/\D/g, '');
+        if (process.env.FORCE_RELINK === 'true') {
+            printLog('error', 'PAIRING_MODE and FORCE_RELINK cannot be used together; refusing unsafe startup.');
+            process.exit(1);
+            return;
+        }
+        if (!/^[a-z0-9-]{1,32}$/.test(namespace) || !pairingNumber) {
+            printLog('error', 'PAIRING_MODE requires a valid AUTH_BACKUP_NAMESPACE and PAIRING_NUMBER; no auth state was changed.');
+            process.exit(1);
+            return;
+        }
+        const currentSessionPath = path.join(__dirname, 'session');
+        if (existsSync(currentSessionPath)) {
+            const archivePath = path.join(__dirname, `session-preserved-${Date.now()}`);
+            try {
+                fs.renameSync(currentSessionPath, archivePath);
+                printLog('success', 'Existing local WhatsApp session preserved in a separate directory; fresh pairing directory will be created.');
+            } catch (error) {
+                printLog('error', `Could not preserve existing local session; pairing aborted without deleting it: ${error.message}`);
+                process.exit(1);
+                return;
+            }
+        }
+        mkdirSync(currentSessionPath, { recursive: true });
+        printLog('warning', `Non-destructive pairing mode enabled; MongoDB auth namespace is isolated as ${namespace}.`);
+    }
     // Establish a single writer before touching or restoring any auth state.
     // Newer Render processes supersede older ones through a MongoDB lease.
     if (isMongoBackupEnabled()) {
