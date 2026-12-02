@@ -16,6 +16,7 @@ import { NEW_NORMAL_B2_2 } from './hangmanNew_normal_b2_2.js';
 import { NEW_HARD_B2_1 } from './hangmanNew_hard_b2_1.js';
 import { NEW_EXTREME_B2_1 } from './hangmanNew_extreme_b2_1.js';
 import { NEW_EXTREME_B2_2 } from './hangmanNew_extreme_b2_2.js';
+import { STREET_BAN, STREET_ADD, streetifyEntry, entryHasStreetSignal } from './hangmanStreetReplace.js';
 
 const SOUND_ALIKES = {
   aftercare: 'affair',
@@ -136,6 +137,32 @@ by.extreme.push(...addNew(
   'extreme',
   seen
 ));
+
+// Strip textbook kink jargon, inject pure Naija street / explicit-act vocabulary.
+for (const grade of Object.keys(by)) {
+  by[grade] = by[grade].filter(entry => !STREET_BAN.has(entry.word));
+}
+for (const row of STREET_ADD) {
+  const [word, category, hint, synonymHint, e1, e2, difficulty] = row;
+  const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!key || key.length < 3 || seen.has(key)) continue;
+  if (!by[difficulty]) continue;
+  seen.add(key);
+  by[difficulty].push({
+    word: key,
+    category,
+    hint,
+    synonymHint,
+    soundAlikeHint: SOUND_ALIKES[key] || null,
+    extraHints: [e1, e2].filter(Boolean),
+    difficulty
+  });
+}
+
+// Full street rewrite pass: push every grade toward Naija street register (>=80% target).
+for (const grade of Object.keys(by)) {
+  by[grade] = by[grade].map(entry => streetifyEntry(entry));
+}
 
 export const HANGMAN_DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'extreme', 'mixed']);
 
