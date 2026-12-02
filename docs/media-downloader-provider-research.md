@@ -26,18 +26,23 @@ Best candidate for a secondary provider for YouTube and selected social platform
 - Local yt-dlp/ytdl: useful specialist fallback only; it shifts CPU, memory, disk and network work onto Forge Guard and may be unsuitable for the live Free instance.
 
 ## Validation matrix
-The accompanying workflow runs live API requests only on GitHub-hosted runners, never on Render. YouTube MP3 and MP4 are mandatory baseline probes. Optional test URLs enable per-platform probes for TikTok, Instagram Reel, Facebook, X/Twitter, Snapchat and Spotify. MediaFire remains a direct-page extraction test and must be evaluated separately.
+The accompanying workflow runs live API requests only on GitHub-hosted runners, never on Render. The current probes include QasimDev Loaderto YouTube MP3/MP4, QasimDev SDK-documented TikTok and Spotify routes, and SiputZX's documented TikTok, Spotify and SaveFrom routes. Instagram and Facebook probes remain available when explicit public test URLs are supplied through Actions secrets. MediaFire remains a direct-page extraction test and must be evaluated separately.
 
-For every successful provider response, the harness checks:
-1. HTTP success and a parseable response.
-2. Expected response field and HTTPS download URL.
-3. Download URL reachability with a bounded HEAD request (some CDNs reject HEAD; that is recorded distinctly from a failed extraction).
-4. Provider latency and response status.
+For every provider response, the harness checks HTTP success and JSON parsing, extracts a candidate HTTPS media URL, then verifies the returned URL with a bounded HEAD request or a bounded ranged GET. The GET fallback is required because some CDNs reject HEAD. A response that resolves to HTML is rejected. Provider latency and the exact failure are recorded.
 
-A URL being returned is not proof of a valid media file or successful WhatsApp delivery. Final release validation must also check content type, actual byte size, supported media format, 18 MB bot delivery ceiling, and a real WhatsApp send in a controlled test chat.
+A URL being returned is not proof of a valid media file or successful WhatsApp delivery. Final release validation must also check actual byte size, supported media format, 18 MB bot delivery ceiling, and a real WhatsApp send in a controlled test chat.
 
-## Current independent-test limitation
-The assistant's container currently cannot resolve external DNS, so it cannot truthfully report successful live endpoint requests from this session. The workflow is intended to perform those checks from GitHub Actions. Until its run completes, QasimDev and SiputZX remain candidates, not verified production dependencies.
+## Live test results — 2 December 2026
+Latest expanded provider smoke run: [GitHub Actions run #46835988638](https://github.com/dbrandforge/MEGA-MD/actions/runs/46835988638).
+
+- QasimDev Loaderto YouTube MP3 and MP4: both returned HTTP 500, `Failed to download`.
+- QasimDev SDK-documented TikTok route: HTTP 500, `Failed to download TikTok video`.
+- QasimDev Spotify route: HTTP 503; provider's error payload reported an upstream HTTP 400.
+- SiputZX TikTok route: API returned a candidate URL, but the URL served `text/html` rather than media; rejected.
+- SiputZX Spotify route: HTTP 503, `All nodes failed`.
+- SiputZX SaveFrom YouTube: media retrieval failed after approximately 31.6 seconds.
+
+None of these probes passed end-to-end media verification. These results apply to the specific sample URLs and test window; they do not prove every endpoint or every platform URL is permanently unavailable. No provider should be promoted to production based on this batch.
 
 ## Release gates
 - No provider is promoted based only on a status page or a returned URL.
