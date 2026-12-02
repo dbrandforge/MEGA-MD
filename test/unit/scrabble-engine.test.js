@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
 import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
 import scrabblePlugin, { scrabbleIdentitySet, scoreText } from '../../plugins/scrabble.js';
-import { isScrabbleWord } from '../../data/scrabbleDictionary.js';
+import { isScrabbleWord, SCRABBLE_DICTIONARY_SIZE } from '../../data/scrabbleDictionary.js';
 
 const tile = letter => ({
   letter, blank: false,
@@ -33,6 +34,37 @@ describe('Scrabble score formatting', () => {
 });
 
 describe('Scrabble engine', () => {
+  it('loads a substantial dedicated ENABLE lexicon without importing Hangman words', () => {
+    expect(SCRABBLE_DICTIONARY_SIZE).toBeGreaterThan(100000);
+    expect(isScrabbleWord('zyzzyva')).toBe(true);
+    expect(isScrabbleWord('Zyzzyva')).toBe(true);
+    expect(isScrabbleWord('a'.repeat(16))).toBe(false);
+    expect(isScrabbleWord('XQZZ')).toBe(false);
+  });
+
+  it('keeps ENABLE dictionary startup cost within a bounded memory and time budget', () => {
+    const source = [
+      "import { performance } from 'node:perf_hooks'",
+      'global.gc()',
+      'const before = process.memoryUsage().heapUsed',
+      'const started = performance.now()',
+      "const { SCRABBLE_DICTIONARY_SIZE } = await import('./data/scrabbleDictionary.js')",
+      'global.gc()',
+      'const heapDeltaMb = (process.memoryUsage().heapUsed - before) / (1024 * 1024)',
+      'const loadMs = performance.now() - started',
+      'console.log(JSON.stringify({ size: SCRABBLE_DICTIONARY_SIZE, heapDeltaMb, loadMs }))',
+      'if (SCRABBLE_DICTIONARY_SIZE < 100000 || heapDeltaMb > 50 || loadMs > 3000) process.exit(1)'
+    ].join('; ');
+    const result = spawnSync(process.execPath, ['--expose-gc', '--input-type=module', '-e', source], {
+      cwd: process.cwd(), encoding: 'utf8', timeout: 15000
+    });
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    const metrics = JSON.parse(result.stdout.trim().split(/\r?\n/).at(-1));
+    expect(metrics.size).toBeGreaterThan(100000);
+    expect(metrics.heapDeltaMb).toBeLessThanOrEqual(50);
+    expect(metrics.loadMs).toBeLessThanOrEqual(3000);
+  });
+
   it('accepts common English plays that were rejected by the original word bank', () => {
     expect(isScrabbleWord('TONE')).toBe(true);
     expect(isScrabbleWord('NOTE')).toBe(true);
