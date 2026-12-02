@@ -187,6 +187,22 @@ async function testSipPost(endpoint, inputUrl, name) {
   }
 }
 
+
+async function testExistingGet(name, endpoint, params) {
+  const url = new URL(endpoint);
+  for (const [key, value] of Object.entries(params)) if (value) url.searchParams.set(key, value);
+  const started = Date.now();
+  try {
+    const { data } = await requestJson(name, url);
+    const media = findMediaUrl(data);
+    if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
+    const reachability = await checkDownloadUrl(name, media);
+    record(name, 'PASS', reachability, Date.now() - started);
+  } catch (error) {
+    record(name, 'FAIL', error.message, Date.now() - started);
+  }
+}
+
 await Promise.all([
   testQasim('mp3'),
   testQasim('mp4'),
@@ -194,6 +210,15 @@ await Promise.all([
   testQasimPlatform('/api/spotify/download', SPOTIFY_TEST_URL, 'QasimDev Spotify'),
   testQasimPlatform('/api/instagram/download', INSTAGRAM_TEST_URL, 'QasimDev Instagram'),
   testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL, 'QasimDev X/Twitter'),
+  testExistingGet('Current Discard X/Twitter', 'https://discardapi.dpdns.org/api/dl/twitter', { apikey: 'guru', url: TWITTER_TEST_URL }),
+  testExistingGet('Current SiputZX Instagram igdl', 'https://api.siputzx.my.id/api/d/igdl', { url: INSTAGRAM_TEST_URL }),
+  testExistingGet('Current LoL Human Instagram', 'https://api.lolhuman.xyz/api/instagram', { apikey: 'GataDios', url: INSTAGRAM_TEST_URL }),
+  testExistingGet('Current Akuari Instagram', 'https://api.akuari.my.id/downloader/igdl2', { link: INSTAGRAM_TEST_URL }),
+  testExistingGet('Current LoL Human TikTok', 'https://api.lolhuman.xyz/api/tiktok', { apikey: 'GataDios', url: TIKTOK_TEST_URL }),
+  testExistingGet('Current Akuari TikTok', 'https://api.akuari.my.id/downloader/tiktok', { link: TIKTOK_TEST_URL }),
+  testExistingGet('Current LoL Human YouTube MP3', 'https://api.lolhuman.xyz/api/ytaudio2', { apikey: 'GataDios', url: YOUTUBE_TEST_URL }),
+  testExistingGet('Current Akuari YouTube MP3', 'https://api.akuari.my.id/downloader/youtube', { link: YOUTUBE_TEST_URL }),
+  testExistingGet('Current LoL Human YouTube MP4', 'https://api.lolhuman.xyz/api/ytvideo2', { apikey: 'GataDios', url: YOUTUBE_TEST_URL }),
   testSiput('tiktok', TIKTOK_TEST_URL, 'SiputZX TikTok'),
   testSiput('spotify', SPOTIFY_TEST_URL, 'SiputZX Spotify'),
   testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube'),
