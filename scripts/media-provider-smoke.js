@@ -6,6 +6,7 @@ const SPOTIFY_TEST_URL = process.env.MEDIA_TEST_SPOTIFY_URL || 'https://open.spo
 const INSTAGRAM_TEST_URL = process.env.MEDIA_TEST_INSTAGRAM_URL || 'https://www.instagram.com/reel/DUNYuFajOrR/';
 const FACEBOOK_TEST_URL = process.env.MEDIA_TEST_FACEBOOK_URL || '';
 const TWITTER_TEST_URL = process.env.MEDIA_TEST_TWITTER_URL || 'https://x.com/i/status/2018122906304118948';
+const TWITTER_TEST_URL_SECOND = 'https://x.com/i/status/2002054360428167305';
 const LOLHUMAN_API_KEY = process.env.MEDIA_LOLHUMAN_API_KEY || '';
 const DISCARD_API_KEY = process.env.MEDIA_DISCARD_API_KEY || '';
 const TIMEOUT_MS = 65000;
@@ -263,7 +264,8 @@ await Promise.all([
   testQasimPlatform('/api/tiktok/download', TIKTOK_TEST_URL, 'QasimDev TikTok'),
   testQasimPlatform('/api/spotify/download', SPOTIFY_TEST_URL, 'QasimDev Spotify'),
   testQasimPlatform('/api/instagram/download', INSTAGRAM_TEST_URL, 'QasimDev Instagram'),
-  testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL, 'QasimDev X/Twitter'),
+  testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL, 'QasimDev X/Twitter SDK fixture'),
+  testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL_SECOND, 'QasimDev X/Twitter plugin example'),
   testExistingGet('Current Discard X/Twitter', 'https://discardapi.dpdns.org/api/dl/twitter', { apikey: '__discard__', url: TWITTER_TEST_URL }),
   testExistingGet('Current SiputZX Instagram igdl', 'https://api.siputzx.my.id/api/d/igdl', { url: INSTAGRAM_TEST_URL }),
   testExistingGet('Current LoL Human Instagram', 'https://api.lolhuman.xyz/api/instagram', { apikey: '__required__', url: INSTAGRAM_TEST_URL }),
