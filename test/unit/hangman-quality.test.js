@@ -1,27 +1,143 @@
-import { describe, expect, it } from 'vitest';
-import { WORDS, QUESTIONS_PER_ROUND } from '../../plugins/hangman.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-describe('Hangman quality — isolated bank gate', () => {
-  it('provides at least 500 unique mature Hangman words with full clues', () => {
-    expect(WORDS.length).toBeGreaterThanOrEqual(500);
+vi.mock('../../lib/groupMentions.js', () => ({ sendGroupAll: vi.fn() }));
+vi.mock('../../lib/lightweight_store.js', () => ({
+  default: {
+    getSettingOrThrow: vi.fn(),
+    saveSettingVerified: vi.fn(),
+    getSettingForGameResume: vi.fn()
+  }
+}));
+vi.mock('../../lib/featureGroups.js', () => ({ isFeatureGroup: vi.fn(() => true) }));
+vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn() }));
+vi.mock('../../lib/isAdmin.js', () => ({ default: vi.fn() }));
+
+import store from '../../lib/lightweight_store.js';
+import { isGameAllowed } from '../../plugins/daylock.js';
+import {
+  default as hangman,
+  WORDS,
+  WORDS_BY_DIFFICULTY,
+  HANGMAN_DIFFICULTIES,
+  QUESTIONS_PER_ROUND,
+  getHangmanPool
+} from '../../plugins/hangman.js';
+import { normalizeHangmanDifficulty } from '../../lib/hangmanDifficulty.js';
+
+describe('Hangman difficulty bank — release gate', () => {
+  it('provides at least 1000 unique single-token words with complete clues', () => {
+    expect(WORDS.length).toBeGreaterThanOrEqual(1000);
     expect(new Set(WORDS.map(entry => entry.word)).size).toBe(WORDS.length);
     for (const entry of WORDS) {
       expect(entry.word).toMatch(/^[a-z]+$/);
-      expect(entry.hint.length).toBeGreaterThan(5);
-      expect(entry.synonymHint.length).toBeGreaterThan(0);
+      expect(entry.hint).toEqual(expect.any(String));
+      expect(entry.hint.trim().length).toBeGreaterThan(5);
+      expect(entry.synonymHint).toEqual(expect.any(String));
+      expect(entry.synonymHint.trim().length).toBeGreaterThan(0);
+      expect(entry.extraHints).toEqual(expect.any(Array));
       expect(entry.extraHints.length).toBeGreaterThanOrEqual(1);
+      expect(['easy', 'normal', 'hard', 'extreme']).toContain(entry.difficulty);
     }
   });
 
-  it('provides curated sound-alike clues only where a reliable rhyme or homophone exists', () => {
-    const withSoundAlike = WORDS.filter(entry => typeof entry.soundAlikeHint === 'string' && entry.soundAlikeHint.trim());
-    expect(withSoundAlike).toHaveLength(37);
-    expect(new Set(withSoundAlike.map(entry => entry.word)).size).toBe(37);
+  it('keeps the four grade pools balanced and mixed equal to the full bank', () => {
+    for (const grade of ['easy', 'normal', 'hard', 'extreme']) {
+      expect(WORDS_BY_DIFFICULTY[grade].length).toBeGreaterThanOrEqual(250);
+      expect(WORDS_BY_DIFFICULTY[grade].length).toBeLessThanOrEqual(500);
+      expect(getHangmanPool(grade)).toBe(WORDS_BY_DIFFICULTY[grade]);
+    }
+    expect(getHangmanPool('mixed')).toBe(WORDS);
+    expect(getHangmanPool('all')).toBe(WORDS);
+    expect(getHangmanPool('unknown')).toBe(WORDS);
+  });
+
+  it('retains curated sound-alike clues without duplicating their source words', () => {
+    const mapped = WORDS.filter(entry => typeof entry.soundAlikeHint === 'string' && entry.soundAlikeHint.trim());
+    expect(mapped.length).toBeGreaterThanOrEqual(37);
+    expect(new Set(mapped.map(entry => entry.word)).size).toBe(mapped.length);
     expect(WORDS.some(entry => !entry.soundAlikeHint)).toBe(true);
   });
 
-  it('uses twenty questions per Hangman round and provides synonym clues', () => {
+  it('supports twenty-question rounds and all documented difficulty aliases', () => {
     expect(QUESTIONS_PER_ROUND).toBe(20);
-    expect(WORDS.every(entry => typeof entry.synonymHint === 'string' && entry.synonymHint.trim().length > 0)).toBe(true);
+    expect(HANGMAN_DIFFICULTIES).toEqual(['easy', 'normal', 'hard', 'extreme', 'mixed']);
+    expect(normalizeHangmanDifficulty('all')).toBe('mixed');
+    expect(normalizeHangmanDifficulty('expert')).toBe('extreme');
+    expect(normalizeHangmanDifficulty('medium')).toBe('normal');
+    expect(normalizeHangmanDifficulty('easy')).toBe('easy');
+    expect(normalizeHangmanDifficulty('invalid')).toBeNull();
+  });
+
+});
+
+describe('Hangman command difficulty integration', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    store.getSettingOrThrow.mockResolvedValue(null);
+    store.saveSettingVerified.mockResolvedValue(true);
+    isGameAllowed.mockResolvedValue({ ok: true });
+  });
+
+  it.each(['easy', 'normal', 'hard', 'extreme', 'mixed'])(
+    'starts a %s round using only that difficulty pool',
+    async difficulty => {
+      const sock = { sendMessage: vi.fn() };
+      const message = {
+        key: {
+          remoteJid: '12345@g.us',
+          participant: 'user@s.whatsapp.net',
+          fromMe: false
+        }
+      };
+      await hangman.handler(sock, message, [difficulty], {
+        chatId: '12345@g.us',
+        senderId: 'user@s.whatsapp.net',
+        channelInfo: {}
+      });
+
+      const saved = store.saveSettingVerified.mock.calls.find(([, key]) => key === 'hangmanGame');
+      expect(saved).toBeTruthy();
+      const game = saved[2];
+      const pool = getHangmanPool(difficulty);
+      expect(game.difficulty).toBe(difficulty);
+      expect(game.roundWords).toHaveLength(Math.min(QUESTIONS_PER_ROUND, pool.length));
+      expect(game.roundWords.every(item => pool.some(entry => entry.word === item.word))).toBe(true);
+    }
+  );
+
+  it('accepts expert and medium aliases and rejects unknown difficulty options', async () => {
+    const sock = { sendMessage: vi.fn() };
+    const message = {
+      key: {
+        remoteJid: '12345@g.us',
+        participant: 'user@s.whatsapp.net',
+        fromMe: false
+      }
+    };
+    const context = { chatId: '12345@g.us', senderId: 'user@s.whatsapp.net', channelInfo: {} };
+
+    await hangman.handler(sock, message, ['expert'], context);
+    let saved = store.saveSettingVerified.mock.calls.find(([, key]) => key === 'hangmanGame');
+    expect(saved[2].difficulty).toBe('extreme');
+
+    vi.clearAllMocks();
+    store.getSettingOrThrow.mockResolvedValue(null);
+    store.saveSettingVerified.mockResolvedValue(true);
+    isGameAllowed.mockResolvedValue({ ok: true });
+    await hangman.handler(sock, message, ['medium'], context);
+    saved = store.saveSettingVerified.mock.calls.find(([, key]) => key === 'hangmanGame');
+    expect(saved[2].difficulty).toBe('normal');
+
+    vi.clearAllMocks();
+    store.getSettingOrThrow.mockResolvedValue(null);
+    store.saveSettingVerified.mockResolvedValue(true);
+    isGameAllowed.mockResolvedValue({ ok: true });
+    await hangman.handler(sock, message, ['impossible'], context);
+    expect(store.saveSettingVerified).not.toHaveBeenCalled();
+    expect(sock.sendMessage).toHaveBeenCalledWith(
+      '12345@g.us',
+      expect.objectContaining({ text: expect.stringContaining('Unknown Hangman option') }),
+      expect.any(Object)
+    );
   });
 });

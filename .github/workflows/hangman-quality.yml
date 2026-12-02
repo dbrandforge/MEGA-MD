@@ -1,9 +1,11 @@
-name: Hangman quality quarantine
+name: Hangman quality release gate
 
 on:
   pull_request:
     paths:
       - 'plugins/hangman.js'
+      - 'data/hangman*.js'
+      - 'lib/hangmanDifficulty.js'
       - 'test/unit/hangman-quality.test.js'
       - 'test/unit/game-quality.test.js'
       - '.github/workflows/hangman-quality.yml'
@@ -20,9 +22,8 @@ permissions:
 
 jobs:
   hangman-quality:
-    name: Hangman bank quality (quarantined)
+    name: Hangman bank quality release gate
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
