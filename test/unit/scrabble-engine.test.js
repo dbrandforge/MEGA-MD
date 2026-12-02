@@ -28,8 +28,7 @@ describe('Scrabble score formatting', () => {
   it('formats scores from the game state object used by match creation and board display', () => {
     const state = { players: ['a@s.whatsapp.net', 'b@s.whatsapp.net'], scores: { 'a@s.whatsapp.net': 0, 'b@s.whatsapp.net': 0 } };
     expect(scoreText(state)).toContain('0 pts');
-    expect(scoreText(state).split('
-')).toHaveLength(2);
+    expect(scoreText(state).split('\n')).toHaveLength(2);
   });
 });
 
