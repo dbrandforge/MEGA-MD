@@ -3,8 +3,9 @@ import store from '../lib/lightweight_store.js';
 import { isFeatureGroup } from '../lib/featureGroups.js';
 import { isGameAllowed } from './daylock.js';
 import isAdmin from '../lib/isAdmin.js';
-import { WORDS } from '../data/hangmanWords.js';
-export { WORDS };
+import { WORDS, WORDS_BY_DIFFICULTY, getHangmanPool } from '../data/hangmanWords.js';
+import { HANGMAN_DIFFICULTIES, normalizeHangmanDifficulty } from '../lib/hangmanDifficulty.js';
+export { WORDS, WORDS_BY_DIFFICULTY, getHangmanPool, HANGMAN_DIFFICULTIES, normalizeHangmanDifficulty };
 
 const STATE_KEY = 'hangmanGame';
 const USED_KEY = 'hangmanUsedWords';
@@ -13,7 +14,7 @@ const MAX_WRONG = 6;
 export const QUESTIONS_PER_ROUND = 20;
 
 // Mature, adult-oriented vocabulary suited to the feature groups.
-// Word list lives in data/hangmanWords.js (500 explicit entries).
+// Word list lives in data/hangmanWords.js and combines curated seeds, expansion banks and Naija street-heads.
 
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z]/g, '');
 const maskWord = (word, guessed) => [...word].map(char => guessed.includes(char) ? char : '_');
@@ -48,13 +49,14 @@ const writeGame = async (chatId, game) => {
   if (!await store.saveSettingVerified(chatId, STATE_KEY, game)) throw new Error('Hangman game state could not be persisted.');
 };
 
-async function selectRoundWords(chatId) {
+async function selectRoundWords(chatId, difficulty = 'mixed') {
   let used = (await store.getSettingOrThrow(chatId, USED_KEY)) || [];
-  let available = WORDS.filter(item => !used.includes(item.word));
+  const pool = getHangmanPool(difficulty);
+  let available = pool.filter(item => !used.includes(item.word));
   // Preserve the tail of a cycle instead of repeating unused words just to fill twenty.
   if (!available.length) {
     used = [];
-    available = [...WORDS];
+    available = [...pool];
   }
   const selected = [];
   const roundSize = Math.min(QUESTIONS_PER_ROUND, available.length);
@@ -76,6 +78,7 @@ function renderBoard(game, intro = '') {
     intro,
     `🧩 *FORGE GUARD — HANGMAN · QUESTION ${game.questionNumber}/${game.roundWords?.length || QUESTIONS_PER_ROUND}*`,
     `Category: *${game.category}*  |  Letters: *${game.word.length}*`,
+    `Difficulty: *${String(game.difficulty || 'mixed').toUpperCase()}*`,
     '',
     `*Word:*  ${word.join(' ')}`,
     `*Wrong guesses:* ${misses}/${MAX_WRONG}`,
@@ -263,7 +266,7 @@ export default {
   aliases: ['hm'],
   category: 'games',
   description: 'Mature Hangman with shared board and scoring',
-  usage: '.hangman | .hangman status | .hangman hint | .hangman score | .hangman stop',
+  usage: '.hangman [easy|normal|hard|extreme|mixed] | .hangman status | .hangman hint | .hangman score | .hangman stop',
   groupOnly: true,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
@@ -273,13 +276,19 @@ export default {
       return sock.sendMessage(chatId, { text: 'Hangman is available in the designated game groups.', ...channelInfo }, { quoted: message });
     }
     const action = (args[0] || '').toLowerCase();
+    const requestedDifficulty = normalizeHangmanDifficulty(action);
+    const controlActions = ['stop', 'end', 'score', 'scores', 'record', 'status', 'hint'];
+    const allowedWhenLocked = ['stop', 'end', 'score', 'scores', 'record', 'status'];
     const access = await isGameAllowed(chatId, 'hangman');
     // Admins and participating players must still be able to inspect/end a
     // round after an admin locks the game or its scheduled day has passed.
-    if (!access.ok && !['stop', 'end', 'score', 'scores', 'record', 'status'].includes(action)) {
+    if (!access.ok && !allowedWhenLocked.includes(action)) {
       return sock.sendMessage(chatId, { text: access.msg, ...channelInfo }, { quoted: message });
     }
     const current = await readGame(chatId);
+    if (action && !requestedDifficulty && !controlActions.includes(action)) {
+      return sock.sendMessage(chatId, { text: `Unknown Hangman option. Choose: ${HANGMAN_DIFFICULTIES.join(', ')}.`, ...channelInfo }, { quoted: message });
+    }
     if (action === 'score' || action === 'scores' || action === 'record') {
       const records = await getRecords(chatId);
       const ranked = Object.entries(records)
@@ -322,16 +331,17 @@ export default {
       return sock.sendMessage(chatId, { text: renderBoard(current), ...channelInfo }, { quoted: message });
     }
     if (current) return sock.sendMessage(chatId, { text: 'A Hangman round is already active. Use *.hangman status*, *.hangman hint*, *.hangman score* or *.hangman stop*.', ...channelInfo }, { quoted: message });
-    const roundWords = await selectRoundWords(chatId);
+    const difficulty = requestedDifficulty || 'mixed';
+    const roundWords = await selectRoundWords(chatId, difficulty);
     const first = roundWords[0];
     const game = {
       status: 'active', roundWords, questionNumber: 1, word: first.word, category: first.category,
       hint: first.hint, synonymHint: first.synonymHint, soundAlikeHint: first.soundAlikeHint, extraHints: first.extraHints || [],
-      hintsRevealed: 0, difficulty: 'mature', guessed: getInitialHangmanLetters(first.word), wrong: [], wrongWordGuesses: 0,
+      hintsRevealed: 0, difficulty, guessed: getInitialHangmanLetters(first.word), wrong: [], wrongWordGuesses: 0,
       wordGuesses: [], scores: {}, attemptedBy: {}, startedAt: Date.now(), lastMoveAt: Date.now(),
       expiresAt: Date.now() + 30 * 60 * 1000
     };
     await writeGame(chatId, game);
-    return sendGroupAll(sock, chatId, `🎮 *FORGE GUARD — HANGMAN CHALLENGE*\n\nTwenty questions. Shared board. Points per solved word. Pool: *${WORDS.length}* mature words.\n\n${renderBoard(game)}\n\n_Type *.guess <letter>* or *.guess <whole-word>*._`, channelInfo, { quoted: message });
+    return sendGroupAll(sock, chatId, `🎮 *FORGE GUARD — HANGMAN CHALLENGE*\n\nTwenty questions. Shared board. Points per solved word. Difficulty: *${difficulty.toUpperCase()}*. Pool: *${getHangmanPool(difficulty).length}* words.\n\n${renderBoard(game)}\n\n_Type *.guess <letter>* or *.guess <whole-word>*._`, channelInfo, { quoted: message });
   }
 };
