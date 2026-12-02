@@ -23,11 +23,14 @@ export function applyStreetHeads(by, STREET_HEADS, SOUND_ALIKES) {
       difficulty
     });
   }
+
   const globalUsed = new Set();
+
   for (const grade of Object.keys(by)) {
     const existing = by[grade];
     const keepStreet = [];
     const generic = [];
+
     for (const entry of existing) {
       if (globalUsed.has(entry.word)) continue;
       if (isNaijaHead(entry.word)) {
@@ -37,14 +40,24 @@ export function applyStreetHeads(by, STREET_HEADS, SOUND_ALIKES) {
         generic.push(entry);
       }
     }
-    for (const h of headPool[grade] || []) {
+
+    for (const h of (headPool[grade] || [])) {
       if (globalUsed.has(h.word)) continue;
       keepStreet.push(h);
       globalUsed.add(h.word);
     }
-    const target = Math.max(existing.length, keepStreet.length);
-    const needStreet = Math.ceil(target * 0.8);
-    const maxGeneric = Math.max(0, Math.min(generic.length, target - Math.min(keepStreet.length, needStreet)));
+
+    // Pull extra street heads from other grades if this grade is thin
+    for (const g2 of Object.keys(headPool)) {
+      for (const h of headPool[g2]) {
+        if (globalUsed.has(h.word)) continue;
+        keepStreet.push({ ...h, difficulty: grade });
+        globalUsed.add(h.word);
+      }
+    }
+
+    // Hard cap: generics at most 20% of final pool (street >= 80%)
+    const maxGeneric = Math.floor(keepStreet.length / 4);
     const keptGeneric = [];
     for (const g of generic) {
       if (keptGeneric.length >= maxGeneric) break;
@@ -52,15 +65,7 @@ export function applyStreetHeads(by, STREET_HEADS, SOUND_ALIKES) {
       keptGeneric.push(g);
       globalUsed.add(g.word);
     }
-    for (const g2 of Object.keys(headPool)) {
-      if (keepStreet.length >= needStreet) break;
-      for (const h of headPool[g2]) {
-        if (globalUsed.has(h.word)) continue;
-        keepStreet.push({ ...h, difficulty: grade });
-        globalUsed.add(h.word);
-        if (keepStreet.length >= needStreet) break;
-      }
-    }
+
     by[grade] = [...keepStreet, ...keptGeneric];
   }
   return by;
