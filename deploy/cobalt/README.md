@@ -42,6 +42,7 @@ This is a separate media-processing service. It must not run inside the Forge Gu
 7. Test the public health endpoint:
 
    ```sh
+   . ./.env
    curl -fsS "https://$COBALT_HOSTNAME/"
    ```
 
