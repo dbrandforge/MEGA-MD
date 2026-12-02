@@ -1,3 +1,0 @@
-{$COBALT_HOSTNAME} {
-    reverse_proxy cobalt:9000
-}
