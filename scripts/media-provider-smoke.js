@@ -90,6 +90,53 @@ async function checkDownloadUrl(name, value) {
   }
 }
 
+
+async function checkFullMediaDownload(name, value) {
+  const safe = httpsUrl(value);
+  if (!safe) throw new Error('provider did not return a valid HTTPS media URL');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch(safe, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: { 'user-agent': 'ForgeGuard-provider-smoke/1.0' }
+    });
+    const type = (response.headers.get('content-type') || '').toLowerCase();
+    const declared = Number(response.headers.get('content-length') || 0);
+    const maxBytes = 18 * 1024 * 1024;
+    if (!response.ok || !(type.startsWith('video/') || type.startsWith('audio/') || type.startsWith('application/octet-stream'))) {
+      await response.body?.cancel().catch(() => {});
+      throw new Error(`full download rejected: HTTP ${response.status}, content-type=${type || 'missing'}`);
+    }
+    if (declared > maxBytes) {
+      await response.body?.cancel().catch(() => {});
+      throw new Error(`media exceeds 18 MiB ceiling: ${declared} bytes`);
+    }
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('media response has no readable body');
+    let total = 0;
+    const prefix = [];
+    while (true) {
+      const { done, value: chunk } = await reader.read();
+      if (done) break;
+      total += chunk.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new Error('media exceeded 18 MiB ceiling during transfer');
+      }
+      if (prefix.length < 16) prefix.push(...chunk.slice(0, 16 - prefix.length));
+    }
+    if (!total) throw new Error('media body was empty');
+    const signature = String.fromCharCode(...prefix.slice(4, 8));
+    if (type.includes('mp4') && signature !== 'ftyp') throw new Error('MP4 signature missing from downloaded bytes');
+    return `full body verified: ${type}; bytes=${total}; within 18 MiB ceiling`;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function testQasim(format) {
   const name = `QasimDev YouTube ${format.toUpperCase()}`;
   const url = new URL('https://api.qasimdev.dpdns.org/api/loaderto/download');
@@ -102,7 +149,8 @@ async function testQasim(format) {
     const media = data?.data?.downloadUrl || data?.data?.download || data?.result?.downloadUrl;
     if (!media) throw new Error(`missing download URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
-    record(name, 'PASS', reachability, Date.now() - started);
+    const full = name.includes('X/Twitter') ? await checkFullMediaDownload(name, media) : null;
+    record(name, 'PASS', [reachability, full].filter(Boolean).join('; '), Date.now() - started);
   } catch (error) {
     record(name, 'FAIL', error.message, Date.now() - started);
   }
