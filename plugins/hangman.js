@@ -19,6 +19,12 @@ export const QUESTIONS_PER_ROUND = 20;
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z]/g, '');
 const maskWord = (word, guessed) => [...word].map(char => guessed.includes(char) ? char : '_');
 const pick = values => values[Math.floor(Math.random() * values.length)];
+function safePlayerClue(value, word, fallback) {
+  const clue = String(value || '').trim();
+  const answer = normalize(word);
+  const clueLetters = normalize(clue);
+  return answer && clueLetters.includes(answer) ? fallback : (clue || fallback);
+}
 export function getInitialHangmanLetters(word, random = Math.random) {
   const unique = [...new Set(String(word || '').toLowerCase().replace(/[^a-z]/g, ''))];
   const count = Math.min(String(word || '').length >= 7 ? 2 : 1, unique.length);
@@ -84,13 +90,13 @@ function renderBoard(game, intro = '') {
     `*Wrong guesses:* ${misses}/${MAX_WRONG}`,
     `*Guessed letters:* ${game.guessed.length ? game.guessed.join(', ').toUpperCase() : '—'}`,
     '',
-    `💡 *Hint:* ${game.hint}`,
+    `💡 *Hint:* ${safePlayerClue(game.hint, game.word, 'A clue connected to the category, without revealing the answer.')}`,
   ];
-  if (game.soundAlikeHint) lines.push(`🔤 *Sounds like:* ${game.soundAlikeHint}`);
-  if (revealed >= 1 && game.synonymHint) lines.push(`💡 *Synonym hint:* ${game.synonymHint}`);
+  if (game.soundAlikeHint) lines.push(`🔤 *Sounds like:* ${safePlayerClue(game.soundAlikeHint, game.word, 'A similar-sounding word.')}`);
+  if (revealed >= 1 && game.synonymHint) lines.push(`💡 *Synonym hint:* ${safePlayerClue(game.synonymHint, game.word, 'A related word in the same category.')}`);
   if (game.extraHints?.length) {
     for (let i = 0; i < Math.min(revealed, game.extraHints.length); i++) {
-      lines.push(`💡 *Extra:* ${game.extraHints[i]}`);
+      lines.push(`💡 *Extra:* ${safePlayerClue(game.extraHints[i], game.word, 'Another clue related to the answer.')}`);
     }
   }
   lines.push('', '_Type *.guess <letter>* or *.guess <whole-word>*_');
