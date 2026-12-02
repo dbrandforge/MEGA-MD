@@ -3,6 +3,9 @@ import process from 'node:process';
 const YOUTUBE_TEST_URL = process.env.MEDIA_TEST_YOUTUBE_URL || 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
 const TIKTOK_TEST_URL = process.env.MEDIA_TEST_TIKTOK_URL || 'https://www.tiktok.com/@scout2015/video/6718335390845095173';
 const SPOTIFY_TEST_URL = process.env.MEDIA_TEST_SPOTIFY_URL || 'https://open.spotify.com/track/2Foc5Q5nNiosCNqttzHof';
+const INSTAGRAM_TEST_URL = process.env.MEDIA_TEST_INSTAGRAM_URL || 'https://www.instagram.com/reel/DB0VCh0CvO4/';
+const FACEBOOK_TEST_URL = process.env.MEDIA_TEST_FACEBOOK_URL || 'https://www.facebook.com/reel/2141054613462232/';
+const TWITTER_TEST_URL = process.env.MEDIA_TEST_TWITTER_URL || '';
 const TIMEOUT_MS = 65000;
 const results = [];
 
@@ -161,8 +164,11 @@ await Promise.all([
   testSiput('tiktok', TIKTOK_TEST_URL, 'SiputZX TikTok'),
   testSiput('spotify', SPOTIFY_TEST_URL, 'SiputZX Spotify'),
   testSiput('savefrom', YOUTUBE_TEST_URL, 'SiputZX SaveFrom YouTube'),
-  testSiput('instagram', process.env.MEDIA_TEST_INSTAGRAM_URL, 'SiputZX Instagram Reel'),
-  testSiput('facebook', process.env.MEDIA_TEST_FACEBOOK_URL, 'SiputZX Facebook')
+  testSiput('igram', INSTAGRAM_TEST_URL, 'SiputZX Instagram igram'),
+  testSiput('fastdl', INSTAGRAM_TEST_URL, 'SiputZX Instagram fastdl'),
+  testSiput('sssinstagram', INSTAGRAM_TEST_URL, 'SiputZX Instagram sssinstagram'),
+  testSiput('facebook', FACEBOOK_TEST_URL, 'SiputZX Facebook Reel'),
+  testSiput('twitter', TWITTER_TEST_URL, 'SiputZX X/Twitter')
 ]);
 
 console.log(JSON.stringify({ testedAt: new Date().toISOString(), results }, null, 2));
