@@ -36,19 +36,49 @@ async function checkDownloadUrl(name, value) {
   const safe = httpsUrl(value);
   if (!safe) throw new Error('provider did not return a valid HTTPS media URL');
   const started = Date.now();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const headers = { 'user-agent': 'ForgeGuard-provider-smoke/1.0' };
+
+  // HEAD is useful when supported, but a successful HEAD alone is not sufficient:
+  // some providers return an HTML landing page instead of media.
   try {
-    const response = await fetch(safe, { method: 'HEAD', redirect: 'follow', signal: controller.signal, headers: { 'user-agent': 'ForgeGuard-provider-smoke/1.0' } });
-    const type = response.headers.get('content-type') || 'unknown content-type';
-    const length = response.headers.get('content-length') || 'unknown size';
-    if (!response.ok) throw new Error(`media URL HEAD returned HTTP ${response.status}`);
-    return `${type}; bytes=${length}`;
-  } catch (error) {
-    // Some media CDNs reject HEAD while still supporting GET. Keep extraction distinct from URL reachability.
-    return `HEAD inconclusive: ${error.name === 'AbortError' ? 'timeout' : error.message}`;
+    const headController = new AbortController();
+    const headTimer = setTimeout(() => headController.abort(), 8000);
+    let head;
+    try {
+      head = await fetch(safe, { method: 'HEAD', redirect: 'follow', signal: headController.signal, headers });
+    } finally {
+      clearTimeout(headTimer);
+    }
+    const type = (head.headers.get('content-type') || '').toLowerCase();
+    const length = head.headers.get('content-length') || 'unknown';
+    if (head.ok && /^(audio\\/|video\\/|application\\/octet-stream)/.test(type)) {
+      return `verified by HEAD: ${type}; bytes=${length}`;
+    }
+  } catch {
+    // Continue with a bounded GET because many CDNs reject HEAD.
+  }
+
+  // Verify the actual media response without downloading the full file.
+  const getController = new AbortController();
+  const getTimer = setTimeout(() => getController.abort(), 12000);
+  try {
+    const response = await fetch(safe, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: getController.signal,
+      headers: { ...headers, range: 'bytes=0-0' }
+    });
+    const type = (response.headers.get('content-type') || '').toLowerCase();
+    const length = response.headers.get('content-length') || 'unknown';
+    const mediaType = /^(audio\\/|video\\/|application\\/octet-stream)/.test(type);
+    if (!response.ok || !mediaType) {
+      await response.body?.cancel().catch(() => {});
+      throw new Error(`media GET not verified: HTTP ${response.status}, content-type=${type || 'missing'}`);
+    }
+    await response.body?.cancel().catch(() => {});
+    return `verified by ranged GET: ${type}; bytes=${length}; ${Date.now() - started}ms`;
   } finally {
-    clearTimeout(timer);
+    clearTimeout(getTimer);
   }
 }
 
