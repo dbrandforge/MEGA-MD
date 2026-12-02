@@ -39,7 +39,7 @@ YouTube API policy: https://developers.google.com/youtube/terms/developer-polici
 - One media file is processed per request to cap peak memory. Each file is limited to 18 MB.
 - Ordinary WhatsApp users are limited to 2 downloads per West Africa calendar day and 5 per West Africa calendar week. Both limits apply simultaneously.
 - The daily allowance resets at midnight Africa/Lagos time. The weekly allowance resets Monday at midnight Africa/Lagos time.
-- A two-minute cooldown applies between ordinary-user download requests. The two protected root creator JIDs bypass the daily, weekly and cooldown limits.
+- A two-minute cooldown applies between ordinary-user download requests. Failed provider or WhatsApp delivery attempts release their reserved quota slot but retain the cooldown. The two protected root creator JIDs bypass the daily, weekly and cooldown limits.
 - Counters are stored in MongoDB in the `forge_media_download_quotas` collection and are incremented atomically by WhatsApp JID. If MongoDB cannot verify a reservation, the download fails closed.
 - One active request per user and one global transfer across Audius and Cobalt are enforced by a shared media-job gate. This gate is process-local and assumes the existing single active Forge Guard production instance.
 - The WhatsApp bot only orchestrates requests; Cobalt must run as a separate service.
