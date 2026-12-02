@@ -39,7 +39,6 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "443:443/udp"
     environment:
       COBALT_HOSTNAME: ${COBALT_HOSTNAME:?Set_COBALT_HOSTNAME}
     volumes:
