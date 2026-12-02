@@ -59,7 +59,7 @@ async function checkDownloadUrl(name, value) {
     }
     const type = (head.headers.get('content-type') || '').toLowerCase();
     const length = head.headers.get('content-length') || 'unknown';
-    if (head.ok && (type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('application/octet-stream'))) {
+    if (head.ok && (type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('image/') || type.startsWith('application/octet-stream'))) {
       // Record HEAD metadata, but still require a real ranged GET below.
       console.log(`[INFO] ${name} HEAD candidate: ${type}; bytes=${length}`);
     }
@@ -79,7 +79,7 @@ async function checkDownloadUrl(name, value) {
     });
     const type = (response.headers.get('content-type') || '').toLowerCase();
     const length = response.headers.get('content-length') || 'unknown';
-    const mediaType = type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('application/octet-stream');
+    const mediaType = type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('image/') || type.startsWith('application/octet-stream');
     if (!response.ok || !mediaType) {
       await response.body?.cancel().catch(() => {});
       throw new Error(`media GET not verified: HTTP ${response.status}, content-type=${type || 'missing'}`);
@@ -107,7 +107,7 @@ async function checkFullMediaDownload(name, value) {
     const type = (response.headers.get('content-type') || '').toLowerCase();
     const declared = Number(response.headers.get('content-length') || 0);
     const maxBytes = 18 * 1024 * 1024;
-    if (!response.ok || !(type.startsWith('video/') || type.startsWith('audio/') || type.startsWith('application/octet-stream'))) {
+    if (!response.ok || !(type.startsWith('video/') || type.startsWith('audio/') || type.startsWith('image/') || type.startsWith('application/octet-stream'))) {
       await response.body?.cancel().catch(() => {});
       throw new Error(`full download rejected: HTTP ${response.status}, content-type=${type || 'missing'}`);
     }
@@ -132,6 +132,7 @@ async function checkFullMediaDownload(name, value) {
     if (!total) throw new Error('media body was empty');
     const signature = String.fromCharCode(...prefix.slice(4, 8));
     if (type.includes('mp4') && signature !== 'ftyp') throw new Error('MP4 signature missing from downloaded bytes');
+    if (type.includes('jpeg') && (prefix[0] !== 0xff || prefix[1] !== 0xd8)) throw new Error('JPEG signature missing from downloaded bytes');
     return `full body verified: ${type}; bytes=${total}; within 18 MiB ceiling`;
   } finally {
     clearTimeout(timer);
