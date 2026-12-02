@@ -4,6 +4,8 @@ import {
   WORDS_BY_DIFFICULTY,
   HANGMAN_DIFFICULTIES,
   QUESTIONS_PER_ROUND,
+  QUESTIONS_PER_DIFFICULTY,
+  questionsForHangmanDifficulty,
   HANGMAN_DIFFICULTY_SECONDS,
   normalizeHangmanDifficulty,
   secondsForHangmanDifficulty,
@@ -40,8 +42,14 @@ describe('Hangman quality — isolated bank gate', () => {
     expect(WORDS.some(entry => !entry.soundAlikeHint)).toBe(true);
   });
 
-  it('uses twenty questions per Hangman round and supports mixed grade', () => {
+  it('uses Trivia category-style question counts per grade and supports mixed', () => {
     expect(QUESTIONS_PER_ROUND).toBe(20);
+    expect(QUESTIONS_PER_DIFFICULTY).toEqual({ easy: 15, normal: 13, hard: 10, extreme: 8, mixed: 20 });
+    expect(questionsForHangmanDifficulty('easy')).toBe(15);
+    expect(questionsForHangmanDifficulty('normal')).toBe(13);
+    expect(questionsForHangmanDifficulty('hard')).toBe(10);
+    expect(questionsForHangmanDifficulty('extreme')).toBe(8);
+    expect(questionsForHangmanDifficulty('mixed')).toBe(20);
     expect(HANGMAN_DIFFICULTIES).toEqual(['easy', 'normal', 'hard', 'extreme', 'mixed']);
     expect(getHangmanPool('mixed').length).toBe(WORDS.length);
     expect(getHangmanPool('easy').length).toBe(WORDS_BY_DIFFICULTY.easy.length);
