@@ -28,12 +28,19 @@ describe('Scrabble score formatting', () => {
   it('formats scores from the game state object used by match creation and board display', () => {
     const state = { players: ['a@s.whatsapp.net', 'b@s.whatsapp.net'], scores: { 'a@s.whatsapp.net': 0, 'b@s.whatsapp.net': 0 } };
     expect(scoreText(state)).toContain('0 pts');
-    expect(scoreText(state).split('\n')).toHaveLength(2);
+    expect(scoreText(state).split('
+')).toHaveLength(2);
   });
 });
 
 describe('Scrabble engine', () => {
-  it('loads a substantial dedicated ENABLE lexicon without importing Hangman words', () => {\n    expect(SCRABBLE_DICTIONARY_SIZE).toBeGreaterThan(100000);\n    expect(isScrabbleWord('zyzzyva')).toBe(true);\n    expect(isScrabbleWord('XQZZ')).toBe(false);\n  });\n\n  it('accepts common English plays that were rejected by the original word bank', () => {
+  it('loads a substantial dedicated ENABLE lexicon without importing Hangman words', () => {
+    expect(SCRABBLE_DICTIONARY_SIZE).toBeGreaterThan(100000);
+    expect(isScrabbleWord('zyzzyva')).toBe(true);
+    expect(isScrabbleWord('XQZZ')).toBe(false);
+  });
+
+  it('accepts common English plays that were rejected by the original word bank', () => {
     expect(isScrabbleWord('TONE')).toBe(true);
     expect(isScrabbleWord('NOTE')).toBe(true);
     expect(isScrabbleWord('WAX')).toBe(true);
