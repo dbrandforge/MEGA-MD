@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeAudiusTrack } from '../../lib/audiusMusic.js';
-import { classifyMediaUrl, normalizeQasimTwitterResponse } from '../../lib/cobaltMedia.js';
+import { classifyMediaUrl, normalizeQasimTwitterResponse } from '../../lib/qasimMedia.js';
 
 describe('Audius music catalogue filtering', () => {
     it('accepts only downloadable tracks with valid duration and identity', () => {

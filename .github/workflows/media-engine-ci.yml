@@ -9,7 +9,7 @@ on:
       - main
     paths:
       - 'lib/audiusMusic.js'
-      - 'lib/cobaltMedia.js'
+      - 'lib/qasimMedia.js'
       - 'lib/mediaQuota.js'
       - 'lib/mediaJobGate.js'
       - 'plugins/**'
@@ -44,6 +44,6 @@ jobs:
       - name: Syntax-check media implementation
         run: |
           node --check lib/audiusMusic.js
-          node --check lib/cobaltMedia.js
+          node --check lib/qasimMedia.js
           node --check lib/mediaQuota.js
           node --check lib/mediaJobGate.js

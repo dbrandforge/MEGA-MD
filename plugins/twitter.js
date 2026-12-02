@@ -1,4 +1,4 @@
-import { createQasimMediaHandler } from '../lib/cobaltMedia.js';
+import { createQasimMediaHandler } from '../lib/qasimMedia.js';
 
 export default {
     command: 'twitter',

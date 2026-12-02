@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'lib/cobaltMedia.js'
+      - 'lib/qasimMedia.js'
       - 'scripts/qasim-x-media-smoke.js'
       - '.github/workflows/qasim-x-media-smoke.yml'
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { resolveCobaltMedia } from '../lib/cobaltMedia.js';
+import { resolveQasimMedia } from '../lib/qasimMedia.js';
 
 const MAX_BYTES = 18 * 1024 * 1024;
 const fixtures = [
@@ -21,7 +21,7 @@ async function resolveWithTimeout(url, timeoutMs = 70000) {
     let timer;
     try {
         return await Promise.race([
-            resolveCobaltMedia(url),
+            resolveQasimMedia(url),
             new Promise((_, reject) => { timer = setTimeout(() => { console.error('[FAIL] protected resolver timed out after ' + timeoutMs + ' ms'); process.exit(1); }, timeoutMs); }),
         ]);
     } finally {
