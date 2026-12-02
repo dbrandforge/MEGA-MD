@@ -36,7 +36,7 @@ YouTube API policy: https://developers.google.com/youtube/terms/developer-polici
 - Private, login-gated, DRM-protected, or otherwise restricted media is not supported.
 - YouTube is explicitly blocked in this downloader.
 - Current provider support includes Instagram, Facebook, TikTok, X/Twitter, Snapchat, Reddit, Pinterest, SoundCloud, Vimeo, Twitch clips, Streamable, Dailymotion, Tumblr, Bluesky, and Bilibili. Actual availability depends on the source's public accessibility and the current Cobalt release.
-- Multi-item posts are limited to three returned files. Each file is limited to 18 MB.
+- One media file is processed per request to cap peak memory. Each file is limited to 18 MB, and only one media job runs at a time.
 - The WhatsApp bot only orchestrates requests; Cobalt must run as a separate service.
 
 Cobalt is open source under AGPL-3.0. There is no generally available pre-hosted public API intended for third-party bot use; the Cobalt maintainers recommend self-hosting or obtaining explicit permission from an instance owner.
