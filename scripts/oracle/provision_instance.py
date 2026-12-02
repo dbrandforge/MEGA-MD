@@ -135,11 +135,11 @@ def discover_candidates(compute, compartment, ad):
 
 def launch_config(shape_name):
     if shape_name == "VM.Standard.A1.Flex":
-        # Tenancy-wide Always Free A1 ceiling: 4 OCPUs / 24 GB RAM.
+        # Free-only tenancy Always Free A1 ceiling: 2 OCPUs / 12 GB RAM.
         ocpus = float(env("OCI_A1_OCPUS", "4"))
         memory = float(env("OCI_A1_MEMORY_GB", "24"))
-        if not (0 < ocpus <= 4 and 1 <= memory <= 24):
-            raise RuntimeError("A1 settings exceed the Always Free ceiling (4 OCPU / 24 GB).")
+        if not (0 < ocpus <= 2 and 1 <= memory <= 12):
+            raise RuntimeError("A1 settings exceed the Free Tier Always Free ceiling (2 OCPU / 12 GB).")
         return oci.core.models.LaunchInstanceShapeConfigDetails(
             ocpus=ocpus, memory_in_gbs=memory
         )
