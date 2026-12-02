@@ -8,7 +8,7 @@ services:
     expose:
       - "9000"
     environment:
-      API_URL: ${COBALT_PUBLIC_URL}
+      API_URL: ${COBALT_PUBLIC_URL:?Set_COBALT_PUBLIC_URL}
       API_PORT: "9000"
       API_AUTH_REQUIRED: "1"
       API_KEY_URL: "file:///keys.json"
@@ -35,6 +35,6 @@ services:
     image: cloudflare/cloudflared:latest
     container_name: forge-guard-media-tunnel
     restart: unless-stopped
-    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN:?Set_CF_TUNNEL_TOKEN}
     depends_on:
       - cobalt
