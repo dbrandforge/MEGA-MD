@@ -1310,7 +1310,7 @@ async function main() {
     // a separately namespaced collection selected by AUTH_BACKUP_NAMESPACE.
     if (process.env.PAIRING_MODE === 'true') {
         const namespace = process.env.AUTH_BACKUP_NAMESPACE || '';
-        const pairingNumber = String(process.env.PAIRING_NUMBER || config.pairingNumber || '').replace(/\\D/g, '');
+        const pairingNumber = String(process.env.PAIRING_NUMBER || config.pairingNumber || '').replace(/\D/g, '');
         if (process.env.FORCE_RELINK === 'true') {
             printLog('error', 'PAIRING_MODE and FORCE_RELINK cannot be used together; refusing unsafe startup.');
             process.exit(1);
