@@ -157,6 +157,15 @@ async function testQasim(format) {
   }
 }
 
+
+function describeShape(value, depth = 0) {
+  if (depth > 5) return 'max-depth';
+  if (Array.isArray(value)) return { type: 'array', length: value.length, sample: value.length ? describeShape(value[0], depth + 1) : null };
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, describeShape(item, depth + 1)]));
+  if (typeof value === 'string') return value.startsWith('https://') ? 'https-url' : 'string(' + value.length + ')';
+  return typeof value;
+}
+
 function findMediaUrl(value, depth = 0) {
   if (depth > 6 || value == null) return null;
   if (typeof value === 'string') return httpsUrl(value);
@@ -184,6 +193,7 @@ async function testSiput(endpoint, inputUrl, name) {
   const started = Date.now();
   try {
     const { data } = await requestJson(name, url);
+    if (name.includes('QasimDev X/Twitter')) console.log('[INFO] ' + name + ' response shape: ' + JSON.stringify(describeShape(data)));
     const media = findMediaUrl(data);
     if (!media) throw new Error(`missing media URL; response keys: ${Object.keys(data || {}).join(',')}`);
     const reachability = await checkDownloadUrl(name, media);
