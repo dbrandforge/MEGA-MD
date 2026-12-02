@@ -22,7 +22,7 @@ async function resolveWithTimeout(url, timeoutMs = 70000) {
     try {
         return await Promise.race([
             resolveCobaltMedia(url),
-            new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('protected resolver timed out after ' + timeoutMs + ' ms')), timeoutMs); }),
+            new Promise((_, reject) => { timer = setTimeout(() => { console.error('[FAIL] protected resolver timed out after ' + timeoutMs + ' ms'); process.exit(1); }, timeoutMs); }),
         ]);
     } finally {
         if (timer) clearTimeout(timer);
