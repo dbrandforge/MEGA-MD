@@ -32,7 +32,7 @@ describe('media download quota identity and windows', () => {
 describe('shared media job gate', () => {
     it('allows only one active transfer across music and social providers', async () => {
         let finish;
-        const firstJob = withMediaJobLock('2348000000000@s.whatsapp.net', () => new Promise(resolve => {
+        const firstJob = withMediaJobLock('2348000000000:12@s.whatsapp.net', () => new Promise(resolve => {
             finish = resolve;
         }));
         await Promise.resolve();
