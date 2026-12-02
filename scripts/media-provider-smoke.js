@@ -6,6 +6,8 @@ const SPOTIFY_TEST_URL = process.env.MEDIA_TEST_SPOTIFY_URL || 'https://open.spo
 const INSTAGRAM_TEST_URL = process.env.MEDIA_TEST_INSTAGRAM_URL || 'https://www.instagram.com/reel/DUNYuFajOrR/';
 const FACEBOOK_TEST_URL = process.env.MEDIA_TEST_FACEBOOK_URL || '';
 const TWITTER_TEST_URL = process.env.MEDIA_TEST_TWITTER_URL || 'https://x.com/i/status/2018122906304118948';
+const LOLHUMAN_API_KEY = process.env.MEDIA_LOLHUMAN_API_KEY || '';
+const DISCARD_API_KEY = process.env.MEDIA_DISCARD_API_KEY || '';
 const TIMEOUT_MS = 65000;
 const results = [];
 
@@ -189,6 +191,10 @@ async function testSipPost(endpoint, inputUrl, name) {
 
 
 async function testExistingGet(name, endpoint, params) {
+  if (params.apikey === '__required__' && !LOLHUMAN_API_KEY) { record(name, 'SKIP', 'MEDIA_LOLHUMAN_API_KEY not configured', 0); return; }
+  if (params.apikey === '__discard__' && !DISCARD_API_KEY) { record(name, 'SKIP', 'MEDIA_DISCARD_API_KEY not configured', 0); return; }
+  if (params.apikey === '__required__') params.apikey = LOLHUMAN_API_KEY;
+  if (params.apikey === '__discard__') params.apikey = DISCARD_API_KEY;
   const url = new URL(endpoint);
   for (const [key, value] of Object.entries(params)) if (value) url.searchParams.set(key, value);
   const started = Date.now();
@@ -210,9 +216,9 @@ await Promise.all([
   testQasimPlatform('/api/spotify/download', SPOTIFY_TEST_URL, 'QasimDev Spotify'),
   testQasimPlatform('/api/instagram/download', INSTAGRAM_TEST_URL, 'QasimDev Instagram'),
   testQasimPlatform('/api/twitter/download', TWITTER_TEST_URL, 'QasimDev X/Twitter'),
-  testExistingGet('Current Discard X/Twitter', 'https://discardapi.dpdns.org/api/dl/twitter', { apikey: 'guru', url: TWITTER_TEST_URL }),
+  testExistingGet('Current Discard X/Twitter', 'https://discardapi.dpdns.org/api/dl/twitter', { apikey: '__discard__', url: TWITTER_TEST_URL }),
   testExistingGet('Current SiputZX Instagram igdl', 'https://api.siputzx.my.id/api/d/igdl', { url: INSTAGRAM_TEST_URL }),
-  testExistingGet('Current LoL Human Instagram', 'https://api.lolhuman.xyz/api/instagram', { apikey: 'GataDios', url: INSTAGRAM_TEST_URL }),
+  testExistingGet('Current LoL Human Instagram', 'https://api.lolhuman.xyz/api/instagram', { apikey: '__required__', url: INSTAGRAM_TEST_URL }),
   testExistingGet('Current Akuari Instagram', 'https://api.akuari.my.id/downloader/igdl2', { link: INSTAGRAM_TEST_URL }),
   testExistingGet('Current LoL Human TikTok', 'https://api.lolhuman.xyz/api/tiktok', { apikey: 'GataDios', url: TIKTOK_TEST_URL }),
   testExistingGet('Current Akuari TikTok', 'https://api.akuari.my.id/downloader/tiktok', { link: TIKTOK_TEST_URL }),
