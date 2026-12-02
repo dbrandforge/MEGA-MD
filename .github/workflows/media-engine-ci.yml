@@ -1,0 +1,49 @@
+name: Forge Guard Media Engine CI
+
+on:
+  push:
+    branches:
+      - feat/forgeguard-media-v2
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'lib/audiusMusic.js'
+      - 'lib/cobaltMedia.js'
+      - 'lib/mediaQuota.js'
+      - 'lib/mediaJobGate.js'
+      - 'plugins/**'
+      - 'test/unit/media-*.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/media-engine-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run complete Vitest suite
+        run: npm test -- --reporter=dot
+
+      - name: Syntax-check media implementation
+        run: |
+          node --check lib/audiusMusic.js
+          node --check lib/cobaltMedia.js
+          node --check lib/mediaQuota.js
+          node --check lib/mediaJobGate.js
