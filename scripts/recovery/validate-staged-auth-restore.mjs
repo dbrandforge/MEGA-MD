@@ -8,22 +8,21 @@ const uri = process.env.MONGO_URL;
 if (!uri) throw new Error('Missing required GitHub Actions secret: MONGO_URL');
 
 const collectionName = 'baileys_session_files_staging_20261202_original';
-const hash = value => createHash('sha256').update(value).digest('hex');
+const manifestFilename = '__snapshot_manifest__.json';
+const sha256 = value => createHash('sha256').update(value, 'utf8').digest('hex');
 const safeFilename = name =>
   typeof name === 'string' &&
   name.length > 0 &&
   name === path.basename(name) &&
   name.endsWith('.json') &&
-  name !== '__snapshot_manifest__.json';
+  name !== manifestFilename;
 
 function validAuthJson(content, filename) {
   if (typeof content !== 'string' || !content.trim()) return false;
   try {
     const value = JSON.parse(content);
     if (value && typeof value === 'object') return true;
-    return typeof value === 'string' &&
-      filename.startsWith('lid-mapping-') &&
-      filename.endsWith('.json');
+    return typeof value === 'string' && filename.startsWith('lid-mapping-');
   } catch {
     return false;
   }
@@ -47,8 +46,8 @@ try {
     serverSelectionTimeoutMS: 15000,
     readPreference: 'secondaryPreferred'
   });
-  const db = mongoose.connection.db;
-  const collection = db.collection(collectionName);
+
+  const collection = mongoose.connection.db.collection(collectionName);
   const cursor = collection.find(
     {},
     { projection: { _id: 0, filename: 1, content: 1 } }
@@ -56,6 +55,8 @@ try {
 
   tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'forgeguard-auth-restore-'));
   const seen = new Set();
+  const manifestHashes = new Map();
+  let manifestCount = 0;
   let total = 0;
   let sessions = 0;
   let senderKeys = 0;
@@ -63,37 +64,86 @@ try {
   let credentials = null;
 
   for await (const doc of cursor) {
-    if (doc.filename === '__snapshot_manifest__.json') continue;
+    if (doc.filename === manifestFilename) {
+      manifestCount++;
+      if (manifestCount !== 1 || typeof doc.content !== 'string') {
+        throw new Error('Snapshot manifest is missing, duplicated, or malformed');
+      }
+      let manifest;
+      try {
+        manifest = JSON.parse(doc.content);
+      } catch {
+        throw new Error('Snapshot manifest is not valid JSON');
+      }
+      if (manifest?.version !== 1 || !Array.isArray(manifest.files)) {
+        throw new Error('Snapshot manifest has an unsupported structure');
+      }
+      for (const entry of manifest.files) {
+        if (!safeFilename(entry?.filename) ||
+            typeof entry.hash !== 'string' ||
+            !/^[a-f0-9]{64}$/.test(entry.hash) ||
+            manifestHashes.has(entry.filename)) {
+          throw new Error('Snapshot manifest contains an invalid or duplicate file entry');
+        }
+        manifestHashes.set(entry.filename, entry.hash);
+      }
+      continue;
+    }
+
     if (!safeFilename(doc.filename) || typeof doc.content !== 'string') {
       throw new Error('Snapshot contains an unsafe filename or non-string content');
     }
     if (seen.has(doc.filename)) throw new Error('Snapshot contains duplicate filenames');
+
+    const expectedHash = manifestHashes.get(doc.filename);
+    if (!expectedHash) throw new Error('Snapshot file is missing from the manifest');
+    if (sha256(doc.content) !== expectedHash) {
+      throw new Error('Source file SHA-256 does not match the snapshot manifest');
+    }
     if (!validAuthJson(doc.content, doc.filename)) {
       throw new Error('Snapshot contains malformed auth JSON');
     }
+
     if (doc.filename === 'creds.json') {
-      if (!validCredentials(doc.content)) throw new Error('Credentials are not registered/valid');
-      credentials = doc.content;
+      if (!validCredentials(doc.content)) {
+        throw new Error('Credentials are not registered/valid');
+      }
+      credentials = true;
     }
     if (doc.filename.startsWith('session-')) sessions++;
     if (doc.filename.startsWith('sender-key-')) senderKeys++;
     if (doc.filename.startsWith('pre-key-')) preKeys++;
 
-    const destination = path.join(tempDir, doc.filename);
-    await fs.writeFile(destination, doc.content, { mode: 0o600, flag: 'wx' });
+    await fs.writeFile(path.join(tempDir, doc.filename), doc.content, {
+      mode: 0o600,
+      flag: 'wx'
+    });
     seen.add(doc.filename);
     total++;
   }
 
+  if (manifestCount !== 1) throw new Error('Snapshot manifest was not found');
   if (!credentials) throw new Error('Snapshot has no valid registered creds.json');
   if (sessions < 1 || senderKeys < 1) {
     throw new Error(`Signal inventory incomplete: sessions=${sessions}, senderKeys=${senderKeys}`);
   }
+  if (seen.size !== manifestHashes.size) {
+    throw new Error(`Manifest/file inventory mismatch: manifest=${manifestHashes.size}, reconstructed=${seen.size}`);
+  }
+  for (const filename of manifestHashes.keys()) {
+    if (!seen.has(filename)) throw new Error('Manifest references a file absent from the snapshot');
+  }
 
-  // Verify the reconstructed disposable filesystem against a second read of Mongo.
-  for (const filename of seen) {
+  let diskHashChecks = 0;
+  for (const [filename, expectedHash] of manifestHashes) {
     const disk = await fs.readFile(path.join(tempDir, filename), 'utf8');
-    if (!validAuthJson(disk, filename)) throw new Error('Reconstructed file failed JSON validation');
+    if (!validAuthJson(disk, filename)) {
+      throw new Error('Reconstructed file failed JSON validation');
+    }
+    if (sha256(disk) !== expectedHash) {
+      throw new Error('Reconstructed file SHA-256 does not match the snapshot manifest');
+    }
+    diskHashChecks++;
   }
 
   console.log(JSON.stringify({
@@ -101,6 +151,9 @@ try {
     mode: 'read-only Mongo source; disposable local filesystem reconstruction',
     collection: collectionName,
     filesReconstructed: total,
+    manifestEntries: manifestHashes.size,
+    sourceSha256Checks: total,
+    diskSha256Checks: diskHashChecks,
     credentialsRegistered: true,
     sessions,
     senderKeys,
