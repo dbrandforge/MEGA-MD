@@ -1,43 +1,6 @@
-export const STREET_ADD_2 = [
-  ['danfogrind','Play','Body grind in a packed danfo.','Danfo.','Forced close.','Fantasy.','extreme'],
-  ['okadagrip','Play','Waist grip energy from okada.','Okada hold.','Tight.','City.','extreme'],
-  ['owambebathroom','Places','Bathroom quickie at a loud party.','Owambe WC.','Queue.','Music cover.','extreme'],
-  ['driverwait','Risk','Driver dey wait downstairs.','Waiting.','Time.','Awkward.','extreme'],
-  ['staffknock','Risk','Hotel staff knock mid stroke.','Knock.','Pause.','Cover body.','extreme'],
-  ['fastinglink','Play','Link wey wait for fasting break.','Fast break.','Guilt.','Sensitive.','extreme'],
-  ['churchpark','Risk','Parking lot gist near church.','Parking.','Words only.','Respect.','extreme'],
-  ['parloursex','Risk','Parlour sex when elders travel.','Parlour.','Door lock.','Time.','extreme'],
-  ['cousinwarn','Risk','Old heat for family event.','Family.','Nuclear.','Stop.','extreme'],
-  ['sidealmost','Relationships','Main person almost catch the side.','Almost.','Phone down.','Story.','extreme'],
-  ['leakgroup','Risk','Private video enter group chat.','Leak.','Trust death.','Legal.','extreme'],
-  ['statusleak','Digital','Private clip post for status by mistake.','Status.','Everyone.','Delete.','extreme'],
-  ['powerdie','Places','Light and gen die together mid act.','Blackout.','Torch.','Laugh.','extreme'],
-  ['raincover','Play','Rain dey beat roof while una dey inside.','Rain.','Noise.','Mood.','extreme'],
-  ['sweatfinish','Response','Sweat cover body as e dey finish.','Sweat.','Sheets.','Shower.','extreme'],
-  ['legjelly','Response','Legs turn jelly after hard finish.','Weak legs.','Hold them.','Pride.','extreme'],
-  ['voicecut','Response','Voice cut as the stroke go deep.','Voice break.','Hot.','Record risk.','extreme'],
-  ['nameblank','Play','Pleasure wey wipe the name from mouth.','Blank.','Embarrassing.','Gist later.','extreme'],
-  ['gelenight','Style','Full gele night with private plan after.','Gele.','Photos.','Later room.','extreme'],
-  ['asostruggle','Style','Aso ebi struggle before the act.','Tight cloth.','Zipper.','Patience.','extreme'],
-  ['callopposite','Risk','Person call you while you dey do opposite.','Irony.','Guilt.','Private.','extreme'],
-  ['akaratouch','Play','Oily akara hand wey turn touch.','Oil.','Smell.','Messy.','extreme'],
-  ['undertable','Risk','Hand under table for family dinner.','Table.','Straight face.','Risk.','extreme'],
-  ['eventsteal','Risk','Stolen touch for formal event.','Event.','Dress.','Reputation.','extreme'],
-  ['viewoncereal','Digital','View-once wey no safe at all.','One view myth.','Still record.','Nudes.','extreme'],
-  ['stealthreal','Risk','Condom remove no consent.','Stealthing.','Violation.','Report.','extreme'],
-  ['finishplan','Acts','Plan say e go finish inside.','Internal plan.','Risk honest.','Talk.','extreme'],
-  ['facesplash','Acts','Finish for face on purpose.','Facial.','Visual.','Preference.','extreme'],
-  ['twopeople','Group','Two people on one person same time.','Spit roast energy.','Logistics.','Consent all.','extreme'],
-  ['carparkfast','Places','Fast sex for car park.','Park.','Risk.','Quick.','extreme'],
-  ['flatmateshear','Risk','Flatmates hear everything.','Thin wall.','Quiet.','Caught.','extreme'],
-  ['cleanuporal','Acts','Mouth clean up after internal finish.','Cleanup.','Explicit.','Preference.','extreme'],
-  ['genguard','Places','Generator as the only privacy.','Gen noise.','Local.','Cover.','extreme'],
-  ['rideback','Positions','On top face away, waist dey work.','Reverse.','View.','Control.','extreme'],
-  ['squirttry','Acts','Try make body squirt.','Squirt.','Angle.','Not all can.','extreme'],
-  ['spotwork','Acts','Work the spot wey make body shake.','Spot.','Hands.','Intense.','extreme'],
-  ['affairscript','Play','Una dey act affair for fun.','Affair play.','Jealousy.','Debrief.','extreme'],
-  ['exfantasy','Play','Fantasy say ex dey watch.','Ex watch.','Spite.','Fantasy only.','extreme'],
-  ['grouppressure','Digital','Group dare wey push sexual content.','Dare.','Pressure.','Screenshot.','extreme'],
-  ['wrongstatus2','Digital','Dirty thing post to status by mistake.','Status fail.','Panic.','Delete.','extreme']
-];
+import { ADD2P_0 } from './hangmanStreetAdd2p_0.js';
+import { ADD2P_1 } from './hangmanStreetAdd2p_1.js';
+import { ADD2P_2 } from './hangmanStreetAdd2p_2.js';
+import { ADD2P_3 } from './hangmanStreetAdd2p_3.js';
+export const STREET_ADD_2 = [...ADD2P_0, ...ADD2P_1, ...ADD2P_2, ...ADD2P_3];
 export default STREET_ADD_2;
