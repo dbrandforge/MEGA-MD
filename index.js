@@ -526,7 +526,7 @@ async function initializeSession() {
     // multi-file store, a valid creds.json alone is NOT a complete session.
     // Detect that one-time migration state and restore the full verified
     // inventory before the file-backed key store is allowed to start.
-    if (isMongoBackupEnabled()) {
+    if (isMongoBackupEnabled() && process.env.FORCE_RELINK !== 'true') {
         const inventory = getAuthStateInventory();
         const fileStoreNeedsRecovery = !useMongoAuthKeys && sessionValid &&
             (inventory.sessions === 0 || inventory.senderKeys === 0);
@@ -559,6 +559,10 @@ async function initializeSession() {
         }
     }
 
+    if (process.env.FORCE_RELINK === 'true') {
+        printLog('info', '[auth-restore] FORCE_RELINK active; skipping MongoDB restoration and legacy SESSION_ID import for fresh pairing.');
+        return false;
+    }
     const txt = config.sessionId;
     if (!txt) {
         if (hasValidSession()) {
