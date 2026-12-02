@@ -28,6 +28,11 @@ describe('Audius music catalogue filtering', () => {
         })).toBeNull();
     });
 
+    it('normalizes artist handles when a display name is absent', () => {
+        const track = normalizeAudiusTrack({ id: 'track-handle', title: 'Handle Track', duration: 90, is_downloadable: true, user: { handle: 'artist_handle' } });
+        expect(track.artist).toBe('artist_handle');
+    });
+
     it('rejects incomplete track records', () => {
         expect(normalizeAudiusTrack({ title: 'Missing identity', duration: 120, is_downloadable: true })).toBeNull();
     });
