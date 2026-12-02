@@ -519,32 +519,46 @@ function queueCredsBackupSoon() {
 }
 async function initializeSession() {
     ensureSessionDirectory();
-    // IMPORTANT: only restore from MongoDB if we don't already have a
-    // valid, registered session on local disk. initializeSession() runs
-    // on every startQasimDev() call - which includes every reconnect
-    // (a transient "connection closed (408)", the 3-minute watchdog
-    // probe, etc.), not just a fresh container boot after a redeploy.
-    // Restoring unconditionally on every reconnect was stomping the
-    // local ./session files (which Baileys keeps advancing live, e.g.
-    // per-contact Signal ratchets) with whatever snapshot MongoDB last
-    // had - up to several seconds stale - every single time the socket
-    // blipped. That rollback is exactly what causes "Failed to decrypt
-    // message with any known session... Bad MAC" floods, and it was
-    // happening far more often than real process restarts (confirmed in
-    // production logs on 2026-10-29: a fresh "Restored full session
-    // state from MongoDB" line every 10-20 minutes on the same running
-    // instance, each one followed by a Bad MAC flood).
-    //
-    // Mongo is now only consulted when the local session is missing or
-    // invalid (a genuinely fresh container), which is the only case it
-    // was ever meant to cover.
-    if (isMongoBackupEnabled() && !hasValidSession()) {
-        const restored = await restoreSessionFromMongo({ credsOnly: useMongoAuthKeys });
-        if (restored && hasValidSession()) {
-            printLog('success', 'Restored full session state from MongoDB - no pairing needed.');
-            return true;
+    const sessionValid = hasValidSession();
+
+    // A Mongo-backed key-store deployment has creds.json on disk but keeps
+    // Signal session files in MongoDB. When returning to Baileys' normal
+    // multi-file store, a valid creds.json alone is NOT a complete session.
+    // Detect that one-time migration state and restore the full verified
+    // inventory before the file-backed key store is allowed to start.
+    if (isMongoBackupEnabled()) {
+        const inventory = getAuthStateInventory();
+        const fileStoreNeedsRecovery = !useMongoAuthKeys && sessionValid &&
+            (inventory.sessions === 0 || inventory.senderKeys === 0);
+
+        if (fileStoreNeedsRecovery) {
+            printLog('warning', `[auth-restore] File-backed store requested but local Signal inventory is incomplete (sessions=${inventory.sessions}, senderKeys=${inventory.senderKeys}); validating full MongoDB snapshot before startup.`);
+        }
+
+        if (!sessionValid || fileStoreNeedsRecovery) {
+            const restored = await restoreSessionFromMongo({
+                credsOnly: useMongoAuthKeys,
+                requireSignalKeys: !useMongoAuthKeys,
+            });
+            if (restored && hasValidSession()) {
+                const restoredInventory = getAuthStateInventory();
+                if (!useMongoAuthKeys &&
+                    (restoredInventory.sessions === 0 || restoredInventory.senderKeys === 0)) {
+                    authBlocked = true;
+                    printLog('error', `[auth-restore] Restored inventory is incomplete (sessions=${restoredInventory.sessions}, senderKeys=${restoredInventory.senderKeys}); refusing to start or request pairing.`);
+                    return false;
+                }
+                printLog('success', `[auth-restore] Verified MongoDB auth state restored (sessions=${restoredInventory.sessions}, senderKeys=${restoredInventory.senderKeys}); no pairing required.`);
+                return true;
+            }
+            if (fileStoreNeedsRecovery || !sessionValid) {
+                authBlocked = true;
+                printLog('error', '[auth-restore] A complete registered auth state could not be restored from MongoDB; startup is blocked to protect the existing WhatsApp identity.');
+                return false;
+            }
         }
     }
+
     const txt = config.sessionId;
     if (!txt) {
         if (hasValidSession()) {
@@ -553,8 +567,7 @@ async function initializeSession() {
         }
         return false;
     }
-    if (hasValidSession())
-        return true;
+    if (hasValidSession()) return true;
     try {
         await SaveCreds(txt);
         await delay(2000);
@@ -563,12 +576,9 @@ async function initializeSession() {
             await delay(1000);
             return true;
         }
-        else {
-            printLog('error', 'Session file not valid after download');
-            return false;
-        }
-    }
-    catch (error) {
+        printLog('error', 'Session file not valid after download');
+        return false;
+    } catch (error) {
         printLog('error', `Error downloading session: ${error.message}`);
         return false;
     }
@@ -1319,6 +1329,11 @@ async function main() {
         }
     }
     await initializeSession();
+    if (authBlocked) {
+        printLog('error', 'WhatsApp startup aborted: authentication recovery was not verified; no socket or pairing flow was started.');
+        process.exit(1);
+        return;
+    }
     await delay(3000);
     safeStartQasimDev().catch((error) => {
         printLog('error', `Fatal error: ${error.message}`);
