@@ -36,6 +36,8 @@ describe('Scrabble engine', () => {
   it('loads a substantial dedicated ENABLE lexicon without importing Hangman words', () => {
     expect(SCRABBLE_DICTIONARY_SIZE).toBeGreaterThan(100000);
     expect(isScrabbleWord('zyzzyva')).toBe(true);
+    expect(isScrabbleWord('Zyzzyva')).toBe(true);
+    expect(isScrabbleWord('a'.repeat(16))).toBe(false);
     expect(isScrabbleWord('XQZZ')).toBe(false);
   });
 
