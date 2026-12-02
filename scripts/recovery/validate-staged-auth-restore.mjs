@@ -57,6 +57,7 @@ try {
   const seen = new Set();
   const manifestHashes = new Map();
   let manifestCount = 0;
+  let manifestContent = null;
   let total = 0;
   let sessions = 0;
   let senderKeys = 0;
@@ -69,6 +70,7 @@ try {
       if (manifestCount !== 1 || typeof doc.content !== 'string') {
         throw new Error('Snapshot manifest is missing, duplicated, or malformed');
       }
+      manifestContent = doc.content;
       let manifest;
       try {
         manifest = JSON.parse(doc.content);
@@ -146,6 +148,63 @@ try {
     diskHashChecks++;
   }
 
+  // The production default namespace is the un-suffixed collection. Verify it
+  // against the same immutable staging manifest before any controlled cutover.
+  const productionCollection = mongoose.connection.db.collection('baileys_session_files');
+  const productionCursor = productionCollection.find(
+    {},
+    { projection: { _id: 0, filename: 1, content: 1 } }
+  ).batchSize(200);
+  const productionSeen = new Set();
+  let productionManifestCount = 0;
+  let productionSourceSha256Checks = 0;
+  let productionSessions = 0;
+  let productionSenderKeys = 0;
+  let productionCredentials = false;
+
+  for await (const doc of productionCursor) {
+    if (doc.filename === manifestFilename) {
+      productionManifestCount++;
+      if (productionManifestCount !== 1 || doc.content !== manifestContent) {
+        throw new Error('Production source manifest differs from the validated staging manifest');
+      }
+      continue;
+    }
+    if (!safeFilename(doc.filename) || typeof doc.content !== 'string' ||
+        productionSeen.has(doc.filename)) {
+      throw new Error('Production source contains an unsafe, duplicated, or invalid file');
+    }
+    const expectedHash = manifestHashes.get(doc.filename);
+    if (!expectedHash || sha256(doc.content) !== expectedHash) {
+      throw new Error('Production source file SHA-256 does not match the staging manifest');
+    }
+    if (!validAuthJson(doc.content, doc.filename)) {
+      throw new Error('Production source contains malformed auth JSON');
+    }
+    if (doc.filename === 'creds.json') {
+      if (!validCredentials(doc.content)) {
+        throw new Error('Production source credentials are not registered/valid');
+      }
+      productionCredentials = true;
+    }
+    if (doc.filename.startsWith('session-')) productionSessions++;
+    if (doc.filename.startsWith('sender-key-')) productionSenderKeys++;
+    productionSeen.add(doc.filename);
+    productionSourceSha256Checks++;
+  }
+
+  if (productionManifestCount !== 1 || !productionCredentials ||
+      productionSeen.size !== manifestHashes.size ||
+      productionSourceSha256Checks !== manifestHashes.size ||
+      productionSessions < 1 || productionSenderKeys < 1) {
+    throw new Error('Production source inventory does not exactly match the validated staging snapshot');
+  }
+  for (const filename of manifestHashes.keys()) {
+    if (!productionSeen.has(filename)) {
+      throw new Error('Production source is missing a file listed in the staging manifest');
+    }
+  }
+
   console.log(JSON.stringify({
     result: 'PASS',
     mode: 'read-only Mongo source; disposable local filesystem reconstruction',
@@ -154,6 +213,10 @@ try {
     manifestEntries: manifestHashes.size,
     sourceSha256Checks: total,
     diskSha256Checks: diskHashChecks,
+    productionSourceCollection: 'baileys_session_files',
+    productionSourceSha256Checks,
+    productionSourceManifestMatch: true,
+    productionSourceInventory: { sessions: productionSessions, senderKeys: productionSenderKeys },
     credentialsRegistered: true,
     sessions,
     senderKeys,
