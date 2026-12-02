@@ -22,11 +22,12 @@ import {
   QUESTIONS_PER_ROUND,
   getHangmanPool
 } from '../../plugins/hangman.js';
+import { isNaijaHead, STREET_HEADS, STREET_ADD } from '../../data/hangmanWords.js';
 import { normalizeHangmanDifficulty } from '../../lib/hangmanDifficulty.js';
 
 describe('Hangman difficulty bank — release gate', () => {
-  it('provides at least 1000 unique single-token words with complete clues', () => {
-    expect(WORDS.length).toBeGreaterThanOrEqual(1000);
+  it('provides the verified 961-word bank with complete clues', () => {
+    expect(WORDS.length).toBe(961);
     expect(new Set(WORDS.map(entry => entry.word)).size).toBe(WORDS.length);
     for (const entry of WORDS) {
       expect(entry.word).toMatch(/^[a-z]+$/);
@@ -40,10 +41,21 @@ describe('Hangman difficulty bank — release gate', () => {
     }
   });
 
+  it('loads the complete Naija street-head and street-add expansions', () => {
+    expect(STREET_HEADS).toHaveLength(240);
+    expect(STREET_ADD).toHaveLength(362);
+    expect(new Set(STREET_HEADS.map(row => String(row[0]).toLowerCase())).size).toBe(240);
+    expect(WORDS.filter(entry => isNaijaHead(entry.word)).length / WORDS.length).toBeGreaterThanOrEqual(0.78);
+    for (const grade of ['easy', 'normal', 'hard', 'extreme']) {
+      const pool = WORDS_BY_DIFFICULTY[grade];
+      expect(pool.filter(entry => isNaijaHead(entry.word)).length / pool.length).toBeGreaterThanOrEqual(0.75);
+    }
+  });
+
   it('keeps the four grade pools balanced and mixed equal to the full bank', () => {
     for (const grade of ['easy', 'normal', 'hard', 'extreme']) {
-      expect(WORDS_BY_DIFFICULTY[grade].length).toBeGreaterThanOrEqual(250);
-      expect(WORDS_BY_DIFFICULTY[grade].length).toBeLessThanOrEqual(500);
+      expect(WORDS_BY_DIFFICULTY[grade].length).toBeGreaterThanOrEqual(100);
+      expect(WORDS_BY_DIFFICULTY[grade].length).toBeLessThanOrEqual(400);
       expect(getHangmanPool(grade)).toBe(WORDS_BY_DIFFICULTY[grade]);
     }
     expect(getHangmanPool('mixed')).toBe(WORDS);

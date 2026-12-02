@@ -14,7 +14,7 @@ const MAX_WRONG = 6;
 export const QUESTIONS_PER_ROUND = 20;
 
 // Mature, adult-oriented vocabulary suited to the feature groups.
-// Word list lives in data/hangmanWords.js (500 explicit entries).
+// Word list lives in data/hangmanWords.js and combines curated seeds, expansion banks and Naija street-heads.
 
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z]/g, '');
 const maskWord = (word, guessed) => [...word].map(char => guessed.includes(char) ? char : '_');

@@ -16,58 +16,23 @@ import { NEW_NORMAL_B2_2 } from './hangmanNew_normal_b2_2.js';
 import { NEW_HARD_B2_1 } from './hangmanNew_hard_b2_1.js';
 import { NEW_EXTREME_B2_1 } from './hangmanNew_extreme_b2_1.js';
 import { NEW_EXTREME_B2_2 } from './hangmanNew_extreme_b2_2.js';
+import { STREET_BAN, STREET_ADD, streetifyEntry, entryHasStreetSignal } from './hangmanStreetReplace.js';
+import { STREET_HEADS } from './hangmanStreetHeads.js';
+import { applyStreetHeads } from './hangmanStreetHeadsApply.js';
 
 const SOUND_ALIKES = {
-  aftercare: 'affair',
-  arousal: 'carousal',
-  beg: 'leg',
-  biting: 'fighting',
-  breathless: 'restless',
-  caught: 'court',
-  collar: 'dollar',
-  cuddle: 'puddle',
-  denial: 'trial',
-  edging: 'pledging',
-  filthy: 'guilty',
-  floor: 'four',
-  gag: 'bag',
-  hard: 'card',
-  kneeling: 'feeling',
-  live: 'give',
-  makeout: 'takeout',
-  mature: 'nature',
-  moaning: 'groaning',
-  owner: 'boner',
-  pair: 'pear',
-  pause: 'cause',
-  pillow: 'willow',
-  pressed: 'rested',
-  private: 'pirate',
-  rough: 'tough',
-  session: 'question',
-  silent: 'violent',
-  smirk: 'kirk',
-  soft: 'loft',
-  spooning: 'tuning',
-  stare: 'care',
-  stiff: 'cliff',
-  stop: 'top',
-  sweat: 'threat',
-  timer: 'climber',
-  toto: 'moto',
-  trust: 'rust',
-  vanilla: 'gorilla',
-  voice: 'choice',
-  whisper: 'sister',
-  wink: 'pink',
-  yansh: 'ranch',
-  yellow: 'mellow',
-  zaddy: 'daddy'
+  aftercare: 'affair', arousal: 'carousal', beg: 'leg', biting: 'fighting',
+  breathless: 'restless', caught: 'court', collar: 'dollar', cuddle: 'puddle',
+  denial: 'trial', edging: 'pledging', filthy: 'guilty', floor: 'four', gag: 'bag',
+  hard: 'card', kneeling: 'feeling', live: 'give', makeout: 'takeout', mature: 'nature',
+  moaning: 'groaning', owner: 'boner', pair: 'pear', pause: 'cause', pillow: 'willow',
+  pressed: 'rested', private: 'pirate', rough: 'tough', session: 'question', silent: 'violent',
+  smirk: 'kirk', soft: 'loft', spooning: 'tuning', stare: 'care', stiff: 'cliff', stop: 'top',
+  sweat: 'threat', timer: 'climber', toto: 'moto', trust: 'rust', vanilla: 'gorilla',
+  voice: 'choice', whisper: 'sister', wink: 'pink', yansh: 'ranch', yellow: 'mellow', zaddy: 'daddy'
 };
 
-const OBSCURE = new Set([
-  'ahegao','bukkake','dacryphilia','breedingkink','anilingusx','anilingus','felching','fisting'
-]);
+const OBSCURE = new Set(['ahegao','bukkake','dacryphilia','breedingkink','anilingusx','anilingus','felching','fisting']);
 
 function assignDifficulty(key, category) {
   const L = key.length;
@@ -89,15 +54,7 @@ function buildFromRows(rows) {
     const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
     if (!key || key.length < 3 || seen.has(key)) continue;
     seen.add(key);
-    out.push({
-      word: key,
-      category,
-      hint,
-      synonymHint,
-      soundAlikeHint: SOUND_ALIKES[key] || null,
-      extraHints: [e1, e2].filter(Boolean),
-      difficulty: assignDifficulty(key, category)
-    });
+    out.push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty: assignDifficulty(key, category) });
   }
   return { entries: out, seen };
 }
@@ -109,56 +66,57 @@ function addNew(rows, difficulty, seen) {
     const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
     if (!key || key.length < 3 || seen.has(key)) continue;
     seen.add(key);
-    extra.push({
-      word: key,
-      category,
-      hint,
-      synonymHint,
-      soundAlikeHint: SOUND_ALIKES[key] || null,
-      extraHints: [e1, e2].filter(Boolean),
-      difficulty
-    });
+    extra.push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty });
   }
   return extra;
 }
 
 const base = buildFromRows([...SEEDS_A, ...SEEDS_B, ...SEEDS_C, ...SEEDS_D]);
 const seen = new Set(base.seen);
-
 const by = { easy: [], normal: [], hard: [], extreme: [] };
 for (const entry of base.entries) by[entry.difficulty].push(entry);
-
 by.easy.push(...addNew([...NEW_EASY, ...NEW_EASY_B2_1, ...NEW_EASY_B2_2], 'easy', seen));
 by.normal.push(...addNew([...NEW_NORMAL, ...NEW_NORMAL_B2_1, ...NEW_NORMAL_B2_2], 'normal', seen));
 by.hard.push(...addNew([...NEW_HARD, ...NEW_HARD_B2_1], 'hard', seen));
-by.extreme.push(...addNew(
-  [...NEW_EXTREME_1, ...NEW_EXTREME_2, ...NEW_EXTREME_3, ...NEW_EXTREME_4, ...NEW_EXTREME_B2_1, ...NEW_EXTREME_B2_2],
-  'extreme',
-  seen
-));
+by.extreme.push(...addNew([...NEW_EXTREME_1, ...NEW_EXTREME_2, ...NEW_EXTREME_3, ...NEW_EXTREME_4, ...NEW_EXTREME_B2_1, ...NEW_EXTREME_B2_2], 'extreme', seen));
+
+for (const grade of Object.keys(by)) {
+  by[grade] = by[grade].filter(entry => !STREET_BAN.has(entry.word));
+}
+for (const row of STREET_ADD) {
+  const [word, category, hint, synonymHint, e1, e2, difficulty] = row;
+  const key = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!key || key.length < 3 || seen.has(key)) continue;
+  if (!by[difficulty]) continue;
+  seen.add(key);
+  by[difficulty].push({ word: key, category, hint, synonymHint, soundAlikeHint: SOUND_ALIKES[key] || null, extraHints: [e1, e2].filter(Boolean), difficulty });
+}
+
+// Prefer pure Naija answer WORDS (>=80%)
+applyStreetHeads(by, STREET_HEADS, SOUND_ALIKES);
+
+for (const grade of Object.keys(by)) {
+  by[grade] = by[grade].map(entry => streetifyEntry(entry));
+}
 
 export const HANGMAN_DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'extreme', 'mixed']);
-
 export const WORDS_BY_DIFFICULTY = Object.freeze({
   easy: Object.freeze(by.easy),
   normal: Object.freeze(by.normal),
   hard: Object.freeze(by.hard),
   extreme: Object.freeze(by.extreme)
 });
-
 export const WORDS = Object.freeze([
   ...WORDS_BY_DIFFICULTY.easy,
   ...WORDS_BY_DIFFICULTY.normal,
   ...WORDS_BY_DIFFICULTY.hard,
   ...WORDS_BY_DIFFICULTY.extreme
 ]);
-
 export function getHangmanPool(difficulty = 'mixed') {
   const grade = String(difficulty || 'mixed').toLowerCase();
   if (grade === 'mixed' || grade === 'all' || !grade) return WORDS;
   return WORDS_BY_DIFFICULTY[grade] || WORDS;
 }
-
 export function getHangmanBankCounts() {
   return {
     easy: WORDS_BY_DIFFICULTY.easy.length,
@@ -168,5 +126,8 @@ export function getHangmanBankCounts() {
     mixed: WORDS.length
   };
 }
-
 export default WORDS;
+
+export { isNaijaHead } from './hangmanStreetHeadsApply.js';
+export { STREET_HEADS } from './hangmanStreetHeads.js';
+export { STREET_ADD } from './hangmanStreetReplace.js';
