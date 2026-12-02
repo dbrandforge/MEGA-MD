@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeAudiusTrack } from '../../lib/audiusMusic.js';
-import { classifyMediaUrl } from '../../lib/cobaltMedia.js';
+import { classifyMediaUrl, normalizeQasimTwitterResponse } from '../../lib/cobaltMedia.js';
 
 describe('Audius music catalogue filtering', () => {
     it('accepts only downloadable tracks with valid duration and identity', () => {
@@ -77,5 +77,47 @@ describe('social media URL classification', () => {
         expect(() => classifyMediaUrl('https://[::ffff:7f00:1]/private')).toThrow();
         expect(() => classifyMediaUrl('https://user:pass@www.instagram.com/reel/example/')).toThrow();
         expect(() => classifyMediaUrl('https://www.instagram.com:8443/reel/example/')).toThrow();
+    });
+});
+
+
+describe('QasimDev X/Twitter media normalization', () => {
+    it('normalizes a verified public video response', () => {
+        const media = normalizeQasimTwitterResponse({
+            success: true,
+            data: { media: [{ url: 'https://video.twimg.com/ext_tw_video/123/pu/vid/avc1/1280x720/test.mp4', type: 'video' }] },
+        });
+        expect(media).toEqual([{
+            url: 'https://video.twimg.com/ext_tw_video/123/pu/vid/avc1/1280x720/test.mp4',
+            filename: 'x-twitter-video.mp4',
+            expectedType: 'video',
+        }]);
+    });
+
+    it('normalizes a public image response', () => {
+        const media = normalizeQasimTwitterResponse({
+            success: true,
+            data: { media: [{ url: 'https://pbs.twimg.com/media/test.jpg', type: 'image' }] },
+        });
+        expect(media[0]).toMatchObject({ filename: 'x-twitter-image.jpg', expectedType: 'image' });
+    });
+
+    it('rejects missing media and unsupported provider types', () => {
+        expect(() => normalizeQasimTwitterResponse({ success: true, data: { media: [] } })).toThrow();
+        expect(() => normalizeQasimTwitterResponse({
+            success: true,
+            data: { media: [{ url: 'https://video.twimg.com/test', type: 'unknown' }] },
+        })).toThrow();
+    });
+
+    it('rejects non-HTTPS and private-network media URLs', () => {
+        expect(() => normalizeQasimTwitterResponse({
+            success: true,
+            data: { media: [{ url: 'http://video.twimg.com/test.mp4', type: 'video' }] },
+        })).toThrow();
+        expect(() => normalizeQasimTwitterResponse({
+            success: true,
+            data: { media: [{ url: 'https://127.0.0.1/test.mp4', type: 'video' }] },
+        })).toThrow();
     });
 });
