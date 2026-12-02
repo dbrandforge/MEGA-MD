@@ -496,8 +496,7 @@ function hasValidSession() {
 const useMongoAuthKeys = process.env.AUTH_STORE === 'mongo' && isMongoBackupEnabled();
 let mongoKeyStore = null;
 function getMongoKeyStore() {
-    if (!mongoKeyStore) {
-        mongoKeyStore = createMongoKeyStore({
+    if (!mongoKeyStore) {        mongoKeyStore = createMongoKeyStore({
             getModel: getAuthKeyModel,
             getBackupModel: getAuthKeyBackupModel,
             canWrite: canWriteAuthState,
@@ -710,6 +709,16 @@ async function startQasimDev() {
             notifyItems: 0,
             lastMessageStanzaAt: 0,
             pendingNotifications: null,
+            connectionState: 'unknown',
+        };
+        // Record attachment capability explicitly: readyState is not part of
+        // Baileys' public event-emitter contract and may legitimately be absent.
+        const inboundWs = QasimDev.ws;
+        const inboundWsDiagnostics = {
+            present: Boolean(inboundWs),
+            supportsOn: typeof inboundWs?.on === 'function',
+            listenerAttached: false,
+            attachError: 'none',
         };
         const recordInboundMessageStanza = () => {
             inboundTransport.messageStanzas += 1;
@@ -717,7 +726,20 @@ async function startQasimDev() {
         };
         // Baileys exposes its WebSocket event emitter as sock.ws. CB:message
         // fires at stanza ingress, before message decryption and event emission.
-        QasimDev.ws?.on?.('CB:message', recordInboundMessageStanza);
+        try {
+            if (inboundWsDiagnostics.supportsOn) {
+                inboundWs.on('CB:message', recordInboundMessageStanza);
+                inboundWsDiagnostics.listenerAttached = true;
+            }
+        } catch (error) {
+            inboundWsDiagnostics.attachError = String(error?.name || 'Error').slice(0, 40);
+        }
+        printLog('info', '[WhatsApp Inbound Transport] listener_setup=' + [
+            'ws_present=' + inboundWsDiagnostics.present,
+            'ws_supports_on=' + inboundWsDiagnostics.supportsOn,
+            'cb_listener_attached=' + inboundWsDiagnostics.listenerAttached,
+            'attach_error=' + inboundWsDiagnostics.attachError,
+        ].join(' '));
         const inboundTransportTimer = setInterval(() => {
             if (activeSocket !== QasimDev || !global.__forgeWhatsAppConnected) return;
             const now = Date.now();
@@ -733,7 +755,11 @@ async function startQasimDev() {
                 'notify_items=' + inboundTransport.notifyItems,
                 'last_message_stanza_age_seconds=' + lastMessageAgeSeconds,
                 'pending_notifications=' + (inboundTransport.pendingNotifications === null ? 'unknown' : inboundTransport.pendingNotifications),
-                'ws_ready_state=' + (QasimDev.ws?.readyState ?? 'unknown'),
+                'connection_state=' + inboundTransport.connectionState,
+                'ws_present=' + inboundWsDiagnostics.present,
+                'ws_supports_on=' + inboundWsDiagnostics.supportsOn,
+                'cb_listener_attached=' + inboundWsDiagnostics.listenerAttached,
+                'cb_listener_count=' + (typeof inboundWs?.listenerCount === 'function' ? inboundWs.listenerCount('CB:message') : 'unavailable'),
             ].join(' '));
             inboundTransport.messageStanzas = 0;
             inboundTransport.notifyUpserts = 0;
@@ -864,6 +890,9 @@ async function startQasimDev() {
             }
         });
         QasimDev.ev.on('connection.update', (update = {}) => {
+            if (typeof update?.connection === 'string') {
+                inboundTransport.connectionState = update.connection;
+            }
             if (Object.prototype.hasOwnProperty.call(update, 'receivedPendingNotifications')) {
                 inboundTransport.pendingNotifications = Boolean(update.receivedPendingNotifications);
                 printLog('info', `[WhatsApp Sync] received_pending_notifications=${inboundTransport.pendingNotifications}`);
@@ -996,8 +1025,7 @@ async function startQasimDev() {
             }
         });
         QasimDev.getName = (jid, withoutContact = false) => {
-            const id = QasimDev.decodeJid(jid);
-            withoutContact = QasimDev.withoutContact || withoutContact;
+            const id = QasimDev.decodeJid(jid);            withoutContact = QasimDev.withoutContact || withoutContact;
             let v;
             if (id.endsWith("@g.us"))
                 return new Promise(async (resolve) => {
