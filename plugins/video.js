@@ -58,7 +58,7 @@ export default {
             }
             const lines = items.map((item, index) => {
                 const id = item.id?.videoId;
-                const title = String(item.snippet?.title || 'Untitled').replace(/[\\r\\n]/g, ' ').slice(0, 100);
+                const title = String(item.snippet?.title || 'Untitled').replace(/[\r\n]/g, ' ').slice(0, 100);
                 return id ? (index + 1) + '. ' + title + '\nhttps://www.youtube.com/watch?v=' + id : '';
             }).filter(Boolean);
             return sock.sendMessage(chatId, {
