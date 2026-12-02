@@ -57,7 +57,8 @@ async function checkDownloadUrl(name, value) {
     const type = (head.headers.get('content-type') || '').toLowerCase();
     const length = head.headers.get('content-length') || 'unknown';
     if (head.ok && (type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('application/octet-stream'))) {
-      return `verified by HEAD: ${type}; bytes=${length}`;
+      // Record HEAD metadata, but still require a real ranged GET below.
+      console.log(`[INFO] ${name} HEAD candidate: ${type}; bytes=${length}`);
     }
   } catch {
     // Continue with a bounded GET because many CDNs reject HEAD.
