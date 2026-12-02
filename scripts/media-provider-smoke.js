@@ -51,7 +51,7 @@ async function checkDownloadUrl(name, value) {
     }
     const type = (head.headers.get('content-type') || '').toLowerCase();
     const length = head.headers.get('content-length') || 'unknown';
-    if (head.ok && /^(audio\\/|video\\/|application\\/octet-stream)/.test(type)) {
+    if (head.ok && (type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('application/octet-stream'))) {
       return `verified by HEAD: ${type}; bytes=${length}`;
     }
   } catch {
@@ -70,7 +70,7 @@ async function checkDownloadUrl(name, value) {
     });
     const type = (response.headers.get('content-type') || '').toLowerCase();
     const length = response.headers.get('content-length') || 'unknown';
-    const mediaType = /^(audio\\/|video\\/|application\\/octet-stream)/.test(type);
+    const mediaType = type.startsWith('audio/') || type.startsWith('video/') || type.startsWith('application/octet-stream');
     if (!response.ok || !mediaType) {
       await response.body?.cancel().catch(() => {});
       throw new Error(`media GET not verified: HTTP ${response.status}, content-type=${type || 'missing'}`);
