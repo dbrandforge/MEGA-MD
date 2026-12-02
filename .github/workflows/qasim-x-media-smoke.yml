@@ -1,0 +1,35 @@
+name: Qasim X media integration smoke test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lib/qasimMedia.js'
+      - 'scripts/qasim-x-media-smoke.js'
+      - '.github/workflows/qasim-x-media-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qasim-x-media-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qasim-x-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      QASIMDEV_API_KEY: ${{ vars.QASIMDEV_API_KEY || 'qasim-dev' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Test protected X media resolver
+        run: node scripts/qasim-x-media-smoke.js

@@ -1,67 +1,74 @@
-import yts from 'yt-search';
 import axios from 'axios';
 
-async function downloadYtVideo(url) {
-    const sources = [
-        async () => {
-            const { data } = await axios.get('https://api.siputzx.my.id/api/d/ytmp4', {
-                params: { url }, timeout: 60000
-            });
-            const v = data?.data?.dl || data?.result?.download || data?.url;
-            if (!v) throw new Error('siputzx empty');
-            return { url: v, title: data?.data?.title || 'video' };
-        },
-        async () => {
-            const { data } = await axios.get('https://api.lolhuman.xyz/api/ytvideo2', {
-                params: { apikey: 'GataDios', url }, timeout: 60000
-            });
-            const v = data?.result?.link || data?.result?.[0]?.link;
-            if (!v) throw new Error('lolhuman empty');
-            return { url: v, title: data?.result?.title || 'video' };
-        }
-    ];
-    let last;
-    for (const s of sources) {
-        try { return await s(); } catch (e) { last = e; }
+const YOUTUBE_HOSTS = ['youtube.com', 'youtu.be', 'youtube-nocookie.com'];
+const isYouTubeUrl = value => {
+    try {
+        const parsed = new URL(value);
+        return parsed.protocol === 'https:' &&
+            YOUTUBE_HOSTS.some(host => parsed.hostname === host || parsed.hostname.endsWith('.' + host));
+    } catch {
+        return false;
     }
-    throw last || new Error('All video sources failed');
-}
+};
 
 export default {
     command: 'video',
-    aliases: ['ytvideo', 'ytv'],
-    category: 'downloader',
-    description: 'Download YouTube video',
-    usage: '.video <name or url>',
+    aliases: ['yt', 'youtube'],
+    category: 'search',
+    description: 'Search YouTube and share official video links',
+    usage: '.video <search terms or YouTube URL>',
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
-        const q = args.join(' ').trim();
-        if (!q) {
+        const query = args.join(' ').trim();
+        if (!query) {
             return sock.sendMessage(chatId, {
-                text: '.video <song/video name> or YouTube URL'
+                text: 'Use .video <search terms> or send a YouTube URL. Forge Guard shares official YouTube links; it does not extract audio or video.'
             }, { quoted: message });
         }
+
+        if (isYouTubeUrl(query)) {
+            return sock.sendMessage(chatId, {
+                text: '▶️ YouTube link:\n' + query
+            }, { quoted: message });
+        }
+
+        const apiKey = process.env.YOUTUBE_API_KEY;
+        if (!apiKey) {
+            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
+            return sock.sendMessage(chatId, {
+                text: '🔎 Open this YouTube search:\n' + searchUrl + '\n\nFor in-chat search results, configure a YouTube Data API key. This feature does not download YouTube media.'
+            }, { quoted: message });
+        }
+
         try {
-            await sock.sendMessage(chatId, { text: '🔍 Getting video...' }, { quoted: message });
-            let url = q;
-            let title = 'YouTube';
-            if (!q.includes('youtube.com') && !q.includes('youtu.be')) {
-                const { videos } = await yts(q);
-                if (!videos?.length) {
-                    return sock.sendMessage(chatId, { text: '❌ No results.' }, { quoted: message });
-                }
-                url = videos[0].url;
-                title = videos[0].title;
+            const { data } = await axios.get('https://www.googleapis.com/youtube/v3/search', {
+                params: {
+                    part: 'snippet',
+                    type: 'video',
+                    maxResults: 5,
+                    q: query,
+                    key: apiKey,
+                },
+                timeout: 12000,
+                maxContentLength: 1024 * 1024,
+            });
+            const items = Array.isArray(data?.items) ? data.items : [];
+            if (!items.length) {
+                return sock.sendMessage(chatId, { text: 'No YouTube results found.' }, { quoted: message });
             }
-            const res = await downloadYtVideo(url);
-            await sock.sendMessage(chatId, {
-                video: { url: res.url },
-                caption: res.title || title
+            const lines = items.map((item, index) => {
+                const id = item.id?.videoId;
+                const title = String(item.snippet?.title || 'Untitled').replace(/[\r\n]/g, ' ').slice(0, 100);
+                return id ? (index + 1) + '. ' + title + '\nhttps://www.youtube.com/watch?v=' + id : '';
+            }).filter(Boolean);
+            return sock.sendMessage(chatId, {
+                text: '▶️ *YouTube results*\n\n' + lines.join('\n\n')
             }, { quoted: message });
-        } catch (e) {
-            await sock.sendMessage(chatId, {
-                text: `❌ Video download failed.\n${e.message}`
+        } catch (error) {
+            console.error('[youtube-search] request failed:', error.message);
+            return sock.sendMessage(chatId, {
+                text: 'YouTube search is temporarily unavailable. Try the direct YouTube search link instead.'
             }, { quoted: message });
         }
-    }
+    },
 };
