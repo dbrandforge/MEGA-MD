@@ -4,7 +4,7 @@ import {
   createScrabbleGame, makeScrabblePlay, passScrabbleTurn, exchangeScrabbleTiles,
   parseScrabbleSquare, SCRABBLE_TILE_COUNT
 } from '../../lib/scrabbleEngine.js';
-import scrabblePlugin, { scrabbleIdentitySet, scoreText } from '../../plugins/scrabble.js';
+import scrabblePlugin, { scrabbleIdentitySet, scoreText, applyScrabbleInvalidAttempt } from '../../plugins/scrabble.js';
 import { isScrabbleWord, SCRABBLE_DICTIONARY_SIZE } from '../../data/scrabbleDictionary.js';
 
 const tile = letter => ({
@@ -156,6 +156,20 @@ describe('Scrabble engine', () => {
       state = result.state;
     }
     expect(state.status).toBe('finished');
+  });
+
+  it('passes the turn and awards exactly one bonus point after three invalid plays', () => {
+    const game = createScrabbleGame('a', 'b', () => 0.5);
+    const first = applyScrabbleInvalidAttempt(game, 'a');
+    expect(first).toMatchObject({ passed: false, attempts: 1 });
+    expect(first.state.turn).toBe('a');
+    const second = applyScrabbleInvalidAttempt(first.state, 'a');
+    expect(second).toMatchObject({ passed: false, attempts: 2 });
+    const third = applyScrabbleInvalidAttempt(second.state, 'a');
+    expect(third).toMatchObject({ passed: true, attempts: 3, opponent: 'b' });
+    expect(third.state.turn).toBe('b');
+    expect(third.state.scores.b).toBe(1);
+    expect(third.state.invalidAttempts.a).toBe(0);
   });
 
   it('uses a blank tile as a zero-point substitute', () => {
