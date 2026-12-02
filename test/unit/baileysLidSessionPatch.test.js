@@ -84,16 +84,26 @@ describe('Baileys LID session compatibility patch', () => {
         expect(patchMessagesReceive(result.source).changed).toBe(false);
     });
 
-    it('routes top-level WhatsApp status stanzas through the normal message processor', () => {
+    it('acks top-level status stanzas in live and offline receive processing', () => {
         const input = [
-            "ws.on('CB:message', async (node) => { await processNode('message', node, 'processing message', handleMessage); });",
-            "ws.on('CB:notification', async (node) => { await processNode('notification', node, 'handling notification', handleNotification); });"
+            'const sendMessageAck = async (node) => {};',
+            'const processNode = async (type, node, label, handler) => {};',
+            'const offlineNodeProcessor = makeOfflineNodeProcessor(new Map([',
+            "['message', handleMessage],",
+            "['notification', handleNotification]",
+            ']));',
+            "ws.on('CB:notification', async (node) => { await processNode('notification', node, 'handling notification', handleNotification); });",
+            "ws.on('CB:ack,class:message', (node) => {});"
         ].join(' ');
         const result = patchMessagesStatusStanza(input);
         expect(result.changed).toBe(true);
+        expect(result.source).toContain('const handleStatus = async (node) =>');
+        expect(result.source).toContain('await sendMessageAck(node)');
+        expect(result.source).toContain("['status', handleStatus]");
         expect(result.source).toContain("ws.on('CB:status', async (node) =>");
-        expect(result.source).toContain("processNode('message', node, 'processing status', handleMessage)");
-        expect(result.source.indexOf("ws.on('CB:status'")).toBeLessThan(result.source.indexOf("ws.on('CB:notification'"));
+        expect(result.source).toContain("processNode('status', node, 'acking status stanza', handleStatus)");
+        expect(result.source.indexOf("['status', handleStatus]")).toBeGreaterThan(result.source.indexOf("['notification', handleNotification]"));
+        expect(result.source.indexOf("ws.on('CB:status'")).toBeLessThan(result.source.indexOf("ws.on('CB:ack,class:message'"));
         expect(patchMessagesStatusStanza(result.source).changed).toBe(false);
     });
 
