@@ -28,6 +28,10 @@ describe('Audius music catalogue filtering', () => {
         })).toBeNull();
     });
 
+    it('rejects incomplete track records', () => {
+        expect(normalizeAudiusTrack({ title: 'Missing identity', duration: 120, is_downloadable: true })).toBeNull();
+    });
+
     it('rejects tracks outside the duration cap', () => {
         expect(normalizeAudiusTrack({
             id: 'track-3',
