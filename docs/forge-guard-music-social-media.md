@@ -36,7 +36,12 @@ YouTube API policy: https://developers.google.com/youtube/terms/developer-polici
 - Private, login-gated, DRM-protected, or otherwise restricted media is not supported.
 - YouTube is explicitly blocked in this downloader.
 - Current provider support includes Instagram, Facebook, TikTok, X/Twitter, Snapchat, Reddit, Pinterest, SoundCloud, Vimeo, Twitch clips, Streamable, Dailymotion, Tumblr, Bluesky, and Bilibili. Actual availability depends on the source's public accessibility and the current Cobalt release.
-- One media file is processed per request to cap peak memory. Each file is limited to 18 MB, and only one media job runs at a time.
+- One media file is processed per request to cap peak memory. Each file is limited to 18 MB.
+- Ordinary WhatsApp users are limited to 2 downloads per West Africa calendar day and 5 per West Africa calendar week. Both limits apply simultaneously.
+- The daily allowance resets at midnight Africa/Lagos time. The weekly allowance resets Monday at midnight Africa/Lagos time.
+- A two-minute cooldown applies between ordinary-user download requests. The two protected root creator JIDs bypass the daily, weekly and cooldown limits.
+- Counters are stored in MongoDB in the `forge_media_download_quotas` collection and are incremented atomically by WhatsApp JID. If MongoDB cannot verify a reservation, the download fails closed.
+- One active request per user and one global transfer across Audius and Cobalt are enforced by a shared media-job gate. This gate is process-local and assumes the existing single active Forge Guard production instance.
 - The WhatsApp bot only orchestrates requests; Cobalt must run as a separate service.
 
 Cobalt is open source under AGPL-3.0. There is no generally available pre-hosted public API intended for third-party bot use; the Cobalt maintainers recommend self-hosting or obtaining explicit permission from an instance owner.
