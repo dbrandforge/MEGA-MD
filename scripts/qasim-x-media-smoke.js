@@ -17,8 +17,21 @@ const fixtures = [
     },
 ];
 
+async function resolveWithTimeout(url, timeoutMs = 70000) {
+    let timer;
+    try {
+        return await Promise.race([
+            resolveCobaltMedia(url),
+            new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('protected resolver timed out after ' + timeoutMs + ' ms')), timeoutMs); }),
+        ]);
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
 for (const fixture of fixtures) {
-    const items = await resolveCobaltMedia(fixture.url);
+    console.log('[INFO] Starting ' + fixture.name);
+    const items = await resolveWithTimeout(fixture.url);
     assert.equal(items.length, 1, fixture.name + ': expected one media item');
     const media = items[0];
     assert.equal(media.type, fixture.expectedType, fixture.name + ': wrong media type');
