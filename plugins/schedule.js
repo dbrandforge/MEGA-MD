@@ -5,6 +5,7 @@ import store from '../lib/lightweight_store.js';
 import { FEATURE_GROUPS, loadFeatureGroups } from '../lib/featureGroups.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { checkBirthdayGreetings } from '../lib/birthdayService.js';
+import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -120,6 +121,18 @@ async function loadTrackedGroupsOnce() {
 }
 
 const TIMED_GROUP_MUTE_KEY = 'timedGroupMute';
+const timedGroupMuteTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[SCHEDULE] Timed group mute timer failed for ${key}:`, error.message)
+});
+const timedGroupMuteOperations = new Map();
+
+function withTimedMuteLock(chatId, operation) {
+    const previous = timedGroupMuteOperations.get(chatId) || Promise.resolve();
+    const current = previous.then(operation, operation);
+    const tail = current.then(() => undefined, () => undefined);
+    timedGroupMuteOperations.set(chatId, tail);
+    return current.finally(() => { if (timedGroupMuteOperations.get(chatId) === tail) timedGroupMuteOperations.delete(chatId); });
+}
 
 export async function trackGroup(chatId) {
     if (!chatId?.endsWith('@g.us')) return false;
@@ -137,41 +150,103 @@ export async function trackGroup(chatId) {
     }
 }
 
+export function cancelTimedGroupMuteTimer(chatId) {
+    return timedGroupMuteTimers.cancel(chatId);
+}
+
+export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
+    if (!chatId?.endsWith('@g.us') || !Number.isFinite(Number(mute?.until)) || Number(mute.until) <= 0) {
+        timedGroupMuteTimers.cancel(chatId);
+        return false;
+    }
+    _activeSocket = sock || _activeSocket;
+    const expectedUntil = Number(mute.until);
+    timedGroupMuteTimers.schedule(chatId, expectedUntil, async () => {
+        const activeSocket = _activeSocket || global.__forgeSock;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute expiry.');
+        await expireTimedGroupMute(activeSocket, chatId, expectedUntil);
+    });
+    return true;
+}
+
+async function expireTimedGroupMute(sock, chatId, expectedUntil) {
+    return withTimedMuteLock(chatId, async () => {
+        const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+        if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
+        const mute = muteRead.found ? muteRead.value : null;
+        if (!mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
+        if (Date.now() < Number(mute.until)) {
+            scheduleTimedGroupMuteExpiry(sock, chatId, mute);
+            return false;
+        }
+
+        let lifecycleLocked = false;
+        if (await hasMaturedMindedFeatures(chatId)) {
+            const [lockRead, quickRead] = await Promise.all([
+                store.getSettingResult(chatId, 'groupLockState'),
+                store.getSettingResult(chatId, 'groupQuickLock_v1')
+            ]);
+            if (!lockRead?.ok || !quickRead?.ok) throw new Error('Group lifecycle precedence could not be verified.');
+            const daily = lockRead.found ? lockRead.value : null;
+            const quick = quickRead.found ? quickRead.value : null;
+            lifecycleLocked = Boolean(daily?.locked || (quick?.status === 'locked' && Number(quick.endAt) > Date.now()));
+        }
+
+        // Do not clear the durable expiry until the WhatsApp transition succeeds.
+        if (!lifecycleLocked) {
+            await sock.groupSettingUpdate(chatId, 'not_announcement');
+        }
+        const cleared = { until: null, clearedAt: Date.now(), expiredUntil: Number(expectedUntil) };
+        if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
+            throw new Error('Timed group mute expiry could not be persisted.');
+        }
+        if (lifecycleLocked) {
+            console.log(`[SCHEDULE] Timed group mute expired; preserving an active group lock for ${chatId}`);
+            return true;
+        }
+        await sock.sendMessage(chatId, { text: '🔊 *Timed group mute expired.* Members can send messages again.' });
+        console.log(`[SCHEDULE] Timed group mute expired for ${chatId}`);
+        return true;
+    }).catch(error => {
+        console.error(`[SCHEDULE] Timed group mute expiry failed for ${chatId}; retrying:`, error.message);
+        timedGroupMuteTimers.schedule(chatId, Date.now() + 30000, async () => {
+            const activeSocket = _activeSocket || global.__forgeSock;
+            if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute retry.');
+            const latest = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+            if (latest?.ok && latest.found && Number(latest.value?.until) === Number(expectedUntil)) {
+                await expireTimedGroupMute(activeSocket, chatId, expectedUntil);
+            }
+        });
+        return false;
+    });
+}
+
 async function checkTimedGroupMute(sock, chatId) {
     const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
     if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
     const mute = muteRead.found ? muteRead.value : null;
-    if (!mute?.until || Date.now() < mute.until) return;
-    // A manual/scheduled feature-group lock takes precedence over a timed
-    // group mute. Expiry must not accidentally reopen a group still locked
-    // by the daily lifecycle schedule.
-    let scheduledLockState = null;
-    if (await hasMaturedMindedFeatures(chatId)) {
-        const lockRead = await store.getSettingResult(chatId, 'groupLockState');
-        if (!lockRead?.ok) throw new Error('Scheduled group-lock state could not be read; timed unlock cancelled.');
-        scheduledLockState = lockRead.found ? lockRead.value : null;
+    if (!mute?.until) { timedGroupMuteTimers.cancel(chatId); return false; }
+    if (Date.now() < Number(mute.until)) {
+        scheduleTimedGroupMuteExpiry(sock, chatId, mute);
+        return false;
     }
-
-    // Clear first to prevent repeated unlock attempts/messages on every tick.
-    const cleared = { until: null, clearedAt: Date.now() };
-    if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
-        console.error(`[SCHEDULE] Could not persist timed group mute expiry for ${chatId}`);
-        return;
-    }
-    if (scheduledLockState?.locked) {
-        console.log(`[SCHEDULE] Timed group mute expired; preserving active feature-group lock for ${chatId}`);
-        return;
-    }
-    try {
-        await sock.groupSettingUpdate(chatId, 'not_announcement');
-        await sock.sendMessage(chatId, { text: '🔊 *Timed group mute expired.* Members can send messages again.' });
-    } catch (error) {
-        // Restore the due record so the next scheduler tick can retry.
-        await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, mute);
-        console.error(`[SCHEDULE] Timed group unlock failed for ${chatId}:`, error.message);
-    }
+    return expireTimedGroupMute(sock, chatId, Number(mute.until));
 }
 
+async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
+    const groups = [...new Set(chatIds.filter(id => id?.endsWith('@g.us')))];
+    let restored = 0;
+    for (const chatId of groups) {
+        const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+        if (!result?.ok) throw new Error(`Timed group mute recovery failed for ${chatId}.`);
+        if (result.found && Number(result.value?.until) > 0) {
+            scheduleTimedGroupMuteExpiry(sock, chatId, result.value);
+            restored++;
+        }
+    }
+    if (restored) console.log(`[SCHEDULE] Restored ${restored} timed group mute timer(s)`);
+    return restored;
+}
 export function startSchedulerEngine(sock) {
     // Always refresh the socket reference after reconnects. The timer is
     // created once, but must never retain a stale, closed Baileys socket.
@@ -183,6 +258,7 @@ export function startSchedulerEngine(sock) {
             await loadFeatureGroups();
             const { restoreSoftMuteTimers } = await import('./softmute.js');
             await restoreSoftMuteTimers(_activeSocket, [..._trackedGroups, ...FEATURE_GROUPS]);
+            await restoreTimedGroupMuteTimers(_activeSocket, [..._trackedGroups, ...FEATURE_GROUPS]);
             _softMuteTimersRestored = true;
         })();
         try {
