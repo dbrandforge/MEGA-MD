@@ -6,6 +6,7 @@ import { FEATURE_GROUPS, loadFeatureGroups } from '../lib/featureGroups.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { checkBirthdayGreetings } from '../lib/birthdayService.js';
 import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
+import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -123,16 +124,7 @@ const TIMED_GROUP_MUTE_KEY = 'timedGroupMute';
 const timedGroupMuteTimers = createOneShotTimerRegistry({
     onError: (error, key) => console.error(`[SCHEDULE] Timed group mute timer failed for ${key}:`, error.message)
 });
-const timedGroupMuteOperations = new Map();
 const timedGroupMuteDeadlines = new Map();
-
-function withTimedMuteLock(chatId, operation) {
-    const previous = timedGroupMuteOperations.get(chatId) || Promise.resolve();
-    const current = previous.then(operation, operation);
-    const tail = current.then(() => undefined, () => undefined);
-    timedGroupMuteOperations.set(chatId, tail);
-    return current.finally(() => { if (timedGroupMuteOperations.get(chatId) === tail) timedGroupMuteOperations.delete(chatId); });
-}
 
 export async function trackGroup(chatId) {
     if (!chatId?.endsWith('@g.us')) return false;
@@ -175,7 +167,7 @@ export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
 }
 
 async function expireTimedGroupMute(sock, chatId, expectedUntil) {
-    return withTimedMuteLock(chatId, async () => {
+    return withGroupControlLock(chatId, async () => {
         const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
         if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
         const mute = muteRead.found ? muteRead.value : null;
