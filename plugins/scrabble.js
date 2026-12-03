@@ -335,7 +335,7 @@ export default {
         activeMatch.status = 'finished'; activeMatch.endedAt = Date.now(); activeMatch.result = 'passes';
       }
       await save();
-      if (activeMatch.status === 'finished') return send('🏁 *SCRABBLE MATCH COMPLETE — SIX CONSECUTIVE PASSES*\n\n' + scoreText(activeMatch.state) +
+      if (activeMatch.status === 'finished') return send('🏁 *SCRABBLE MATCH COMPLETE — ' + (activeMatch.players.length * 3) + ' CONSECUTIVE PASSES*\n\n' + scoreText(activeMatch.state) +
         '\n\nWinner: ' + (activeMatch.state.winner ? mention(activeMatch.state.winner) : (activeMatch.state.winners?.length ? activeMatch.state.winners.map(mention).join(', ') + ' (tie)' : 'Draw')), { mentions: activeMatch.players });
       return send('⏭️ Turn passed.\n\n' + scoreText(activeMatch.state) + '\nNext turn: ' + mention(activeMatch.state.turn), { mentions: activeMatch.players });
     }
