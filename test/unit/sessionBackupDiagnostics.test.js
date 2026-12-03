@@ -71,7 +71,7 @@ describe('global auth persistence policy', () => {
             sizes.push(batch.length);
             return batch;
         }, { cooldownMs: 0 });
-        expect(sizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(sizes).toEqual([200, 200, 60]);
         expect(result).toEqual(items);
     });
 });
