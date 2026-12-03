@@ -148,7 +148,7 @@ export function cancelTimedGroupMuteTimer(chatId) {
 }
 
 export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
-    if (!chatId?.endsWith('@g.us') || !Number.isFinite(Number(mute?.until)) || Number(mute.until) <= 0) {
+    if (!chatId?.endsWith('@g.us') || mute?.active === false || !Number.isFinite(Number(mute?.until)) || Number(mute.until) <= 0) {
         cancelTimedGroupMuteTimer(chatId);
         return false;
     }
@@ -171,7 +171,7 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
         if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
         const mute = muteRead.found ? muteRead.value : null;
-        if (!mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
+        if (!mute?.active || !mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
         if (Date.now() < Number(mute.until)) {
             scheduleTimedGroupMuteExpiry(sock, chatId, mute);
             return false;
@@ -193,7 +193,7 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         if (!lifecycleLocked) {
             await sock.groupSettingUpdate(chatId, 'not_announcement');
         }
-        const cleared = { until: null, clearedAt: Date.now(), expiredUntil: Number(expectedUntil) };
+        const cleared = { active: false, until: null, clearedAt: Date.now(), expiredUntil: Number(expectedUntil) };
         if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
             throw new Error('Timed group mute expiry could not be persisted.');
         }
@@ -225,7 +225,7 @@ async function checkTimedGroupMute(sock, chatId) {
     const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
     if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
     const mute = muteRead.found ? muteRead.value : null;
-    if (!mute?.until) { cancelTimedGroupMuteTimer(chatId); return false; }
+    if (!mute?.active || !mute?.until) { cancelTimedGroupMuteTimer(chatId); return false; }
     if (Date.now() < Number(mute.until)) {
         scheduleTimedGroupMuteExpiry(sock, chatId, mute);
         return false;
@@ -239,7 +239,7 @@ async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
     for (const chatId of groups) {
         const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
         if (!result?.ok) throw new Error(`Timed group mute recovery failed for ${chatId}.`);
-        if (result.found && Number(result.value?.until) > 0) {
+        if (result.found && result.value?.active !== false && Number(result.value?.until) > 0) {
             scheduleTimedGroupMuteExpiry(sock, chatId, result.value);
             restored++;
         }
