@@ -114,6 +114,31 @@ describe('quicklock scheduler lifecycle', () => {
         expect(sock.sendMessage.mock.calls[1][1].text).toContain('regular group lock remains active');
     });
 
+    it('automatically activates and expires a quicklock without waiting for the 30-second scheduler tick', async () => {
+        vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
+        const startAt = Date.now() + 5000;
+        await mockStore.saveSettingVerified(GROUP, QUICK_LOCK_KEY, {
+            status: 'scheduled', startAt, durationMs: 10000
+        });
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => {}),
+            sendMessage: vi.fn(async () => {})
+        };
+
+        await checkGroupLockSchedule(sock, GROUP);
+        expect(sock.groupSettingUpdate).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'announcement');
+        let state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('locked');
+
+        await vi.advanceTimersByTimeAsync(10000);
+        state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('completed');
+        expect(state.completedWithDailyLockPreserved).toBe(true);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
+    });
+
     it('announces every manual lock with native @all even if the nightly announcement was already sent', async () => {
         vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
         await mockStore.saveSettingVerified(GROUP, 'groupLockGoodnightSent', {
