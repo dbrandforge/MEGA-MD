@@ -20,7 +20,8 @@ import {
   WORDS_BY_DIFFICULTY,
   HANGMAN_DIFFICULTIES,
   QUESTIONS_PER_ROUND,
-  getHangmanPool
+  getHangmanPool,
+  clearHangmanGameCache
 } from '../../plugins/hangman.js';
 import { isNaijaHead, STREET_HEADS, STREET_ADD } from '../../data/hangmanWords.js';
 import { normalizeHangmanDifficulty } from '../../lib/hangmanDifficulty.js';
@@ -91,6 +92,7 @@ describe('Hangman command difficulty integration', () => {
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });
+    clearHangmanGameCache();
   });
 
   it.each(['easy', 'normal', 'hard', 'extreme', 'mixed'])(
