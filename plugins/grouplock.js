@@ -560,15 +560,25 @@ async function runGroupLockSchedule(sock, chatId) {
 
         if (quickLock?.status === 'locked' && Date.now() >= Number(quickLock.endAt)) {
             const preserveDailyLock = (shouldBeLocked && manualOverride.day !== day) || (manualOverride.day === day && manualOverride.action === 'lock');
+            const timedMute = await store.getSettingOrThrow(chatId, 'timedGroupMute');
+            const preserveTimedMute = Boolean(timedMute && (timedMute.active === true || (timedMute.active === undefined && Number(timedMute.until) > Date.now())));
+            const preserveLock = preserveDailyLock || preserveTimedMute;
             try {
-                if (!preserveDailyLock && !await unlockGroupSetting(sock, chatId)) throw new Error('WhatsApp rejected quick-lock expiry unlock.');
-                await saveGroupSetting(chatId, QUICK_LOCK_KEY, { ...quickLock, status: 'completed', completedAt: Date.now(), completedWithDailyLockPreserved: preserveDailyLock });
-                if (!preserveDailyLock) {
+                if (!preserveLock && !await unlockGroupSetting(sock, chatId)) throw new Error('WhatsApp rejected quick-lock expiry unlock.');
+                await saveGroupSetting(chatId, QUICK_LOCK_KEY, {
+                    ...quickLock, status: 'completed', completedAt: Date.now(),
+                    completedWithDailyLockPreserved: preserveDailyLock,
+                    completedWithTimedMutePreserved: preserveTimedMute
+                });
+                quickLockTimerSignatures.delete(quickLockTimerKey(chatId));
+                quickLockTimers.cancel(quickLockTimerKey(chatId));
+                if (!preserveLock) {
                     await saveGroupSetting(chatId, LOCK_STATE_KEY, { locked: false, at: Date.now(), source: 'quicklock-expiry' });
                     await saveGroupSetting(chatId, LAST_ACTION_KEY, { action: 'unlock', time: getCurrentTimeString(), day: getCurrentDay(), source: 'quicklock-expiry' });
                 }
-                state.locked = preserveDailyLock;
-                await sendGroupAll(sock, chatId, preserveDailyLock ? '🔒 *The one-off lock period has ended. The regular group lock remains active.*' : '🔓 *The one-off scheduled group lock has ended. The group is open again.*');
+                state.locked = preserveLock;
+                const reason = preserveDailyLock ? 'The regular group lock remains active.' : preserveTimedMute ? 'The timed group mute remains active.' : 'The group is open again.';
+                await sendGroupAll(sock, chatId, preserveLock ? '🔒 *The one-off lock period has ended. ' + reason + '*' : '🔓 *The one-off scheduled group lock has ended. ' + reason + '*');
             } catch (error) { console.error('[GroupLock] One-off quick-lock expiry failed for ' + chatId + ':', error.message); }
         }
 
