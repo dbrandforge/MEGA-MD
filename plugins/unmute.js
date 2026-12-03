@@ -3,6 +3,8 @@ import store from '../lib/lightweight_store.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { setManualGroupUnlockOverride } from './grouplock.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
+import { cancelTimedGroupMuteTimer } from './schedule.js';
+import { cancelQuickLock } from './grouplock.js';
 
 function mention(jid) {
     return `@${(jid || '').split('@')[0]}`;
@@ -57,6 +59,8 @@ export default {
         }
 
         if (!user) {
+            cancelTimedGroupMuteTimer(chatId);
+            await cancelQuickLock(chatId, 'manual-unmute');
             const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
             if (!await store.saveSettingVerified(chatId, 'timedGroupMute', { until: null, clearedAt: Date.now() })) {
                 return sock.sendMessage(chatId, {
