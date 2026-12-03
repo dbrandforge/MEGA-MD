@@ -50,21 +50,21 @@ describe('incremental session backup batching', () => {
 });
 
 describe('global auth persistence policy', () => {
-    it('uses the shared 50-operation and 350ms defaults', () => {
-        expect(AUTH_WRITE_BATCH_SIZE).toBe(50);
-        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(350);
+    it('uses the shared 200-operation and 75ms defaults', () => {
+        expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(75);
     });
 
-    it('never sends more than 50 operations in a bulk write', async () => {
+    it('caps each bulk write at 200 operations', async () => {
         const sizes = [];
         const model = { bulkWrite: async operations => { sizes.push(operations.length); } };
         const operations = Array.from({ length: 460 }, (_, index) => ({ updateOne: { filter: { filename: String(index) } } }));
         const result = await runPacedAuthBulkWrites(model, operations, { cooldownMs: 0 });
-        expect(sizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(result).toEqual({ batchCount: 10, operationCount: 460 });
+        expect(sizes).toEqual([200, 200, 60]);
+        expect(result).toEqual({ batchCount: 3, operationCount: 460 });
     });
 
-    it('bounds primary and recovery read queries to the same 50-key ceiling', async () => {
+    it('bounds primary and recovery read queries to the same 200-key ceiling', async () => {
         const sizes = [];
         const items = Array.from({ length: 460 }, (_, index) => index);
         const result = await runPacedAuthReads(items, async batch => {
