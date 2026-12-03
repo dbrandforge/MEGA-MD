@@ -157,7 +157,7 @@ export function cancelTimedGroupMuteTimer(chatId) {
 
 export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
     if (!chatId?.endsWith('@g.us') || !Number.isFinite(Number(mute?.until)) || Number(mute.until) <= 0) {
-        timedGroupMuteTimers.cancel(chatId);
+        cancelTimedGroupMuteTimer(chatId);
         return false;
     }
     _activeSocket = sock || _activeSocket;
@@ -205,6 +205,7 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
             throw new Error('Timed group mute expiry could not be persisted.');
         }
+        cancelTimedGroupMuteTimer(chatId);
         if (lifecycleLocked) {
             console.log(`[SCHEDULE] Timed group mute expired; preserving an active group lock for ${chatId}`);
             return true;
