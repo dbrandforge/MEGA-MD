@@ -1,7 +1,7 @@
 import { softMuteUser, parseMuteDuration, formatMuteDuration } from './softmute.js';
 import config from '../config.js';
 import store from '../lib/lightweight_store.js';
-import { trackGroup } from './schedule.js';
+import { trackGroup, scheduleTimedGroupMuteExpiry } from './schedule.js';
 import { isConfiguredOwner } from '../lib/isOwner.js';
 
 export default {
@@ -99,6 +99,7 @@ export default {
                 throw updateError;
             }
             await trackGroup(chatId);
+            if (durationMs !== null) scheduleTimedGroupMuteExpiry(sock, chatId, nextMuteState);
             await sock.sendMessage(chatId, {
                 text: durationMs !== null
                     ? `The group has been muted for ${formatMuteDuration(durationMs)}.`
