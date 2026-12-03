@@ -5,6 +5,7 @@ const mockStore = vi.hoisted(() => {
     return {
         values,
         getSetting: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
+        getSettingResult: vi.fn(async (chatId, key) => ({ ok:true, found:values.has(`${chatId}:${key}`), value:values.get(`${chatId}:${key}`) ?? null })),
         getSettingOrThrow: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
         saveSettingVerified: vi.fn(async (chatId, key, value) => {
             values.set(`${chatId}:${key}`, value);
