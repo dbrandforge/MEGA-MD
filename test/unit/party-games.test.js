@@ -60,4 +60,35 @@ describe('multiplayer party-game registration', () => {
     expect(new Set(ids).size).toBe(5);
     expect(sock.sendMessage).toHaveBeenCalledTimes(5);
   });
+  it('advances Mafia after a complete tied day vote instead of leaving the room stuck', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'mafia',chatId:GROUP,status:'active',phase:'day',round:1,host:players[0],players,alive:[...players],roles:{[players[0]]:'mafia',[players[1]]:'detective',[players[2]]:'town',[players[3]]:'town'},votes:{},nightVotes:{}};
+    state.values.set(GROUP+':partyGame_mafia',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const ballots=[[players[0],players[1]],[players[1],players[0]],[players[2],players[1]],[players[3],players[0]]];
+    for(const [sender,target] of ballots){
+      const message={key:{remoteJid:GROUP,participant:sender},message:{extendedTextMessage:{contextInfo:{mentionedJid:[target]}}}};
+      await runPartyGame('mafia',sock,message,['vote'],{chatId:GROUP,senderId:sender,config:{prefix:'.'},channelInfo:{}});
+    }
+    const saved=state.values.get(GROUP+':partyGame_mafia');
+    expect(saved.phase).toBe('night');
+    expect(saved.round).toBe(2);
+    expect(saved.votes).toEqual({});
+  });
+
+  it('settles an Impostor tie after every player has voted', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'impostor',chatId:GROUP,status:'active',phase:'vote',round:1,host:players[0],players,eliminated:[],impostor:players[0],secretWord:'ORCHARD',clues:players.map(player=>({player,text:'clue'})),votes:{}};
+    state.values.set(GROUP+':partyGame_impostor',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const ballots=[[players[0],players[1]],[players[1],players[0]],[players[2],players[1]],[players[3],players[0]]];
+    for(const [sender,target] of ballots){
+      const message={key:{remoteJid:GROUP,participant:sender},message:{extendedTextMessage:{contextInfo:{mentionedJid:[target]}}}};
+      await runPartyGame('impostor',sock,message,['vote'],{chatId:GROUP,senderId:sender,config:{prefix:'.'},channelInfo:{}});
+    }
+    const saved=state.values.get(GROUP+':partyGame_impostor');
+    expect(saved.status).toBe('finished');
+    expect(saved.result).toBe('impostor');
+  });
+
 });
