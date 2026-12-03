@@ -13,9 +13,10 @@ describe('multiplayer party-game registration', () => {
     ]);
     for (const game of [familyFeud, mafia, codenames, impostor, pictionary]) {
       expect(game.category).toBe('games');
-      expect(game.groupOnly).toBe(true);
       expect(typeof game.handler).toBe('function');
     }
+    expect(familyFeud.groupOnly).toBe(true);
+    expect([mafia, codenames, impostor, pictionary].every(game => game.groupOnly === false)).toBe(true);
   });
 
   it('exposes the shared room handler and restart timer recovery', () => {
