@@ -121,6 +121,9 @@ async function loadTrackedGroupsOnce() {
 }
 
 const TIMED_GROUP_MUTE_KEY = 'timedGroupMute';
+const timedMuteNoticeTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[SCHEDULE] Timed-mute notice failed for ${key}:`, error.message)
+});
 const timedGroupMuteTimers = createOneShotTimerRegistry({
     onError: (error, key) => console.error(`[SCHEDULE] Timed group mute timer failed for ${key}:`, error.message)
 });
@@ -188,6 +191,43 @@ export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
     return true;
 }
 
+const TIMED_MUTE_NOTICE_KEY = 'timedGroupMuteExpiryNotice';
+
+function scheduleTimedMuteNoticeRetry(sock, chatId, noticeId, delayMs = 30000) {
+    const key = 'timed-mute-notice:' + chatId;
+    timedMuteNoticeTimers.schedule(key, Date.now() + delayMs, async () => {
+        const activeSocket = global.__forgeSock || sock || _activeSocket;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for timed-mute notice retry.');
+        await deliverTimedMuteExpiryNotice(activeSocket, chatId, noticeId);
+    });
+}
+
+async function deliverTimedMuteExpiryNotice(sock, chatId, noticeId) {
+    try {
+        const read = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!read?.ok) throw new Error('Timed-mute notice state could not be read.');
+        const notice = read.found ? read.value : null;
+        if (!notice || String(notice.id) !== String(noticeId) || notice.status === 'delivered') {
+            timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+            return false;
+        }
+        const attempts = Number(notice.attempts || 0) + 1;
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'sending', attempts, lastAttemptAt:Date.now() })) {
+            throw new Error('Timed-mute notice attempt could not be recorded.');
+        }
+        await sock.sendMessage(chatId,{text:notice.text});
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'delivered', attempts, deliveredAt:Date.now() })) {
+            throw new Error('Timed-mute notice delivery could not be recorded.');
+        }
+        timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+        return true;
+    } catch (error) {
+        console.error(`[SCHEDULE] Timed-mute expiry notice pending for ${chatId}: ${error.message}`);
+        scheduleTimedMuteNoticeRetry(sock,chatId,noticeId);
+        return false;
+    }
+}
+
 async function expireTimedGroupMute(sock, chatId, expectedUntil) {
     return withGroupControlLock(chatId, async () => {
         const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
@@ -215,17 +255,26 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         if (!lifecycleLocked) {
             await sock.groupSettingUpdate(chatId, 'not_announcement');
         }
+        const noticeId = String(expectedUntil);
+        const noticeRead = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!noticeRead?.ok) throw new Error('Timed-mute expiry notice state could not be read.');
+        const existingNotice = noticeRead.found ? noticeRead.value : null;
+        const notice = existingNotice && String(existingNotice.id) === noticeId
+            ? existingNotice
+            : { id:noticeId, status:'pending', attempts:0, text:lifecycleLocked
+                ? '🔒 *The timed group mute expired, but an active group lock remains in place.*'
+                : '🔊 *Timed group mute expired.* Members can send messages again.', createdAt:Date.now() };
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, notice)) {
+            throw new Error('Timed-mute expiry notice could not be persisted.');
+        }
         const cleared = { active: false, until: null, clearedAt: Date.now(), expiredUntil: Number(expectedUntil) };
         if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
             throw new Error('Timed group mute expiry could not be persisted.');
         }
         cancelTimedGroupMuteTimer(chatId);
-        if (lifecycleLocked) {
-            console.log(`[SCHEDULE] Timed group mute expired; preserving an active group lock for ${chatId}`);
-            return true;
-        }
-        await sock.sendMessage(chatId, { text: '🔊 *Timed group mute expired.* Members can send messages again.' });
-        console.log(`[SCHEDULE] Timed group mute expired for ${chatId}`);
+        if (lifecycleLocked) console.log(`[SCHEDULE] Timed group mute expired; preserving an active group lock for ${chatId}`);
+        else console.log(`[SCHEDULE] Timed group mute expired for ${chatId}`);
+        await deliverTimedMuteExpiryNotice(sock,chatId,noticeId);
         return true;
     }).catch(error => {
         console.error(`[SCHEDULE] Timed group mute expiry failed for ${chatId}; retrying:`, error.message);
@@ -252,6 +301,11 @@ async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
         if (result.found && result.value?.active !== false && Number(result.value?.until) > 0) {
             scheduleTimedGroupMuteExpiry(sock, chatId, result.value);
             restored++;
+        }
+        const noticeRead = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!noticeRead?.ok) throw new Error(`Timed-mute notice recovery failed for ${chatId}.`);
+        if (noticeRead.found && noticeRead.value?.status !== 'delivered' && noticeRead.value?.id) {
+            scheduleTimedMuteNoticeRetry(sock,chatId,String(noticeRead.value.id),1000);
         }
     }
     if (restored) console.log(`[SCHEDULE] Restored ${restored} timed group mute timer(s)`);
