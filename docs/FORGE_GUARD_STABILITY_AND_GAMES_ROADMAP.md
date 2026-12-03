@@ -15,19 +15,19 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 ## Workstream 2 — Soft-mute lifecycle
 
 - [x] Preserve the existing memory-first active-mute cache and use the shared one-shot timer registry for individual expiry.
-- [ ] Persist each mute's group, canonical participant, expiry and metadata for restart recovery.
+- [x] Persist each mute's group, canonical participant, expiry and metadata for restart recovery.
 - [x] Individual soft mute and timed group mute use one-shot expiry timers; expiry is not discovered by periodic group scans.
-- [ ] On expiry, atomically clear the active state, execute expiry handling and announce the unmute.
+- [x] On expiry, clear the active record, update the active count and persist a pending expiry notice before delivery; pending notices retry and restore after restart.
 - [x] One-shot timer registry supports replacement, cancellation, long deadlines and callback isolation; soft-mute and timed group-mute timers are restored at startup. Manual override and cross-control precedence are integrated.
-- [ ] Retain identity normalization and durable retry for expiry announcements.
+- [x] Retain LID/PN identity normalization and durable retry for expiry announcements.
 
 ## Workstream 3 — Multiplayer Scrabble
 
 - [x] Shared Scrabble engine supports 2–4 players on one board; invitation lobbies wait for all invited players.
 - [x] Each participant receives a private rack and maintains an individual score.
 - [x] Per-group Scrabble command queue serializes mutations; existing validation, cross-words, premium squares, blanks, exchanges and scoring are preserved with multiplayer turn rotation.
-- [ ] Tie-aware scoring and existing 48-hour inactivity closure/restart recovery remain. Add command idempotency and explicit multi-room isolation tests.
-- [ ] Add engine and command-handler tests before enabling multiplayer in groups.
+- [x] Tie-aware scoring, existing 48-hour inactivity closure and persisted match recovery remain. Multiplayer engine tests added; command idempotency and explicit multi-room isolation tests remain.
+- [ ] Engine tests added. Add command-handler and end-to-end multiplayer tests before enabling the feature in production groups.
 
 ## Workstream 4 — Five new multiplayer games
 
@@ -54,7 +54,13 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 - Player registration, removal, disconnect and inactivity handling.
 - Clear command help and discovery through `.games`.
 
-## Current implementation status\n\nThe branch now contains the shared one-shot timer registry, per-group control serialization, timed group-mute and quick-lock deadlines, isolated scheduler lanes, Hangman/game-access hot-path caches, aggregate auth-key reconciliation telemetry, multiplayer Scrabble (2–4 players), and initial command implementations for all five new games. The five game commands have persisted room state, group-level serialization, private role/word delivery where relevant, and Pictionary round timer recovery. They are initial playable implementations, not yet production-ready: Mafia/Werewolf phase UX, player leave/removal and inactivity handling across all games, stronger duplicate-action protection, and full end-to-end tests remain open.\n\nNo production merge, deploy, WhatsApp relink or auth reset has been performed.\n\n## Delivery order
+## Current implementation status
+
+The branch now contains the shared one-shot timer registry, per-group control serialization, timed group-mute and quick-lock deadlines, isolated scheduler lanes, Hangman/game-access hot-path caches, aggregate auth-key reconciliation telemetry, multiplayer Scrabble (2–4 players), and initial command implementations for all five new games. The five game commands have persisted room state, group-level serialization, private role/word delivery and recovery commands where relevant, player leave/host removal, 12-hour inactive-room expiry, and Pictionary round timer recovery. They are initial playable implementations, not yet production-ready: richer Mafia/Werewolf phase UX, disconnect handling, stronger duplicate-action protection, and full end-to-end tests remain open.
+
+No production merge, deploy, WhatsApp relink or auth reset has been performed.
+
+## Delivery order
 
 1. Runtime stability and performance.
 2. Soft-mute lifecycle redesign.
