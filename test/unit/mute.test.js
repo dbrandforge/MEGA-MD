@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
     getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     trackGroup: vi.fn(async () => true),
+    scheduleTimedGroupMuteExpiry: vi.fn(() => true),
     softMuteUser: vi.fn(async () => 900000),
     parseMuteDuration: vi.fn(token => token === '15m' ? 900000 : Number(token) * 60000),
     formatMuteDuration: vi.fn(ms => `${ms / 60000} minutes`)
@@ -18,7 +19,8 @@ vi.mock('../../lib/lightweight_store.js', () => ({
     }
 }));
 vi.mock('../../plugins/schedule.js', () => ({
-    trackGroup: mocks.trackGroup
+    trackGroup: mocks.trackGroup,
+    scheduleTimedGroupMuteExpiry: mocks.scheduleTimedGroupMuteExpiry
 }));
 vi.mock('../../plugins/softmute.js', () => ({
     softMuteUser: mocks.softMuteUser,
