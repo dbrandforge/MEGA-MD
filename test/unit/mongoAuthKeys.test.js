@@ -79,8 +79,8 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(primarySizes).toEqual([200, 200, 60]);
+        expect(backupSizes).toEqual([200, 200, 60]);
     });
 
     it('uses the same filenames as the multi-file auth state', () => {
@@ -119,7 +119,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('splits a 460-recipient session update into paced batches of at most 50', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -127,7 +127,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(batchSizes).toEqual([200, 200, 60]);
         expect(store.pendingCount()).toBe(0);
     });
 
