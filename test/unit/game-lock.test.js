@@ -23,10 +23,11 @@ vi.mock('../../lib/lightweight_store.js', () => ({
   }
 }));
 
-import { getGlobalGameLock, isGameAllowed, setGlobalGameLock, setManualGameLock } from '../../plugins/daylock.js';
+import { getGlobalGameLock, isGameAllowed, setGlobalGameLock, setManualGameLock, invalidateGameAccessCache } from '../../plugins/daylock.js';
 
 describe('group-wide game lock', () => {
   beforeEach(() => {
+    invalidateGameAccessCache();
     state.global = false;
     state.manual = {};
   });
