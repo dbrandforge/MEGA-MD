@@ -5,7 +5,7 @@ export default {
     category: 'games',
     description: 'Two-team word association and deduction game.',
     usage: '.codenames start | .codenames join | .codenames begin',
-    groupOnly: true,
+    groupOnly: false,
     cooldown: 1000,
     async handler(sock, message, args, context) {
         return runPartyGame('codenames', sock, message, args, context);
