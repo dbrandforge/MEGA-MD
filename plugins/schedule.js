@@ -406,6 +406,8 @@ export function startSchedulerEngine(sock) {
             const { restoreSoftMuteTimers } = await import('./softmute.js');
             await restoreSoftMuteTimers(_activeSocket, groups);
             await restoreTimedGroupMuteTimers(_activeSocket, groups);
+            const { restoreQuickLockTimers } = await import('./grouplock.js');
+            await restoreQuickLockTimers(_activeSocket, groups);
             const { restorePartyGameTimers } = await import('../lib/partyGames.js');
             await restorePartyGameTimers(_activeSocket, groups);
             _softMuteTimersRestored = true;
