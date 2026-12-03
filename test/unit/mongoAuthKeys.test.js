@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createMongoKeyStore, authKeyFilename } from '../../lib/mongoAuthKeys.js';
 
 const BufferJSON = {
@@ -427,4 +427,29 @@ describe('mongo auth key store', () => {
         expect(JSON.parse(model.db.get('session-a.json')).v).toBe(3);
         store.close();
     });
+    it('reports aggregate unchanged versus genuinely changed session submissions without exposing key identifiers', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-03T12:00:00.000Z'));
+        const logs = [];
+        const model = fakeModel();
+        const keys = Object.fromEntries(Array.from({ length: 120 }, (_, index) => [String(index), { ratchet: index }]));
+        const store = createMongoKeyStore({
+            getModel: async () => model, BufferJSON, proto: null,
+            flushMs: 10000, batchCooldownMs: 0,
+            log: (_level, message) => logs.push(message),
+        });
+        try {
+            await store.set({ session: keys });
+            await store.flush();
+            vi.setSystemTime(Date.now() + 5 * 60 * 1000);
+            await store.set({ session: keys });
+            expect(store.pendingCount()).toBe(0);
+            expect(logs.some(line => line.includes('unchanged_persisted=120'))).toBe(true);
+            expect(logs.some(line => line.includes('session-0'))).toBe(false);
+        } finally {
+            store.close();
+            vi.useRealTimers();
+        }
+    });
+
 });
