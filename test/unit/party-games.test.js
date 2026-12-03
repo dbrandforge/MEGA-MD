@@ -157,5 +157,23 @@ describe('multiplayer party-game registration', () => {
     expect(sock.sendMessage.mock.calls[1][1].text).toContain('PICTIONARY COMPLETE');
   });
 
+  it('enforces Codenames spymaster and operative turns and awards the first team to clear its agents', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'codenames',chatId:GROUP,status:'active',phase:'clue',turn:'red',host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},spymasters:{red:players[0],blue:players[1]},remaining:{red:1,blue:1},clue:null,board:[{word:'apple',team:'red',revealed:false},{word:'orange',team:'blue',revealed:false},{word:'chair',team:'neutral',revealed:false},{word:'bomb',team:'assassin',revealed:false}]};
+    state.values.set(GROUP+':partyGame_codenames',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const clueMessage={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.codenames clue fruit 1'}};
+    await runPartyGame('codenames',sock,clueMessage,['clue','fruit','1'],{chatId:GROUP,senderId:players[0],config:{prefix:'.'},channelInfo:{}});
+    expect(state.values.get(GROUP+':partyGame_codenames').phase).toBe('guess');
+    const spymasterGuess={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.codenames guess apple'}};
+    await runPartyGame('codenames',sock,spymasterGuess,['guess','apple'],{chatId:GROUP,senderId:players[0],config:{prefix:'.'},channelInfo:{}});
+    expect(state.values.get(GROUP+':partyGame_codenames').board[0].revealed).toBe(false);
+    const operativeGuess={key:{remoteJid:GROUP,participant:players[2]},message:{conversation:'.codenames guess apple'}};
+    await runPartyGame('codenames',sock,operativeGuess,['guess','apple'],{chatId:GROUP,senderId:players[2],config:{prefix:'.'},channelInfo:{}});
+    const finished=state.values.get(GROUP+':partyGame_codenames');
+    expect(finished.status).toBe('finished');
+    expect(finished.result).toBe('red');
+  });
+
 
 });
