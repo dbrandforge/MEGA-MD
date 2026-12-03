@@ -145,6 +145,16 @@ export async function trackGroup(chatId) {
     }
 }
 
+export async function supersedeTimedMuteExpiryNotice(chatId) {
+    const result = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+    if (!result?.ok) throw new Error('Timed-mute notice state could not be read.');
+    if (result.found && result.value?.status !== 'delivered') {
+        await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...result.value, status:'superseded', supersededAt:Date.now() });
+    }
+    timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+    return true;
+}
+
 export async function clearTimedGroupMuteForManualUnlock(chatId) {
     const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
     if (!result?.ok) throw new Error('Timed group mute state could not be read.');
