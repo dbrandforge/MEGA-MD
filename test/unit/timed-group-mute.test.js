@@ -52,6 +52,26 @@ describe('timed group mute one-shot expiry', () => {
     expect(sock.sendMessage).toHaveBeenCalledTimes(1);
   });
 
+  it('retries an expiry notice after a transient send failure', async () => {
+    const until=Date.now()+1000;
+    mockStore.values.set(GROUP+':timedGroupMute',{active:true,until});
+    mockStore.values.set(GROUP+':groupLockState',{locked:false});
+    mockStore.values.set(GROUP+':groupQuickLock_v1',null);
+    const sock={
+      groupSettingUpdate:vi.fn(async()=>{}),
+      sendMessage:vi.fn()
+        .mockRejectedValueOnce(new Error('temporary send failure'))
+        .mockResolvedValue({})
+    };
+    scheduleTimedGroupMuteExpiry(sock,GROUP,{active:true,until});
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
+    expect(sock.sendMessage).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(30000);
+    expect(sock.sendMessage).toHaveBeenCalledTimes(2);
+    expect(mockStore.values.get(GROUP+':timedGroupMuteExpiryNotice').status).toBe('delivered');
+  });
+
   it('preserves an active recurring lock instead of reopening the group', async () => {
     const until=Date.now()+1000;
     mockStore.values.set(GROUP+':timedGroupMute',{until});
@@ -62,6 +82,7 @@ describe('timed group mute one-shot expiry', () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(sock.groupSettingUpdate).not.toHaveBeenCalled();
     expect(mockStore.values.get(GROUP+':timedGroupMute')).toMatchObject({until:null});
-    expect(sock.sendMessage).not.toHaveBeenCalled();
+    expect(sock.sendMessage).toHaveBeenCalledTimes(1);
+    expect(sock.sendMessage.mock.calls[0][1].text).toContain('active group lock remains');
   });
 });
