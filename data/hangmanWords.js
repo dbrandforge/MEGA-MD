@@ -125,8 +125,21 @@ for (const row of STREET_ADD) {
 // Prefer pure Naija answer WORDS (>=80%)
 applyStreetHeads(by, STREET_HEADS, SOUND_ALIKES);
 
+const clueLetters = value => String(value || '').toLowerCase().replace(/[^a-z]/g, '');
+function enforceAnswerHidden(entry) {
+  const word = entry.word;
+  const safe = (value, fallback) => clueLetters(value).includes(word) ? fallback : value;
+  return {
+    ...entry,
+    hint: safe(entry.hint, 'A clue connected to the category without naming the answer.'),
+    synonymHint: safe(entry.synonymHint, 'A related term in the same category.'),
+    extraHints: (entry.extraHints || []).map((value, index) =>
+      safe(value, index === 0 ? 'Another clue connected to the category.' : 'A related clue in the same category.')
+    )
+  };
+}
 for (const grade of Object.keys(by)) {
-  by[grade] = by[grade].map(entry => streetifyEntry(entry));
+  by[grade] = by[grade].map(entry => enforceAnswerHidden(streetifyEntry(entry)));
 }
 
 export const HANGMAN_DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'extreme', 'mixed']);
