@@ -188,5 +188,22 @@ describe('quicklock scheduler lifecycle', () => {
         expect(sock.sendMessage.mock.calls[0][1].text).toContain('locked by an admin');
         expect(sock.sendMessage.mock.calls[0][1]).not.toHaveProperty('mentions');
     });
+    it('restores the prior daily override and reports failure when WhatsApp rejects a manual lock', async () => {
+        vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => { throw new Error('not admin'); }),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        const message = { key:{remoteJid:GROUP,participant:'2348000000001@s.whatsapp.net'}, message:{conversation:'.grouplock lock'} };
+        await groupLockCommand.handler(sock,message,['lock'],{
+            chatId:GROUP,
+            senderId:'2348000000001@s.whatsapp.net',
+            channelInfo:{}
+        });
+        expect(mockStore.values.get(GROUP+':groupLockManualOverride')).toEqual({});
+        expect(sock.sendMessage).toHaveBeenCalled();
+        expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('WhatsApp did not confirm the group lock');
+    });
+
 
 });
