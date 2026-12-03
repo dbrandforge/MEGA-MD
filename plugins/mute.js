@@ -1,7 +1,7 @@
 import { softMuteUser, parseMuteDuration, formatMuteDuration } from './softmute.js';
 import config from '../config.js';
 import store from '../lib/lightweight_store.js';
-import { trackGroup, scheduleTimedGroupMuteExpiry } from './schedule.js';
+import { trackGroup, scheduleTimedGroupMuteExpiry, supersedeTimedMuteExpiryNotice } from './schedule.js';
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
@@ -88,6 +88,7 @@ export default {
 
         return withGroupControlLock(chatId, async () => {
             const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
+            await supersedeTimedMuteExpiryNotice(chatId);
             try {
                 // Persist expiry before applying the WhatsApp lock so a database
                 // failure cannot leave a timed mute without an unlock record.
