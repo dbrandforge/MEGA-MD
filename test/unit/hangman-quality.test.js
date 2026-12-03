@@ -20,7 +20,8 @@ import {
   WORDS_BY_DIFFICULTY,
   HANGMAN_DIFFICULTIES,
   QUESTIONS_PER_ROUND,
-  getHangmanPool
+  getHangmanPool,
+  clearHangmanGameCache
 } from '../../plugins/hangman.js';
 import { isNaijaHead, STREET_HEADS, STREET_ADD } from '../../data/hangmanWords.js';
 import { normalizeHangmanDifficulty } from '../../lib/hangmanDifficulty.js';
@@ -32,11 +33,14 @@ describe('Hangman difficulty bank — release gate', () => {
     for (const entry of WORDS) {
       expect(entry.word).toMatch(/^[a-z]+$/);
       expect(entry.hint).toEqual(expect.any(String));
-      expect(entry.hint.trim().length).toBeGreaterThan(5);\n      expect(entry.hint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
+      expect(entry.hint.trim().length).toBeGreaterThan(5);
+      expect(entry.hint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(entry.synonymHint).toEqual(expect.any(String));
-      expect(entry.synonymHint.trim().length).toBeGreaterThan(0);\n      expect(entry.synonymHint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
+      expect(entry.synonymHint.trim().length).toBeGreaterThan(0);
+      expect(entry.synonymHint.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(entry.extraHints).toEqual(expect.any(Array));
-      expect(entry.extraHints.length).toBeGreaterThanOrEqual(1);\n      for (const clue of entry.extraHints) expect(clue.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
+      expect(entry.extraHints.length).toBeGreaterThanOrEqual(1);
+      for (const clue of entry.extraHints) expect(clue.toLowerCase().replace(/[^a-z]/g, '')).not.toContain(entry.word);
       expect(['easy', 'normal', 'hard', 'extreme']).toContain(entry.difficulty);
     }
   });
@@ -88,6 +92,7 @@ describe('Hangman command difficulty integration', () => {
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });
+    clearHangmanGameCache();
   });
 
   it.each(['easy', 'normal', 'hard', 'extreme', 'mixed'])(
@@ -133,6 +138,7 @@ describe('Hangman command difficulty integration', () => {
     expect(saved[2].difficulty).toBe('extreme');
 
     vi.clearAllMocks();
+    clearHangmanGameCache();
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });
@@ -141,6 +147,7 @@ describe('Hangman command difficulty integration', () => {
     expect(saved[2].difficulty).toBe('normal');
 
     vi.clearAllMocks();
+    clearHangmanGameCache();
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });

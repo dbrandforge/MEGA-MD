@@ -5,6 +5,7 @@ const mockStore = vi.hoisted(() => {
     return {
         values,
         getSetting: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
+        getSettingResult: vi.fn(async (chatId, key) => ({ ok:true, found:values.has(`${chatId}:${key}`), value:values.get(`${chatId}:${key}`) ?? null })),
         getSettingOrThrow: vi.fn(async (chatId, key) => values.get(`${chatId}:${key}`) ?? null),
         saveSettingVerified: vi.fn(async (chatId, key, value) => {
             values.set(`${chatId}:${key}`, value);
@@ -34,7 +35,7 @@ vi.mock('../../data/groupLifecycleMessages.js', () => ({
 }));
 vi.mock('../../config.js', () => ({ default: {} }));
 
-import groupLockCommand, { checkGroupLockSchedule } from '../../plugins/grouplock.js';
+import groupLockCommand, { checkGroupLockSchedule, cancelQuickLock } from '../../plugins/grouplock.js';
 
 const GROUP = '120363000000000001@g.us';
 const QUICK_LOCK_KEY = 'groupQuickLock_v1';
@@ -46,7 +47,8 @@ describe('quicklock scheduler lifecycle', () => {
         vi.useFakeTimers();
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+        await cancelQuickLock(GROUP, 'test-cleanup');
         vi.useRealTimers();
     });
 
@@ -112,6 +114,56 @@ describe('quicklock scheduler lifecycle', () => {
         expect(sock.sendMessage.mock.calls[1][1].text).toContain('regular group lock remains active');
     });
 
+    it('automatically activates and expires a quicklock without waiting for the 30-second scheduler tick', async () => {
+        vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
+        const startAt = Date.now() + 5000;
+        await mockStore.saveSettingVerified(GROUP, QUICK_LOCK_KEY, {
+            status: 'scheduled', startAt, durationMs: 10000
+        });
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => {}),
+            sendMessage: vi.fn(async () => {})
+        };
+
+        await checkGroupLockSchedule(sock, GROUP);
+        expect(sock.groupSettingUpdate).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'announcement');
+        let state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('locked');
+
+        await vi.advanceTimersByTimeAsync(10000);
+        state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('completed');
+        expect(state.completedWithDailyLockPreserved).toBe(true);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
+    });
+
+    it('preserves an active timed group mute when the quick-lock deadline expires', async () => {
+        vi.setSystemTime(new Date('2026-11-25T12:00:00.000Z'));
+        const startAt = Date.now() + 5000;
+        await mockStore.saveSettingVerified(GROUP, QUICK_LOCK_KEY, {
+            status: 'scheduled', startAt, durationMs: 10000
+        });
+        await mockStore.saveSettingVerified(GROUP, 'timedGroupMute', {
+            active: true, until: Date.now() + 60000, startedAt: Date.now()
+        });
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => {}),
+            sendMessage: vi.fn(async () => {})
+        };
+
+        await checkGroupLockSchedule(sock, GROUP);
+        await vi.advanceTimersByTimeAsync(5000);
+        await vi.advanceTimersByTimeAsync(10000);
+
+        const state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('completed');
+        expect(state.completedWithTimedMutePreserved).toBe(true);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'announcement');
+    });
+
     it('announces every manual lock with native @all even if the nightly announcement was already sent', async () => {
         vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
         await mockStore.saveSettingVerified(GROUP, 'groupLockGoodnightSent', {
@@ -136,5 +188,22 @@ describe('quicklock scheduler lifecycle', () => {
         expect(sock.sendMessage.mock.calls[0][1].text).toContain('locked by an admin');
         expect(sock.sendMessage.mock.calls[0][1]).not.toHaveProperty('mentions');
     });
+    it('restores the prior daily override and reports failure when WhatsApp rejects a manual lock', async () => {
+        vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => { throw new Error('not admin'); }),
+            sendMessage: vi.fn(async () => ({}))
+        };
+        const message = { key:{remoteJid:GROUP,participant:'2348000000001@s.whatsapp.net'}, message:{conversation:'.grouplock lock'} };
+        await groupLockCommand.handler(sock,message,['lock'],{
+            chatId:GROUP,
+            senderId:'2348000000001@s.whatsapp.net',
+            channelInfo:{}
+        });
+        expect(mockStore.values.get(GROUP+':groupLockManualOverride')).toEqual({});
+        expect(sock.sendMessage).toHaveBeenCalled();
+        expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('WhatsApp did not confirm the group lock');
+    });
+
 
 });

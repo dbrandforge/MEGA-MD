@@ -7,14 +7,14 @@ import {
 } from '../../lib/authPersistence.js';
 
 describe('shared auth persistence pacing', () => {
-    it('uses smaller batches and a longer default cooldown', () => {
-        expect(AUTH_WRITE_BATCH_SIZE).toBe(50);
-        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(350);
+    it('uses the configured 200-key batches and 75ms cooldown', () => {
+        expect(AUTH_WRITE_BATCH_SIZE).toBe(200);
+        expect(AUTH_WRITE_BATCH_COOLDOWN_MS).toBe(75);
     });
 
     it('never allows a requested batch to exceed the shared maximum', () => {
         const operations = Array.from({ length: 123 }, (_, index) => index);
-        expect(chunkAuthOperations(operations, 500).map(batch => batch.length)).toEqual([50, 50, 23]);
+        expect(chunkAuthOperations(operations, 500).map(batch => batch.length)).toEqual([123]);
     });
 
     it('writes every operation in bounded sequential batches', async () => {

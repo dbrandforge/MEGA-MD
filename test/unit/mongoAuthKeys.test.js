@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createMongoKeyStore, authKeyFilename } from '../../lib/mongoAuthKeys.js';
 
 const BufferJSON = {
@@ -79,8 +79,8 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
-        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(primarySizes).toEqual([200, 200, 60]);
+        expect(backupSizes).toEqual([200, 200, 60]);
     });
 
     it('uses the same filenames as the multi-file auth state', () => {
@@ -119,7 +119,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('splits a 460-recipient session update into paced batches of at most 50', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -127,7 +127,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(batchSizes).toEqual([200, 200, 60]);
         expect(store.pendingCount()).toBe(0);
     });
 
@@ -240,9 +240,9 @@ describe('mongo auth key store', () => {
         await firstFlush;
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([50, 50, 50, 50, 50]);
+        expect(batchSizes).toEqual([200, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 5 batch(es)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 2 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
@@ -317,17 +317,17 @@ describe('mongo auth key store', () => {
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, cacheMax: 25, flushMs: 10000, batchCooldownMs: 0 });
         await store.set({ session: keys });
         await store.flush();
-        expect(model.stats.bulk).toBe(6);
+        expect(model.stats.bulk).toBe(2);
         await store.set({ session: keys });
         expect(store.pendingCount()).toBe(0);
         await store.flush();
         store.close();
-        expect(model.stats.bulk).toBe(6);
+        expect(model.stats.bulk).toBe(2);
         // A genuine ratchet change must still be persisted after cache eviction.
         await store.set({ session: { '299': { ratchet: 'advanced' } } });
         expect(store.pendingCount()).toBe(1);
         await store.flush();
-        expect(model.stats.bulk).toBe(7);
+        expect(model.stats.bulk).toBe(3);
         expect(JSON.parse(model.db.get('session-299.json')).ratchet).toBe('advanced');
     });
 
@@ -427,4 +427,29 @@ describe('mongo auth key store', () => {
         expect(JSON.parse(model.db.get('session-a.json')).v).toBe(3);
         store.close();
     });
+    it('reports aggregate unchanged versus genuinely changed session submissions without exposing key identifiers', async () => {
+        const baseTime = Date.now();
+        const dateNow = vi.spyOn(Date, 'now').mockReturnValue(baseTime);
+        const logs = [];
+        const model = fakeModel();
+        const keys = Object.fromEntries(Array.from({ length: 120 }, (_, index) => [String(index), { ratchet: index }]));
+        const store = createMongoKeyStore({
+            getModel: async () => model, BufferJSON, proto: null,
+            flushMs: 10000, batchCooldownMs: 0,
+            log: (_level, message) => logs.push(message),
+        });
+        try {
+            await store.set({ session: keys });
+            await store.flush();
+            dateNow.mockReturnValue(baseTime + 5 * 60 * 1000);
+            await store.set({ session: keys });
+            expect(store.pendingCount()).toBe(0);
+            expect(logs.some(line => line.includes('unchanged_persisted=120'))).toBe(true);
+            expect(logs.some(line => line.includes('session-0'))).toBe(false);
+        } finally {
+            store.close();
+            dateNow.mockRestore();
+        }
+    });
+
 });

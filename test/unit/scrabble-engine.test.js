@@ -100,6 +100,39 @@ describe('Scrabble engine', () => {
     expect(game.board.every(row => row.length === 15)).toBe(true);
   });
 
+  it('deals a shared board and private racks to three and four players', () => {
+    const players = ['a', 'b', 'c', 'd'];
+    const game = createScrabbleGame(players, undefined, () => 0.5);
+    expect(game.players).toEqual(players);
+    expect(game.turn).toBe('a');
+    expect(Object.keys(game.racks)).toEqual(players);
+    expect(players.every(player => game.racks[player].length === 7)).toBe(true);
+    expect(game.bag).toHaveLength(72);
+    expect(game.scores).toEqual({ a: 0, b: 0, c: 0, d: 0 });
+  });
+
+  it('rejects multiplayer lobbies outside the supported two-to-four player range', () => {
+    expect(() => createScrabbleGame(['only-one'])).toThrow(/2 and 4/);
+    expect(() => createScrabbleGame(['a', 'b', 'c', 'd', 'e'])).toThrow(/2 and 4/);
+    expect(() => createScrabbleGame(['a', 'a'])).toThrow(/2 and 4/);
+  });
+
+  it('rotates turns and ends a multiplayer match after two full rounds of passes', () => {
+    let state = createScrabbleGame(['a', 'b', 'c'], undefined, () => 0.5);
+    state.racks = { a:[{letter:'A',points:1}], b:[{letter:'A',points:1}], c:[{letter:'A',points:1}] };
+    expect(state.turn).toBe('a');
+    state = passScrabbleTurn(state, 'a').state;
+    expect(state.turn).toBe('b');
+    state = passScrabbleTurn(state, 'b').state;
+    expect(state.turn).toBe('c');
+    state = passScrabbleTurn(state, 'c').state;
+    expect(state.turn).toBe('a');
+    for (const player of ['a', 'b', 'c', 'a', 'b', 'c']) state = passScrabbleTurn(state, player).state;
+    expect(state.status).toBe('finished');
+    expect(state.winners).toHaveLength(3);
+    expect(state.winner).toBeNull();
+  });
+
   it('parses standard board coordinates', () => {
     expect(parseScrabbleSquare('H8')).toEqual({ row: 7, col: 7 });
     expect(parseScrabbleSquare('O15')).toEqual({ row: 14, col: 14 });

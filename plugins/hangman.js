@@ -8,6 +8,20 @@ import { HANGMAN_DIFFICULTIES, normalizeHangmanDifficulty } from '../lib/hangman
 export { WORDS, WORDS_BY_DIFFICULTY, getHangmanPool, HANGMAN_DIFFICULTIES, normalizeHangmanDifficulty };
 
 const STATE_KEY = 'hangmanGame';
+const GAME_CACHE_TTL_MS = 2000;
+const GAME_CACHE_MAX = 100;
+const gameStateCache = new Map();
+
+function cacheGameState(chatId, game) {
+  gameStateCache.delete(chatId);
+  gameStateCache.set(chatId, { at: Date.now(), game });
+  while (gameStateCache.size > GAME_CACHE_MAX) gameStateCache.delete(gameStateCache.keys().next().value);
+}
+function invalidateGameState(chatId) { gameStateCache.delete(chatId); }
+export function clearHangmanGameCache(chatId = null) {
+  if (chatId) invalidateGameState(chatId);
+  else gameStateCache.clear();
+}
 const USED_KEY = 'hangmanUsedWords';
 const RECORD_KEY = 'hangmanHighScores';
 const MAX_WRONG = 6;
@@ -40,21 +54,40 @@ const saveRecords = async (chatId, records) => {
 };
 
 async function readGame(chatId, { allowResume = false } = {}) {
+  const cached = !allowResume ? gameStateCache.get(chatId) : null;
+  if (cached && Date.now() - cached.at < GAME_CACHE_TTL_MS) {
+    gameStateCache.delete(chatId); gameStateCache.set(chatId, cached);
+    const current = cached.game;
+    if (!current || current.status !== 'active') return null;
+    if (current.expiresAt && current.expiresAt <= Date.now()) {
+      const expired = { ...current, status:'ended', endedAt:Date.now(), reason:'expired' };
+      if (!await store.saveSettingVerified(chatId, STATE_KEY, expired)) throw new Error('Expired Hangman state could not be persisted.');
+      cacheGameState(chatId, expired);
+      return null;
+    }
+    return current;
+  }
   const game = allowResume && store.getSettingForGameResume
     ? await store.getSettingForGameResume(chatId, STATE_KEY)
     : await store.getSettingOrThrow(chatId, STATE_KEY);
-  if (!game || game.status !== 'active') return null;
+  if (!game || game.status !== 'active') { cacheGameState(chatId, game || null); return null; }
   if (allowResume) await writeGame(chatId, game);
   if (game.expiresAt && game.expiresAt <= Date.now()) {
-    if (!await store.saveSettingVerified(chatId, STATE_KEY, {...game, status:'ended', endedAt:Date.now(), reason:'expired'})) throw new Error('Expired Hangman state could not be persisted.');
+    const expired = {...game, status:'ended', endedAt:Date.now(), reason:'expired'};
+    if (!await store.saveSettingVerified(chatId, STATE_KEY, expired)) throw new Error('Expired Hangman state could not be persisted.');
+    cacheGameState(chatId, expired);
     return null;
   }
+  cacheGameState(chatId, game);
   return game;
 }
 const writeGame = async (chatId, game) => {
-  if (!await store.saveSettingVerified(chatId, STATE_KEY, game)) throw new Error('Hangman game state could not be persisted.');
+  if (!await store.saveSettingVerified(chatId, STATE_KEY, game)) {
+    invalidateGameState(chatId);
+    throw new Error('Hangman game state could not be persisted.');
+  }
+  cacheGameState(chatId, game);
 };
-
 async function selectRoundWords(chatId, difficulty = 'mixed') {
   let used = (await store.getSettingOrThrow(chatId, USED_KEY)) || [];
   const pool = getHangmanPool(difficulty);

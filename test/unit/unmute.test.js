@@ -6,6 +6,10 @@ const mocks = vi.hoisted(() => ({
     getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     setManualUnlock: vi.fn(async () => true),
+    cancelQuickLock: vi.fn(async () => null),
+    restoreQuickLock: vi.fn(async () => true),
+    scheduleTimedMute: vi.fn(() => true),
+    cancelTimedMute: vi.fn(() => true),
     softUnmuteUser: vi.fn(async () => true)
 }));
 
@@ -16,7 +20,13 @@ vi.mock('../../lib/groupFeatureAccess.js', () => ({
     hasMaturedMindedFeatures: vi.fn(async () => true)
 }));
 vi.mock('../../plugins/grouplock.js', () => ({
-    setManualGroupUnlockOverride: mocks.setManualUnlock
+    setManualGroupUnlockOverride: mocks.setManualUnlock,
+    cancelQuickLock: mocks.cancelQuickLock,
+    restoreQuickLock: mocks.restoreQuickLock
+}));
+vi.mock('../../plugins/schedule.js', () => ({
+    scheduleTimedGroupMuteExpiry: mocks.scheduleTimedMute,
+    cancelTimedGroupMuteTimer: mocks.cancelTimedMute
 }));
 vi.mock('../../plugins/softmute.js', () => ({
     softUnmuteUser: mocks.softUnmuteUser
@@ -45,6 +55,26 @@ describe('.unmute group inverse behaviour', () => {
 
         expect(mocks.softUnmuteUser).toHaveBeenCalledWith(GROUP, user, sock);
         expect(sock.groupSettingUpdate).not.toHaveBeenCalled();
+    });
+
+    it('restores the previous timed and quick-lock deadlines if WhatsApp rejects manual unmute', async () => {
+        const previousMute = { until: Date.now() + 60000, startedAt: Date.now() - 1000 };
+        const previousQuick = { status: 'scheduled', startAt: Date.now() + 30000, durationMs: 60000 };
+        mocks.getSettingOrThrow.mockResolvedValue(previousMute);
+        mocks.cancelQuickLock.mockResolvedValue(previousQuick);
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => { throw new Error('temporary WhatsApp failure'); }),
+            sendMessage: vi.fn(async () => {})
+        };
+        const message = { key: { remoteJid: GROUP }, message: {} };
+
+        await unmute.handler(sock, message, [], { chatId: GROUP, channelInfo: {} });
+
+        expect(mocks.scheduleTimedMute).toHaveBeenCalledWith(sock, GROUP, previousMute);
+        expect(mocks.restoreQuickLock).toHaveBeenCalledWith(sock, GROUP, previousQuick);
+        expect(sock.sendMessage).toHaveBeenCalledWith(GROUP, expect.objectContaining({
+            text: expect.stringContaining('previous mute record was restored')
+        }), { quoted: message });
     });
 
     it('unlocks the group and clears timed-mute state when no member is tagged', async () => {

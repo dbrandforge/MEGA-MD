@@ -5,6 +5,7 @@
 import store from '../lib/lightweight_store.js';
 import config from '../config.js';
 import { trackGroup } from './schedule.js';
+import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
 
 const LEGACY_MUTE_KEY = 'softMutes';
 const MIGRATION_KEY = 'softMutesMigratedToIndividual';
@@ -67,7 +68,9 @@ const GROUP_COUNT_CACHE_TTL_MS = 5000;
 const migrationPromises = new Map();
 const migratedGroups = new Set();
 const groupCountQueues = new Map();
-const softMuteExpiryTimers = new Map();
+const softMuteExpiryTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[SOFTMUTE] Expiry callback failed for ${key}:`, error.message)
+});
 const softMuteOperationQueues = new Map();
 const expiryNoticeRetryTimers = new Map();
 const expiryNoticeRetryAttempts = new Map();
@@ -83,24 +86,17 @@ function withMuteLock(chatId, userId, operation) {
     });
 }
 
+function softMuteTimerKey(chatId, userId) { return `${chatId}:${cleanId(userId)}`; }
+
 function clearSoftMuteExpiry(chatId, userId) {
-    const key = `${chatId}:${cleanId(userId)}`;
-    const timer = softMuteExpiryTimers.get(key);
-    if (timer) clearTimeout(timer);
-    softMuteExpiryTimers.delete(key);
+    softMuteExpiryTimers.cancel(softMuteTimerKey(chatId, userId));
 }
 
 function armSoftMuteExpiry(chatId, userId, until, sock = global.__forgeSock) {
-    const key = `${chatId}:${cleanId(userId)}`;
-    clearSoftMuteExpiry(chatId, userId);
-    const timer = setTimeout(() => {
-        softMuteExpiryTimers.delete(key);
-        expireSoftMute(chatId, userId, global.__forgeSock || sock).catch(error =>
-            console.error(`[SOFTMUTE] Expiry failed for ${chatId}/${cleanId(userId)}:`, error.message)
-        );
-    }, Math.max(0, Number(until) - Date.now()));
-    timer.unref?.();
-    softMuteExpiryTimers.set(key, timer);
+    const key = softMuteTimerKey(chatId, userId);
+    softMuteExpiryTimers.schedule(key, Number(until), async () => {
+        await expireSoftMute(chatId, userId, global.__forgeSock || sock);
+    });
 }
 
 function scheduleExpiryNoticeRetry(sock, chatId, userId) {

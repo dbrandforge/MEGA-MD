@@ -14,49 +14,58 @@ export function streetifyEntry(entry) {
   const cat = String(entry.category || 'Play');
   const base = String(entry.hint || word).replace(/\.$/, '');
 
+  const compact = value => String(value || '').toLowerCase().replace(/[^a-z]/g, '');
+  const safeBase = compact(base).includes(word)
+    ? 'A clue connected to the category without naming the answer.'
+    : base;
   const frames = {
-    Sex: `That ${word} work for room — ${base}, no soft English`,
-    Acts: `Wetin people dey call ${word}: ${base}`,
-    Positions: `How body go arrange for ${word} — ${base}`,
-    Response: `Wetin body dey do: ${word}. ${base}`,
-    Anatomy: `Body part people dey mind — ${word}. ${base}`,
-    Play: `Play wey dey hot: ${word}. ${base}`,
-    Relationships: `Relationship yawa around ${word}: ${base}`,
-    Risk: `Risk wey fit expose you — ${word}. ${base}`,
-    Digital: `Phone/gist risk for ${word}: ${base}`,
-    Places: `Where e dey happen — ${word}. ${base}`,
-    Style: `How person dey show — ${word}. ${base}`,
-    Slang: `Street talk: ${word}. ${base}`,
-    Safety: `Safer move around ${word}: ${base}`,
-    Timing: `Timing for ${word}: ${base}`,
-    Desire: `Body dey ask for ${word}: ${base}`,
-    Attraction: `Attraction wey ${word} carry: ${base}`,
-    Marks: `Mark wey go show — ${word}. ${base}`,
-    Intimacy: `Close body work — ${word}. ${base}`,
-    Aftercare: `After the act — ${word}: ${base}`,
-    Boundaries: `Boundary talk on ${word}: ${base}`,
-    Group: `More than two people — ${word}: ${base}`,
-    Toys: `Tool for the act — ${word}: ${base}`,
-    Kink: `Heavy preference people dey hide — ${word}: ${base}`,
-    Dynamics: `Who dey control the vibe — ${word}: ${base}`,
+    Sex: `That bedroom activity — ${safeBase}`,
+    Acts: `Wetin people dey call this action: ${safeBase}`,
+    Positions: `How body go arrange: ${safeBase}`,
+    Response: `Wetin body dey do: ${safeBase}`,
+    Anatomy: `Body part people dey mind: ${safeBase}`,
+    Play: `Play wey dey hot: ${safeBase}`,
+    Relationships: `Relationship yawa: ${safeBase}`,
+    Risk: `Risk wey fit expose you: ${safeBase}`,
+    Digital: `Phone/gist risk: ${safeBase}`,
+    Places: `Where e dey happen: ${safeBase}`,
+    Style: `How person dey show: ${safeBase}`,
+    Slang: `Street talk: ${safeBase}`,
+    Safety: `Safer move: ${safeBase}`,
+    Timing: `Timing for the act: ${safeBase}`,
+    Desire: `Body dey ask for am: ${safeBase}`,
+    Attraction: `Attraction clue: ${safeBase}`,
+    Marks: `Mark wey go show: ${safeBase}`,
+    Intimacy: `Close body work: ${safeBase}`,
+    Aftercare: `After the act: ${safeBase}`,
+    Boundaries: `Boundary talk: ${safeBase}`,
+    Group: `More than two people: ${safeBase}`,
+    Toys: `Tool for the act: ${safeBase}`,
+    Kink: `Heavy preference people dey hide: ${safeBase}`,
+    Dynamics: `Who dey control the vibe: ${safeBase}`,
   };
 
-  const hint = (frames[cat] || `Naija bedroom/street gist for ${word}: ${base}`).slice(0, 160);
-  const synonymHint = entry.synonymHint && entry.synonymHint.trim()
+  const hint = (frames[cat] || `Naija bedroom/street gist: ${safeBase}`).slice(0, 160);
+  const rawSynonym = entry.synonymHint && entry.synonymHint.trim()
     ? (/dey |wey |naija|street|gist|abeg/i.test(entry.synonymHint)
         ? entry.synonymHint
         : `Street meaning: ${entry.synonymHint}`)
-    : `People dey call am ${word}`;
+    : 'A related term in the same category.';
+  const synonymHint = compact(rawSynonym).includes(word)
+    ? 'A related term in the same category.'
+    : rawSynonym;
 
   const extras = (entry.extraHints || []).length
     ? entry.extraHints.map((h, i) => {
         const t = String(h || '').trim();
-        if (!t) return i === 0 ? 'Common for Naija night gist.' : 'No soft talk.';
-        if (/dey |wey |naija|street|gist|abeg|sha /i.test(t)) return t;
-        return i === 0 ? `${t} — people dey do am.` : `${t} Sha know yourself.`;
+        const candidate = !t ? (i === 0 ? 'Common for Naija night gist.' : 'No soft talk.')
+          : (/dey |wey |naija|street|gist|abeg|sha /i.test(t) ? t
+            : (i === 0 ? `${t} — people dey do am.` : `${t} Sha know yourself.`));
+        return compact(candidate).includes(word)
+          ? (i === 0 ? 'A clue connected to the category.' : 'Another clue in the same category.')
+          : candidate;
       })
     : ['People dey hide this one for gist.', 'No soft English for this one.'];
-
   return {
     ...entry,
     hint,

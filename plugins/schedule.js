@@ -5,6 +5,8 @@ import store from '../lib/lightweight_store.js';
 import { FEATURE_GROUPS, loadFeatureGroups } from '../lib/featureGroups.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { checkBirthdayGreetings } from '../lib/birthdayService.js';
+import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
+import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -92,7 +94,6 @@ let _engineStarted = false;
 let _engineTimer = null;
 let _lastBirthdayCheckMinute = null;
 let _birthdayCheckInProgress = false;
-let _engineTickInProgress = false;
 let _activeSocket = null;
 let _trackedGroups = new Set();
 let _trackedGroupsLoaded = false;
@@ -120,6 +121,13 @@ async function loadTrackedGroupsOnce() {
 }
 
 const TIMED_GROUP_MUTE_KEY = 'timedGroupMute';
+const timedMuteNoticeTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[SCHEDULE] Timed-mute notice failed for ${key}:`, error.message)
+});
+const timedGroupMuteTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[SCHEDULE] Timed group mute timer failed for ${key}:`, error.message)
+});
+const timedGroupMuteDeadlines = new Map();
 
 export async function trackGroup(chatId) {
     if (!chatId?.endsWith('@g.us')) return false;
@@ -137,150 +145,302 @@ export async function trackGroup(chatId) {
     }
 }
 
-async function checkTimedGroupMute(sock, chatId) {
-    const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
-    if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
-    const mute = muteRead.found ? muteRead.value : null;
-    if (!mute?.until || Date.now() < mute.until) return;
-    // A manual/scheduled feature-group lock takes precedence over a timed
-    // group mute. Expiry must not accidentally reopen a group still locked
-    // by the daily lifecycle schedule.
-    let scheduledLockState = null;
-    if (await hasMaturedMindedFeatures(chatId)) {
-        const lockRead = await store.getSettingResult(chatId, 'groupLockState');
-        if (!lockRead?.ok) throw new Error('Scheduled group-lock state could not be read; timed unlock cancelled.');
-        scheduledLockState = lockRead.found ? lockRead.value : null;
+export async function supersedeTimedMuteExpiryNotice(chatId) {
+    const result = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+    if (!result?.ok) throw new Error('Timed-mute notice state could not be read.');
+    if (result.found && result.value?.status !== 'delivered') {
+        await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...result.value, status:'superseded', supersededAt:Date.now() });
     }
+    timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+    return true;
+}
 
-    // Clear first to prevent repeated unlock attempts/messages on every tick.
-    const cleared = { until: null, clearedAt: Date.now() };
+export async function clearTimedGroupMuteForManualUnlock(chatId) {
+    const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+    if (!result?.ok) throw new Error('Timed group mute state could not be read.');
+    const previous = result.found ? result.value : null;
+    if (!previous || previous.active === false) { cancelTimedGroupMuteTimer(chatId); return previous; }
+    const cleared = { active:false, until:null, clearedAt:Date.now(), clearedBy:'manual-group-unlock' };
     if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
-        console.error(`[SCHEDULE] Could not persist timed group mute expiry for ${chatId}`);
-        return;
+        throw new Error('Timed group mute could not be cancelled for manual unlock.');
     }
-    if (scheduledLockState?.locked) {
-        console.log(`[SCHEDULE] Timed group mute expired; preserving active feature-group lock for ${chatId}`);
-        return;
+    cancelTimedGroupMuteTimer(chatId);
+    return previous;
+}
+
+export async function restoreTimedGroupMuteAfterFailedUnlock(sock, chatId, previous) {
+    if (!previous || previous.active === false) return false;
+    if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, previous)) {
+        throw new Error('Timed group mute state could not be restored.');
     }
+    if (Number(previous.until) > 0) scheduleTimedGroupMuteExpiry(sock, chatId, previous);
+    return true;
+}
+
+export function cancelTimedGroupMuteTimer(chatId) {
+    timedGroupMuteDeadlines.delete(chatId);
+    return timedGroupMuteTimers.cancel(chatId);
+}
+
+export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
+    if (!chatId?.endsWith('@g.us') || mute?.active === false || !Number.isFinite(Number(mute?.until)) || Number(mute.until) <= 0) {
+        cancelTimedGroupMuteTimer(chatId);
+        return false;
+    }
+    _activeSocket = sock || _activeSocket;
+    const expectedUntil = Number(mute.until);
+    if (timedGroupMuteDeadlines.get(chatId) === expectedUntil && timedGroupMuteTimers.has(chatId)) return true;
+    timedGroupMuteDeadlines.set(chatId, expectedUntil);
+    const wakeAt = expectedUntil > Date.now() ? expectedUntil : Date.now() + 30000;
+    timedGroupMuteTimers.schedule(chatId, wakeAt, async () => {
+        timedGroupMuteDeadlines.delete(chatId);
+        const activeSocket = global.__forgeSock || _activeSocket;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute expiry.');
+        await expireTimedGroupMute(activeSocket, chatId, expectedUntil);
+    });
+    return true;
+}
+
+const TIMED_MUTE_NOTICE_KEY = 'timedGroupMuteExpiryNotice';
+
+function scheduleTimedMuteNoticeRetry(sock, chatId, noticeId, delayMs = 30000) {
+    const key = 'timed-mute-notice:' + chatId;
+    timedMuteNoticeTimers.schedule(key, Date.now() + delayMs, async () => {
+        const activeSocket = global.__forgeSock || sock || _activeSocket;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for timed-mute notice retry.');
+        await deliverTimedMuteExpiryNotice(activeSocket, chatId, noticeId);
+    });
+}
+
+async function deliverTimedMuteExpiryNotice(sock, chatId, noticeId) {
     try {
-        await sock.groupSettingUpdate(chatId, 'not_announcement');
-        await sock.sendMessage(chatId, { text: '🔊 *Timed group mute expired.* Members can send messages again.' });
+        const read = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!read?.ok) throw new Error('Timed-mute notice state could not be read.');
+        const notice = read.found ? read.value : null;
+        if (!notice || String(notice.id) !== String(noticeId) || ['delivered','superseded'].includes(notice.status)) {
+            timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+            return false;
+        }
+        const attempts = Number(notice.attempts || 0) + 1;
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'sending', attempts, lastAttemptAt:Date.now() })) {
+            throw new Error('Timed-mute notice attempt could not be recorded.');
+        }
+        await sock.sendMessage(chatId,{text:notice.text});
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'delivered', attempts, deliveredAt:Date.now() })) {
+            throw new Error('Timed-mute notice delivery could not be recorded.');
+        }
+        timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
+        return true;
     } catch (error) {
-        // Restore the due record so the next scheduler tick can retry.
-        await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, mute);
-        console.error(`[SCHEDULE] Timed group unlock failed for ${chatId}:`, error.message);
+        console.error(`[SCHEDULE] Timed-mute expiry notice pending for ${chatId}: ${error.message}`);
+        scheduleTimedMuteNoticeRetry(sock,chatId,noticeId);
+        return false;
     }
 }
 
+async function expireTimedGroupMute(sock, chatId, expectedUntil) {
+    return withGroupControlLock(chatId, async () => {
+        const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+        if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
+        const mute = muteRead.found ? muteRead.value : null;
+        if (mute?.active === false || !mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
+        if (Date.now() < Number(mute.until)) {
+            scheduleTimedGroupMuteExpiry(sock, chatId, mute);
+            return false;
+        }
+
+        let lifecycleLocked = false;
+        if (await hasMaturedMindedFeatures(chatId)) {
+            const [lockRead, quickRead] = await Promise.all([
+                store.getSettingResult(chatId, 'groupLockState'),
+                store.getSettingResult(chatId, 'groupQuickLock_v1')
+            ]);
+            if (!lockRead?.ok || !quickRead?.ok) throw new Error('Group lifecycle precedence could not be verified.');
+            const daily = lockRead.found ? lockRead.value : null;
+            const quick = quickRead.found ? quickRead.value : null;
+            lifecycleLocked = Boolean(daily?.locked || (quick?.status === 'locked' && Number(quick.endAt) > Date.now()));
+        }
+
+        // Do not clear the durable expiry until the WhatsApp transition succeeds.
+        if (!lifecycleLocked) {
+            await sock.groupSettingUpdate(chatId, 'not_announcement');
+        }
+        const noticeId = String(expectedUntil);
+        const noticeRead = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!noticeRead?.ok) throw new Error('Timed-mute expiry notice state could not be read.');
+        const existingNotice = noticeRead.found ? noticeRead.value : null;
+        const notice = existingNotice && String(existingNotice.id) === noticeId
+            ? existingNotice
+            : { id:noticeId, status:'pending', attempts:0, text:lifecycleLocked
+                ? '🔒 *The timed group mute expired, but an active group lock remains in place.*'
+                : '🔊 *Timed group mute expired.* Members can send messages again.', createdAt:Date.now() };
+        if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, notice)) {
+            throw new Error('Timed-mute expiry notice could not be persisted.');
+        }
+        const cleared = { active: false, until: null, clearedAt: Date.now(), expiredUntil: Number(expectedUntil) };
+        if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
+            throw new Error('Timed group mute expiry could not be persisted.');
+        }
+        cancelTimedGroupMuteTimer(chatId);
+        if (lifecycleLocked) console.log(`[SCHEDULE] Timed group mute expired; preserving an active group lock for ${chatId}`);
+        else console.log(`[SCHEDULE] Timed group mute expired for ${chatId}`);
+        await deliverTimedMuteExpiryNotice(sock,chatId,noticeId);
+        return true;
+    }).catch(error => {
+        console.error(`[SCHEDULE] Timed group mute expiry failed for ${chatId}; retrying:`, error.message);
+        timedGroupMuteDeadlines.set(chatId, expectedUntil);
+        timedGroupMuteTimers.schedule(chatId, Date.now() + 30000, async () => {
+            timedGroupMuteDeadlines.delete(chatId);
+            const activeSocket = global.__forgeSock || _activeSocket;
+            if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute retry.');
+            const latest = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+            if (latest?.ok && latest.found && Number(latest.value?.until) === Number(expectedUntil)) {
+                await expireTimedGroupMute(activeSocket, chatId, expectedUntil);
+            }
+        });
+        return false;
+    });
+}
+
+async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
+    const groups = [...new Set(chatIds.filter(id => id?.endsWith('@g.us')))];
+    let restored = 0;
+    for (const chatId of groups) {
+        const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+        if (!result?.ok) throw new Error(`Timed group mute recovery failed for ${chatId}.`);
+        if (result.found && result.value?.active !== false && Number(result.value?.until) > 0) {
+            scheduleTimedGroupMuteExpiry(sock, chatId, result.value);
+            restored++;
+        }
+        const noticeRead = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
+        if (!noticeRead?.ok) throw new Error(`Timed-mute notice recovery failed for ${chatId}.`);
+        if (noticeRead.found && ['pending','sending'].includes(noticeRead.value?.status) && noticeRead.value?.id) {
+            scheduleTimedMuteNoticeRetry(sock,chatId,String(noticeRead.value.id),1000);
+        }
+    }
+    if (restored) console.log(`[SCHEDULE] Restored ${restored} timed group mute timer(s)`);
+    return restored;
+}
+const schedulerLaneBusy = new Set();
+const schedulerLaneTimers = new Map();
+
+async function runSchedulerLane(name, operation) {
+    if (schedulerLaneBusy.has(name)) return false;
+    schedulerLaneBusy.add(name);
+    try { await operation(); return true; }
+    catch (error) {
+        console.error(`[SCHEDULE] ${name} lane failed:`, error.stack || error.message);
+        return false;
+    } finally { schedulerLaneBusy.delete(name); }
+}
+
+async function forEachBounded(items, limit, operation) {
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(Math.max(1, limit), items.length) }, async () => {
+        while (cursor < items.length) {
+            const index = cursor++;
+            try { await operation(items[index]); }
+            catch (error) { console.error('[SCHEDULE] Bounded task failed:', error.stack || error.message); }
+        }
+    });
+    await Promise.all(workers);
+}
+
+async function runBirthdayLane(sock) {
+    const minute = Math.floor(Date.now() / 60000);
+    if (_lastBirthdayCheckMinute === minute || _birthdayCheckInProgress) return;
+    _lastBirthdayCheckMinute = minute;
+    _birthdayCheckInProgress = true;
+    try {
+        const result = await checkBirthdayGreetings(sock);
+        if (result?.groupsSent || result?.dmsSent) {
+            console.log(`[BIRTHDAY] Delivered ${result.groupsSent || 0} group greeting(s) and ${result.dmsSent || 0} private greeting(s)`);
+        }
+    } finally { _birthdayCheckInProgress = false; }
+}
+
+async function runScheduledMessagesLane(sock) {
+    const now = Date.now();
+    const schedules = await loadSchedules();
+    if (!schedules.length) return;
+    const due = schedules.filter(item => now >= Number(item.sendAt));
+    if (!due.length) return;
+    const dueIds = new Set(due.map(item => item.id));
+    const failed = [];
+    await forEachBounded(due, 3, async item => {
+        try {
+            await sock.sendMessage(item.chatId, { text: item.message });
+            console.log(`[SCHEDULE] Sent message ID:${item.id}`);
+        } catch (error) {
+            failed.push(item);
+            console.error(`[SCHEDULE] Failed ID:${item.id}; retaining for retry: ${error.message}`);
+        }
+    });
+    const remaining = schedules.filter(item => !dueIds.has(item.id)).concat(failed);
+    await saveSchedules(remaining);
+}
+
+async function runGroupLifecycleLane(sock) {
+    await loadFeatureGroups();
+    await loadTrackedGroupsOnce();
+    const groups = [...new Set([..._trackedGroups, ...FEATURE_GROUPS])];
+    await forEachBounded(groups, 3, async chatId => {
+        const { checkGroupLockSchedule } = await import('./grouplock.js');
+        try { await checkGroupLockSchedule(sock, chatId); }
+        catch (error) { console.error(`[SCHEDULE] Group-lock lifecycle failed for ${chatId}:`, error.message); }
+        const { checkTodTimeouts } = await import('./tod.js');
+        try { await checkTodTimeouts(sock, chatId); }
+        catch (error) { console.error(`[SCHEDULE] TOD timeout failed for ${chatId}:`, error.message); }
+    });
+}
+
 export function startSchedulerEngine(sock) {
-    // Always refresh the socket reference after reconnects. The timer is
-    // created once, but must never retain a stale, closed Baileys socket.
+    // Reconnects replace the socket used by all lanes and one-shot callbacks.
     if (sock) _activeSocket = sock;
     loadFeatureGroups().catch(error => console.error('[SCHEDULE] Feature-group registry load failed:', error.message));
     loadTrackedGroupsOnce().then(async () => {
         if (_softMuteTimersRestored || _softMuteRestorePromise) return _softMuteRestorePromise;
         _softMuteRestorePromise = (async () => {
             await loadFeatureGroups();
+            const groups = [..._trackedGroups, ...FEATURE_GROUPS];
             const { restoreSoftMuteTimers } = await import('./softmute.js');
-            await restoreSoftMuteTimers(_activeSocket, [..._trackedGroups, ...FEATURE_GROUPS]);
+            await restoreSoftMuteTimers(_activeSocket, groups);
+            await restoreTimedGroupMuteTimers(_activeSocket, groups);
+            const { restoreQuickLockTimers } = await import('./grouplock.js');
+            await restoreQuickLockTimers(_activeSocket, groups);
+            const { restorePartyGameTimers } = await import('../lib/partyGames.js');
+            await restorePartyGameTimers(_activeSocket, groups);
             _softMuteTimersRestored = true;
         })();
-        try {
-            await _softMuteRestorePromise;
-        } catch (error) {
-            console.error('[SCHEDULE] Soft-mute timer restoration failed:', error.message);
-        } finally {
-            _softMuteRestorePromise = null;
-        }
+        try { await _softMuteRestorePromise; }
+        catch (error) { console.error('[SCHEDULE] Timer restoration failed:', error.message); }
+        finally { _softMuteRestorePromise = null; }
     }).catch(error => console.error('[SCHEDULE] Tracked-group registry load failed:', error.message));
+
     if (_engineStarted) return;
     _engineStarted = true;
+    console.log('[SCHEDULE] Engine started with isolated message, birthday and group-lifecycle lanes');
 
-    console.log('[SCHEDULE] Engine started (30-second interval; non-overlapping ticks)');
+    const scheduleLane = () => runSchedulerLane('scheduled-messages', async () => {
+        if (_activeSocket) await runScheduledMessagesLane(_activeSocket);
+    });
+    const birthdayLane = () => runSchedulerLane('birthdays', async () => {
+        if (_activeSocket) await runBirthdayLane(_activeSocket);
+    });
+    const groupLane = () => runSchedulerLane('group-lifecycle', async () => {
+        if (_activeSocket) await runGroupLifecycleLane(_activeSocket);
+    });
 
-    _engineTimer = setInterval(async () => {
-        if (_engineTickInProgress) {
-            console.warn('[SCHEDULE] Previous tick is still running; overlapping tick skipped.');
-            return;
-        }
-        _engineTickInProgress = true;
-        const activeSocket = _activeSocket;
-        if (!activeSocket) {
-            console.warn('[SCHEDULE] Tick skipped: no active WhatsApp socket');
-            _engineTickInProgress = false;
-            return;
-        }
-        try {
-            await loadFeatureGroups();
-            // Birthday delivery shares the existing scheduler; one check per minute
-            // avoids creating another timer or adding per-member jobs.
-            const birthdayMinute = Math.floor(Date.now() / 60000);
-            if (_lastBirthdayCheckMinute !== birthdayMinute && !_birthdayCheckInProgress) {
-                _lastBirthdayCheckMinute = birthdayMinute;
-                _birthdayCheckInProgress = true;
-                try {
-                    const result = await checkBirthdayGreetings(activeSocket);
-                    if (result?.groupsSent || result?.dmsSent) {
-                        console.log(`[BIRTHDAY] Delivered ${result.groupsSent || 0} group greeting(s) and ${result.dmsSent || 0} private greeting(s)`);
-                    }
-                } catch (error) {
-                    console.error('[BIRTHDAY] Scheduler check failed:', error.message);
-                } finally {
-                    _birthdayCheckInProgress = false;
-                }
-            }
-            // 1. Regular scheduled messages
-            const now = Date.now();
-            const schedules = await loadSchedules();
-            const remaining = [];
-            let changed = false;
-
-            for (const item of schedules) {
-                if (now >= item.sendAt) {
-                    try {
-                        await activeSocket.sendMessage(item.chatId, { text: item.message });
-                        console.log(`[SCHEDULE] ✅ Sent message ID:${item.id}`);
-                    } catch (e) {
-                        console.error(`[SCHEDULE] ❌ Failed ID:${item.id}: ${e.message}`);
-                    }
-                    changed = true;
-                } else {
-                    remaining.push(item);
-                }
-            }
-            if (changed) await saveSchedules(remaining);
-
-            // 2. Day-unlock greetings + group lock + TOD timeouts.
-            // Feature groups are always checked, even if nobody has used .schedule.
-            const groupsToCheck = new Set([..._trackedGroups, ...FEATURE_GROUPS]);
-            for (const chatId of groupsToCheck) {
-                try {
-                    await checkTimedGroupMute(activeSocket, chatId);
-                } catch (e) {
-                    console.error(`[SCHEDULE] Timed group mute check failed for ${chatId}: ${e.stack || e.message}`);
-                }
-                try {
-                    const { checkGroupLockSchedule } = await import('./grouplock.js');
-                    await checkGroupLockSchedule(activeSocket, chatId);
-                } catch (e) {
-                    console.error(`[SCHEDULE] Group-lock check failed for ${chatId}: ${e.stack || e.message}`);
-                }
-
-                try {
-                    const { checkTodTimeouts } = await import('./tod.js');
-                    await checkTodTimeouts(activeSocket, chatId);
-                } catch (e) {
-                    console.error(`[SCHEDULE] TOD timeout check failed for ${chatId}: ${e.stack || e.message}`);
-                }
-            }
-        } catch (e) {
-            console.error('[SCHEDULE] Engine error:', e.stack || e.message);
-        } finally {
-            _engineTickInProgress = false;
-        }
-    }, 30000);
+    const addLane = (name, callback, intervalMs) => {
+        const timer = setInterval(callback, intervalMs);
+        timer.unref?.();
+        schedulerLaneTimers.set(name, timer);
+    };
+    addLane('scheduled-messages', scheduleLane, 30000);
+    addLane('birthdays', birthdayLane, 60000);
+    addLane('group-lifecycle', groupLane, 30000);
+    _engineTimer = schedulerLaneTimers.get('group-lifecycle');
 }
-
 export { loadSchedules, saveSchedules, generateId, parseTime, formatTimeLeft };
 
 export default {

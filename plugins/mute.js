@@ -1,8 +1,9 @@
 import { softMuteUser, parseMuteDuration, formatMuteDuration } from './softmute.js';
 import config from '../config.js';
 import store from '../lib/lightweight_store.js';
-import { trackGroup } from './schedule.js';
+import { trackGroup, scheduleTimedGroupMuteExpiry, supersedeTimedMuteExpiryNotice } from './schedule.js';
 import { isConfiguredOwner } from '../lib/isOwner.js';
+import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 export default {
     command: 'mute',
@@ -81,38 +82,42 @@ export default {
         if (durationToken && !durationMs) {
             return sock.sendMessage(chatId, { text: 'Use `.mute` to lock the group, `.mute 30m` to lock it for 30 minutes, or `.mute @user 15m` to soft-mute one member.', ...channelInfo }, { quoted: message });
         }
-        const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
         const nextMuteState = durationMs !== null
-            ? { until: Date.now() + durationMs, startedAt: Date.now() }
-            : { until: null, clearedAt: Date.now() };
+            ? { active: true, until: Date.now() + durationMs, startedAt: Date.now() }
+            : { active: true, until: null, startedAt: Date.now() };
 
-        try {
-            // Persist expiry before applying the WhatsApp lock so a database
-            // failure cannot leave a timed mute without an unlock record.
-            if (!await store.saveSettingVerified(chatId, 'timedGroupMute', nextMuteState)) {
-                throw new Error('Group-mute state could not be persisted.');
-            }
+        return withGroupControlLock(chatId, async () => {
+            const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
+            await supersedeTimedMuteExpiryNotice(chatId);
             try {
-                await sock.groupSettingUpdate(chatId, 'announcement');
-            } catch (updateError) {
-                await store.saveSettingVerified(chatId, 'timedGroupMute', previousMuteState || { until: null, clearedAt: Date.now() });
-                throw updateError;
+                // Persist expiry before applying the WhatsApp lock so a database
+                // failure cannot leave a timed mute without an unlock record.
+                if (!await store.saveSettingVerified(chatId, 'timedGroupMute', nextMuteState)) {
+                    throw new Error('Group-mute state could not be persisted.');
+                }
+                try {
+                    await sock.groupSettingUpdate(chatId, 'announcement');
+                } catch (updateError) {
+                    await store.saveSettingVerified(chatId, 'timedGroupMute', previousMuteState || { until: null, clearedAt: Date.now() });
+                    throw updateError;
+                }
+                await trackGroup(chatId);
+                if (durationMs !== null) scheduleTimedGroupMuteExpiry(sock, chatId, nextMuteState);
+                await sock.sendMessage(chatId, {
+                    text: durationMs !== null
+                        ? `The group has been muted for ${formatMuteDuration(durationMs)}.`
+                        : 'The group has been muted.',
+                    ...channelInfo
+                }, { quoted: message });
+            } catch (error) {
+                console.error('Error muting the group:', error);
+                await sock.sendMessage(chatId, {
+                    text: context.isBotAdmin === false
+                        ? '❌ Group lock failed: the bot needs group-admin permission to change who can send messages.'
+                        : `❌ Group lock error: ${String(error.message || 'WhatsApp rejected the group-setting update').slice(0, 180)}. Check that the bot is a group admin and try again.`,
+                    ...channelInfo
+                }, { quoted: message });
             }
-            await trackGroup(chatId);
-            await sock.sendMessage(chatId, {
-                text: durationMs !== null
-                    ? `The group has been muted for ${formatMuteDuration(durationMs)}.`
-                    : 'The group has been muted.',
-                ...channelInfo
-            }, { quoted: message });
-        } catch (error) {
-            console.error('Error muting the group:', error);
-            await sock.sendMessage(chatId, {
-                text: context.isBotAdmin === false
-                    ? '❌ Group lock failed: the bot needs group-admin permission to change who can send messages.'
-                    : `❌ Group lock error: ${String(error.message || 'WhatsApp rejected the group-setting update').slice(0, 180)}. Check that the bot is a group admin and try again.`,
-                ...channelInfo
-            }, { quoted: message });
-        }
+        });
     }
 };
