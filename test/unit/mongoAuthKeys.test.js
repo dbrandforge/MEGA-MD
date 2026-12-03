@@ -83,6 +83,31 @@ describe('mongo auth key store', () => {
         expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50]);
     });
 
+    it('reads Mongo auth keys in sequential batches of at most 50', async () => {
+        const db = new Map(Array.from({ length: 120 }, (_, index) => [
+            `session-${index}.json`,
+            JSON.stringify({ ratchet: index }),
+        ]));
+        const readSizes = [];
+        const model = {
+            find: query => ({
+                select: () => ({
+                    lean: async () => {
+                        readSizes.push(query.filename.$in.length);
+                        return query.filename.$in.filter(filename => db.has(filename))
+                            .map(filename => ({ filename, content: db.get(filename) }));
+                    },
+                }),
+            }),
+        };
+        const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000 });
+        const ids = Array.from({ length: 120 }, (_, index) => String(index));
+        const result = await store.get('session', ids);
+        expect(Object.keys(result)).toHaveLength(120);
+        expect(readSizes).toEqual([50, 50, 20]);
+        store.close();
+    });
+
     it('uses the same filenames as the multi-file auth state', () => {
         expect(authKeyFilename('session', '123:4/5')).toBe('session-123-4__5.json');
     });
