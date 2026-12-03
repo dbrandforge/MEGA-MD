@@ -560,8 +560,7 @@ async function runGroupLockSchedule(sock, chatId) {
 
         if (quickLock?.status === 'locked' && Date.now() >= Number(quickLock.endAt)) {
             const preserveDailyLock = (shouldBeLocked && manualOverride.day !== day) || (manualOverride.day === day && manualOverride.action === 'lock');
-            const timedMute = await store.getSettingOrThrow(chatId, 'timedGroupMute');
-            const preserveTimedMute = Boolean(timedMute && (timedMute.active === true || (timedMute.active === undefined && Number(timedMute.until) > Date.now())));
+            const preserveTimedMute = timedMuteActive;
             const preserveLock = preserveDailyLock || preserveTimedMute;
             try {
                 if (!preserveLock && !await unlockGroupSetting(sock, chatId)) throw new Error('WhatsApp rejected quick-lock expiry unlock.');
@@ -594,8 +593,15 @@ async function runGroupLockSchedule(sock, chatId) {
             // Keep the WhatsApp setting in sync with "should be unlocked"
             // unless an admin deliberately re-locked it after this time.
             if (!oneOffLockActive && state.locked && manualOverride.day !== day) {
-                if (!await unlockGroupSetting(sock, chatId)) return false;
-                await saveGroupSetting(chatId, LOCK_STATE_KEY, { locked: false, at: Date.now() });
+                if (timedMuteActive) {
+                    await saveGroupSetting(chatId, LOCK_STATE_KEY, { locked: false, at: Date.now(), source: 'daily-unlock-timed-mute-preserved' });
+                    state.locked = false;
+                    await sendGroupAll(sock, chatId, '🔒 *The daily group lock has ended, but the timed group mute remains active.*');
+                } else {
+                    if (!await unlockGroupSetting(sock, chatId)) return false;
+                    await saveGroupSetting(chatId, LOCK_STATE_KEY, { locked: false, at: Date.now() });
+                    state.locked = false;
+                }
             }
         }
 
