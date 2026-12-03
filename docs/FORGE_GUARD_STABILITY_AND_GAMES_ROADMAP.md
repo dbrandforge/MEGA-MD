@@ -7,10 +7,10 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 ## Workstream 1 — Runtime performance and reliability
 
 - [x] Add aggregate reconciliation telemetry to distinguish unchanged persisted/in-flight/deferred keys from genuinely changed session values without logging key identifiers. Production evidence is still required before changing persistence policy.
-- [ ] Preserve MongoDB primary and backup durability, write-behind behaviour, and single-writer lease semantics while reducing redundant serialization, hashing and writes.
+- [x] Preserve MongoDB primary and backup durability and single-writer lease checks; changed existing Signal sessions use a 12-second write-behind window, with 200-operation batches paced at 75 ms. Both primary and recovery writes must succeed before a batch is acknowledged.
 - [x] Split scheduled messages, birthdays and group lifecycle into independent single-flight lanes; group work is bounded to three concurrent groups. Continue measuring each lane in production.
 - [x] Reviewed the per-chat queue: FIFO per chat, fair ready-chat scheduling, four concurrent chats and bounded per-chat/global backlog. Added short-lived access and Hangman state caches to reduce repeated Mongo reads. Outbound send latency still needs measurement.
-- [ ] Auth reconciliation telemetry and targeted regression tests added. Queue/handler/scheduler duration and memory telemetry still need end-to-end verification.
+- [x] Auth reconciliation telemetry and regression tests cover unchanged/in-flight/deferred keys, newest-write preservation, backup failure and paced batching. Queue/handler/scheduler duration and memory telemetry still need production measurement.
 
 ## Workstream 2 — Soft-mute lifecycle
 
@@ -27,7 +27,7 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 - [x] Each participant receives a private rack and maintains an individual score.
 - [x] Per-group Scrabble command queue serializes mutations; existing validation, cross-words, premium squares, blanks, exchanges and scoring are preserved with multiplayer turn rotation.
 - [x] Tie-aware scoring, existing 48-hour inactivity closure and persisted match recovery remain. Multiplayer engine tests added; command idempotency and explicit multi-room isolation tests remain.
-- [ ] Engine tests added. Add command-handler and end-to-end multiplayer tests before enabling the feature in production groups.
+- [ ] Engine and registration tests added. Add full command-handler and end-to-end multiplayer tests before enabling the feature in production groups.
 
 ## Workstream 4 — Five new multiplayer games
 
@@ -56,7 +56,7 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 
 ## Current implementation status
 
-The branch now contains the shared one-shot timer registry, per-group control serialization, timed group-mute and quick-lock deadlines, isolated scheduler lanes, Hangman/game-access hot-path caches, aggregate auth-key reconciliation telemetry, multiplayer Scrabble (2–4 players), and initial command implementations for all five new games. The five game commands have persisted room state, group-level serialization, private role/word delivery and recovery commands where relevant, player leave/host removal, 12-hour inactive-room expiry, and Pictionary round timer recovery. They are initial playable implementations, not yet production-ready: richer Mafia/Werewolf phase UX, disconnect handling, stronger duplicate-action protection, and full end-to-end tests remain open.
+The branch now contains the shared one-shot timer registry, per-group control serialization, timed group-mute and quick-lock deadlines, isolated scheduler lanes, Hangman/game-access hot-path caches, aggregate auth-key reconciliation telemetry, multiplayer Scrabble (2–4 players), and initial command implementations for all five new games. The five game commands have persisted room state, group-level serialization, private role/word delivery and recovery commands where relevant, player leave/host removal, 12-hour inactive-room expiry, and Pictionary round timer recovery. They are initial playable implementations, not yet production-ready: Mafia and Impostor now prevent repeat ballots and resolve tied/deadlocked voting; departed-player ballots are removed. Richer Mafia/Werewolf phase UX, disconnect handling, complete per-game transition coverage, and full end-to-end tests remain open.
 
 No production merge, deploy, WhatsApp relink or auth reset has been performed.
 
