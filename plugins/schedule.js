@@ -93,7 +93,6 @@ let _engineStarted = false;
 let _engineTimer = null;
 let _lastBirthdayCheckMinute = null;
 let _birthdayCheckInProgress = false;
-let _engineTickInProgress = false;
 let _activeSocket = null;
 let _trackedGroups = new Set();
 let _trackedGroupsLoaded = false;
@@ -125,6 +124,7 @@ const timedGroupMuteTimers = createOneShotTimerRegistry({
     onError: (error, key) => console.error(`[SCHEDULE] Timed group mute timer failed for ${key}:`, error.message)
 });
 const timedGroupMuteOperations = new Map();
+const timedGroupMuteDeadlines = new Map();
 
 function withTimedMuteLock(chatId, operation) {
     const previous = timedGroupMuteOperations.get(chatId) || Promise.resolve();
@@ -151,6 +151,7 @@ export async function trackGroup(chatId) {
 }
 
 export function cancelTimedGroupMuteTimer(chatId) {
+    timedGroupMuteDeadlines.delete(chatId);
     return timedGroupMuteTimers.cancel(chatId);
 }
 
@@ -161,8 +162,12 @@ export function scheduleTimedGroupMuteExpiry(sock, chatId, mute) {
     }
     _activeSocket = sock || _activeSocket;
     const expectedUntil = Number(mute.until);
-    timedGroupMuteTimers.schedule(chatId, expectedUntil, async () => {
-        const activeSocket = _activeSocket || global.__forgeSock;
+    if (timedGroupMuteDeadlines.get(chatId) === expectedUntil && timedGroupMuteTimers.has(chatId)) return true;
+    timedGroupMuteDeadlines.set(chatId, expectedUntil);
+    const wakeAt = expectedUntil > Date.now() ? expectedUntil : Date.now() + 30000;
+    timedGroupMuteTimers.schedule(chatId, wakeAt, async () => {
+        timedGroupMuteDeadlines.delete(chatId);
+        const activeSocket = global.__forgeSock || _activeSocket;
         if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute expiry.');
         await expireTimedGroupMute(activeSocket, chatId, expectedUntil);
     });
@@ -209,8 +214,10 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         return true;
     }).catch(error => {
         console.error(`[SCHEDULE] Timed group mute expiry failed for ${chatId}; retrying:`, error.message);
+        timedGroupMuteDeadlines.set(chatId, expectedUntil);
         timedGroupMuteTimers.schedule(chatId, Date.now() + 30000, async () => {
-            const activeSocket = _activeSocket || global.__forgeSock;
+            timedGroupMuteDeadlines.delete(chatId);
+            const activeSocket = global.__forgeSock || _activeSocket;
             if (!activeSocket) throw new Error('No active WhatsApp socket for timed group mute retry.');
             const latest = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
             if (latest?.ok && latest.found && Number(latest.value?.until) === Number(expectedUntil)) {
@@ -311,11 +318,14 @@ async function runGroupLifecycleLane(sock) {
     await loadTrackedGroupsOnce();
     const groups = [...new Set([..._trackedGroups, ...FEATURE_GROUPS])];
     await forEachBounded(groups, 3, async chatId => {
-        await checkTimedGroupMute(sock, chatId);
+        try { await checkTimedGroupMute(sock, chatId); }
+        catch (error) { console.error(`[SCHEDULE] Timed group mute failed for ${chatId}:`, error.message); }
         const { checkGroupLockSchedule } = await import('./grouplock.js');
-        await checkGroupLockSchedule(sock, chatId);
+        try { await checkGroupLockSchedule(sock, chatId); }
+        catch (error) { console.error(`[SCHEDULE] Group-lock lifecycle failed for ${chatId}:`, error.message); }
         const { checkTodTimeouts } = await import('./tod.js');
-        await checkTodTimeouts(sock, chatId);
+        try { await checkTodTimeouts(sock, chatId); }
+        catch (error) { console.error(`[SCHEDULE] TOD timeout failed for ${chatId}:`, error.message); }
     });
 }
 
