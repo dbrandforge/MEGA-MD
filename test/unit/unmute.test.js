@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
     getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     setManualUnlock: vi.fn(async () => true),
+    cancelQuickLock: vi.fn(async () => null),
+    restoreQuickLock: vi.fn(async () => true),
     softUnmuteUser: vi.fn(async () => true)
 }));
 
@@ -16,7 +18,9 @@ vi.mock('../../lib/groupFeatureAccess.js', () => ({
     hasMaturedMindedFeatures: vi.fn(async () => true)
 }));
 vi.mock('../../plugins/grouplock.js', () => ({
-    setManualGroupUnlockOverride: mocks.setManualUnlock
+    setManualGroupUnlockOverride: mocks.setManualUnlock,
+    cancelQuickLock: mocks.cancelQuickLock,
+    restoreQuickLock: mocks.restoreQuickLock
 }));
 vi.mock('../../plugins/softmute.js', () => ({
     softUnmuteUser: mocks.softUnmuteUser
