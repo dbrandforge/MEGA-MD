@@ -584,6 +584,9 @@ async function runGroupLockSchedule(sock, chatId) {
             : null;
         const timedMuteActive = Boolean(timedMute && (timedMute.active === true || (timedMute.active === undefined && Number(timedMute.until) > Date.now())));
         if (quickLock?.status === 'scheduled' || quickLock?.status === 'locked') scheduleQuickLockWake(sock, chatId, quickLock);
+        if (quickLock?.status === 'completed' && ['pending','sending'].includes(quickLock.expiryNoticeStatus) && quickLock.expiryNoticeId) {
+            scheduleQuickLockNoticeRetry(sock,chatId,quickLock.expiryNoticeId,1000);
+        }
 
         // A pending one-off lock owns this group's lifecycle until activation.
         // Do not let the recurring daily self-heal lock it before its requested time.
