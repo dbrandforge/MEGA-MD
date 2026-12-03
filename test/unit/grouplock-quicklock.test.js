@@ -139,6 +139,31 @@ describe('quicklock scheduler lifecycle', () => {
         expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
     });
 
+    it('preserves an active timed group mute when the quick-lock deadline expires', async () => {
+        vi.setSystemTime(new Date('2026-11-25T12:00:00.000Z'));
+        const startAt = Date.now() + 5000;
+        await mockStore.saveSettingVerified(GROUP, QUICK_LOCK_KEY, {
+            status: 'scheduled', startAt, durationMs: 10000
+        });
+        await mockStore.saveSettingVerified(GROUP, 'timedGroupMute', {
+            active: true, until: Date.now() + 60000, startedAt: Date.now()
+        });
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => {}),
+            sendMessage: vi.fn(async () => {})
+        };
+
+        await checkGroupLockSchedule(sock, GROUP);
+        await vi.advanceTimersByTimeAsync(5000);
+        await vi.advanceTimersByTimeAsync(10000);
+
+        const state = await mockStore.getSettingOrThrow(GROUP, QUICK_LOCK_KEY);
+        expect(state.status).toBe('completed');
+        expect(state.completedWithTimedMutePreserved).toBe(true);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledTimes(1);
+        expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'announcement');
+    });
+
     it('announces every manual lock with native @all even if the nightly announcement was already sent', async () => {
         vi.setSystemTime(new Date('2026-11-25T02:01:00.000Z'));
         await mockStore.saveSettingVerified(GROUP, 'groupLockGoodnightSent', {
