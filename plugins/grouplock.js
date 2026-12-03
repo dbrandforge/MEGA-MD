@@ -7,6 +7,7 @@ import { PRIMARY_FEATURE_GROUP } from '../lib/featureGroups.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
 import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
+import { clearTimedGroupMuteForManualUnlock, restoreTimedGroupMuteAfterFailedUnlock } from './schedule.js';
 
 /**
  * Group Lock / Unlock + Daily Activity Announcer
@@ -717,7 +718,11 @@ export default {
                     await saveGroupSetting(chatId, MANUAL_OVERRIDE_KEY, { day, action: 'lock' });
                     succeeded = await lockGroup(sock, chatId, { manual: true });
                 } else {
+                    const previousTimedMute = await clearTimedGroupMuteForManualUnlock(chatId);
                     succeeded = await unlockGroup(sock, chatId, { manual: true });
+                    if (!succeeded && previousTimedMute) {
+                        await restoreTimedGroupMuteAfterFailedUnlock(sock, chatId, previousTimedMute);
+                    }
                 }
                 if (!succeeded && previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock);
                 return succeeded;
