@@ -45,7 +45,8 @@ export function applyScrabbleInvalidAttempt(state, player) {
   const attempts = (Number(state.invalidAttempts[player]) || 0) + 1;
   state.invalidAttempts[player] = attempts;
   if (attempts < 3) return { passed: false, attempts, state };
-  const opponent = state.players.find(id => id !== player);
+  const currentIndex = state.players.indexOf(player);
+  const opponent = state.players[(currentIndex + 1) % state.players.length];
   if (!opponent) return { passed: false, attempts, state, error: 'Scrabble opponent is missing.' };
   state.scores[opponent] = (state.scores[opponent] || 0) + 1;
   const result = passScrabbleTurn(state, player);
@@ -88,8 +89,8 @@ export default {
   command: 'scrabble',
   aliases: ['wordgame'],
   category: 'games',
-  description: 'Play two-player Scrabble with a 15×15 board, racks and word scoring.',
-  usage: '.scrabble @player | .scrabble play H8 H HELLO | .scrabble board',
+  description: 'Play multiplayer Scrabble for 2–4 players on one shared board, with private racks and individual scoring.',
+  usage: '.scrabble @player [@player2 @player3] | .scrabble accept ID | .scrabble play H8 H HELLO',
   groupOnly: false,
   cooldown: 1200,
   async handler(sock, message, args, context) {
@@ -143,6 +144,18 @@ export default {
           const resolved = await resolveGameIdentity(sock, chatId, challenge[field]);
           if (resolved !== challenge[field]) { challenge[field] = resolved; dirty = true; }
         }
+      }
+    }
+    for (const challenge of Object.values(sessions.challenges)) {
+      if (Array.isArray(challenge?.invited)) {
+        const resolved = [];
+        for (const player of challenge.invited) resolved.push(String(player).includes('@lid') ? await resolveGameIdentity(sock, chatId, player) : player);
+        if (resolved.some((player, index) => player !== challenge.invited[index])) { challenge.invited = [...new Set(resolved)]; dirty = true; }
+      }
+      if (Array.isArray(challenge?.accepted)) {
+        const resolved = [];
+        for (const player of challenge.accepted) resolved.push(String(player).includes('@lid') ? await resolveGameIdentity(sock, chatId, player) : player);
+        if (resolved.some((player, index) => player !== challenge.accepted[index])) { challenge.accepted = [...new Set(resolved)]; dirty = true; }
       }
     }
     for (const match of Object.values(sessions.matches)) {
@@ -202,36 +215,47 @@ export default {
     if (action === 'challenge' || (!['accept', 'yes', 'play', 'board', 'status', 'rack', 'pass', 'exchange', 'resign', 'resume'].includes(action) && mentionsIn(message).length)) {
       if (!access.ok) return send(access.msg);
       if (activeMatch) return send('Finish or resign your current Scrabble match before challenging someone else.');
-      const target = await resolveGameIdentity(sock, chatId, mentionsIn(message)[0]);
-      if (!target || target === senderId) return send('Mention one opponent: *.scrabble @player*.');
-      if (matchForPlayer(sessions, [target])) return send('That player is already in an active Scrabble match.');
+      const invitees = [...new Set(await Promise.all(mentionsIn(message).slice(0, 3).map(id => resolveGameIdentity(sock, chatId, id))))].filter(id => id && id !== senderId);
+      if (!invitees.length || invitees.length !== mentionsIn(message).length || mentionsIn(message).length > 3) {
+        return send('Mention 1–3 opponents to create a 2–4 player match: *.scrabble @player [@player2 @player3]*.');
+      }
+      if (invitees.some(target => matchForPlayer(sessions, [target]))) return send('At least one invited player is already in an active Scrabble match.');
       const id = makeId();
-      sessions.challenges[id] = { id, from: senderId, to: target, createdAt: now, expiresAt: now + 5 * 60 * 1000 };
+      sessions.challenges[id] = { id, from: senderId, to: invitees[0], invited: invitees, accepted: [], createdAt: now, expiresAt: now + 5 * 60 * 1000 };
       await save();
-      return send('🎯 ' + mention(target) + ', ' + mention(senderId) + ' challenged you to Scrabble.\nAccept with *.scrabble accept ' + id + '* within five minutes.\nChallenge ID: *' + id + '*.', { mentions: [senderId, target] });
+      return send('🎯 *SCRABBLE LOBBY ' + id + '*\n' + mention(senderId) + ' invited ' + invitees.map(mention).join(', ') + '.\nEach invited player must accept with *.scrabble accept ' + id + '* within five minutes.\nMatch starts when everyone accepts.', { mentions: [senderId, ...invitees] });
     }
     if (action === 'accept') {
       if (!access.ok) return send(access.msg);
       if (activeMatch) return send('You are already in an active Scrabble match.');
       const challenge = args[1]
         ? sessions.challenges[String(args[1]).toUpperCase()]
-        : Object.values(sessions.challenges).find(item => isSamePlayer(item.to, senderIdentities) && item.expiresAt > now);
-      if (!challenge || !isSamePlayer(challenge.to, senderIdentities) || challenge.expiresAt <= now) return send('No pending Scrabble challenge addressed to you.');
+        : Object.values(sessions.challenges).find(item => (item.invited || [item.to]).some(id => isSamePlayer(id, senderIdentities)) && item.expiresAt > now);
+      const invited = challenge?.invited || (challenge?.to ? [challenge.to] : []);
+      const acceptedPlayer = invited.find(id => isSamePlayer(id, senderIdentities));
+      if (!challenge || !acceptedPlayer || challenge.expiresAt <= now) return send('No pending Scrabble invitation addressed to you.');
       if (matchForPlayer(sessions, [challenge.from])) return send('The challenger is already playing another match.');
+      if (invited.some(id => matchForPlayer(sessions, [id]))) return send('An invited player has joined another match. The lobby cannot start; create a fresh challenge.');
+      challenge.accepted = [...new Set([...(challenge.accepted || []), acceptedPlayer])];
+      const players = [challenge.from, ...invited];
+      if (challenge.accepted.length < invited.length) {
+        await save();
+        const waiting = invited.filter(id => !challenge.accepted.includes(id));
+        return send('✅ ' + mention(acceptedPlayer) + ' accepted Scrabble lobby *' + challenge.id + '* (' + challenge.accepted.length + '/' + invited.length + ').\nWaiting for: ' + waiting.map(mention).join(', '), { mentions: [acceptedPlayer, ...waiting] });
+      }
       delete sessions.challenges[challenge.id];
       const id = makeId();
-      const acceptedPlayerId = challenge.to;
-      const state = createScrabbleGame(challenge.from, acceptedPlayerId);
-      const match = { id, status: 'active', players: [challenge.from, acceptedPlayerId], state, createdAt: now, updatedAt: now };
+      const state = createScrabbleGame(players);
+      const match = { id, status: 'active', players, state, createdAt: now, updatedAt: now };
       sessions.matches[id] = match;
       await save();
       await sendRacks(sock, match, chatId);
       return send('🔤 *SCRABBLE MATCH ' + id + ' STARTED*\n\n' +
-        mention(challenge.from) + ' vs ' + mention(acceptedPlayerId) +
+        players.map(mention).join(' · ') +
         '\n\n' + scoreText(state) +
         '\n\nA private rack has been sent to each player. First word must cover H8. ' +
         'Play with *.scrabble play H8 H WORD* or *.scrabble play H8 V WORD*.\n\n' +
-        'Use *.scrabble board*, *.scrabble rack*, *.scrabble pass* or *.scrabble resign*.',
+        'Use *.scrabble board*, *.scrabble rack*, *.scrabble pass*, *.scrabble exchange ABC* or *.scrabble resign*.',
         { mentions: match.players });
     }
     if (action === 'status' || action === 'board') {
@@ -244,15 +268,19 @@ export default {
     }
     if (action === 'resign') {
       if (!activeMatch) return send('You are not in an active Scrabble match.');
-      const winner = activeMatch.players.find(player => player !== playerId);
+      const remainingPlayers = activeMatch.players.filter(player => player !== playerId);
+      const bestScore = Math.max(...remainingPlayers.map(player => Number(activeMatch.state.scores[player]) || 0));
+      const winners = remainingPlayers.filter(player => Number(activeMatch.state.scores[player]) === bestScore);
+      const winner = winners.length === 1 ? winners[0] : null;
       activeMatch.status = 'finished';
       activeMatch.state.status = 'finished';
       activeMatch.state.winner = winner;
+      activeMatch.state.winners = winners;
       activeMatch.state.endedAt = now;
       activeMatch.result = 'resignation';
       activeMatch.endedAt = now;
       await save();
-      return send('🏳️ ' + mention(playerId) + ' resigned. ' + mention(winner) + ' wins Scrabble match ' + activeMatch.id + '.\n\n' + scoreText(activeMatch.state), { mentions: activeMatch.players });
+      return send('🏳️ ' + mention(playerId) + ' resigned. ' + (winner ? mention(winner) + ' wins Scrabble match ' + activeMatch.id : 'The remaining players are tied after the resignation.') + '\n\n' + scoreText(activeMatch.state), { mentions: activeMatch.players });
     }
     if (!activeMatch) return send('You are not in an active Scrabble match. Start with *.scrabble @player*.');
     if (!access.ok) return send(access.msg);
@@ -289,7 +317,7 @@ export default {
       await sendRacks(sock, activeMatch, chatId);
       if (activeMatch.status === 'finished') {
         return send('🏁 *SCRABBLE MATCH COMPLETE*\n\n' + scoreText(activeMatch.state) +
-          '\n\nWinner: ' + (activeMatch.state.winner ? mention(activeMatch.state.winner) : 'Draw') +
+          '\n\nWinner: ' + (activeMatch.state.winner ? mention(activeMatch.state.winner) : (activeMatch.state.winners?.length ? activeMatch.state.winners.map(mention).join(', ') + ' (tie)' : 'Draw')) +
           '\nLast play: ' + result.words.join(', ') + ' · +' + result.points + ' pts',
           { mentions: activeMatch.players });
       }
@@ -308,7 +336,7 @@ export default {
       }
       await save();
       if (activeMatch.status === 'finished') return send('🏁 *SCRABBLE MATCH COMPLETE — SIX CONSECUTIVE PASSES*\n\n' + scoreText(activeMatch.state) +
-        '\n\nWinner: ' + (activeMatch.state.winner ? mention(activeMatch.state.winner) : 'Draw'), { mentions: activeMatch.players });
+        '\n\nWinner: ' + (activeMatch.state.winner ? mention(activeMatch.state.winner) : (activeMatch.state.winners?.length ? activeMatch.state.winners.map(mention).join(', ') + ' (tie)' : 'Draw')), { mentions: activeMatch.players });
       return send('⏭️ Turn passed.\n\n' + scoreText(activeMatch.state) + '\nNext turn: ' + mention(activeMatch.state.turn), { mentions: activeMatch.players });
     }
     if (action === 'exchange') {
