@@ -90,5 +90,32 @@ describe('multiplayer party-game registration', () => {
     expect(saved.status).toBe('finished');
     expect(saved.result).toBe('impostor');
   });
+  it('finishes the final Family Feud round and declares the higher-scoring team', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:5,maxRounds:5,usedQuestions:[0,1,2,3,4],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.familyfeud answer Alpha'}};
+    await runPartyGame('familyfeud',sock,message,['answer','Alpha'],{chatId:GROUP,senderId:players[0],config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.status).toBe('finished');
+    expect(saved.result).toBe('red');
+  });
+
+  it('opens Impostor voting only after every active player has submitted a clue', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'impostor',chatId:GROUP,status:'active',phase:'clues',round:1,host:players[0],players,eliminated:[],impostor:players[0],secretWord:'ORCHARD',clues:[],votes:{}};
+    state.values.set(GROUP+':partyGame_impostor',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const early={key:{remoteJid:GROUP,participant:players[0]},message:{extendedTextMessage:{contextInfo:{mentionedJid:[players[1]]}}}};
+    await runPartyGame('impostor',sock,early,['vote'],{chatId:GROUP,senderId:players[0],config:{prefix:'.'},channelInfo:{}});
+    expect(state.values.get(GROUP+':partyGame_impostor').votes).toEqual({});
+    for(const player of players){
+      const message={key:{remoteJid:GROUP,participant:player},message:{conversation:'.impostor clue clue'}};
+      await runPartyGame('impostor',sock,message,['clue','clue'],{chatId:GROUP,senderId:player,config:{prefix:'.'},channelInfo:{}});
+    }
+    expect(state.values.get(GROUP+':partyGame_impostor').phase).toBe('vote');
+  });
+
 
 });
