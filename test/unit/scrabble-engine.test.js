@@ -126,7 +126,7 @@ describe('Scrabble engine', () => {
     expect(state.turn).toBe('c');
     state = passScrabbleTurn(state, 'c').state;
     expect(state.turn).toBe('a');
-    for (const player of ['a', 'b', 'c', 'a', 'b']) state = passScrabbleTurn(state, player).state;
+    for (const player of ['a', 'b', 'c']) state = passScrabbleTurn(state, player).state;
     expect(state.status).toBe('finished');
     expect(state.winners).toHaveLength(3);
     expect(state.winner).toBeNull();
