@@ -519,7 +519,7 @@ describe('Pick Your Sin sessions', () => {
       step: 1, color: 'yellow', waiting: true, awaitingColor: false, nextPromptToken: null
     });
 
-    await vi.runOnlyPendingTimersAsync();
+    await vi.advanceTimersByTimeAsync(0);
     session = Object.values(state.pickYourSinSessions)[0];
     expect(session.playerStates[players[0]]).toMatchObject({
       step: 1, color: 'yellow', waiting: true, awaitingColor: false,
