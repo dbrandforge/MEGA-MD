@@ -117,5 +117,18 @@ describe('multiplayer party-game registration', () => {
     expect(state.values.get(GROUP+':partyGame_impostor').phase).toBe('vote');
   });
 
+  it('transfers Mafia host control when the current host is eliminated overnight', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
+    const game={type:'mafia',chatId:GROUP,status:'active',phase:'night',round:1,host:players[0],players,alive:[...players],roles:{[players[0]]:'town',[players[1]]:'mafia',[players[2]]:'town',[players[3]]:'town'},votes:{},nightVotes:{},nightTarget:players[0]};
+    state.values.set(GROUP+':partyGame_mafia',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.mafia day'}};
+    await runPartyGame('mafia',sock,message,['day'],{chatId:GROUP,senderId:players[0],config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_mafia');
+    expect(saved.phase).toBe('day');
+    expect(saved.host).toBe(players[1]);
+    expect(saved.alive).not.toContain(players[0]);
+  });
+
 
 });
