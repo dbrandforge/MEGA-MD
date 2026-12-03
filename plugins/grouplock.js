@@ -823,10 +823,13 @@ export default {
                     }
                 }
                 if (!succeeded && previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock);
-                return succeeded;
+                return { succeeded };
             });
-            if (completed === false) {
-                return sock.sendMessage(chatId, { text: '⏳ A group lock operation is already running. Please retry in a moment.' }, { quoted: message });
+            if (!completed?.succeeded) {
+                return sock.sendMessage(chatId, {
+                    text: '❌ WhatsApp did not confirm the group ' + action + '. The previous control state has been restored where possible; check bot admin permissions and retry.',
+                    ...channelInfo
+                }, { quoted: message });
             }
             return;
         }
