@@ -79,8 +79,8 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50]);
-        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50]);
+        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
+        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
     });
 
     it('reads Mongo auth keys in sequential batches of at most 50', async () => {
