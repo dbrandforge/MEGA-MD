@@ -5,6 +5,35 @@
 import store from '../lib/lightweight_store.js';
 
 const BYPASS_KEY = 'gameBypass';
+const ACCESS_CACHE_TTL_MS = 1500;
+const ACCESS_CACHE_MAX = 1000;
+const accessCache = new Map();
+
+export function invalidateGameAccessCache(chatId = null) {
+  if (chatId) { accessCache.delete(chatId); return; }
+  accessCache.clear();
+}
+
+async function getGameAccessSnapshot(chatId) {
+  const cached = accessCache.get(chatId);
+  if (cached && Date.now() - cached.at < ACCESS_CACHE_TTL_MS) {
+    accessCache.delete(chatId); accessCache.set(chatId, cached);
+    return cached.value;
+  }
+  const [globalLock, manualLocks, bypasses] = await Promise.all([
+    store.getSettingOrThrow(chatId, GLOBAL_GAME_LOCK_KEY),
+    store.getSettingOrThrow(chatId, MANUAL_LOCK_KEY),
+    store.getSettingOrThrow(chatId, BYPASS_KEY)
+  ]);
+  const value = {
+    globalLocked: globalLock?.locked === true,
+    manualLocks: manualLocks && typeof manualLocks === 'object' ? manualLocks : {},
+    bypasses: bypasses && typeof bypasses === 'object' ? bypasses : {}
+  };
+  accessCache.set(chatId, { at: Date.now(), value });
+  while (accessCache.size > ACCESS_CACHE_MAX) accessCache.delete(accessCache.keys().next().value);
+  return value;
+}
 const GAME_DAYS = { basket: [2], wcw: [3], pickyoursin: [4], hotseat: [5], anonymous: [6], tod: [0] };
 const GAME_NAMES = {
   basket: "Devil's Basket",
@@ -27,6 +56,7 @@ async function getBypasses(chatId) {
 async function saveBypasses(chatId, data) {
   const saved = await store.saveSettingVerified(chatId, BYPASS_KEY, data);
   if (!saved) throw new Error('Game bypass state could not be persisted.');
+  invalidateGameAccessCache(chatId);
 }
 const MANUAL_LOCK_KEY = 'manualGameLocks';
 const GLOBAL_GAME_LOCK_KEY = 'allGamesLocked';
@@ -63,6 +93,7 @@ export async function setGlobalGameLock(chatId, locked) {
   if (!await store.saveSettingVerified(chatId, GLOBAL_GAME_LOCK_KEY, state)) {
     throw new Error('Global game-lock state could not be persisted.');
   }
+  invalidateGameAccessCache(chatId);
   return state;
 }
 
@@ -73,33 +104,34 @@ export async function setManualGameLock(chatId, gameKey, locked) {
   else delete locks[gameKey];
   const saved = await store.saveSettingVerified(chatId, MANUAL_LOCK_KEY, locks);
   if (!saved) throw new Error('Manual game-lock state could not be persisted.');
+  invalidateGameAccessCache(chatId);
   return locks;
 }
 
 export async function isGameAllowed(chatId, gameKey) {
-  if (await getGlobalGameLock(chatId)) {
+  const snapshot = await getGameAccessSnapshot(chatId);
+  if (snapshot.globalLocked) {
     return {
       ok: false,
       locked: true,
       globalLock: true,
-      msg: '🔒 *All games are currently locked by an admin.*\n\nAn admin can reopen the games with *.gamelock off*.'
+      msg: '🔒 *All games are currently locked by an admin.*\\n\\nAn admin can reopen the games with *.gamelock off*.'
     };
   }
-  const locks = await getManualGameLocks(chatId);
-  if (locks[gameKey]?.locked) {
+  if (snapshot.manualLocks[gameKey]?.locked) {
     return {
       ok: false,
       locked: true,
-      msg: `🔒 *${MANUAL_GAMES[gameKey] || gameKey} is currently locked by an admin.*\n\nAn admin can unlock it with *.gamelock ${gameKey} off*.`
+      msg: `🔒 *${MANUAL_GAMES[gameKey] || gameKey} is currently locked by an admin.*\\n\\nAn admin can unlock it with *.gamelock ${gameKey} off*.`
     };
   }
 
   const allowedDays = GAME_DAYS[gameKey];
   if (!allowedDays) return { ok: true };
-  const bypasses = await getBypasses(chatId);
-  const bp = bypasses[gameKey];
+  const bp = snapshot.bypasses[gameKey];
   if (bp && Number(bp.until) > Date.now()) return { ok: true, bypass: true };
   if (bp) {
+    const bypasses = { ...snapshot.bypasses };
     delete bypasses[gameKey];
     await saveBypasses(chatId, bypasses);
   }
@@ -107,7 +139,7 @@ export async function isGameAllowed(chatId, gameKey) {
   const names = allowedDays.map(day => DAY_NAMES[day]).join('/');
   return {
     ok: false,
-    msg: `⏳ *${GAME_NAMES[gameKey] || gameKey}* only runs on *${names}*.\n\nAsk an admin to bypass:\n.bypass ${gameKey} 1h`
+    msg: `⏳ *${GAME_NAMES[gameKey] || gameKey}* only runs on *${names}*.\\n\\nAsk an admin to bypass:\\n.bypass ${gameKey} 1h`
   };
 }
 function parseDuration(value) {
