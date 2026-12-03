@@ -5,6 +5,7 @@ import { goodnightMessages, goodmorningMessages, pickRotatingMessage } from '../
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { PRIMARY_FEATURE_GROUP } from '../lib/featureGroups.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
+import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
 
 /**
  * Group Lock / Unlock + Daily Activity Announcer
@@ -43,6 +44,9 @@ const GOODMORNING_INDEX_KEY = 'groupLockGoodmorningIndex';
 const DAY_UNLOCK_GREETING_KEY = 'groupDayUnlockGreeting';
 const GROUP_LOCK_SCHEDULE_KEY = 'groupLockSchedule';
 const QUICK_LOCK_KEY = 'groupQuickLock_v1';
+const quickLockTimers = createOneShotTimerRegistry({
+    onError: (error, key) => console.error(`[GroupLock] Quick-lock timer failed for ${key}:`, error.message)
+});
 
 // WhatsApp can return 403 when the bot has lost group access or admin rights.
 // Avoid hammering the same group every 15 seconds; retry periodically and
@@ -70,6 +74,45 @@ export function createGroupInFlightGuard() {
 
 const runDailyActivityOnce = createGroupInFlightGuard();
 const runScheduledGroupCheck = createGroupInFlightGuard();
+
+function quickLockTimerKey(chatId) { return `quick-lock:${chatId}`; }
+
+function scheduleQuickLockWake(sock, chatId, record) {
+    const status = record?.status;
+    const dueAt = status === 'scheduled' ? Number(record.startAt) : status === 'locked' ? Number(record.endAt) : NaN;
+    if (!Number.isFinite(dueAt) || dueAt <= 0 || !['scheduled', 'locked'].includes(status)) {
+        quickLockTimers.cancel(quickLockTimerKey(chatId));
+        return false;
+    }
+    quickLockTimers.schedule(quickLockTimerKey(chatId), dueAt, async () => {
+        const activeSocket = global.__forgeSock || sock;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for quick-lock transition.');
+        await checkGroupLockSchedule(activeSocket, chatId);
+        const latest = await store.getSettingResult(chatId, QUICK_LOCK_KEY);
+        if (!latest?.ok) throw new Error('Quick-lock state could not be read after transition.');
+        const current = latest.found ? latest.value : null;
+        if (current?.status === 'scheduled' || current?.status === 'locked') {
+            const nextDue = current.status === 'scheduled' ? Number(current.startAt) : Number(current.endAt);
+            scheduleQuickLockWake(activeSocket, chatId, { ...current, [current.status === 'scheduled' ? 'startAt' : 'endAt']: Math.max(nextDue, Date.now() + 30000) });
+        } else {
+            quickLockTimers.cancel(quickLockTimerKey(chatId));
+        }
+    });
+    return true;
+}
+
+export async function cancelQuickLock(chatId, source = 'manual') {
+    quickLockTimers.cancel(quickLockTimerKey(chatId));
+    const read = await store.getSettingResult(chatId, QUICK_LOCK_KEY);
+    if (!read?.ok) throw new Error('Quick-lock state could not be read.');
+    const current = read.found ? read.value : null;
+    if (!current || !['scheduled', 'locked'].includes(current.status)) return false;
+    const next = { ...current, status: 'cancelled', cancelledAt: Date.now(), cancelledBy: source };
+    if (!await store.saveSettingVerified(chatId, QUICK_LOCK_KEY, next)) {
+        throw new Error('Quick-lock cancellation could not be persisted.');
+    }
+    return true;
+}
 
 function isForbiddenGroupError(error) {
     const status = error?.data?.statusCode ?? error?.data ?? error?.statusCode ?? error?.output?.statusCode;
@@ -456,6 +499,7 @@ async function runGroupLockSchedule(sock, chatId) {
 
         // Durable one-off lock: evaluated by this existing scheduler and restored from MongoDB.
         let quickLock = await store.getSettingOrThrow(chatId, QUICK_LOCK_KEY);
+        if (quickLock?.status === 'scheduled' || quickLock?.status === 'locked') scheduleQuickLockWake(sock, chatId, quickLock);
 
         // A pending one-off lock owns this group's lifecycle until activation.
         // Do not let the recurring daily self-heal lock it before its requested time.
@@ -468,6 +512,7 @@ async function runGroupLockSchedule(sock, chatId) {
                 const lockedAt = Date.now();
                 quickLock = { ...quickLock, status: 'locked', lockedAt, endAt: lockedAt + Number(quickLock.durationMs) };
                 await saveGroupSetting(chatId, QUICK_LOCK_KEY, quickLock);
+                scheduleQuickLockWake(sock, chatId, quickLock);
                 await saveGroupSetting(chatId, LOCK_STATE_KEY, { locked: true, at: lockedAt, source: 'quicklock' });
                 state.locked = true;
                 await saveGroupSetting(chatId, LAST_ACTION_KEY, { action: 'lock', time: getCurrentTimeString(), day: getCurrentDay(), source: 'quicklock' });
@@ -607,7 +652,7 @@ export default {
             if (subaction === 'cancel') {
                 if (!existing || !['scheduled', 'locked'].includes(existing.status)) return sock.sendMessage(chatId, { text: 'There is no pending or active quick lock to cancel.' }, { quoted: message });
                 if (existing.status === 'locked') return sock.sendMessage(chatId, { text: 'This quick lock is already active. Use `.grouplock unlock` to open the group; cancellation will not silently override a live lock.' }, { quoted: message });
-                await saveGroupSetting(chatId, QUICK_LOCK_KEY, { ...existing, status: 'cancelled', cancelledAt: Date.now() });
+                await cancelQuickLock(chatId, 'admin-cancel');
                 return sock.sendMessage(chatId, { text: '✅ One-off quick lock cancelled.' }, { quoted: message });
             }
             const startAt = parseQuickLockStartAt(quickLockArgs[0]);
@@ -616,6 +661,7 @@ export default {
             if (existing && ['scheduled', 'locked'].includes(existing.status)) return sock.sendMessage(chatId, { text: 'A one-off quick lock is already pending or active. Check `.grouplock quicklock status` first.' }, { quoted: message });
             const record = { status: 'scheduled', startAt, endAt: startAt + durationMs, durationMs, createdAt: Date.now(), createdBy: context.senderId || '' };
             await saveGroupSetting(chatId, QUICK_LOCK_KEY, record);
+            scheduleQuickLockWake(sock, chatId, record);
             const start = new Date(startAt).toLocaleString('en-NG', { timeZone: 'Africa/Lagos' });
             const end = new Date(startAt + durationMs).toLocaleString('en-NG', { timeZone: 'Africa/Lagos' });
             return sock.sendMessage(chatId, { text: '✅ *ONE-OFF QUICK LOCK SCHEDULED*\nLock: *' + start + '*\nUnlock: *' + end + '*\nDuration: *' + Math.round(durationMs / 60000) + ' minutes*\nTimezone: Africa/Lagos\n\nThis is a one-time lock, separate from the recurring daily schedule.' }, { quoted: message });
@@ -649,10 +695,12 @@ export default {
         if (action === 'lock' || action === 'unlock') {
             const completed = await runScheduledGroupCheck(chatId, async () => {
                 if (action === 'lock') {
+                    await cancelQuickLock(chatId, 'manual-lock');
                     const day = getCurrentDay();
                     await saveGroupSetting(chatId, MANUAL_OVERRIDE_KEY, { day, action: 'lock' });
                     return lockGroup(sock, chatId, { manual: true });
                 }
+                await cancelQuickLock(chatId, 'manual-unlock');
                 return unlockGroup(sock, chatId, { manual: true });
             });
             if (completed === false) {
