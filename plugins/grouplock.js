@@ -119,6 +119,13 @@ export async function cancelQuickLock(chatId, source = 'manual') {
     if (!await store.saveSettingVerified(chatId, QUICK_LOCK_KEY, next)) {
         throw new Error('Quick-lock cancellation could not be persisted.');
     }
+    return current;
+}
+
+export async function restoreQuickLock(sock, chatId, record) {
+    if (!record || !['scheduled', 'locked'].includes(record.status)) return false;
+    if (!await store.saveSettingVerified(chatId, QUICK_LOCK_KEY, record)) throw new Error('Quick-lock state could not be restored.');
+    scheduleQuickLockWake(sock, chatId, record);
     return true;
 }
 
@@ -702,14 +709,17 @@ export default {
         }
         if (action === 'lock' || action === 'unlock') {
             const completed = await runScheduledGroupCheck(chatId, async () => {
+                const previousQuickLock = await cancelQuickLock(chatId, 'manual-' + action);
+                let succeeded = false;
                 if (action === 'lock') {
-                    await cancelQuickLock(chatId, 'manual-lock');
                     const day = getCurrentDay();
                     await saveGroupSetting(chatId, MANUAL_OVERRIDE_KEY, { day, action: 'lock' });
-                    return lockGroup(sock, chatId, { manual: true });
+                    succeeded = await lockGroup(sock, chatId, { manual: true });
+                } else {
+                    succeeded = await unlockGroup(sock, chatId, { manual: true });
                 }
-                await cancelQuickLock(chatId, 'manual-unlock');
-                return unlockGroup(sock, chatId, { manual: true });
+                if (!succeeded && previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock);
+                return succeeded;
             });
             if (completed === false) {
                 return sock.sendMessage(chatId, { text: '⏳ A group lock operation is already running. Please retry in a moment.' }, { quoted: message });
