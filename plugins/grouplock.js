@@ -6,6 +6,7 @@ import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { PRIMARY_FEATURE_GROUP } from '../lib/featureGroups.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
 import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
+import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 /**
  * Group Lock / Unlock + Daily Activity Announcer
@@ -74,7 +75,7 @@ export function createGroupInFlightGuard() {
 }
 
 const runDailyActivityOnce = createGroupInFlightGuard();
-const runScheduledGroupCheck = createGroupInFlightGuard();
+const runScheduledGroupCheck = (chatId, operation) => withGroupControlLock(chatId, operation);
 
 function quickLockTimerKey(chatId) { return `quick-lock:${chatId}`; }
 
