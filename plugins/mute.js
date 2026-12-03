@@ -82,12 +82,12 @@ export default {
         if (durationToken && !durationMs) {
             return sock.sendMessage(chatId, { text: 'Use `.mute` to lock the group, `.mute 30m` to lock it for 30 minutes, or `.mute @user 15m` to soft-mute one member.', ...channelInfo }, { quoted: message });
         }
-        const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
         const nextMuteState = durationMs !== null
-            ? { until: Date.now() + durationMs, startedAt: Date.now() }
-            : { until: null, clearedAt: Date.now() };
+            ? { active: true, until: Date.now() + durationMs, startedAt: Date.now() }
+            : { active: true, until: null, startedAt: Date.now() };
 
         return withGroupControlLock(chatId, async () => {
+            const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
             try {
                 // Persist expiry before applying the WhatsApp lock so a database
                 // failure cannot leave a timed mute without an unlock record.
