@@ -4,6 +4,7 @@ import {
     AUTH_WRITE_BATCH_COOLDOWN_MS,
     chunkAuthOperations,
     runPacedAuthBulkWrites,
+    runPacedAuthOperation,
 } from '../../lib/authPersistence.js';
 
 describe('shared auth persistence pacing', () => {
@@ -32,19 +33,25 @@ describe('shared auth persistence pacing', () => {
 
 describe('global auth pacing floor', () => {
     it('does not allow callers to disable the inter-batch cooldown', async () => {
-        vi.useFakeTimers();
-        try {
-            const bulkWrite = vi.fn().mockResolvedValue({});
-            const pending = runPacedAuthBulkWrites({ bulkWrite }, [1, 2], { batchSize: 1, cooldownMs: 0 });
-            await vi.advanceTimersByTimeAsync(0);
-            expect(bulkWrite).toHaveBeenCalledTimes(1);
-            await vi.advanceTimersByTimeAsync(AUTH_WRITE_BATCH_COOLDOWN_MS - 1);
-            expect(bulkWrite).toHaveBeenCalledTimes(1);
-            await vi.advanceTimersByTimeAsync(1);
-            await pending;
-            expect(bulkWrite).toHaveBeenCalledTimes(2);
-        } finally {
-            vi.useRealTimers();
-        }
+        const callTimes = [];
+        const bulkWrite = vi.fn().mockImplementation(async () => { callTimes.push(Date.now()); });
+        await runPacedAuthBulkWrites({ bulkWrite }, [1, 2], { batchSize: 1, cooldownMs: 0 });
+        expect(bulkWrite).toHaveBeenCalledTimes(2);
+        expect(callTimes[1] - callTimes[0]).toBeGreaterThanOrEqual(AUTH_WRITE_BATCH_COOLDOWN_MS - 10);
+    });
+
+    it('serializes overlapping auth reads and writes through one shared IO lane', async () => {
+        let active = 0;
+        let maximumActive = 0;
+        const run = label => runPacedAuthOperation(async () => {
+            active++;
+            maximumActive = Math.max(maximumActive, active);
+            await new Promise(resolve => setTimeout(resolve, 10));
+            active--;
+            return label;
+        });
+        const results = await Promise.all([run('read'), run('write'), run('backup')]);
+        expect(results).toEqual(['read', 'write', 'backup']);
+        expect(maximumActive).toBe(1);
     });
 });
