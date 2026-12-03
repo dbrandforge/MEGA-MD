@@ -494,4 +494,84 @@ describe('Pick Your Sin sessions', () => {
     expect(restored.playerStates[players[2]]).toBeUndefined();
   });
 
+
+  it('does not let a delayed cooldown callback overwrite a colour choice made at the 30-second boundary', async () => {
+    let sent = 0;
+    const sock = {
+      user: { id: '234899999999:1@s.whatsapp.net' },
+      sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } }))
+    };
+    await beginPickYourSinSession(sock, chatId, players, 'admin@s.whatsapp.net');
+    await handlePickYourSinMessage(sock, chatId, colorMessage('red'), 'red', players[0]);
+    let session = Object.values(state.pickYourSinSessions)[0];
+    const firstPromptId = session.playerStates[players[0]].questionMessageId;
+    await handlePickYourSinMessage(sock, chatId, {
+      key: { fromMe: false },
+      message: { extendedTextMessage: { contextInfo: { stanzaId: firstPromptId } } }
+    }, goodTruthAnswer, players[0]);
+
+    // Move wall-clock time to the cooldown boundary without firing the timer.
+    vi.setSystemTime(new Date(Date.now() + 30_000));
+    await handlePickYourSinMessage(sock, chatId, colorMessage('yellow'), 'yellow', players[0]);
+    session = Object.values(state.pickYourSinSessions)[0];
+    const selectedPromptId = session.playerStates[players[0]].questionMessageId;
+    expect(session.playerStates[players[0]]).toMatchObject({
+      step: 1, color: 'yellow', waiting: true, awaitingColor: false, nextPromptToken: null
+    });
+
+    await vi.runOnlyPendingTimersAsync();
+    session = Object.values(state.pickYourSinSessions)[0];
+    expect(session.playerStates[players[0]]).toMatchObject({
+      step: 1, color: 'yellow', waiting: true, awaitingColor: false,
+      questionMessageId: selectedPromptId
+    });
+  });
+
+  it('requires .picksin resume to target exactly one removed participant', async () => {
+    let sent = 0;
+    const sock = {
+      user: { id: '234899999999:1@s.whatsapp.net' },
+      sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } }))
+    };
+    await beginPickYourSinSession(sock, chatId, players.slice(0, 2), 'admin@s.whatsapp.net');
+    for (const player of players.slice(0, 2)) {
+      await handlePickYourSinMessage(sock, chatId, colorMessage('red'), 'red', player);
+    }
+    await vi.advanceTimersByTimeAsync(10 * 60 * 1000);
+    const before = Object.values(state.pickYourSinSessions)[0];
+    expect(before.playerStates[players[0]].status).toBe('out');
+    expect(before.playerStates[players[1]].status).toBe('out');
+
+    const message = {
+      key: { remoteJid: chatId, participant: 'admin@s.whatsapp.net' },
+      message: { extendedTextMessage: {
+        text: '.picksin resume @player',
+        contextInfo: { mentionedJid: [players[0]] }
+      } }
+    };
+    await pickYourSinPlugin.handler(sock, message, ['resume'], { chatId, senderId: 'admin@s.whatsapp.net' });
+
+    const after = Object.values(state.pickYourSinSessions)[0];
+    expect(after.playerStates[players[0]].status).toBe('active');
+    expect(after.playerStates[players[0]].waiting).toBe(true);
+    expect(after.playerStates[players[1]].status).toBe('out');
+    expect(after.playerStates[players[1]].waitingForReplacement).toBe(true);
+  });
+
+  it('does not globally resume or re-prompt players when .picksin resume has no single mention', async () => {
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'reply' } })) };
+    await beginPickYourSinSession(sock, chatId, players.slice(0, 2), 'admin@s.whatsapp.net');
+    const before = Object.values(state.pickYourSinSessions)[0];
+    const beforePrompts = sock.sendMessage.mock.calls.length;
+    const message = {
+      key: { remoteJid: chatId, participant: 'admin@s.whatsapp.net' },
+      message: { extendedTextMessage: { text: '.picksin resume' } }
+    };
+    await pickYourSinPlugin.handler(sock, message, ['resume'], { chatId, senderId: 'admin@s.whatsapp.net' });
+    const after = Object.values(state.pickYourSinSessions)[0];
+    expect(after.players).toEqual(before.players);
+    expect(sock.sendMessage).toHaveBeenCalledTimes(beforePrompts + 1);
+    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('Tag exactly one removed participant');
+  });
+
 });
