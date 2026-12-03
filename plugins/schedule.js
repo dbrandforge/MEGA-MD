@@ -142,6 +142,28 @@ export async function trackGroup(chatId) {
     }
 }
 
+export async function clearTimedGroupMuteForManualUnlock(chatId) {
+    const result = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
+    if (!result?.ok) throw new Error('Timed group mute state could not be read.');
+    const previous = result.found ? result.value : null;
+    if (!previous || previous.active === false) { cancelTimedGroupMuteTimer(chatId); return previous; }
+    const cleared = { active:false, until:null, clearedAt:Date.now(), clearedBy:'manual-group-unlock' };
+    if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, cleared)) {
+        throw new Error('Timed group mute could not be cancelled for manual unlock.');
+    }
+    cancelTimedGroupMuteTimer(chatId);
+    return previous;
+}
+
+export async function restoreTimedGroupMuteAfterFailedUnlock(sock, chatId, previous) {
+    if (!previous || previous.active === false) return false;
+    if (!await store.saveSettingVerified(chatId, TIMED_GROUP_MUTE_KEY, previous)) {
+        throw new Error('Timed group mute state could not be restored.');
+    }
+    if (Number(previous.until) > 0) scheduleTimedGroupMuteExpiry(sock, chatId, previous);
+    return true;
+}
+
 export function cancelTimedGroupMuteTimer(chatId) {
     timedGroupMuteDeadlines.delete(chatId);
     return timedGroupMuteTimers.cancel(chatId);
@@ -171,7 +193,7 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
         const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
         if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
         const mute = muteRead.found ? muteRead.value : null;
-        if (!mute?.active || !mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
+        if (mute?.active === false || !mute?.until || Number(mute.until) !== Number(expectedUntil)) return false;
         if (Date.now() < Number(mute.until)) {
             scheduleTimedGroupMuteExpiry(sock, chatId, mute);
             return false;
@@ -225,7 +247,7 @@ async function checkTimedGroupMute(sock, chatId) {
     const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
     if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
     const mute = muteRead.found ? muteRead.value : null;
-    if (!mute?.active || !mute?.until) { cancelTimedGroupMuteTimer(chatId); return false; }
+    if (mute?.active === false || !mute?.until) { cancelTimedGroupMuteTimer(chatId); return false; }
     if (Date.now() < Number(mute.until)) {
         scheduleTimedGroupMuteExpiry(sock, chatId, mute);
         return false;
