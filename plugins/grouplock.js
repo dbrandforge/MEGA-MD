@@ -47,6 +47,7 @@ const DAY_UNLOCK_GREETING_KEY = 'groupDayUnlockGreeting';
 const GROUP_LOCK_SCHEDULE_KEY = 'groupLockSchedule';
 const QUICK_LOCK_KEY = 'groupQuickLock_v1';
 const quickLockTimerSignatures = new Map();
+const quickLockNoticeIds = new Map();
 const quickLockTimers = createOneShotTimerRegistry({
     onError: (error, key) => console.error(`[GroupLock] Quick-lock timer failed for ${key}:`, error.message)
 });
@@ -110,6 +111,68 @@ function scheduleQuickLockWake(sock, chatId, record) {
     });
     return true;
 }
+function scheduleQuickLockNoticeRetry(sock, chatId, noticeId, delayMs = 30000) {
+    const key = 'quick-lock-notice:' + chatId;
+    if (quickLockNoticeIds.get(key) === String(noticeId) && quickLockTimers.has(key)) return true;
+    quickLockNoticeIds.set(key,String(noticeId));
+    quickLockTimers.schedule(key,Date.now()+delayMs,async()=>{
+        quickLockNoticeIds.delete(key);
+        const activeSocket = global.__forgeSock || sock;
+        if (!activeSocket) throw new Error('No active WhatsApp socket for quick-lock notice retry.');
+        await deliverQuickLockExpiryNotice(activeSocket,chatId,noticeId);
+    });
+    return true;
+}
+
+async function deliverQuickLockExpiryNotice(sock, chatId, noticeId) {
+    const read = await store.getSettingResult(chatId,QUICK_LOCK_KEY);
+    if (!read?.ok) {
+        scheduleQuickLockNoticeRetry(sock,chatId,noticeId);
+        return false;
+    }
+    const record = read.found ? read.value : null;
+    if (!record || record.status !== 'completed' || String(record.expiryNoticeId) !== String(noticeId) || record.expiryNoticeStatus === 'delivered') {
+        quickLockTimers.cancel('quick-lock-notice:' + chatId);
+        quickLockNoticeIds.delete('quick-lock-notice:' + chatId);
+        return false;
+    }
+    const attempts = Number(record.expiryNoticeAttempts || 0) + 1;
+    try {
+        if (!await store.saveSettingVerified(chatId,QUICK_LOCK_KEY,{...record,expiryNoticeStatus:'sending',expiryNoticeAttempts:attempts,expiryNoticeLastAttemptAt:Date.now()})) {
+            throw new Error('Quick-lock notice attempt could not be persisted.');
+        }
+        await sendGroupAll(sock,chatId,record.expiryNoticeText || '🔓 *The one-off scheduled group lock has ended.*');
+        if (!await store.saveSettingVerified(chatId,QUICK_LOCK_KEY,{...record,expiryNoticeStatus:'delivered',expiryNoticeAttempts:attempts,expiryNoticeDeliveredAt:Date.now()})) {
+            throw new Error('Quick-lock notice delivery could not be persisted.');
+        }
+        quickLockTimers.cancel('quick-lock-notice:' + chatId);
+        quickLockNoticeIds.delete('quick-lock-notice:' + chatId);
+        return true;
+    } catch (error) {
+        console.error('[GroupLock] Quick-lock expiry notice pending for ' + chatId + ':',error.message);
+        scheduleQuickLockNoticeRetry(sock,chatId,noticeId);
+        return false;
+    }
+}
+
+export async function restoreQuickLockTimers(sock, chatIds = []) {
+    let restored = 0;
+    for (const chatId of [...new Set(chatIds.filter(id => id?.endsWith('@g.us')))]) {
+        const result = await store.getSettingResult(chatId,QUICK_LOCK_KEY);
+        if (!result?.ok) throw new Error('Quick-lock recovery failed for ' + chatId + '.');
+        if (!result.found) continue;
+        const record = result.value;
+        if (record?.status === 'scheduled' || record?.status === 'locked') {
+            scheduleQuickLockWake(sock,chatId,record);
+            restored++;
+        } else if (record?.status === 'completed' && ['pending','sending'].includes(record.expiryNoticeStatus) && record.expiryNoticeId) {
+            scheduleQuickLockNoticeRetry(sock,chatId,record.expiryNoticeId,1000);
+            restored++;
+        }
+    }
+    return restored;
+}
+
 export async function cancelQuickLock(chatId, source = 'manual') {
     quickLockTimerSignatures.delete(quickLockTimerKey(chatId));
     quickLockTimers.cancel(quickLockTimerKey(chatId));
@@ -568,11 +631,19 @@ async function runGroupLockSchedule(sock, chatId) {
             const preserveLock = preserveDailyLock || preserveTimedMute;
             try {
                 if (!preserveLock && !await unlockGroupSetting(sock, chatId)) throw new Error('WhatsApp rejected quick-lock expiry unlock.');
-                await saveGroupSetting(chatId, QUICK_LOCK_KEY, {
+                const reason = preserveDailyLock ? 'The regular group lock remains active.' : preserveTimedMute ? 'The timed group mute remains active.' : 'The group is open again.';
+                const completedRecord = {
                     ...quickLock, status: 'completed', completedAt: Date.now(),
                     completedWithDailyLockPreserved: preserveDailyLock,
-                    completedWithTimedMutePreserved: preserveTimedMute
-                });
+                    completedWithTimedMutePreserved: preserveTimedMute,
+                    expiryNoticeId: String(quickLock.endAt),
+                    expiryNoticeStatus: 'pending',
+                    expiryNoticeAttempts: 0,
+                    expiryNoticeText: preserveLock
+                        ? '🔒 *The one-off lock period has ended. ' + reason + '*'
+                        : '🔓 *The one-off scheduled group lock has ended. ' + reason + '*'
+                };
+                await saveGroupSetting(chatId, QUICK_LOCK_KEY, completedRecord);
                 quickLockTimerSignatures.delete(quickLockTimerKey(chatId));
                 quickLockTimers.cancel(quickLockTimerKey(chatId));
                 if (!preserveLock) {
@@ -580,8 +651,7 @@ async function runGroupLockSchedule(sock, chatId) {
                     await saveGroupSetting(chatId, LAST_ACTION_KEY, { action: 'unlock', time: getCurrentTimeString(), day: getCurrentDay(), source: 'quicklock-expiry' });
                 }
                 state.locked = preserveLock;
-                const reason = preserveDailyLock ? 'The regular group lock remains active.' : preserveTimedMute ? 'The timed group mute remains active.' : 'The group is open again.';
-                await sendGroupAll(sock, chatId, preserveLock ? '🔒 *The one-off lock period has ended. ' + reason + '*' : '🔓 *The one-off scheduled group lock has ended. ' + reason + '*');
+                await deliverQuickLockExpiryNotice(sock,chatId,completedRecord.expiryNoticeId);
             } catch (error) { console.error('[GroupLock] One-off quick-lock expiry failed for ' + chatId + ':', error.message); }
         }
 
