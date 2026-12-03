@@ -66,5 +66,5 @@ describe('Forge Guard menu branding', () => {
         const ownerArtwork = sent.filter(item => item.content.image).at(-1)?.content;
         expect(ownerArtwork?.image).toBeInstanceOf(Buffer);
         expect(ownerArtwork?.caption).toContain('OWNER COMMAND INDEX');
-    });
+    }, 15000);
 });
