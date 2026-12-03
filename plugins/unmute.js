@@ -61,10 +61,12 @@ export default {
         }
 
         if (!user) return withGroupControlLock(chatId, async () => {
-            cancelTimedGroupMuteTimer(chatId);
-            const previousQuickLock = await cancelQuickLock(chatId, 'manual-unmute');
             const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
+            const previousQuickLock = await cancelQuickLock(chatId, 'manual-unmute');
+            cancelTimedGroupMuteTimer(chatId);
             if (!await store.saveSettingVerified(chatId, 'timedGroupMute', { until: null, clearedAt: Date.now() })) {
+                if (Number(previousMuteState?.until) > Date.now()) scheduleTimedGroupMuteExpiry(sock, chatId, previousMuteState);
+                if (previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock).catch(restoreError => console.error('[UNMUTE] Quick-lock recovery failed:', restoreError.message));
                 return sock.sendMessage(chatId, {
                     text: '❌ Could not persist the group-unlock state. The group was not changed.',
                     ...channelInfo
