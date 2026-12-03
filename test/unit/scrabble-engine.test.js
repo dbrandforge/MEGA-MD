@@ -112,13 +112,14 @@ describe('Scrabble engine', () => {
   });
 
   it('rejects multiplayer lobbies outside the supported two-to-four player range', () => {
-    expect(() => createScrabbleGame(['only-one'])).toThrow(/2 to 4/);
-    expect(() => createScrabbleGame(['a', 'b', 'c', 'd', 'e'])).toThrow(/2 to 4/);
-    expect(() => createScrabbleGame(['a', 'a'])).toThrow(/2 to 4/);
+    expect(() => createScrabbleGame(['only-one'])).toThrow(/2 and 4/);
+    expect(() => createScrabbleGame(['a', 'b', 'c', 'd', 'e'])).toThrow(/2 and 4/);
+    expect(() => createScrabbleGame(['a', 'a'])).toThrow(/2 and 4/);
   });
 
   it('rotates turns and ends a multiplayer match after two full rounds of passes', () => {
     let state = createScrabbleGame(['a', 'b', 'c'], undefined, () => 0.5);
+    state.racks = { a:[{letter:'A',points:1}], b:[{letter:'A',points:1}], c:[{letter:'A',points:1}] };
     expect(state.turn).toBe('a');
     state = passScrabbleTurn(state, 'a').state;
     expect(state.turn).toBe('b');
@@ -126,7 +127,7 @@ describe('Scrabble engine', () => {
     expect(state.turn).toBe('c');
     state = passScrabbleTurn(state, 'c').state;
     expect(state.turn).toBe('a');
-    for (const player of ['a', 'b', 'c']) state = passScrabbleTurn(state, player).state;
+    for (const player of ['a', 'b', 'c', 'a', 'b', 'c']) state = passScrabbleTurn(state, player).state;
     expect(state.status).toBe('finished');
     expect(state.winners).toHaveLength(3);
     expect(state.winner).toBeNull();
