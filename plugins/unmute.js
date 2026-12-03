@@ -91,7 +91,7 @@ export default {
                 text: '🔊 The group has been unlocked. Members can send messages again.',
                 ...channelInfo
             }, { quoted: message });
-        }
+        });
 
         await softUnmuteUser(chatId, user, sock);
 
