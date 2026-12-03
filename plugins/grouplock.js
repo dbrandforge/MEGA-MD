@@ -807,9 +807,14 @@ export default {
                 const previousQuickLock = await cancelQuickLock(chatId, 'manual-' + action);
                 let succeeded = false;
                 if (action === 'lock') {
+                    const previousOverride = await store.getSettingOrThrow(chatId, MANUAL_OVERRIDE_KEY);
                     const day = getCurrentDay();
                     await saveGroupSetting(chatId, MANUAL_OVERRIDE_KEY, { day, action: 'lock' });
                     succeeded = await lockGroup(sock, chatId, { manual: true });
+                    if (!succeeded) {
+                        try { await saveGroupSetting(chatId, MANUAL_OVERRIDE_KEY, previousOverride || {}); }
+                        catch (rollbackError) { console.error('[GroupLock] Failed to restore manual override after rejected lock:', rollbackError.message); }
+                    }
                 } else {
                     const previousTimedMute = await clearTimedGroupMuteForManualUnlock(chatId);
                     succeeded = await unlockGroup(sock, chatId, { manual: true });
