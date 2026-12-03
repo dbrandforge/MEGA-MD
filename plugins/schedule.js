@@ -243,18 +243,6 @@ async function expireTimedGroupMute(sock, chatId, expectedUntil) {
     });
 }
 
-async function checkTimedGroupMute(sock, chatId) {
-    const muteRead = await store.getSettingResult(chatId, TIMED_GROUP_MUTE_KEY);
-    if (!muteRead?.ok) throw new Error('Timed group mute state could not be read.');
-    const mute = muteRead.found ? muteRead.value : null;
-    if (mute?.active === false || !mute?.until) { cancelTimedGroupMuteTimer(chatId); return false; }
-    if (Date.now() < Number(mute.until)) {
-        scheduleTimedGroupMuteExpiry(sock, chatId, mute);
-        return false;
-    }
-    return expireTimedGroupMute(sock, chatId, Number(mute.until));
-}
-
 async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
     const groups = [...new Set(chatIds.filter(id => id?.endsWith('@g.us')))];
     let restored = 0;
@@ -333,8 +321,6 @@ async function runGroupLifecycleLane(sock) {
     await loadTrackedGroupsOnce();
     const groups = [...new Set([..._trackedGroups, ...FEATURE_GROUPS])];
     await forEachBounded(groups, 3, async chatId => {
-        try { await checkTimedGroupMute(sock, chatId); }
-        catch (error) { console.error(`[SCHEDULE] Timed group mute failed for ${chatId}:`, error.message); }
         const { checkGroupLockSchedule } = await import('./grouplock.js');
         try { await checkGroupLockSchedule(sock, chatId); }
         catch (error) { console.error(`[SCHEDULE] Group-lock lifecycle failed for ${chatId}:`, error.message); }
