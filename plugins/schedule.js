@@ -217,7 +217,7 @@ async function deliverTimedMuteExpiryNotice(sock, chatId, noticeId) {
         const read = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
         if (!read?.ok) throw new Error('Timed-mute notice state could not be read.');
         const notice = read.found ? read.value : null;
-        if (!notice || String(notice.id) !== String(noticeId) || notice.status === 'delivered') {
+        if (!notice || String(notice.id) !== String(noticeId) || ['delivered','superseded'].includes(notice.status)) {
             timedMuteNoticeTimers.cancel('timed-mute-notice:' + chatId);
             return false;
         }
@@ -314,7 +314,7 @@ async function restoreTimedGroupMuteTimers(sock, chatIds = []) {
         }
         const noticeRead = await store.getSettingResult(chatId, TIMED_MUTE_NOTICE_KEY);
         if (!noticeRead?.ok) throw new Error(`Timed-mute notice recovery failed for ${chatId}.`);
-        if (noticeRead.found && noticeRead.value?.status !== 'delivered' && noticeRead.value?.id) {
+        if (noticeRead.found && ['pending','sending'].includes(noticeRead.value?.status) && noticeRead.value?.id) {
             scheduleTimedMuteNoticeRetry(sock,chatId,String(noticeRead.value.id),1000);
         }
     }
