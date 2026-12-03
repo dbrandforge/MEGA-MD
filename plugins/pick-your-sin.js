@@ -131,6 +131,8 @@ async function sendColorPrompt(sock, chatId, session, playerId) {
   state.waiting = false;
   state.awaitingColor = true;
   state.questionMessageId = null;
+  // Invalidate any delayed continuation once the player is back at colour selection.
+  state.nextPromptToken = null;
   const previous = state.lastColor ? ` Your previous colour was ${COLORS[state.lastColor].label}; choose a different one.` : '';
   await sock.sendMessage(chatId, {
     text: `🎨 @${playerId.split('@')[0]}, choose your next folder: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
@@ -449,6 +451,7 @@ async function sendPrompt(sock, chatId, session, playerId) {
   const state = session.playerStates[playerId];
   if (!state || state.status !== 'active') return false;
   if (state.step >= 12) {
+    state.nextPromptToken = null;
     state.status = 'complete';
     state.completedAt = Date.now();
     const daily = await readObjectSetting(chatId, DAILY_KEY);
@@ -507,6 +510,7 @@ async function sendPrompt(sock, chatId, session, playerId) {
   session.usedPromptKeys.push(promptUsageKey(card, type));
   if (cardId) session.usedPromptIds.push(cardId);
   state.currentType = type;
+  state.nextPromptToken = null;
   state.awaitingColor = false;
   state.currentCard = cardText;
   state.waiting = true;
@@ -808,6 +812,9 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
     state.color = color;
     state.lastColor = color;
     state.awaitingColor = false;
+    // A colour choice can arrive at the cooldown boundary before the timer
+    // callback acquires the chat lock. Invalidate that callback immediately.
+    state.nextPromptToken = null;
     await saveSessions(chatId, sessions);
     await sendPrompt(sock, chatId, session, playerId);
     return true;
@@ -911,7 +918,13 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
         const latest = await getSessions(chatId);
         const current = latest[session.id];
         const currentState = current?.playerStates?.[playerId];
-        if (!current || current.status !== 'active' || !currentState || currentState.nextPromptToken !== token) return;
+        if (!current || current.status !== 'active' || !currentState
+          || currentState.nextPromptToken !== token
+          || currentState.waiting
+          || currentState.color
+          || !currentState.awaitingColor
+          || Number(currentState.cooldownUntil || 0) > Date.now()) return;
+        currentState.nextPromptToken = null;
         if (currentState.step >= 12) await sendPrompt(sock, chatId, current, playerId);
         else await sendColorPrompt(sock, chatId, current, playerId);
       });
@@ -963,9 +976,21 @@ export default {
     const session = Object.values(sessions).find(item => item.status === 'active');
     if (sub === 'resume') {
       if (!session) return sock.sendMessage(chatId, { text: 'No active PICK YOUR SIN session to resume.', quoted: message });
-      const resumed = await resumePickYourSinSessions(sock, chatId);
+      const tagged = await Promise.all(getMentions(message).map(async id => (await canonicalWhatsAppUserId(sock, id)) || id));
+      const uniqueTags = [...new Set(tagged)];
+      if (uniqueTags.length !== 1 || uniqueTags.length !== tagged.length) {
+        return sock.sendMessage(chatId, {
+          text: 'Tag exactly one removed participant to resume only that player: *.picksin resume @player*. This will not restart or re-prompt the other participants.',
+          quoted: message
+        });
+      }
+      const playerId = uniqueTags[0];
+      const resumed = await recoverPickYourSinPlayer(sock, chatId, playerId);
       return sock.sendMessage(chatId, {
-        text: resumed ? `▶️ Resumed ${resumed} PICK YOUR SIN player timer(s). Saved progress is unchanged; fresh prompts were issued.` : 'No waiting PICK YOUR SIN players need resuming.',
+        text: resumed
+          ? `▶️ ${mention(playerId)} has been restored to the saved PICK YOUR SIN prompt and progress. Other participants were left untouched.`
+          : `No recoverable removed PICK YOUR SIN state was found for ${mention(playerId)}. The 15-minute recovery window may have expired.`,
+        mentions: [playerId],
         quoted: message
       });
     }
