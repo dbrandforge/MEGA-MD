@@ -6,27 +6,27 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 
 ## Workstream 1 — Runtime performance and reliability
 
-- [ ] Trace repeated Baileys Signal session writes and distinguish actual key changes from unchanged rewrites.
+- [x] Add aggregate reconciliation telemetry to distinguish unchanged persisted/in-flight/deferred keys from genuinely changed session values without logging key identifiers. Production evidence is still required before changing persistence policy.
 - [ ] Preserve MongoDB primary and backup durability, write-behind behaviour, and single-writer lease semantics while reducing redundant serialization, hashing and writes.
-- [ ] Profile scheduler tasks individually; isolate slow jobs so one long task does not block unrelated scheduled work.
-- [ ] Review per-chat inbound queue fairness, backpressure, command execution and outbound send latency.
-- [ ] Add regression coverage and focused telemetry for queue wait, handler duration, scheduler duration, memory and auth persistence volume.
+- [x] Split scheduled messages, birthdays and group lifecycle into independent single-flight lanes; group work is bounded to three concurrent groups. Continue measuring each lane in production.
+- [x] Reviewed the per-chat queue: FIFO per chat, fair ready-chat scheduling, four concurrent chats and bounded per-chat/global backlog. Added short-lived access and Hangman state caches to reduce repeated Mongo reads. Outbound send latency still needs measurement.
+- [ ] Auth reconciliation telemetry and targeted regression tests added. Queue/handler/scheduler duration and memory telemetry still need end-to-end verification.
 
 ## Workstream 2 — Soft-mute lifecycle
 
-- [ ] Make an in-memory active-mute registry the hot-path source of truth.
+- [x] Preserve the existing memory-first active-mute cache and use the shared one-shot timer registry for individual expiry.
 - [ ] Persist each mute's group, canonical participant, expiry and metadata for restart recovery.
-- [ ] Arm one one-shot timer per active mute; do not poll groups or query MongoDB on every message.
+- [x] Individual soft mute and timed group mute use one-shot expiry timers; expiry is not discovered by periodic group scans.
 - [ ] On expiry, atomically clear the active state, execute expiry handling and announce the unmute.
-- [ ] Restore pending timers at startup; safely handle long timer ranges, stale callbacks, replacement mutes, manual unmute, duplicate expiry and process restarts.
+- [x] One-shot timer registry supports replacement, cancellation, long deadlines and callback isolation; soft-mute and timed group-mute timers are restored at startup. Manual override and cross-control precedence are integrated.
 - [ ] Retain identity normalization and durable retry for expiry announcements.
 
 ## Workstream 3 — Multiplayer Scrabble
 
-- [ ] Replace the current two-player-only assumptions with a shared match model supporting multiple players on one board.
-- [ ] Give every participant a private rack and maintain individual cumulative scores.
-- [ ] Serialize turn mutations per match and preserve word validation, cross-words, premium squares, blanks, exchanges, passes and end-game scoring.
-- [ ] Support ties, multiple independent concurrent rooms, idempotent actions, inactivity handling and restart recovery.
+- [x] Shared Scrabble engine supports 2–4 players on one board; invitation lobbies wait for all invited players.
+- [x] Each participant receives a private rack and maintains an individual score.
+- [x] Per-group Scrabble command queue serializes mutations; existing validation, cross-words, premium squares, blanks, exchanges and scoring are preserved with multiplayer turn rotation.
+- [ ] Tie-aware scoring and existing 48-hour inactivity closure/restart recovery remain. Add command idempotency and explicit multi-room isolation tests.
 - [ ] Add engine and command-handler tests before enabling multiplayer in groups.
 
 ## Workstream 4 — Five new multiplayer games
@@ -54,7 +54,7 @@ Improve runtime responsiveness and reliability before expanding the group-games 
 - Player registration, removal, disconnect and inactivity handling.
 - Clear command help and discovery through `.games`.
 
-## Delivery order
+## Current implementation status\n\nThe branch now contains the shared one-shot timer registry, per-group control serialization, timed group-mute and quick-lock deadlines, isolated scheduler lanes, Hangman/game-access hot-path caches, aggregate auth-key reconciliation telemetry, multiplayer Scrabble (2–4 players), and initial command implementations for all five new games. The five game commands have persisted room state, group-level serialization, private role/word delivery where relevant, and Pictionary round timer recovery. They are initial playable implementations, not yet production-ready: Mafia/Werewolf phase UX, player leave/removal and inactivity handling across all games, stronger duplicate-action protection, and full end-to-end tests remain open.\n\nNo production merge, deploy, WhatsApp relink or auth reset has been performed.\n\n## Delivery order
 
 1. Runtime stability and performance.
 2. Soft-mute lifecycle redesign.
