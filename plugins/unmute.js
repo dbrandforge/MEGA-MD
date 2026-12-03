@@ -6,6 +6,7 @@ import { getCachedGroupMetadata } from '../lib/isOwner.js';
 import { cancelTimedGroupMuteTimer } from './schedule.js';
 import { cancelQuickLock, restoreQuickLock } from './grouplock.js';
 import { scheduleTimedGroupMuteExpiry } from './schedule.js';
+import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 function mention(jid) {
     return `@${(jid || '').split('@')[0]}`;
@@ -59,7 +60,7 @@ export default {
             }
         }
 
-        if (!user) {
+        if (!user) return withGroupControlLock(chatId, async () => {
             cancelTimedGroupMuteTimer(chatId);
             const previousQuickLock = await cancelQuickLock(chatId, 'manual-unmute');
             const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
