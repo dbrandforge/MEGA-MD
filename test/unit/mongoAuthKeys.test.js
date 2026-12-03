@@ -65,7 +65,7 @@ describe('mongo auth key store', () => {
         store.close();
     });
 
-    it('keeps both primary and recovery session writes within the global batch ceiling', async () => {
+    it('keeps both primary and recovery session writes within the global 50-key batch ceiling', async () => {
         const primarySizes = [];
         const backupSizes = [];
         const primary = { bulkWrite: async operations => { primarySizes.push(operations.length); } };
@@ -79,8 +79,8 @@ describe('mongo auth key store', () => {
         await store.set({ session: sessions });
         await store.flush();
         store.close();
-        expect(primarySizes).toEqual([200, 200, 60]);
-        expect(backupSizes).toEqual([200, 200, 60]);
+        expect(primarySizes).toEqual([50, 50, 50, 50, 50, 50]);
+        expect(backupSizes).toEqual([50, 50, 50, 50, 50, 50]);
     });
 
     it('uses the same filenames as the multi-file auth state', () => {
@@ -119,7 +119,7 @@ describe('mongo auth key store', () => {
         store.close(); held.close();
     });
 
-    it('splits a 460-recipient session update into paced batches of at most 200', async () => {
+    it('splits a 460-recipient session update into paced batches of at most 50', async () => {
         const batchSizes = [];
         const model = { bulkWrite: async operations => { batchSizes.push(operations.length); } };
         const store = createMongoKeyStore({ getModel: async () => model, BufferJSON, proto: null, flushMs: 10000, batchCooldownMs: 75 });
@@ -127,7 +127,7 @@ describe('mongo auth key store', () => {
         await store.set({ session: keys });
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([200, 200, 60]);
+        expect(batchSizes).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 10]);
         expect(store.pendingCount()).toBe(0);
     });
 
@@ -240,9 +240,9 @@ describe('mongo auth key store', () => {
         await firstFlush;
         await store.flush();
         store.close();
-        expect(batchSizes).toEqual([200, 50]);
+        expect(batchSizes).toEqual([50, 50, 50, 50, 50]);
         expect(store.pendingCount()).toBe(0);
-        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 2 batch(es)'))).toHaveLength(1);
+        expect(logs.filter(line => line.includes('Persisted 250 changed key(s) in 5 batch(es)'))).toHaveLength(1);
         expect(logs.some(line => line.includes('kinds=session=250'))).toBe(true);
     });
 
