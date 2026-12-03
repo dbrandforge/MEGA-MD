@@ -18,6 +18,10 @@ function cacheGameState(chatId, game) {
   while (gameStateCache.size > GAME_CACHE_MAX) gameStateCache.delete(gameStateCache.keys().next().value);
 }
 function invalidateGameState(chatId) { gameStateCache.delete(chatId); }
+export function clearHangmanGameCache(chatId = null) {
+  if (chatId) invalidateGameState(chatId);
+  else gameStateCache.clear();
+}
 const USED_KEY = 'hangmanUsedWords';
 const RECORD_KEY = 'hangmanHighScores';
 const MAX_WRONG = 6;
