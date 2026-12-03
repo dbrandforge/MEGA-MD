@@ -516,6 +516,10 @@ async function runGroupLockSchedule(sock, chatId) {
 
         // Durable one-off lock: evaluated by this existing scheduler and restored from MongoDB.
         let quickLock = await store.getSettingOrThrow(chatId, QUICK_LOCK_KEY);
+        const timedMute = (state.locked || quickLock?.status === 'locked')
+            ? await store.getSettingOrThrow(chatId, 'timedGroupMute')
+            : null;
+        const timedMuteActive = Boolean(timedMute && (timedMute.active === true || (timedMute.active === undefined && Number(timedMute.until) > Date.now())));
         if (quickLock?.status === 'scheduled' || quickLock?.status === 'locked') scheduleQuickLockWake(sock, chatId, quickLock);
 
         // A pending one-off lock owns this group's lifecycle until activation.
