@@ -138,6 +138,7 @@ describe('Hangman command difficulty integration', () => {
     expect(saved[2].difficulty).toBe('extreme');
 
     vi.clearAllMocks();
+    clearHangmanGameCache();
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });
@@ -146,6 +147,7 @@ describe('Hangman command difficulty integration', () => {
     expect(saved[2].difficulty).toBe('normal');
 
     vi.clearAllMocks();
+    clearHangmanGameCache();
     store.getSettingOrThrow.mockResolvedValue(null);
     store.saveSettingVerified.mockResolvedValue(true);
     isGameAllowed.mockResolvedValue({ ok: true });
