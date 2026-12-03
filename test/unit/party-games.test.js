@@ -130,5 +130,32 @@ describe('multiplayer party-game registration', () => {
     expect(saved.alive).not.toContain(players[0]);
   });
 
+  it('finishes Pictionary after two drawing turns per player and ranks combined scores', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net'];
+    const game={type:'pictionary',chatId:GROUP,status:'active',phase:'guess',round:4,maxRounds:4,host:players[0],players,artist:players[0],artistIndex:1,word:'orchard',roundId:'ABC123',deadline:Date.now()+50000,scores:{[players[1]]:10},artistPoints:{[players[0]]:1}};
+    state.values.set(GROUP+':partyGame_pictionary',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:players[1]},message:{conversation:'.pictionary guess orchard'}};
+    await runPartyGame('pictionary',sock,message,['guess','orchard'],{chatId:GROUP,senderId:players[1],config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_pictionary');
+    expect(saved.status).toBe('finished');
+    expect(saved.result).toBe('winner');
+    expect(saved.winner).toBe(players[1]);
+    expect(saved.finalScores[players[1]]).toBe(12);
+  });
+
+  it('announces the recovered Pictionary round result when its deadline elapsed during downtime', async () => {
+    const players=['p1@s.whatsapp.net','p2@s.whatsapp.net'];
+    const game={type:'pictionary',chatId:GROUP,status:'active',phase:'drawing',round:2,maxRounds:2,host:players[0],players,artist:players[0],artistIndex:0,word:'rocket',roundId:'OLD123',deadline:Date.now()-1000,scores:{[players[1]]:3},artistPoints:{[players[0]]:2}};
+    state.values.set(GROUP+':partyGame_pictionary',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    await restorePartyGameTimers(sock,[GROUP]);
+    const saved=state.values.get(GROUP+':partyGame_pictionary');
+    expect(saved.status).toBe('finished');
+    expect(sock.sendMessage).toHaveBeenCalledTimes(2);
+    expect(sock.sendMessage.mock.calls[0][1].text).toContain('round expired');
+    expect(sock.sendMessage.mock.calls[1][1].text).toContain('PICTIONARY COMPLETE');
+  });
+
 
 });
