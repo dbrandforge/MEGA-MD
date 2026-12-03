@@ -37,9 +37,9 @@ describe('incremental session backup batching', () => {
     it('splits large recipient-session updates into bounded bulk-write batches', () => {
         const operations = Array.from({ length: 981 }, (_, index) => ({ updateOne: { filter: { filename: `session-${index}.json` } } }));
         const batches = chunkOperations(operations);
-        expect(batches.map(batch => batch.length)).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 31]);
+        expect(batches.map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
         expect(batches.flat()).toEqual(operations);
-        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 31]);
+        expect(chunkOperations(operations, 250).map(batch => batch.length)).toEqual([200, 200, 200, 200, 181]);
     });
 
     it('returns no batches for invalid input and handles an empty change set', () => {
