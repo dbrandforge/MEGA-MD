@@ -44,6 +44,7 @@ const GOODMORNING_INDEX_KEY = 'groupLockGoodmorningIndex';
 const DAY_UNLOCK_GREETING_KEY = 'groupDayUnlockGreeting';
 const GROUP_LOCK_SCHEDULE_KEY = 'groupLockSchedule';
 const QUICK_LOCK_KEY = 'groupQuickLock_v1';
+const quickLockTimerSignatures = new Map();
 const quickLockTimers = createOneShotTimerRegistry({
     onError: (error, key) => console.error(`[GroupLock] Quick-lock timer failed for ${key}:`, error.message)
 });
@@ -80,11 +81,18 @@ function quickLockTimerKey(chatId) { return `quick-lock:${chatId}`; }
 function scheduleQuickLockWake(sock, chatId, record) {
     const status = record?.status;
     const dueAt = status === 'scheduled' ? Number(record.startAt) : status === 'locked' ? Number(record.endAt) : NaN;
+    const key = quickLockTimerKey(chatId);
     if (!Number.isFinite(dueAt) || dueAt <= 0 || !['scheduled', 'locked'].includes(status)) {
-        quickLockTimers.cancel(quickLockTimerKey(chatId));
+        quickLockTimerSignatures.delete(key);
+        quickLockTimers.cancel(key);
         return false;
     }
-    quickLockTimers.schedule(quickLockTimerKey(chatId), dueAt, async () => {
+    const signature = status + ':' + dueAt;
+    if (quickLockTimerSignatures.get(key) === signature && quickLockTimers.has(key)) return true;
+    quickLockTimerSignatures.set(key, signature);
+    const wakeAt = dueAt > Date.now() ? dueAt : Date.now() + 30000;
+    quickLockTimers.schedule(key, wakeAt, async () => {
+        quickLockTimerSignatures.delete(key);
         const activeSocket = global.__forgeSock || sock;
         if (!activeSocket) throw new Error('No active WhatsApp socket for quick-lock transition.');
         await checkGroupLockSchedule(activeSocket, chatId);
@@ -92,16 +100,16 @@ function scheduleQuickLockWake(sock, chatId, record) {
         if (!latest?.ok) throw new Error('Quick-lock state could not be read after transition.');
         const current = latest.found ? latest.value : null;
         if (current?.status === 'scheduled' || current?.status === 'locked') {
-            const nextDue = current.status === 'scheduled' ? Number(current.startAt) : Number(current.endAt);
-            scheduleQuickLockWake(activeSocket, chatId, { ...current, [current.status === 'scheduled' ? 'startAt' : 'endAt']: Math.max(nextDue, Date.now() + 30000) });
+            scheduleQuickLockWake(activeSocket, chatId, current);
         } else {
-            quickLockTimers.cancel(quickLockTimerKey(chatId));
+            quickLockTimerSignatures.delete(key);
+            quickLockTimers.cancel(key);
         }
     });
     return true;
 }
-
 export async function cancelQuickLock(chatId, source = 'manual') {
+    quickLockTimerSignatures.delete(quickLockTimerKey(chatId));
     quickLockTimers.cancel(quickLockTimerKey(chatId));
     const read = await store.getSettingResult(chatId, QUICK_LOCK_KEY);
     if (!read?.ok) throw new Error('Quick-lock state could not be read.');
