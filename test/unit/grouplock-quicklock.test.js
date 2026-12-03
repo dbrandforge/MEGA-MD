@@ -34,7 +34,7 @@ vi.mock('../../data/groupLifecycleMessages.js', () => ({
 }));
 vi.mock('../../config.js', () => ({ default: {} }));
 
-import groupLockCommand, { checkGroupLockSchedule } from '../../plugins/grouplock.js';
+import groupLockCommand, { checkGroupLockSchedule, cancelQuickLock } from '../../plugins/grouplock.js';
 
 const GROUP = '120363000000000001@g.us';
 const QUICK_LOCK_KEY = 'groupQuickLock_v1';
@@ -46,7 +46,8 @@ describe('quicklock scheduler lifecycle', () => {
         vi.useFakeTimers();
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+        await cancelQuickLock(GROUP, 'test-cleanup');
         vi.useRealTimers();
     });
 
