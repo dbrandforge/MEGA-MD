@@ -99,6 +99,20 @@ describe('gameplay-aware AI protection', () => {
         await expect(isGroupGameplayActive('120363000000000001@g.us')).resolves.toBe(true);
     });
 
+    it('fails open for optional media validation when game state cannot be read', async () => {
+        vi.mocked(store.getSettingOrThrow).mockRejectedValue(new Error('temporary Mongo read failure'));
+        await expect(isGroupGameplayActive(
+            '120363000000000001@g.us',
+            false,
+            { failClosed: false }
+        )).resolves.toBe(false);
+    });
+
+    it('still recognizes an active in-memory Tic Tac Toe match without database reads', async () => {
+        expect(await isGroupGameplayActive('120363000000000001@g.us', true)).toBe(true);
+        expect(store.getSettingOrThrow).not.toHaveBeenCalled();
+    });
+
     it('recognizes active PICK YOUR SIN and Scrabble sessions', () => {
         expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active' } } })).toBe(true);
         expect(hasActiveGameplayState({ scrabble: { one: { status: 'active' } } })).toBe(true);
