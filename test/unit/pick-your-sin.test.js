@@ -52,6 +52,42 @@ describe('Pick Your Sin sessions', () => {
     }
   });
 
+  it('requires a reply to the colour prompt or a bot mention before accepting a colour', async () => {
+    let sent = 0;
+    const sock = {
+      user: { id: '234899999999:1@s.whatsapp.net' },
+      sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } }))
+    };
+    await beginPickYourSinSession(sock, chatId, players, 'admin@s.whatsapp.net');
+
+    const session = Object.values(state.pickYourSinSessions)[0];
+    const promptId = session.playerStates[players[0]].colorPromptMessageId;
+    expect(promptId).toBeTruthy();
+    const sentBefore = sock.sendMessage.mock.calls.length;
+
+    const unaddressed = await handlePickYourSinMessage(sock, chatId, {
+      key: { id: 'ordinary-red', fromMe: false },
+      message: { conversation: 'red' }
+    }, 'red', players[0]);
+
+    expect(unaddressed).toBe(false);
+    expect(sock.sendMessage).toHaveBeenCalledTimes(sentBefore);
+    expect(state.pickYourSinSessions[session.id].playerStates[players[0]].color).toBeNull();
+
+    const replied = await handlePickYourSinMessage(sock, chatId, {
+      key: { id: 'reply-red', fromMe: false },
+      message: {
+        extendedTextMessage: {
+          text: 'red',
+          contextInfo: { stanzaId: promptId, participant: sock.user.id }
+        }
+      }
+    }, 'red', players[0]);
+
+    expect(replied).toBe(true);
+    expect(state.pickYourSinSessions[session.id].playerStates[players[0]].color).toBe('red');
+  });
+
   it('never repeats a truth between different players in the same session', async () => {
     let sent = 0;
     const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } })) };
