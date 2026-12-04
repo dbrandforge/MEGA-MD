@@ -12,6 +12,13 @@ import {
 } from '../../lib/gameSessionRuntime.js';
 
 describe('global game-session runtime fence', () => {
+  it('does not runtime-fence temporary Pick Your Sin selection setup state', () => {
+    const selection = { status: 'pending', players: ['user@s.whatsapp.net'] };
+    expect(isGameSessionSetting('pickYourSinSelection')).toBe(false);
+    expect(isGameSessionSetting('pickYourSinSessions')).toBe(true);
+    expect(stampGameSessionValue('pickYourSinSelection', selection)).toBe(selection);
+  });
+
   it('stamps live game state without exposing metadata to normal session iteration', () => {
     const session = stampGameSessionValue('hotseatSession', {
       status: 'active',
