@@ -150,6 +150,16 @@ describe('handleMessages', () => {
         expect(handleHotSeatAnswer).not.toHaveBeenCalled();
     });
 
+    it('does not apply the game voice-note rejection to an unaddressed group voice note', async () => {
+        const msg = createMockMessage({ text: '', isGroup: true });
+        msg.message = { audioMessage: { ptt: true, contextInfo: {} } };
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        const gameVoiceReplies = sock._sent.filter(item =>
+            item.content?.text?.includes('Voice notes are not accepted for this active game')
+        );
+        expect(gameVoiceReplies).toHaveLength(0);
+    });
+
     it('prioritizes an active Hot Seat answer over the generic bot keyword trigger', async () => {
         const { handleHotSeatAnswer } = await import('../../plugins/hotseat.js');
         const { sendGenderAwareBotResponse } = await import('../../plugins/alive.js');
