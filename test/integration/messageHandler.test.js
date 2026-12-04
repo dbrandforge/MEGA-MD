@@ -144,10 +144,14 @@ describe('handleMessages', () => {
     it('does not run game continuations for ordinary unaddressed group messages', async () => {
         const { handlePickYourSinMessage } = await import('../../plugins/pick-your-sin.js');
         const { handleHotSeatAnswer } = await import('../../plugins/hotseat.js');
+        const { handleTicTacToeMove } = await import('../../plugins/tictactoe.js');
         const msg = createMockMessage({ text: 'red', isGroup: true });
         await handleMessages(sock, { messages: [msg], type: 'notify' });
+        const number = createMockMessage({ text: '1', isGroup: true });
+        await handleMessages(sock, { messages: [number], type: 'notify' });
         expect(handlePickYourSinMessage).not.toHaveBeenCalled();
         expect(handleHotSeatAnswer).not.toHaveBeenCalled();
+        expect(handleTicTacToeMove).not.toHaveBeenCalled();
     });
 
     it('does not apply the game voice-note rejection to an unaddressed group voice note', async () => {
