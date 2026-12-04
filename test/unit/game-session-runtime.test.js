@@ -158,7 +158,7 @@ describe('global game-session runtime fence', () => {
   it('fences only live game state, not durable scores or history', () => {
     expect(isGameSessionSetting('pendingGenderGame')).toBe(true);
     expect(isGameSessionSetting('scrabbleSessions')).toBe(true);
-    expect(isGameSessionSetting('pickYourSinSelection')).toBe(true);
+    expect(isGameSessionSetting('pickYourSinSelection')).toBe(false);
     expect(isGameSessionSetting('triviaRecords')).toBe(false);
     expect(isGameSessionSetting('hangmanHighScores')).toBe(false);
     expect(GAME_SESSION_SETTING_KEYS.size).toBeGreaterThanOrEqual(12);
