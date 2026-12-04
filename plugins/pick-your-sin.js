@@ -131,13 +131,15 @@ async function sendColorPrompt(sock, chatId, session, playerId) {
   state.waiting = false;
   state.awaitingColor = true;
   state.questionMessageId = null;
+  state.colorPromptMessageId = null;
   // Invalidate any delayed continuation once the player is back at colour selection.
   state.nextPromptToken = null;
   const previous = state.lastColor ? ` Your previous colour was ${COLORS[state.lastColor].label}; choose a different one.` : '';
-  await sock.sendMessage(chatId, {
+  const sentPrompt = await sock.sendMessage(chatId, {
     text: `🎨 @${playerId.split('@')[0]}, choose your next folder: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
     mentions: [playerId]
   });
+  state.colorPromptMessageId = sentPrompt?.key?.id || null;
   const latest = await getSessions(chatId);
   latest[session.id] = session;
   await saveSessions(chatId, latest);
@@ -778,6 +780,20 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
   const state = session.playerStates[playerId];
   if (!state || state.status !== 'active') return false;
 
+  // A bare colour word is not a game answer. Reply to this prompt or mention the bot.
+  if (!state.color) {
+    const addressContext = getPickYourSinMessageContext(message);
+    const botIds = [sock.user?.id, sock.user?.lid].filter(Boolean)
+      .map(value => String(value).split(':')[0].split('@')[0]);
+    const mentionedBot = (addressContext.mentionedJid || []).some(id =>
+      botIds.includes(String(id || '').split(':')[0].split('@')[0])
+    );
+    const repliedToColorPrompt = Boolean(
+      state.colorPromptMessageId && addressContext.stanzaId === state.colorPromptMessageId
+    );
+    if (!mentionedBot && !repliedToColorPrompt) return false;
+  }
+
   if (!state.gender) {
     const gender = await getUserGender(playerId, sock);
     if (!gender) {
@@ -810,6 +826,7 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
       return true;
     }
     state.color = color;
+    state.colorPromptMessageId = null;
     state.lastColor = color;
     state.awaitingColor = false;
     // A colour choice can arrive at the cooldown boundary before the timer
@@ -821,15 +838,14 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
   }
 
   const context = getPickYourSinMessageContext(message);
-  const botId = String(sock.user?.id || '').split(':')[0].split('@')[0];
-  const mentioned = (context.mentionedJid || []).some(id => String(id).split(':')[0].split('@')[0] === botId);
+  const botIds = [sock.user?.id, sock.user?.lid].filter(Boolean)
+    .map(value => String(value).split(':')[0].split('@')[0]);
+  const mentioned = (context.mentionedJid || []).some(id =>
+    botIds.includes(String(id || '').split(':')[0].split('@')[0])
+  );
   const replied = Boolean(state.questionMessageId && context.stanzaId === state.questionMessageId);
   const mediaKind = getPickYourSinMediaKind(message);
-  // A selected player may submit proof directly while their active dare is waiting;
-  // this also supports WhatsApp view-once media, whose clients may omit reply context.
-  const isDareMedia = state.currentType === 'dare' && state.waiting
-    && ['voice', 'image', 'video'].includes(mediaKind);
-  if (!replied && !mentioned && !isDareMedia) return false;
+  if (!replied && !mentioned) return false;
 
   const access = await isGameAllowed(chatId, 'pickyoursin');
   if (!access.ok) {
