@@ -34,7 +34,11 @@ describe('group-wide game lock', () => {
 
   it('locks every game through the shared access gate', async () => {
     await setGlobalGameLock('120363000000000000@g.us', true);
-    for (const game of ['hangman', 'math', 'trivia', 'wyr', 'tictactoe', 'basket', 'wcw', 'hotseat', 'anonymous', 'tod']) {
+    for (const game of [
+      'hangman', 'math', 'trivia', 'wyr', 'tictactoe', 'basket', 'wcw',
+      'hotseat', 'anonymous', 'tod', 'pickyoursin', 'sudoku', 'chess',
+      'checkers', 'scrabble'
+    ]) {
       const result = await isGameAllowed('120363000000000000@g.us', game);
       expect(result.ok).toBe(false);
       expect(result.globalLock).toBe(true);
