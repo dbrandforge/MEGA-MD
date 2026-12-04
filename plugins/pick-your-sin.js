@@ -728,6 +728,7 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
       passUsed: false,
       waiting: false,
       questionMessageId: null,
+      colorPromptMessageId: null,
       cooldownUntil: null
     };
   }
@@ -751,10 +752,15 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
   }
   sessions[session.id] = session;
   await saveSessions(chatId, sessions);
-  await sock.sendMessage(chatId, {
+  const selectionPrompt = await sock.sendMessage(chatId, {
     text: `🔥 *PICK YOUR SIN — THE FOUR FOLDERS ARE OPEN*\n\n${session.players.length} participants are in: ${session.players.map(mention).join(' ')}\nEach player plays independently. The four folders contain different hidden intensity levels — the colour never reveals the level.\n\nChoose one folder by typing its name or sending its emoji:\n❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH\n\nYour gender selects the question bank; your folder selects the hidden intensity. Each player gets two rounds: five truths and one action dare per round. One pass per session. 30-second cooldown between prompts.`,
     mentions: session.players
   });
+  const colorPromptId = selectionPrompt?.key?.id || null;
+  if (colorPromptId) {
+    for (const state of Object.values(states)) state.colorPromptMessageId = colorPromptId;
+    await saveSessions(chatId, sessions);
+  }
   for (const [playerId, state] of Object.entries(states)) {
     if (state.waitingForGender) {
       await sock.sendMessage(chatId, {
