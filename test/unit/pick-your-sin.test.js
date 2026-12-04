@@ -294,7 +294,7 @@ describe('Pick Your Sin sessions', () => {
     expect(session.playerStates[players[0]].waiting).toBe(false);
   });
 
-  it('accepts an unquoted view-once video for the active dare and records response metadata only', async () => {
+  it('requires a bot-prompt reply for view-once dare media and records response metadata only', async () => {
     let sent = 0;
     const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } })) };
     await beginPickYourSinSession(sock, chatId, players, 'admin@s.whatsapp.net');
@@ -314,9 +314,26 @@ describe('Pick Your Sin sessions', () => {
 
     let session = Object.values(state.pickYourSinSessions)[0];
     expect(session.playerStates[players[0]].currentType).toBe('dare');
+    const darePromptId = session.playerStates[players[0]].questionMessageId;
+    const unquoted = await handlePickYourSinMessage(sock, chatId, {
+      key: { id: 'unquoted-view-once-proof', fromMe: false },
+      message: { viewOnceMessageV2: { message: { videoMessage: {} } } }
+    }, '', players[0]);
+    expect(unquoted).toBe(false);
+    expect(session.playerStates[players[0]].step).toBe(5);
+    expect(session.playerStates[players[0]].waiting).toBe(true);
+
     const handled = await handlePickYourSinMessage(sock, chatId, {
       key: { id: 'view-once-dare-proof', fromMe: false },
-      message: { viewOnceMessageV2: { message: { videoMessage: {} } } }
+      message: {
+        viewOnceMessageV2: {
+          message: {
+            videoMessage: {
+              contextInfo: { stanzaId: darePromptId, participant: sock.user.id }
+            }
+          }
+        }
+      }
     }, '', players[0]);
 
     session = Object.values(state.pickYourSinSessions)[0];
