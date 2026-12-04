@@ -131,13 +131,15 @@ async function sendColorPrompt(sock, chatId, session, playerId) {
   state.waiting = false;
   state.awaitingColor = true;
   state.questionMessageId = null;
+  state.colorPromptMessageId = null;
   // Invalidate any delayed continuation once the player is back at colour selection.
   state.nextPromptToken = null;
   const previous = state.lastColor ? ` Your previous colour was ${COLORS[state.lastColor].label}; choose a different one.` : '';
-  await sock.sendMessage(chatId, {
-    text: `🎨 @${playerId.split('@')[0]}, choose your next folder: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
+  const sentPrompt = await sock.sendMessage(chatId, {
+    text: `🎨 @${playerId.split('@')[0]}, reply to this message with your next folder or mention the bot: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
     mentions: [playerId]
   });
+  state.colorPromptMessageId = sentPrompt?.key?.id || null;
   const latest = await getSessions(chatId);
   latest[session.id] = session;
   await saveSessions(chatId, latest);
@@ -442,8 +444,19 @@ function promptUsageKey(card, type) {
 }
 
 async function findPlayerKey(sock, players, userId) {
-  for (const player of players || []) {
-    if (player === userId || await sameWhatsAppUser(sock, player, userId)) return player;
+  const candidates = Array.isArray(players) ? players : [];
+  // Session participants are canonicalized when the game starts, so normal
+  // gameplay should resolve by direct string match without WhatsApp ID lookups.
+  const exact = candidates.find(player => player === userId);
+  if (exact) return exact;
+
+  // Keep compatibility with legacy sessions that still store LID identities.
+  // Never compare every canonical PN participant through the identity resolver.
+  const legacyLids = candidates.filter(player => String(player || '').includes('@lid'));
+  if (!legacyLids.length) return null;
+  const canonicalUserId = (await canonicalWhatsAppUserId(sock, userId)) || userId;
+  for (const player of legacyLids) {
+    if (player === userId || await sameWhatsAppUser(sock, player, canonicalUserId)) return player;
   }
   return null;
 }
@@ -726,6 +739,7 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
       passUsed: false,
       waiting: false,
       questionMessageId: null,
+      colorPromptMessageId: null,
       cooldownUntil: null
     };
   }
@@ -749,10 +763,15 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
   }
   sessions[session.id] = session;
   await saveSessions(chatId, sessions);
-  await sock.sendMessage(chatId, {
-    text: `🔥 *PICK YOUR SIN — THE FOUR FOLDERS ARE OPEN*\n\n${session.players.length} participants are in: ${session.players.map(mention).join(' ')}\nEach player plays independently. The four folders contain different hidden intensity levels — the colour never reveals the level.\n\nChoose one folder by typing its name or sending its emoji:\n❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH\n\nYour gender selects the question bank; your folder selects the hidden intensity. Each player gets two rounds: five truths and one action dare per round. One pass per session. 30-second cooldown between prompts.`,
+  const selectionPrompt = await sock.sendMessage(chatId, {
+    text: `🔥 *PICK YOUR SIN — THE FOUR FOLDERS ARE OPEN*\n\n${session.players.length} participants are in: ${session.players.map(mention).join(' ')}\nEach player plays independently. The four folders contain different hidden intensity levels — the colour never reveals the level.\n\nReply to this message with your colour or mention the bot:\n❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH\n\nYour gender selects the question bank; your folder selects the hidden intensity. Each player gets two rounds: five truths and one action dare per round. One pass per session. 30-second cooldown between prompts.`,
     mentions: session.players
   });
+  const colorPromptId = selectionPrompt?.key?.id || null;
+  if (colorPromptId) {
+    for (const state of Object.values(states)) state.colorPromptMessageId = colorPromptId;
+    await saveSessions(chatId, sessions);
+  }
   for (const [playerId, state] of Object.entries(states)) {
     if (state.waitingForGender) {
       await sock.sendMessage(chatId, {
@@ -777,6 +796,20 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
   if (!playerId) return false;
   const state = session.playerStates[playerId];
   if (!state || state.status !== 'active') return false;
+
+  // A bare colour word is not a game answer. Reply to this prompt or mention the bot.
+  if (!state.color) {
+    const addressContext = getPickYourSinMessageContext(message);
+    const botIds = [sock.user?.id, sock.user?.lid].filter(Boolean)
+      .map(value => String(value).split(':')[0].split('@')[0]);
+    const mentionedBot = (addressContext.mentionedJid || []).some(id =>
+      botIds.includes(String(id || '').split(':')[0].split('@')[0])
+    );
+    const repliedToColorPrompt = Boolean(
+      state.colorPromptMessageId && addressContext.stanzaId === state.colorPromptMessageId
+    );
+    if (!mentionedBot && !repliedToColorPrompt) return false;
+  }
 
   if (!state.gender) {
     const gender = await getUserGender(playerId, sock);
@@ -810,6 +843,7 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
       return true;
     }
     state.color = color;
+    state.colorPromptMessageId = null;
     state.lastColor = color;
     state.awaitingColor = false;
     // A colour choice can arrive at the cooldown boundary before the timer
@@ -821,15 +855,14 @@ async function handlePickYourSinMessageLocked(sock, chatId, message, text, sende
   }
 
   const context = getPickYourSinMessageContext(message);
-  const botId = String(sock.user?.id || '').split(':')[0].split('@')[0];
-  const mentioned = (context.mentionedJid || []).some(id => String(id).split(':')[0].split('@')[0] === botId);
+  const botIds = [sock.user?.id, sock.user?.lid].filter(Boolean)
+    .map(value => String(value).split(':')[0].split('@')[0]);
+  const mentioned = (context.mentionedJid || []).some(id =>
+    botIds.includes(String(id || '').split(':')[0].split('@')[0])
+  );
   const replied = Boolean(state.questionMessageId && context.stanzaId === state.questionMessageId);
   const mediaKind = getPickYourSinMediaKind(message);
-  // A selected player may submit proof directly while their active dare is waiting;
-  // this also supports WhatsApp view-once media, whose clients may omit reply context.
-  const isDareMedia = state.currentType === 'dare' && state.waiting
-    && ['voice', 'image', 'video'].includes(mediaKind);
-  if (!replied && !mentioned && !isDareMedia) return false;
+  if (!replied && !mentioned) return false;
 
   const access = await isGameAllowed(chatId, 'pickyoursin');
   if (!access.ok) {

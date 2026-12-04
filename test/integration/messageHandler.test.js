@@ -16,6 +16,7 @@ vi.mock('../../plugins/antitag.js', () => ({ handleTagDetection: vi.fn(async () 
 vi.mock('../../plugins/mention.js', () => ({ handleMentionDetection: vi.fn(async () => {}) }));
 vi.mock('../../plugins/chatbot.js', () => ({ handleChatbotResponse: vi.fn(async () => {}) }));
 vi.mock('../../plugins/tictactoe.js', () => ({ handleTicTacToeMove: vi.fn(async () => {}), default: { command: 'tictactoe', handler: vi.fn(), aliases: ['ttt'], category: 'games', description: 'test' } }));
+vi.mock('../../plugins/pick-your-sin.js', () => ({ handlePickYourSinMessage: vi.fn(async () => false) }));
 vi.mock('../../plugins/autoreply.js', () => ({ handleAutoReply: vi.fn(async () => false) }));
 vi.mock('../../plugins/antispam.js', () => ({ handleAntiSpam: vi.fn(async () => false), invalidateGroupCache: vi.fn(() => {}) }));
 vi.mock('../../plugins/softmute.js', () => ({ handleSoftMuteMessage: vi.fn(async () => false) }));
@@ -140,11 +141,40 @@ describe('handleMessages', () => {
         expect(trackHotSeatReader).not.toHaveBeenCalled();
     });
 
+    it('does not run game continuations for ordinary unaddressed group messages', async () => {
+        const { handlePickYourSinMessage } = await import('../../plugins/pick-your-sin.js');
+        const { handleHotSeatAnswer } = await import('../../plugins/hotseat.js');
+        const { handleTicTacToeMove } = await import('../../plugins/tictactoe.js');
+        const msg = createMockMessage({ text: 'red', isGroup: true });
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        const number = createMockMessage({ text: '1', isGroup: true });
+        await handleMessages(sock, { messages: [number], type: 'notify' });
+        expect(handlePickYourSinMessage).not.toHaveBeenCalled();
+        expect(handleHotSeatAnswer).not.toHaveBeenCalled();
+        expect(handleTicTacToeMove).not.toHaveBeenCalled();
+    });
+
+    it('does not apply the game voice-note rejection to an unaddressed group voice note', async () => {
+        const msg = createMockMessage({ text: '', isGroup: true });
+        msg.message = { audioMessage: { ptt: true, contextInfo: {} } };
+        await handleMessages(sock, { messages: [msg], type: 'notify' });
+        const gameVoiceReplies = sock._sent.filter(item =>
+            item.content?.text?.includes('Voice notes are not accepted for this active game')
+        );
+        expect(gameVoiceReplies).toHaveLength(0);
+    });
+
     it('prioritizes an active Hot Seat answer over the generic bot keyword trigger', async () => {
         const { handleHotSeatAnswer } = await import('../../plugins/hotseat.js');
         const { sendGenderAwareBotResponse } = await import('../../plugins/alive.js');
         vi.mocked(handleHotSeatAnswer).mockResolvedValueOnce(true);
         const msg = createMockMessage({ text: 'bot', isGroup: true });
+        msg.message = {
+            extendedTextMessage: {
+                text: 'bot',
+                contextInfo: { participant: sock.user.id }
+            }
+        };
         await handleMessages(sock, { messages: [msg], type: 'notify' });
         expect(handleHotSeatAnswer).toHaveBeenCalled();
         expect(sendGenderAwareBotResponse).not.toHaveBeenCalled();
