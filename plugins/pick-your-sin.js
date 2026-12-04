@@ -136,7 +136,7 @@ async function sendColorPrompt(sock, chatId, session, playerId) {
   state.nextPromptToken = null;
   const previous = state.lastColor ? ` Your previous colour was ${COLORS[state.lastColor].label}; choose a different one.` : '';
   const sentPrompt = await sock.sendMessage(chatId, {
-    text: `🎨 @${playerId.split('@')[0]}, choose your next folder: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
+    text: `🎨 @${playerId.split('@')[0]}, reply to this message with your next folder or mention the bot: ❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH.${previous}`,
     mentions: [playerId]
   });
   state.colorPromptMessageId = sentPrompt?.key?.id || null;
@@ -444,8 +444,19 @@ function promptUsageKey(card, type) {
 }
 
 async function findPlayerKey(sock, players, userId) {
-  for (const player of players || []) {
-    if (player === userId || await sameWhatsAppUser(sock, player, userId)) return player;
+  const candidates = Array.isArray(players) ? players : [];
+  // Session participants are canonicalized when the game starts, so normal
+  // gameplay should resolve by direct string match without WhatsApp ID lookups.
+  const exact = candidates.find(player => player === userId);
+  if (exact) return exact;
+
+  // Keep compatibility with legacy sessions that still store LID identities.
+  // Never compare every canonical PN participant through the identity resolver.
+  const legacyLids = candidates.filter(player => String(player || '').includes('@lid'));
+  if (!legacyLids.length) return null;
+  const canonicalUserId = (await canonicalWhatsAppUserId(sock, userId)) || userId;
+  for (const player of legacyLids) {
+    if (player === userId || await sameWhatsAppUser(sock, player, canonicalUserId)) return player;
   }
   return null;
 }
@@ -753,7 +764,7 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
   sessions[session.id] = session;
   await saveSessions(chatId, sessions);
   const selectionPrompt = await sock.sendMessage(chatId, {
-    text: `🔥 *PICK YOUR SIN — THE FOUR FOLDERS ARE OPEN*\n\n${session.players.length} participants are in: ${session.players.map(mention).join(' ')}\nEach player plays independently. The four folders contain different hidden intensity levels — the colour never reveals the level.\n\nChoose one folder by typing its name or sending its emoji:\n❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH\n\nYour gender selects the question bank; your folder selects the hidden intensity. Each player gets two rounds: five truths and one action dare per round. One pass per session. 30-second cooldown between prompts.`,
+    text: `🔥 *PICK YOUR SIN — THE FOUR FOLDERS ARE OPEN*\n\n${session.players.length} participants are in: ${session.players.map(mention).join(' ')}\nEach player plays independently. The four folders contain different hidden intensity levels — the colour never reveals the level.\n\nReply to this message with your colour or mention the bot:\n❤️ RED · 💛 YELLOW · 🧡 ORANGE · 🩶 ASH\n\nYour gender selects the question bank; your folder selects the hidden intensity. Each player gets two rounds: five truths and one action dare per round. One pass per session. 30-second cooldown between prompts.`,
     mentions: session.players
   });
   const colorPromptId = selectionPrompt?.key?.id || null;
