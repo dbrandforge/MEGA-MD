@@ -12,13 +12,12 @@ export function hasActiveTicTacToeGame(chatId) {
 
 export async function handleTicTacToeMove(sock, chatId, senderId, text) {
     try {
-        const access = await isGameAllowed(chatId, 'tictactoe');
-        if (!access.ok) { await sock.sendMessage(chatId, { text: access.msg }); return; }
         const room = Object.values(games).find((room) => room.id.startsWith('tictactoe') &&
             [room.game.playerX, room.game.playerO].includes(senderId) &&
             room.state === 'PLAYING');
-        if (!room)
-            return;
+        if (!room) return;
+        const access = await isGameAllowed(chatId, 'tictactoe');
+        if (!access.ok) { await sock.sendMessage(chatId, { text: access.msg }); return; }
         const isSurrender = /^(surrender|give up)$/i.test(text);
         if (!isSurrender && !/^[1-9]$/.test(text))
             return;
