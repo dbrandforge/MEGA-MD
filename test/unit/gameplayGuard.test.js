@@ -72,6 +72,28 @@ describe('gameplay-aware AI protection', () => {
         expect(store.getSettingOrThrow).not.toHaveBeenCalled();
     });
 
+    it('reads game-session settings in paced batches of at most three', async () => {
+        let inFlight = 0;
+        let maximumInFlight = 0;
+        vi.mocked(store.getSettingOrThrow).mockImplementation(async () => {
+            inFlight += 1;
+            maximumInFlight = Math.max(maximumInFlight, inFlight);
+            await Promise.resolve();
+            inFlight -= 1;
+            return null;
+        });
+        vi.useFakeTimers();
+        try {
+            const pending = isGroupGameplayActive('120363000000000001@g.us');
+            await vi.runAllTimersAsync();
+            await expect(pending).resolves.toBe(false);
+            expect(store.getSettingOrThrow).toHaveBeenCalledTimes(15);
+            expect(maximumInFlight).toBeLessThanOrEqual(3);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
     it('fails closed when any game session cannot be read', async () => {
         vi.mocked(store.getSettingOrThrow).mockRejectedValue(new Error('Mongo read failed'));
         await expect(isGroupGameplayActive('120363000000000001@g.us')).resolves.toBe(true);
