@@ -88,6 +88,21 @@ describe('Pick Your Sin sessions', () => {
     expect(state.pickYourSinSessions[session.id].playerStates[players[0]].color).toBe('red');
   });
 
+  it('matches canonical participant IDs without repeated WhatsApp identity comparisons', async () => {
+    const identity = await import('../../lib/whatsappIdentity.js');
+    const sock = {
+      user: { id: '234899999999:1@s.whatsapp.net' },
+      sendMessage: vi.fn(async () => ({ key: { id: 'bot-prompt' } }))
+    };
+    await beginPickYourSinSession(sock, chatId, players, 'admin@s.whatsapp.net');
+    vi.mocked(identity.sameWhatsAppUser).mockClear();
+
+    const handled = await handlePickYourSinMessage(sock, chatId, colorMessage('red'), 'red', players[4]);
+
+    expect(handled).toBe(true);
+    expect(identity.sameWhatsAppUser).not.toHaveBeenCalled();
+  });
+
   it('never repeats a truth between different players in the same session', async () => {
     let sent = 0;
     const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn(async () => ({ key: { id: `bot-${++sent}` } })) };
