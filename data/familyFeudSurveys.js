@@ -1,0 +1,5510 @@
+// 500 distinct, category-labelled Family Feud survey prompts.
+// Ranked answer boards are game-ready editorial suggestions, not claimed polling results.
+const scores = [35,25,18,12,10];
+const rows = [
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter check before leaving home?",
+    [
+      "Power bank",
+      "Earphones",
+      "Water",
+      "Small bag",
+      "Transport card"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when a bus is full?",
+    [
+      "Earphones",
+      "Exact change",
+      "Umbrella",
+      "Transport card",
+      "Phone with map"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter complain about during rush hour?",
+    [
+      "Taxi or ride app",
+      "Travel ticket",
+      "Small bag",
+      "Power bank",
+      "Bus fare"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter carry for a long journey?",
+    [
+      "Small bag",
+      "A seat near the window",
+      "Earphones",
+      "Water",
+      "Transport card"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter ask a driver before boarding?",
+    [
+      "Phone with map",
+      "Exact change",
+      "Bus fare",
+      "A seat near the window",
+      "Umbrella"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when traffic stops moving?",
+    [
+      "Bus fare",
+      "Transport card",
+      "Earphones",
+      "Water",
+      "Umbrella"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter look for at a bus park?",
+    [
+      "Power bank",
+      "Taxi or ride app",
+      "Exact change",
+      "Bus fare",
+      "Transport card"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do after missing the last bus?",
+    [
+      "Transport card",
+      "Taxi or ride app",
+      "Travel ticket",
+      "Bus fare",
+      "Earphones"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter use to pay a transport fare?",
+    [
+      "Exact change",
+      "Bus fare",
+      "Power bank",
+      "Phone with map",
+      "Water"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when it starts raining at a bus stop?",
+    [
+      "Taxi or ride app",
+      "Water",
+      "Umbrella",
+      "Power bank",
+      "Exact change"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter forget before entering a taxi?",
+    [
+      "Earphones",
+      "Water",
+      "Bus fare",
+      "Transport card",
+      "Travel ticket"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter notice about a careful driver?",
+    [
+      "Water",
+      "Small bag",
+      "Power bank",
+      "Earphones",
+      "Exact change"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do to make a long journey easier?",
+    [
+      "Power bank",
+      "Earphones",
+      "Exact change",
+      "Bus fare",
+      "A seat near the window"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter ask a stranger while finding a route?",
+    [
+      "Travel ticket",
+      "Umbrella",
+      "Transport card",
+      "Phone with map",
+      "Exact change"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when a vehicle breaks down?",
+    [
+      "Exact change",
+      "Bus fare",
+      "Transport card",
+      "Taxi or ride app",
+      "Travel ticket"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter look for before travelling interstate?",
+    [
+      "Travel ticket",
+      "Umbrella",
+      "A seat near the window",
+      "Earphones",
+      "Water"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter keep close in a crowded vehicle?",
+    [
+      "Earphones",
+      "Water",
+      "Bus fare",
+      "A seat near the window",
+      "Taxi or ride app"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when a driver takes a wrong turn?",
+    [
+      "Phone with map",
+      "Exact change",
+      "Small bag",
+      "Transport card",
+      "Water"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter buy at a motor park?",
+    [
+      "Umbrella",
+      "A seat near the window",
+      "Phone with map",
+      "Water",
+      "Bus fare"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter check before using a ride-hailing service?",
+    [
+      "Power bank",
+      "Phone with map",
+      "Exact change",
+      "Small bag",
+      "Taxi or ride app"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do when there is no public transport?",
+    [
+      "Water",
+      "Umbrella",
+      "A seat near the window",
+      "Taxi or ride app",
+      "Small bag"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter use to identify their bus?",
+    [
+      "Transport card",
+      "Earphones",
+      "Travel ticket",
+      "Small bag",
+      "A seat near the window"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do to avoid losing luggage?",
+    [
+      "Umbrella",
+      "A seat near the window",
+      "Earphones",
+      "Water",
+      "Small bag"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter expect from a conductor?",
+    [
+      "Small bag",
+      "Power bank",
+      "Phone with map",
+      "Exact change",
+      "Bus fare"
+    ]
+  ],
+  [
+    "Nigerian transport",
+    "In a Nigerian city, what might a commuter do after reaching their destination?",
+    [
+      "Travel ticket",
+      "Small bag",
+      "Transport card",
+      "Phone with map",
+      "Bus fare"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone serve a guest who arrives hungry?",
+    [
+      "Egusi soup",
+      "Beans and bread",
+      "Fried rice",
+      "Jollof rice",
+      "Puff-puff"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone add to a pot of stew?",
+    [
+      "Beans and bread",
+      "Fried rice",
+      "Jollof rice",
+      "Egusi soup",
+      "Moi moi"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone order at a roadside bukka?",
+    [
+      "Egusi soup",
+      "Pounded yam",
+      "Fried rice",
+      "Pepper soup",
+      "Puff-puff"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone choose for a quick breakfast?",
+    [
+      "Fried rice",
+      "Suya",
+      "Egusi soup",
+      "Pounded yam",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone request with a plate of rice?",
+    [
+      "Jollof rice",
+      "Amala",
+      "Pounded yam",
+      "Akara",
+      "Suya"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone buy from a street food seller?",
+    [
+      "Egusi soup",
+      "Pounded yam",
+      "Plantain",
+      "Pepper soup",
+      "Puff-puff"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone prepare for a large family?",
+    [
+      "Moi moi",
+      "Akara",
+      "Jollof rice",
+      "Amala",
+      "Pepper soup"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone take to work for lunch?",
+    [
+      "Jollof rice",
+      "Puff-puff",
+      "Pounded yam",
+      "Fried rice",
+      "Suya"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone serve at a naming ceremony?",
+    [
+      "Fried rice",
+      "Pepper soup",
+      "Puff-puff",
+      "Pounded yam",
+      "Amala"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone ask for when eating swallow?",
+    [
+      "Fried rice",
+      "Suya",
+      "Puff-puff",
+      "Pounded yam",
+      "Akara"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone keep for a visitor who may arrive late?",
+    [
+      "Fried rice",
+      "Jollof rice",
+      "Amala",
+      "Pounded yam",
+      "Akara"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone choose when there is little time to cook?",
+    [
+      "Egusi soup",
+      "Moi moi",
+      "Akara",
+      "Suya",
+      "Fried rice"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone look for at a local food market?",
+    [
+      "Puff-puff",
+      "Pounded yam",
+      "Akara",
+      "Pepper soup",
+      "Egusi soup"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone pair with a cold drink?",
+    [
+      "Egusi soup",
+      "Pounded yam",
+      "Plantain",
+      "Jollof rice",
+      "Amala"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone pack for a long bus trip?",
+    [
+      "Suya",
+      "Puff-puff",
+      "Pounded yam",
+      "Plantain",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone serve to children after school?",
+    [
+      "Plantain",
+      "Suya",
+      "Puff-puff",
+      "Pounded yam",
+      "Egusi soup"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone order at a beach outing?",
+    [
+      "Akara",
+      "Jollof rice",
+      "Puff-puff",
+      "Pounded yam",
+      "Fried rice"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone prepare during a festive season?",
+    [
+      "Beans and bread",
+      "Fried rice",
+      "Pepper soup",
+      "Egusi soup",
+      "Plantain"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone buy as an evening snack?",
+    [
+      "Puff-puff",
+      "Moi moi",
+      "Akara",
+      "Pepper soup",
+      "Pounded yam"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone ask a caterer to include?",
+    [
+      "Plantain",
+      "Suya",
+      "Egusi soup",
+      "Pounded yam",
+      "Akara"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone choose at a hotel buffet?",
+    [
+      "Egusi soup",
+      "Moi moi",
+      "Fried rice",
+      "Jollof rice",
+      "Amala"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone make with leftover rice?",
+    [
+      "Suya",
+      "Puff-puff",
+      "Pounded yam",
+      "Plantain",
+      "Pepper soup"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone serve at a family reunion?",
+    [
+      "Amala",
+      "Moi moi",
+      "Akara",
+      "Suya",
+      "Beans and bread"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone look for at a night market?",
+    [
+      "Moi moi",
+      "Fried rice",
+      "Suya",
+      "Egusi soup",
+      "Pepper soup"
+    ]
+  ],
+  [
+    "Nigerian food",
+    "At a Nigerian meal or food gathering, what might someone request when a meal is too spicy?",
+    [
+      "Puff-puff",
+      "Beans and bread",
+      "Fried rice",
+      "Suya",
+      "Egusi soup"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer bargain over before paying?",
+    [
+      "Vegetables",
+      "Fresh fish",
+      "Tomatoes",
+      "Rice",
+      "Detergent"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer inspect carefully before buying?",
+    [
+      "Fresh fish",
+      "Tomatoes",
+      "Rice",
+      "Eggs",
+      "Detergent"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer ask a trader to measure?",
+    [
+      "Soap",
+      "Rice",
+      "Onions",
+      "Pepper",
+      "Cooking oil"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer carry home in a reusable bag?",
+    [
+      "Soap",
+      "Plastic storage containers",
+      "Vegetables",
+      "Pepper",
+      "Bread"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy in bulk to save money?",
+    [
+      "Soap",
+      "Bread",
+      "Vegetables",
+      "Detergent",
+      "Eggs"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer compare at several stalls?",
+    [
+      "Soap",
+      "Plastic storage containers",
+      "Onions",
+      "Pepper",
+      "Bread"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer forget on the shopping list?",
+    [
+      "Vegetables",
+      "Pepper",
+      "Tomatoes",
+      "Rice",
+      "Detergent"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer ask the seller to add as a bonus?",
+    [
+      "Vegetables",
+      "Detergent",
+      "Cooking oil",
+      "Rice",
+      "Eggs"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer check for freshness?",
+    [
+      "Rice",
+      "Eggs",
+      "Fresh fish",
+      "Tomatoes",
+      "Plastic storage containers"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy most often at month-end?",
+    [
+      "Detergent",
+      "Soap",
+      "Rice",
+      "Onions",
+      "Pepper"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer purchase for a new home?",
+    [
+      "Rice",
+      "Onions",
+      "Pepper",
+      "Tomatoes",
+      "Eggs"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer look for during the rainy season?",
+    [
+      "Fresh fish",
+      "Tomatoes",
+      "Plastic storage containers",
+      "Vegetables",
+      "Soap"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer need to replace after it spoils?",
+    [
+      "Fresh fish",
+      "Soap",
+      "Rice",
+      "Eggs",
+      "Pepper"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer ask a trader to reduce in price?",
+    [
+      "Soap",
+      "Plastic storage containers",
+      "Eggs",
+      "Detergent",
+      "Bread"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy for a child's school lunch?",
+    [
+      "Detergent",
+      "Cooking oil",
+      "Bread",
+      "Onions",
+      "Pepper"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer choose from a roadside stall?",
+    [
+      "Vegetables",
+      "Pepper",
+      "Tomatoes",
+      "Rice",
+      "Onions"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer check before leaving the shop?",
+    [
+      "Rice",
+      "Onions",
+      "Fresh fish",
+      "Cooking oil",
+      "Bread"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy when unexpected visitors arrive?",
+    [
+      "Vegetables",
+      "Pepper",
+      "Soap",
+      "Plastic storage containers",
+      "Onions"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer purchase for a weekend cookout?",
+    [
+      "Plastic storage containers",
+      "Onions",
+      "Pepper",
+      "Tomatoes",
+      "Bread"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer look for in a provision store?",
+    [
+      "Pepper",
+      "Tomatoes",
+      "Rice",
+      "Eggs",
+      "Fresh fish"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy from a neighbourhood pharmacy?",
+    [
+      "Cooking oil",
+      "Plastic storage containers",
+      "Eggs",
+      "Fresh fish",
+      "Rice"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer ask for by weight?",
+    [
+      "Onions",
+      "Pepper",
+      "Cooking oil",
+      "Rice",
+      "Eggs"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer carry in a shopping basket?",
+    [
+      "Vegetables",
+      "Detergent",
+      "Soap",
+      "Bread",
+      "Onions"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer return because it is damaged?",
+    [
+      "Rice",
+      "Onions",
+      "Fresh fish",
+      "Cooking oil",
+      "Pepper"
+    ]
+  ],
+  [
+    "Markets and shopping",
+    "When shopping at a Nigerian market, what might a buyer buy as a last-minute gift?",
+    [
+      "Fresh fish",
+      "Tomatoes",
+      "Bread",
+      "Onions",
+      "Detergent"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student pack the night before class?",
+    [
+      "Textbook",
+      "Notebook",
+      "Pencil",
+      "Pen",
+      "Calculator"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student borrow from a classmate?",
+    [
+      "Water bottle",
+      "Exercise book",
+      "School ID",
+      "Ruler",
+      "Highlighter"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student forget on examination day?",
+    [
+      "Backpack",
+      "Pen",
+      "School ID",
+      "Notebook",
+      "Water bottle"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do when a lesson is difficult?",
+    [
+      "Ruler",
+      "Backpack",
+      "Laptop",
+      "Textbook",
+      "Notebook"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student use to prepare for a test?",
+    [
+      "Backpack",
+      "Pen",
+      "Textbook",
+      "Notebook",
+      "Pencil"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student buy at the start of a term?",
+    [
+      "Notebook",
+      "Backpack",
+      "Laptop",
+      "School ID",
+      "Ruler"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student ask a teacher to explain?",
+    [
+      "Notebook",
+      "Water bottle",
+      "Laptop",
+      "School ID",
+      "Ruler"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do during a long break?",
+    [
+      "Notebook",
+      "Water bottle",
+      "Exercise book",
+      "School ID",
+      "Ruler"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student carry to a group project?",
+    [
+      "Pencil",
+      "Laptop",
+      "School ID",
+      "Notebook",
+      "Highlighter"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student use when studying at night?",
+    [
+      "Highlighter",
+      "Ruler",
+      "Water bottle",
+      "Exercise book",
+      "Pen"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do after receiving a poor grade?",
+    [
+      "Pencil",
+      "Laptop",
+      "School ID",
+      "Notebook",
+      "Exercise book"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student need for a science practical?",
+    [
+      "Backpack",
+      "Exercise book",
+      "Highlighter",
+      "Ruler",
+      "Water bottle"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student look for in a school library?",
+    [
+      "School ID",
+      "Calculator",
+      "Pencil",
+      "Laptop",
+      "Highlighter"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do when a lecturer is late?",
+    [
+      "Exercise book",
+      "Highlighter",
+      "Calculator",
+      "Backpack",
+      "Pen"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student use to remember an assignment?",
+    [
+      "Textbook",
+      "Notebook",
+      "Pencil",
+      "Exercise book",
+      "Ruler"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student take to a school sports day?",
+    [
+      "Calculator",
+      "Water bottle",
+      "Pen",
+      "Textbook",
+      "Notebook"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do when group members disagree?",
+    [
+      "Backpack",
+      "Laptop",
+      "Highlighter",
+      "Ruler",
+      "Water bottle"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student ask a parent to pay for?",
+    [
+      "Notebook",
+      "Pencil",
+      "Laptop",
+      "School ID",
+      "Calculator"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student keep in a locker?",
+    [
+      "Water bottle",
+      "Laptop",
+      "Textbook",
+      "Calculator",
+      "Exercise book"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student use to make a presentation?",
+    [
+      "School ID",
+      "Calculator",
+      "Water bottle",
+      "Laptop",
+      "Textbook"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do before submitting coursework?",
+    [
+      "Pen",
+      "Highlighter",
+      "Ruler",
+      "Backpack",
+      "Laptop"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student need for online classes?",
+    [
+      "Notebook",
+      "Pencil",
+      "Laptop",
+      "Highlighter",
+      "Backpack"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student take when going on a school trip?",
+    [
+      "Pen",
+      "School ID",
+      "Calculator",
+      "Backpack",
+      "Exercise book"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student do after finishing an exam early?",
+    [
+      "Highlighter",
+      "Ruler",
+      "Backpack",
+      "Exercise book",
+      "Textbook"
+    ]
+  ],
+  [
+    "School and learning",
+    "At school or while studying, what might a student use to improve handwriting?",
+    [
+      "Highlighter",
+      "Ruler",
+      "Pencil",
+      "Pen",
+      "School ID"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do first after arriving?",
+    [
+      "Pen",
+      "Headphones",
+      "Water bottle",
+      "Meeting agenda",
+      "Notebook"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee keep on their desk?",
+    [
+      "ID card",
+      "Meeting agenda",
+      "Mouse",
+      "Office keys",
+      "Coffee"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee ask a colleague to help with?",
+    [
+      "Water bottle",
+      "Coffee",
+      "Charger",
+      "Notebook",
+      "ID card"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee need before a meeting?",
+    [
+      "Laptop",
+      "Desk calendar",
+      "Charger",
+      "Notebook",
+      "Coffee"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do when a deadline is close?",
+    [
+      "Headphones",
+      "Water bottle",
+      "Desk calendar",
+      "Mouse",
+      "Notebook"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee use to organise daily tasks?",
+    [
+      "Charger",
+      "Notebook",
+      "Laptop",
+      "Meeting agenda",
+      "Mouse"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee forget before a presentation?",
+    [
+      "Pen",
+      "Notebook",
+      "ID card",
+      "Meeting agenda",
+      "Mouse"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee bring for lunch?",
+    [
+      "Pen",
+      "Office keys",
+      "Laptop",
+      "Coffee",
+      "Charger"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do during a short break?",
+    [
+      "Office keys",
+      "ID card",
+      "Coffee",
+      "Pen",
+      "Notebook"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee ask a manager to approve?",
+    [
+      "Laptop",
+      "Desk calendar",
+      "Mouse",
+      "Notebook",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee use for a video call?",
+    [
+      "Coffee",
+      "Charger",
+      "Headphones",
+      "Laptop",
+      "Meeting agenda"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do when the internet goes down?",
+    [
+      "ID card",
+      "Desk calendar",
+      "Mouse",
+      "Notebook",
+      "Coffee"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee wear for an important interview?",
+    [
+      "Coffee",
+      "Mouse",
+      "Notebook",
+      "Laptop",
+      "Desk calendar"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee keep in a work drawer?",
+    [
+      "ID card",
+      "Coffee",
+      "Pen",
+      "Office keys",
+      "Laptop"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do when a customer is upset?",
+    [
+      "Mouse",
+      "Headphones",
+      "ID card",
+      "Meeting agenda",
+      "Pen"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee need when working remotely?",
+    [
+      "Coffee",
+      "Mouse",
+      "Headphones",
+      "ID card",
+      "Office keys"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee use to track a project?",
+    [
+      "Mouse",
+      "Headphones",
+      "Laptop",
+      "Meeting agenda",
+      "Pen"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do after completing a major task?",
+    [
+      "Meeting agenda",
+      "Pen",
+      "Headphones",
+      "ID card",
+      "Notebook"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee ask IT support to fix?",
+    [
+      "Water bottle",
+      "Coffee",
+      "Mouse",
+      "Headphones",
+      "Desk calendar"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee carry when visiting a client?",
+    [
+      "Desk calendar",
+      "Pen",
+      "Headphones",
+      "Laptop",
+      "Meeting agenda"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do when two meetings overlap?",
+    [
+      "Headphones",
+      "Laptop",
+      "Meeting agenda",
+      "Charger",
+      "Notebook"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee use to share a document?",
+    [
+      "Water bottle",
+      "Coffee",
+      "Pen",
+      "Notebook",
+      "Laptop"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee check before leaving the office?",
+    [
+      "Laptop",
+      "Pen",
+      "ID card",
+      "Charger",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee bring to a team celebration?",
+    [
+      "Charger",
+      "Headphones",
+      "Laptop",
+      "Coffee",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Work and office",
+    "In a typical workplace, what might an employee do when work becomes overwhelming?",
+    [
+      "Notebook",
+      "Desk calendar",
+      "Headphones",
+      "Coffee",
+      "Office keys"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family repair before guests arrive?",
+    [
+      "Fan",
+      "Air freshener",
+      "Bucket",
+      "Mop",
+      "Extension socket"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family run out of unexpectedly?",
+    [
+      "Bucket",
+      "Laundry basket",
+      "Fan",
+      "Air freshener",
+      "Television remote"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family keep near the front door?",
+    [
+      "Air freshener",
+      "Extension socket",
+      "Laundry basket",
+      "Cleaning cloth",
+      "Basin"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family clean every weekend?",
+    [
+      "Basin",
+      "Bucket",
+      "Television remote",
+      "Broom",
+      "Air freshener"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family buy when moving house?",
+    [
+      "Extension socket",
+      "Laundry basket",
+      "Cleaning cloth",
+      "Air freshener",
+      "Door key"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family argue about sharing?",
+    [
+      "Air freshener",
+      "Extension socket",
+      "Mop",
+      "Cleaning cloth",
+      "Basin"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family store in a kitchen cupboard?",
+    [
+      "Mop",
+      "Fan",
+      "Basin",
+      "Extension socket",
+      "Broom"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family look for when the lights go out?",
+    [
+      "Bucket",
+      "Television remote",
+      "Broom",
+      "Basin",
+      "Door key"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family use to keep a room cool?",
+    [
+      "Bucket",
+      "Mop",
+      "Broom",
+      "Basin",
+      "Fan"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family replace when it stops working?",
+    [
+      "Basin",
+      "Extension socket",
+      "Mop",
+      "Fan",
+      "Air freshener"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family do before going on holiday?",
+    [
+      "Torch",
+      "Bucket",
+      "Mop",
+      "Broom",
+      "Extension socket"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family keep beside the television?",
+    [
+      "Extension socket",
+      "Mop",
+      "Fan",
+      "Torch",
+      "Bucket"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family need during a plumbing problem?",
+    [
+      "Mop",
+      "Broom",
+      "Torch",
+      "Bucket",
+      "Television remote"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family use to organise clothes?",
+    [
+      "Cleaning cloth",
+      "Torch",
+      "Door key",
+      "Television remote",
+      "Fan"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family forget to switch off?",
+    [
+      "Basin",
+      "Bucket",
+      "Mop",
+      "Cleaning cloth",
+      "Torch"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family keep for unexpected visitors?",
+    [
+      "Cleaning cloth",
+      "Torch",
+      "Door key",
+      "Laundry basket",
+      "Broom"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family use to clean a tiled floor?",
+    [
+      "Fan",
+      "Air freshener",
+      "Bucket",
+      "Television remote",
+      "Broom"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family move when rearranging furniture?",
+    [
+      "Laundry basket",
+      "Broom",
+      "Torch",
+      "Bucket",
+      "Television remote"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family check before locking up?",
+    [
+      "Torch",
+      "Extension socket",
+      "Mop",
+      "Cleaning cloth",
+      "Basin"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family buy during a home makeover?",
+    [
+      "Air freshener",
+      "Extension socket",
+      "Laundry basket",
+      "Broom",
+      "Door key"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family use to store drinking water?",
+    [
+      "Extension socket",
+      "Television remote",
+      "Broom",
+      "Basin",
+      "Bucket"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family keep in a bedside drawer?",
+    [
+      "Cleaning cloth",
+      "Basin",
+      "Extension socket",
+      "Laundry basket",
+      "Broom"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family repair instead of replacing?",
+    [
+      "Torch",
+      "Door key",
+      "Laundry basket",
+      "Broom",
+      "Basin"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family do when a tap starts leaking?",
+    [
+      "Basin",
+      "Door key",
+      "Laundry basket",
+      "Cleaning cloth",
+      "Air freshener"
+    ]
+  ],
+  [
+    "Home and household",
+    "Around the home, what might a family use to make a room smell fresh?",
+    [
+      "Basin",
+      "Door key",
+      "Laundry basket",
+      "Broom",
+      "Mop"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household switch on during a blackout?",
+    [
+      "Solar panel",
+      "Rechargeable fan",
+      "Voltage protector",
+      "Water storage tank",
+      "Power bank"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household charge before power goes off?",
+    [
+      "Generator",
+      "Torch",
+      "Fuel",
+      "Solar panel",
+      "Rechargeable fan"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do when the water stops running?",
+    [
+      "Rechargeable lamp",
+      "Solar panel",
+      "Rechargeable fan",
+      "Extension cable",
+      "Fuel"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use to keep food cold?",
+    [
+      "Rechargeable fan",
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Generator"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household check before starting a generator?",
+    [
+      "Rechargeable fan",
+      "Extension cable",
+      "Rechargeable lamp",
+      "Solar panel",
+      "Generator"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household buy to provide backup power?",
+    [
+      "Generator",
+      "Extension cable",
+      "Fuel",
+      "Solar panel",
+      "Inverter"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do when fuel is running low?",
+    [
+      "Solar panel",
+      "Rechargeable fan",
+      "Torch",
+      "Fuel",
+      "Voltage protector"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use to light a dark room?",
+    [
+      "Solar panel",
+      "Generator",
+      "Extension cable",
+      "Rechargeable lamp",
+      "Prepaid meter token"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household complain about on a hot evening?",
+    [
+      "Rechargeable fan",
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Power bank",
+      "Generator"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household store for an unexpected outage?",
+    [
+      "Fuel",
+      "Solar panel",
+      "Rechargeable fan",
+      "Torch",
+      "Water storage tank"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household switch off to save electricity?",
+    [
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Generator",
+      "Fuel"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do when the prepaid meter beeps?",
+    [
+      "Inverter",
+      "Torch",
+      "Fuel",
+      "Solar panel",
+      "Voltage protector"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use when the fan stops working?",
+    [
+      "Rechargeable fan",
+      "Extension cable",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Torch"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household ask a neighbour to borrow?",
+    [
+      "Generator",
+      "Extension cable",
+      "Water storage tank",
+      "Solar panel",
+      "Voltage protector"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household need to repair after a surge?",
+    [
+      "Generator",
+      "Torch",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Voltage protector"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do when the generator is noisy?",
+    [
+      "Rechargeable fan",
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Inverter"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use to pump water upstairs?",
+    [
+      "Solar panel",
+      "Generator",
+      "Extension cable",
+      "Water storage tank",
+      "Prepaid meter token"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household check when the bill seems high?",
+    [
+      "Generator",
+      "Extension cable",
+      "Fuel",
+      "Power bank",
+      "Inverter"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household keep ready for a long outage?",
+    [
+      "Fuel",
+      "Solar panel",
+      "Generator",
+      "Extension cable",
+      "Rechargeable lamp"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do to protect electronics?",
+    [
+      "Power bank",
+      "Generator",
+      "Torch",
+      "Fuel",
+      "Solar panel"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household buy when moving into a new flat?",
+    [
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Prepaid meter token",
+      "Rechargeable fan",
+      "Torch"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use to conserve water?",
+    [
+      "Torch",
+      "Rechargeable lamp",
+      "Power bank",
+      "Rechargeable fan",
+      "Voltage protector"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household do when a pipe bursts?",
+    [
+      "Rechargeable fan",
+      "Voltage protector",
+      "Rechargeable lamp",
+      "Power bank",
+      "Inverter"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household look for during a heatwave?",
+    [
+      "Inverter",
+      "Extension cable",
+      "Water storage tank",
+      "Solar panel",
+      "Generator"
+    ]
+  ],
+  [
+    "Power and utilities",
+    "When electricity or water supply is unreliable, what might a household use to power a small appliance?",
+    [
+      "Torch",
+      "Water storage tank",
+      "Power bank",
+      "Inverter",
+      "Extension cable"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do immediately after buying it?",
+    [
+      "Screen protector",
+      "Password",
+      "Wi-Fi",
+      "Phone case",
+      "Fingerprint lock"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone check before leaving home?",
+    [
+      "Camera",
+      "Mobile data",
+      "Screen protector",
+      "Storage space",
+      "Fingerprint lock"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone install before travelling?",
+    [
+      "Wi-Fi",
+      "Cloud backup",
+      "Fingerprint lock",
+      "Password",
+      "Charger"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when the screen freezes?",
+    [
+      "Screen protector",
+      "Storage space",
+      "Charger",
+      "Cloud backup",
+      "Earphones"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to protect personal information?",
+    [
+      "Password",
+      "Camera",
+      "Cloud backup",
+      "Earphones",
+      "Storage space"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone forget to back up?",
+    [
+      "Wi-Fi",
+      "Phone case",
+      "Screen protector",
+      "Storage space",
+      "Earphones"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone buy after breaking a charger?",
+    [
+      "Charger",
+      "Phone case",
+      "Fingerprint lock",
+      "Storage space",
+      "Mobile data"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when storage is full?",
+    [
+      "Storage space",
+      "Wi-Fi",
+      "Mobile data",
+      "Fingerprint lock",
+      "Password"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to share a large file?",
+    [
+      "Storage space",
+      "Camera",
+      "Mobile data",
+      "Earphones",
+      "Power bank"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone check before joining a video call?",
+    [
+      "Screen protector",
+      "Charger",
+      "Earphones",
+      "Wi-Fi",
+      "Fingerprint lock"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when mobile data finishes?",
+    [
+      "Screen protector",
+      "Power bank",
+      "Wi-Fi",
+      "Cloud backup",
+      "Password"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone change after losing a phone?",
+    [
+      "Storage space",
+      "Wi-Fi",
+      "Cloud backup",
+      "Fingerprint lock",
+      "Phone case"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to pay without cash?",
+    [
+      "Phone case",
+      "Screen protector",
+      "Power bank",
+      "Camera",
+      "Mobile data"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when an app keeps crashing?",
+    [
+      "Earphones",
+      "Storage space",
+      "Charger",
+      "Phone case",
+      "Fingerprint lock"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone look for in a new phone?",
+    [
+      "Charger",
+      "Phone case",
+      "Fingerprint lock",
+      "Power bank",
+      "Wi-Fi"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to take better pictures?",
+    [
+      "Wi-Fi",
+      "Cloud backup",
+      "Fingerprint lock",
+      "Password",
+      "Mobile data"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when the battery overheats?",
+    [
+      "Earphones",
+      "Power bank",
+      "Wi-Fi",
+      "Mobile data",
+      "Screen protector"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone turn off during an important meeting?",
+    [
+      "Cloud backup",
+      "Screen protector",
+      "Password",
+      "Camera",
+      "Phone case"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone check before selling an old device?",
+    [
+      "Password",
+      "Wi-Fi",
+      "Phone case",
+      "Earphones",
+      "Camera"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to find a lost phone?",
+    [
+      "Wi-Fi",
+      "Phone case",
+      "Earphones",
+      "Power bank",
+      "Screen protector"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do when the network is slow?",
+    [
+      "Phone case",
+      "Power bank",
+      "Mobile data",
+      "Password",
+      "Cloud backup"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone need for wireless listening?",
+    [
+      "Screen protector",
+      "Password",
+      "Wi-Fi",
+      "Mobile data",
+      "Earphones"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone use to scan a document?",
+    [
+      "Password",
+      "Wi-Fi",
+      "Mobile data",
+      "Fingerprint lock",
+      "Power bank"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone do before updating the operating system?",
+    [
+      "Power bank",
+      "Camera",
+      "Phone case",
+      "Screen protector",
+      "Storage space"
+    ]
+  ],
+  [
+    "Phones and technology",
+    "When using a smartphone, what might someone check before clicking an unknown link?",
+    [
+      "Camera",
+      "Phone case",
+      "Screen protector",
+      "Storage space",
+      "Wi-Fi"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do as soon as the music starts?",
+    [
+      "Party jollof",
+      "Drinks",
+      "MC or DJ",
+      "Small chops",
+      "Dance floor"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest look for before sitting down?",
+    [
+      "Photographer",
+      "Gift bag",
+      " aso-ebi outfit",
+      "Music",
+      "Balloons"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest take home after the event?",
+    [
+      " aso-ebi outfit",
+      "Drinks",
+      "MC or DJ",
+      "Gift bag",
+      "Party jollof"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest wear to stand out?",
+    [
+      "Balloons",
+      "Jollof rice",
+      "Music",
+      "Birthday cake",
+      "Gift bag"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest ask the DJ to play?",
+    [
+      "Birthday cake",
+      "Gift bag",
+      "Party jollof",
+      "Music",
+      " aso-ebi outfit"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do when the food is served?",
+    [
+      "Birthday cake",
+      "Small chops",
+      "Jollof rice",
+      "Dance floor",
+      "Photographer"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest bring for the celebrant?",
+    [
+      "Small chops",
+      "Jollof rice",
+      "Dance floor",
+      "MC or DJ",
+      " aso-ebi outfit"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest see on the decoration table?",
+    [
+      "Jollof rice",
+      "Dance floor",
+      "MC or DJ",
+      "Gift bag",
+      "Party jollof"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest use to take memorable pictures?",
+    [
+      "Drinks",
+      "Photographer",
+      "Gift bag",
+      "Jollof rice",
+      "MC or DJ"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do when the MC calls for a game?",
+    [
+      "Birthday cake",
+      "Gift bag",
+      "Party jollof",
+      "Dance floor",
+      "MC or DJ"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest look for at a children's party?",
+    [
+      "Party jollof",
+      "Music",
+      "Birthday cake",
+      "Small chops",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest buy on the way to the venue?",
+    [
+      "Dance floor",
+      "Photographer",
+      "Balloons",
+      "Party jollof",
+      "Small chops"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do when the cake is brought out?",
+    [
+      "Photographer",
+      "Balloons",
+      "Party jollof",
+      "Music",
+      "Birthday cake"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest expect from the event host?",
+    [
+      "Drinks",
+      "Photographer",
+      "Small chops",
+      "Party jollof",
+      "Music"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest wear to a themed party?",
+    [
+      "Music",
+      "Photographer",
+      "Balloons",
+      "Party jollof",
+      "Drinks"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do when the dance floor opens?",
+    [
+      "Small chops",
+      "Jollof rice",
+      "Drinks",
+      "MC or DJ",
+      "Music"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest take when leaving the venue?",
+    [
+      "Photographer",
+      "Small chops",
+      " aso-ebi outfit",
+      "Drinks",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest hear during a traditional celebration?",
+    [
+      "Party jollof",
+      "Drinks",
+      "MC or DJ",
+      "Small chops",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest look for at a graduation party?",
+    [
+      "Dance floor",
+      "MC or DJ",
+      "Balloons",
+      " aso-ebi outfit",
+      "Drinks"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest give as a thank-you gift?",
+    [
+      "Small chops",
+      "Jollof rice",
+      "Dance floor",
+      "Photographer",
+      "Gift bag"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do when the celebrant arrives late?",
+    [
+      "Small chops",
+      " aso-ebi outfit",
+      "Music",
+      "MC or DJ",
+      "Party jollof"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest use to decorate the venue?",
+    [
+      "Party jollof",
+      "Drinks",
+      "Birthday cake",
+      "Small chops",
+      "Jollof rice"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest ask the caterer to serve?",
+    [
+      "Music",
+      "Small chops",
+      "Drinks",
+      "Gift bag",
+      "Dance floor"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest do during a surprise party?",
+    [
+      "Small chops",
+      "Jollof rice",
+      "Dance floor",
+      "MC or DJ",
+      "Balloons"
+    ]
+  ],
+  [
+    "Parties and celebrations",
+    "At a lively celebration, what might a guest remember most after the event?",
+    [
+      "Jollof rice",
+      "Birthday cake",
+      "Party jollof",
+      "Photographer",
+      " aso-ebi outfit"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple argue about while planning?",
+    [
+      "Guest list",
+      "Wedding outfits",
+      "Rings",
+      "Wedding venue",
+      "Photography"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple need to book months ahead?",
+    [
+      "Wedding cake",
+      "Photography",
+      "Makeup artist",
+      "Transportation",
+      "Decorations"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple ask their friends to help with?",
+    [
+      "Wedding venue",
+      "Photography",
+      "Music and DJ",
+      "Rings",
+      "Decorations"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple spend a large part of the budget on?",
+    [
+      "Photography",
+      "Wedding outfits",
+      "Catering",
+      "Decorations",
+      "Guest list"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple forget on the wedding morning?",
+    [
+      "Rings",
+      "Wedding venue",
+      "Guest list",
+      "Makeup artist",
+      "Transportation"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple choose together?",
+    [
+      "Rings",
+      "Wedding cake",
+      "Wedding planner",
+      "Music and DJ",
+      "Guest list"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple give guests as a keepsake?",
+    [
+      "Makeup artist",
+      "Transportation",
+      "Wedding venue",
+      "Guest list",
+      "Music and DJ"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple do during the reception?",
+    [
+      "Wedding cake",
+      "Photography",
+      "Makeup artist",
+      "Rings",
+      "Wedding venue"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple need for a traditional ceremony?",
+    [
+      "Photography",
+      "Makeup artist",
+      "Catering",
+      "Wedding venue",
+      "Wedding planner"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple ask the photographer to capture?",
+    [
+      "Decorations",
+      "Photography",
+      "Makeup artist",
+      "Rings",
+      "Wedding planner"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple wear for the engagement?",
+    [
+      "Makeup artist",
+      "Catering",
+      "Wedding venue",
+      "Guest list",
+      "Wedding outfits"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple organise for guests travelling in?",
+    [
+      "Wedding planner",
+      "Wedding outfits",
+      "Rings",
+      "Decorations",
+      "Photography"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple do after exchanging vows?",
+    [
+      "Decorations",
+      "Wedding planner",
+      "Makeup artist",
+      "Transportation",
+      "Wedding outfits"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple discuss with both families?",
+    [
+      "Photography",
+      "Wedding outfits",
+      "Catering",
+      "Wedding venue",
+      "Rings"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple include in the programme?",
+    [
+      "Makeup artist",
+      "Rings",
+      "Wedding cake",
+      "Photography",
+      "Decorations"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple need to confirm with the venue?",
+    [
+      "Guest list",
+      "Wedding outfits",
+      "Transportation",
+      "Wedding venue",
+      "Wedding planner"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple ask the bridal party to carry?",
+    [
+      "Wedding venue",
+      "Wedding planner",
+      "Wedding outfits",
+      "Transportation",
+      "Photography"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple choose for the first dance?",
+    [
+      "Wedding cake",
+      "Guest list",
+      "Wedding outfits",
+      "Rings",
+      "Wedding venue"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple do when it starts raining outdoors?",
+    [
+      "Decorations",
+      "Wedding planner",
+      "Music and DJ",
+      "Transportation",
+      "Wedding cake"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple prepare for guests with children?",
+    [
+      "Makeup artist",
+      "Transportation",
+      "Wedding venue",
+      "Photography",
+      "Wedding outfits"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple buy at the last minute?",
+    [
+      "Makeup artist",
+      "Catering",
+      "Wedding cake",
+      "Guest list",
+      "Wedding venue"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple keep as a wedding memory?",
+    [
+      "Photography",
+      "Makeup artist",
+      "Transportation",
+      "Decorations",
+      "Wedding planner"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple ask the MC to announce?",
+    [
+      "Music and DJ",
+      "Transportation",
+      "Decorations",
+      "Photography",
+      "Wedding outfits"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple arrange before the reception begins?",
+    [
+      "Rings",
+      "Wedding cake",
+      "Guest list",
+      "Makeup artist",
+      "Catering"
+    ]
+  ],
+  [
+    "Weddings and relationships",
+    "At a wedding or during wedding planning, what might a couple do after the celebration ends?",
+    [
+      "Wedding outfits",
+      "Catering",
+      "Decorations",
+      "Photography",
+      "Makeup artist"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller check before booking a hotel?",
+    [
+      "Sunscreen",
+      "Comfortable shoes",
+      "Hotel booking",
+      "Camera",
+      "Passport"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller pack in hand luggage?",
+    [
+      "Sunscreen",
+      "Comfortable shoes",
+      "Local currency",
+      "Boarding pass",
+      "Passport"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when a flight is delayed?",
+    [
+      "Map",
+      "Water bottle",
+      "Travel adapter",
+      "Suitcase",
+      "Hotel booking"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller buy as a souvenir?",
+    [
+      "Comfortable shoes",
+      "Hotel booking",
+      "Boarding pass",
+      "Passport",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller ask a local guide about?",
+    [
+      "Comfortable shoes",
+      "Hotel booking",
+      "Camera",
+      "Passport",
+      "Travel insurance"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller need to cross a border?",
+    [
+      "Travel adapter",
+      "Sunscreen",
+      "Travel insurance",
+      "Water bottle",
+      "Boarding pass"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller look for at a tourist attraction?",
+    [
+      "Suitcase",
+      "Comfortable shoes",
+      "Hotel booking",
+      "Travel adapter",
+      "Passport"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do to avoid missing a flight?",
+    [
+      "Map",
+      "Hotel booking",
+      "Boarding pass",
+      "Sunscreen",
+      "Travel insurance"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller carry on a long journey?",
+    [
+      "Suitcase",
+      "Comfortable shoes",
+      "Water bottle",
+      "Travel adapter",
+      "Travel insurance"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller check before renting a car?",
+    [
+      "Local currency",
+      "Travel adapter",
+      "Sunscreen",
+      "Comfortable shoes",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when luggage goes missing?",
+    [
+      "Local currency",
+      "Camera",
+      "Sunscreen",
+      "Travel insurance",
+      "Hotel booking"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller book before arriving?",
+    [
+      "Camera",
+      "Suitcase",
+      "Comfortable shoes",
+      "Water bottle",
+      "Travel adapter"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller use to navigate a new city?",
+    [
+      "Suitcase",
+      "Comfortable shoes",
+      "Water bottle",
+      "Boarding pass",
+      "Map"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller need for a beach holiday?",
+    [
+      "Water bottle",
+      "Camera",
+      "Sunscreen",
+      "Travel insurance",
+      "Suitcase"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when the weather changes?",
+    [
+      "Hotel booking",
+      "Travel adapter",
+      "Sunscreen",
+      "Comfortable shoes",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller look for at a national park?",
+    [
+      "Map",
+      "Water bottle",
+      "Boarding pass",
+      "Sunscreen",
+      "Travel adapter"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller ask hotel staff to provide?",
+    [
+      "Hotel booking",
+      "Camera",
+      "Sunscreen",
+      "Travel insurance",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller keep safe while sightseeing?",
+    [
+      "Suitcase",
+      "Map",
+      "Local currency",
+      "Boarding pass",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when travelling with children?",
+    [
+      "Map",
+      "Hotel booking",
+      "Camera",
+      "Sunscreen",
+      "Travel insurance"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller buy before boarding a train?",
+    [
+      "Map",
+      "Local currency",
+      "Boarding pass",
+      "Suitcase",
+      "Travel adapter"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller check before leaving the hotel?",
+    [
+      "Map",
+      "Hotel booking",
+      "Boarding pass",
+      "Suitcase",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller use to remember the trip?",
+    [
+      "Water bottle",
+      "Travel adapter",
+      "Suitcase",
+      "Travel insurance",
+      "Boarding pass"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when a passport expires?",
+    [
+      "Map",
+      "Water bottle",
+      "Camera",
+      "Passport",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller look for at a busy airport?",
+    [
+      "Boarding pass",
+      "Sunscreen",
+      "Comfortable shoes",
+      "Local currency",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller need when travelling on a budget?",
+    [
+      "Hotel booking",
+      "Camera",
+      "Suitcase",
+      "Map",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone carry when dark clouds gather?",
+    [
+      "Boots",
+      "Window curtains",
+      "Weather forecast",
+      "Towel",
+      "Umbrella"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do during a very hot afternoon?",
+    [
+      "Sweater",
+      "Light clothing",
+      "帽子 or cap",
+      "Sandals",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone wear on a cold morning?",
+    [
+      "Towel",
+      "Umbrella",
+      "Window curtains",
+      "Sweater",
+      "Light clothing"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone protect during heavy rain?",
+    [
+      "Light clothing",
+      "帽子 or cap",
+      "Sunscreen",
+      "Weather forecast",
+      "Towel"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when the harmattan begins?",
+    [
+      "Water bottle",
+      "Light clothing",
+      "Umbrella",
+      "Sunscreen",
+      "Sweater"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone buy before the rainy season?",
+    [
+      "Boots",
+      "Window curtains",
+      "Water bottle",
+      "Light clothing",
+      "Sunscreen"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone use to stay cool outdoors?",
+    [
+      "Raincoat",
+      "Umbrella",
+      "Sandals",
+      "Water bottle",
+      "Towel"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone check before planning a picnic?",
+    [
+      "Raincoat",
+      "Boots",
+      "Sunscreen",
+      "Sweater",
+      "Towel"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when strong winds begin?",
+    [
+      "Sweater",
+      "Towel",
+      "Boots",
+      "Sandals",
+      "Weather forecast"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone keep ready for a flood warning?",
+    [
+      "帽子 or cap",
+      "Sandals",
+      "Sweater",
+      "Raincoat",
+      "Umbrella"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone wear during a dusty afternoon?",
+    [
+      "Weather forecast",
+      "Raincoat",
+      "Boots",
+      "Window curtains",
+      "Sweater"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone use when the sun is too bright?",
+    [
+      "Umbrella",
+      "Window curtains",
+      "Water bottle",
+      "Raincoat",
+      "Boots"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when the temperature drops?",
+    [
+      "Sweater",
+      "Light clothing",
+      "Umbrella",
+      "Window curtains",
+      "Raincoat"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone move indoors during a storm?",
+    [
+      "Water bottle",
+      "Towel",
+      "Umbrella",
+      "Sunscreen",
+      "Sweater"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone prepare before a long dry spell?",
+    [
+      "Boots",
+      "Sunscreen",
+      "Sweater",
+      "Towel",
+      "Sandals"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone use to dry clothes quickly?",
+    [
+      "Sandals",
+      "Weather forecast",
+      "Towel",
+      "Umbrella",
+      "Window curtains"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when roads become slippery?",
+    [
+      "Raincoat",
+      "Boots",
+      "Sunscreen",
+      "Sweater",
+      "Light clothing"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone keep in a car during rainy months?",
+    [
+      "Boots",
+      "Sandals",
+      "Sweater",
+      "Raincoat",
+      "Umbrella"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone look for during a heatwave?",
+    [
+      "Sunscreen",
+      "Weather forecast",
+      "Light clothing",
+      "帽子 or cap",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone wear to protect against dust?",
+    [
+      "Weather forecast",
+      "Raincoat",
+      "Boots",
+      "Sandals",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when thunder starts?",
+    [
+      "帽子 or cap",
+      "Window curtains",
+      "Water bottle",
+      "Raincoat",
+      "Sandals"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone use to cover outdoor furniture?",
+    [
+      "Sandals",
+      "Water bottle",
+      "Towel",
+      "Umbrella",
+      "Weather forecast"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone check before a mountain hike?",
+    [
+      "Boots",
+      "Sunscreen",
+      "Weather forecast",
+      "Towel",
+      "帽子 or cap"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when humidity becomes uncomfortable?",
+    [
+      "Towel",
+      "Boots",
+      "Window curtains",
+      "Sweater",
+      "Raincoat"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone pack for a trip during winter?",
+    [
+      "Boots",
+      "Sandals",
+      "Water bottle",
+      "Light clothing",
+      "Weather forecast"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they wear before joining a football match?",
+    [
+      "Whistle",
+      "Gym bag",
+      "Football boots",
+      "Water bottle",
+      "Ball"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they shout after a goal?",
+    [
+      "Whistle",
+      "Gym bag",
+      "Sports towel",
+      "Team scarf",
+      "Medal"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they bring to a training session?",
+    [
+      "Team scarf",
+      "Whistle",
+      "Jersey",
+      "Sports towel",
+      "Medal"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do when their team loses?",
+    [
+      "Team scarf",
+      "Ball",
+      "Training cones",
+      "Sports towel",
+      "Running shoes"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they buy before a major tournament?",
+    [
+      "Team scarf",
+      "Ball",
+      "Gym bag",
+      "Sports towel",
+      "Medal"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they use to keep score?",
+    [
+      "Sports towel",
+      "Running shoes",
+      "Whistle",
+      "Gym bag",
+      "Football boots"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they argue about after a match?",
+    [
+      "Goalkeeper gloves",
+      "Running shoes",
+      "Ball",
+      "Gym bag",
+      "Whistle"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they need before going swimming?",
+    [
+      "Running shoes",
+      "Ball",
+      "Gym bag",
+      "Sports towel",
+      "Training cones"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do to warm up?",
+    [
+      "Team scarf",
+      "Ball",
+      "Jersey",
+      "Goalkeeper gloves",
+      "Running shoes"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they watch on a weekend afternoon?",
+    [
+      "Water bottle",
+      "Ball",
+      "Jersey",
+      "Football boots",
+      "Team scarf"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they carry to a stadium?",
+    [
+      "Gym bag",
+      "Goalkeeper gloves",
+      "Running shoes",
+      "Medal",
+      "Sports towel"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they ask a coach to improve?",
+    [
+      "Football boots",
+      "Running shoes",
+      "Medal",
+      "Jersey",
+      "Sports towel"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do when it starts raining mid-game?",
+    [
+      "Water bottle",
+      "Ball",
+      "Gym bag",
+      "Football boots",
+      "Running shoes"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they use during a long run?",
+    [
+      "Gym bag",
+      "Football boots",
+      "Running shoes",
+      "Medal",
+      "Jersey"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they celebrate after winning a trophy?",
+    [
+      "Running shoes",
+      "Ball",
+      "Gym bag",
+      "Football boots",
+      "Medal"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they need for a tennis match?",
+    [
+      "Training cones",
+      "Football boots",
+      "Running shoes",
+      "Ball",
+      "Sports towel"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do during half-time?",
+    [
+      "Football boots",
+      "Whistle",
+      "Sports towel",
+      "Ball",
+      "Goalkeeper gloves"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they look for at a basketball court?",
+    [
+      "Team scarf",
+      "Ball",
+      "Gym bag",
+      "Sports towel",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they use to protect their knees?",
+    [
+      "Ball",
+      "Jersey",
+      "Goalkeeper gloves",
+      "Running shoes",
+      "Whistle"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they practise before a competition?",
+    [
+      "Water bottle",
+      "Medal",
+      "Gym bag",
+      "Sports towel",
+      "Football boots"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do when a referee makes a call?",
+    [
+      "Training cones",
+      "Sports towel",
+      "Team scarf",
+      "Whistle",
+      "Gym bag"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they take to a gym class?",
+    [
+      "Running shoes",
+      "Ball",
+      "Jersey",
+      "Football boots",
+      "Team scarf"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they watch during the Olympics?",
+    [
+      "Whistle",
+      "Gym bag",
+      "Goalkeeper gloves",
+      "Water bottle",
+      "Medal"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they need for a cycling trip?",
+    [
+      "Running shoes",
+      "Whistle",
+      "Jersey",
+      "Football boots",
+      "Water bottle"
+    ]
+  ],
+  [
+    "Sports and recreation",
+    "When people gather to play or watch sport, what might they do after finishing a marathon?",
+    [
+      "Medal",
+      "Jersey",
+      "Goalkeeper gloves",
+      "Team scarf",
+      "Ball"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when their favourite song plays?",
+    [
+      "Playlist",
+      "Concert ticket",
+      "Fan merchandise",
+      "Speaker",
+      "Comedy show"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone buy before a concert?",
+    [
+      "Comedy show",
+      "Headphones",
+      "Streaming subscription",
+      "Speaker",
+      "Music video"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone look for at a cinema?",
+    [
+      "Popcorn",
+      "Cinema ticket",
+      "Music video",
+      "Microphone",
+      "Speaker"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone ask a DJ to play?",
+    [
+      "Speaker",
+      "Playlist",
+      "Concert ticket",
+      "Streaming subscription",
+      "Headphones"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone wear to a music festival?",
+    [
+      "Streaming subscription",
+      "Speaker",
+      "Cinema ticket",
+      "Concert ticket",
+      "Fan merchandise"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when a film becomes boring?",
+    [
+      "Music video",
+      "Fan merchandise",
+      "Movie poster",
+      "Comedy show",
+      "Headphones"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone use to stream a movie?",
+    [
+      "Speaker",
+      "Cinema ticket",
+      "Headphones",
+      "Microphone",
+      "Movie poster"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone talk about after a big premiere?",
+    [
+      "Popcorn",
+      "Cinema ticket",
+      "Music video",
+      "Streaming subscription",
+      "Playlist"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone bring to a live show?",
+    [
+      "Popcorn",
+      "Comedy show",
+      "Music video",
+      "Streaming subscription",
+      "Speaker"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when the sound is too low?",
+    [
+      "Movie poster",
+      "Cinema ticket",
+      "Music video",
+      "Microphone",
+      "Speaker"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone follow to discover new music?",
+    [
+      "Streaming subscription",
+      "Speaker",
+      "Comedy show",
+      "Concert ticket",
+      "Microphone"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone buy as a gift for a fan?",
+    [
+      "Streaming subscription",
+      "Speaker",
+      "Comedy show",
+      "Headphones",
+      "Microphone"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone watch during a quiet evening?",
+    [
+      "Music video",
+      "Streaming subscription",
+      "Popcorn",
+      "Cinema ticket",
+      "Concert ticket"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when a concert is sold out?",
+    [
+      "Comedy show",
+      "Music video",
+      "Fan merchandise",
+      "Movie poster",
+      "Cinema ticket"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone use to listen privately?",
+    [
+      "Speaker",
+      "Playlist",
+      "Music video",
+      "Microphone",
+      "Movie poster"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone look for in a good comedy?",
+    [
+      "Cinema ticket",
+      "Headphones",
+      "Microphone",
+      "Popcorn",
+      "Comedy show"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when the power goes off mid-film?",
+    [
+      "Movie poster",
+      "Cinema ticket",
+      "Concert ticket",
+      "Streaming subscription",
+      "Popcorn"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone ask an actor about?",
+    [
+      "Microphone",
+      "Movie poster",
+      "Playlist",
+      "Music video",
+      "Fan merchandise"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone collect from a favourite artist?",
+    [
+      "Concert ticket",
+      "Microphone",
+      "Speaker",
+      "Playlist",
+      "Fan merchandise"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone use to record a performance?",
+    [
+      "Cinema ticket",
+      "Concert ticket",
+      "Microphone",
+      "Speaker",
+      "Fan merchandise"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do during a movie trailer?",
+    [
+      "Fan merchandise",
+      "Popcorn",
+      "Playlist",
+      "Concert ticket",
+      "Speaker"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone look for at a book fair?",
+    [
+      "Popcorn",
+      "Cinema ticket",
+      "Music video",
+      "Microphone",
+      "Movie poster"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone watch with family on a weekend?",
+    [
+      "Playlist",
+      "Concert ticket",
+      "Microphone",
+      "Speaker",
+      "Music video"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone do when a series ends?",
+    [
+      "Headphones",
+      "Popcorn",
+      "Concert ticket",
+      "Speaker",
+      "Music video"
+    ]
+  ],
+  [
+    "Music and entertainment",
+    "When enjoying music, film or live entertainment, what might someone share after discovering a new song?",
+    [
+      "Playlist",
+      "Headphones",
+      "Fan merchandise",
+      "Popcorn",
+      "Speaker"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do to celebrate good news?",
+    [
+      "Advice",
+      "A listening ear",
+      "Photograph",
+      "Phone call",
+      "Honest feedback"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone borrow and forget to return?",
+    [
+      "Helping hand",
+      "Photograph",
+      "Invitation",
+      "Advice",
+      "Money"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone suggest for a weekend hangout?",
+    [
+      "Birthday gift",
+      "Ride home",
+      "Food",
+      "Money",
+      "Advice"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when a friend is upset?",
+    [
+      "Honest feedback",
+      "Ride home",
+      "Food",
+      "Invitation",
+      "Helping hand"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone bring to a house visit?",
+    [
+      "Birthday gift",
+      "Ride home",
+      "Funny story",
+      "Phone call",
+      "A listening ear"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone talk about during a reunion?",
+    [
+      "Honest feedback",
+      "A listening ear",
+      "Photograph",
+      "Phone call",
+      "Birthday gift"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when plans change suddenly?",
+    [
+      "Birthday gift",
+      "Helping hand",
+      "Food",
+      "Money",
+      "Advice"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone ask a close friend for?",
+    [
+      "Honest feedback",
+      "Helping hand",
+      "Photograph",
+      "Phone call",
+      "Birthday gift"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone remember about an old friendship?",
+    [
+      "A listening ear",
+      "Food",
+      "Money",
+      "Advice",
+      "Invitation"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do to apologise sincerely?",
+    [
+      "Funny story",
+      "Invitation",
+      "Birthday gift",
+      "Ride home",
+      "Food"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone organise for a friend's birthday?",
+    [
+      "Food",
+      "Money",
+      "Birthday gift",
+      "Helping hand",
+      "Photograph"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone share during a long phone call?",
+    [
+      "Advice",
+      "Ride home",
+      "Funny story",
+      "Money",
+      "Honest feedback"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when a friend moves away?",
+    [
+      "Helping hand",
+      "Funny story",
+      "Phone call",
+      "Advice",
+      "Ride home"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone ask a friend to keep secret?",
+    [
+      "Helping hand",
+      "Food",
+      "Invitation",
+      "Birthday gift",
+      "Funny story"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone bring to a picnic?",
+    [
+      "Ride home",
+      "Photograph",
+      "Money",
+      "Advice",
+      "Food"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when two friends disagree?",
+    [
+      "Money",
+      "Honest feedback",
+      "Ride home",
+      "Photograph",
+      "Phone call"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone send after meeting someone new?",
+    [
+      "Food",
+      "Invitation",
+      "Honest feedback",
+      "A listening ear",
+      "Helping hand"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone plan for a group holiday?",
+    [
+      "Phone call",
+      "Honest feedback",
+      "Helping hand",
+      "Funny story",
+      "Advice"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when a friend gets a new job?",
+    [
+      "Birthday gift",
+      "A listening ear",
+      "Food",
+      "Invitation",
+      "Helping hand"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone look forward to at a reunion?",
+    [
+      "Food",
+      "Money",
+      "Honest feedback",
+      "Helping hand",
+      "Photograph"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do when someone feels left out?",
+    [
+      "Advice",
+      "Food",
+      "Birthday gift",
+      "Funny story",
+      "Honest feedback"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone give as a small appreciation gift?",
+    [
+      "Ride home",
+      "Food",
+      "Money",
+      "Birthday gift",
+      "Helping hand"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone ask a friend to recommend?",
+    [
+      "Funny story",
+      "Money",
+      "Birthday gift",
+      "Ride home",
+      "Food"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone do after a misunderstanding?",
+    [
+      "Birthday gift",
+      "Ride home",
+      "Photograph",
+      "Phone call",
+      "Advice"
+    ]
+  ],
+  [
+    "Friendship and social life",
+    "Among friends, what might someone share when celebrating an achievement?",
+    [
+      "Photograph",
+      "Phone call",
+      "Honest feedback",
+      "Ride home",
+      "Food"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone save toward for several years?",
+    [
+      "Utility bills",
+      "School fees",
+      "ATM card",
+      "Insurance",
+      "Budget notebook"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone pay first after receiving salary?",
+    [
+      "Insurance",
+      "Budget notebook",
+      "Rent",
+      "ATM card",
+      "Bank app"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone compare before borrowing?",
+    [
+      "Utility bills",
+      "School fees",
+      "Receipt",
+      "Bank app",
+      "Food"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do when an unexpected bill arrives?",
+    [
+      "Transport",
+      "Utility bills",
+      "Rent",
+      "Receipt",
+      "Budget notebook"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone use to track spending?",
+    [
+      "Food",
+      "Rent",
+      "Receipt",
+      "Transport",
+      "School fees"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone forget to include in a budget?",
+    [
+      "Emergency fund",
+      "Transport",
+      "Food",
+      "Rent",
+      "Receipt"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone ask a bank to explain?",
+    [
+      "Insurance",
+      "Utility bills",
+      "School fees",
+      "Receipt",
+      "Budget notebook"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do before making a big purchase?",
+    [
+      "Receipt",
+      "Insurance",
+      "Food",
+      "Savings account",
+      "Emergency fund"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone keep for emergencies?",
+    [
+      "ATM card",
+      "Insurance",
+      "Food",
+      "School fees",
+      "Budget notebook"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone try to reduce every month?",
+    [
+      "Utility bills",
+      "Savings account",
+      "Receipt",
+      "Bank app",
+      "Food"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone check before sending a transfer?",
+    [
+      "Utility bills",
+      "School fees",
+      "ATM card",
+      "Insurance",
+      "Food"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do when a card is declined?",
+    [
+      "Rent",
+      "Emergency fund",
+      "Transport",
+      "Food",
+      "ATM card"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone save for a child's future?",
+    [
+      "School fees",
+      "Receipt",
+      "Transport",
+      "Utility bills",
+      "Rent"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone compare before choosing a provider?",
+    [
+      "Savings account",
+      "Emergency fund",
+      "Transport",
+      "Food",
+      "Bank app"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone use to pay a household bill?",
+    [
+      "Budget notebook",
+      "School fees",
+      "ATM card",
+      "Transport",
+      "Savings account"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do when prices rise?",
+    [
+      "School fees",
+      "Emergency fund",
+      "Bank app",
+      "Budget notebook",
+      "Receipt"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone set aside before a holiday?",
+    [
+      "Rent",
+      "Transport",
+      "Savings account",
+      "Bank app",
+      "School fees"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone need when opening an account?",
+    [
+      "Savings account",
+      "ATM card",
+      "Insurance",
+      "Budget notebook",
+      "Rent"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do after noticing an unfamiliar transaction?",
+    [
+      "ATM card",
+      "Insurance",
+      "Food",
+      "Rent",
+      "Bank app"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone ask an employer about?",
+    [
+      "School fees",
+      "Emergency fund",
+      "Bank app",
+      "Food",
+      "ATM card"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone pay when moving into a new flat?",
+    [
+      "Insurance",
+      "Food",
+      "Savings account",
+      "Emergency fund",
+      "Bank app"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone use to avoid late fees?",
+    [
+      "School fees",
+      "Receipt",
+      "Bank app",
+      "Utility bills",
+      "Rent"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone check before signing a loan agreement?",
+    [
+      "ATM card",
+      "Transport",
+      "Budget notebook",
+      "School fees",
+      "Food"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone do when a savings goal is reached?",
+    [
+      "School fees",
+      "Receipt",
+      "Transport",
+      "Utility bills",
+      "Savings account"
+    ]
+  ],
+  [
+    "Money and personal finance",
+    "When managing personal money, what might someone keep as proof of payment?",
+    [
+      "Rent",
+      "Receipt",
+      "Transport",
+      "Budget notebook",
+      "Savings account"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do to start the morning well?",
+    [
+      "Exercise mat",
+      "Walking",
+      "Relaxation time",
+      "Stretching",
+      "Water"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person pack for a long walk?",
+    [
+      "Walking",
+      "Relaxation time",
+      "Stretching",
+      "Exercise mat",
+      "Regular sleep"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person choose instead of a sugary drink?",
+    [
+      "Regular sleep",
+      "Vegetables",
+      "Stretching",
+      "Exercise mat",
+      "Toothbrush"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do when feeling stressed?",
+    [
+      "Fresh fruit",
+      "Water",
+      "Regular sleep",
+      "Vegetables",
+      "Hand soap"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person make time for after work?",
+    [
+      "Hand soap",
+      "Toothbrush",
+      "Sunscreen",
+      "Stretching",
+      "Water"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person remember before going outdoors?",
+    [
+      "Vegetables",
+      "Comfortable shoes",
+      "Hand soap",
+      "Toothbrush",
+      "Relaxation time"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do to improve sleep routine?",
+    [
+      "Vegetables",
+      "Stretching",
+      "Hand soap",
+      "Walking",
+      "Sunscreen"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person include in a balanced meal?",
+    [
+      "Exercise mat",
+      "Regular sleep",
+      "Vegetables",
+      "Stretching",
+      "Hand soap"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person ask a trainer to demonstrate?",
+    [
+      "Regular sleep",
+      "Vegetables",
+      "Comfortable shoes",
+      "Exercise mat",
+      "Walking"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do when sitting all day?",
+    [
+      "Walking",
+      "Fresh fruit",
+      "Regular sleep",
+      "Comfortable shoes",
+      "Toothbrush"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person keep in a first-aid box?",
+    [
+      "Hand soap",
+      "Walking",
+      "Sunscreen",
+      "Stretching",
+      "Regular sleep"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person use to relax after a busy week?",
+    [
+      "Fresh fruit",
+      "Exercise mat",
+      "Walking",
+      "Sunscreen",
+      "Stretching"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do before a strenuous activity?",
+    [
+      "Stretching",
+      "Water",
+      "Walking",
+      "Vegetables",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person carry on a hot day?",
+    [
+      "Regular sleep",
+      "Relaxation time",
+      "Stretching",
+      "Water",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person schedule as a regular check-up?",
+    [
+      "Regular sleep",
+      "Vegetables",
+      "Stretching",
+      "Water",
+      "Sunscreen"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do when they need a mental break?",
+    [
+      "Comfortable shoes",
+      "Hand soap",
+      "Walking",
+      "Sunscreen",
+      "Regular sleep"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person choose for an active weekend?",
+    [
+      "Fresh fruit",
+      "Exercise mat",
+      "Toothbrush",
+      "Vegetables",
+      "Comfortable shoes"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person use to protect their skin?",
+    [
+      "Stretching",
+      "Water",
+      "Regular sleep",
+      "Vegetables",
+      "Exercise mat"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do to maintain good hygiene?",
+    [
+      "Hand soap",
+      "Walking",
+      "Relaxation time",
+      "Fresh fruit",
+      "Exercise mat"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person avoid before bedtime?",
+    [
+      "Regular sleep",
+      "Sunscreen",
+      "Stretching",
+      "Exercise mat",
+      "Walking"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do when they feel exhausted?",
+    [
+      "Toothbrush",
+      "Relaxation time",
+      "Comfortable shoes",
+      "Exercise mat",
+      "Walking"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person prepare for a morning workout?",
+    [
+      "Stretching",
+      "Water",
+      "Regular sleep",
+      "Relaxation time",
+      "Exercise mat"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person keep consistent during a busy month?",
+    [
+      "Regular sleep",
+      "Vegetables",
+      "Fresh fruit",
+      "Water",
+      "Relaxation time"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person do to spend more time outside?",
+    [
+      "Hand soap",
+      "Toothbrush",
+      "Sunscreen",
+      "Stretching",
+      "Exercise mat"
+    ]
+  ],
+  [
+    "Everyday wellbeing",
+    "To maintain everyday wellbeing, what might a person ask a professional for guidance about?",
+    [
+      "Relaxation time",
+      "Stretching",
+      "Exercise mat",
+      "Regular sleep",
+      "Sunscreen"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might pack before a school outing?",
+    [
+      "Baby wipes",
+      "Toy",
+      "Snack box",
+      "Family photograph",
+      "School uniform"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when a child refuses bedtime?",
+    [
+      "School bag",
+      "Storybook",
+      "Board game",
+      "School uniform",
+      "Homework diary"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might buy at the start of a school year?",
+    [
+      "School bag",
+      "Family photograph",
+      "Board game",
+      "Colouring pencils",
+      "Snack box"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might ask a child to help with?",
+    [
+      "Family photograph",
+      "Baby wipes",
+      "School uniform",
+      "Homework diary",
+      "Storybook"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might prepare for a family road trip?",
+    [
+      "Family photograph",
+      "Baby wipes",
+      "Toy",
+      "Snack box",
+      "Lunch box"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might keep ready for a rainy afternoon?",
+    [
+      "Lunch box",
+      "Toy",
+      "Snack box",
+      "Family photograph",
+      "Homework diary"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when siblings start arguing?",
+    [
+      "Lunch box",
+      "School uniform",
+      "Homework diary",
+      "Storybook",
+      "Board game"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might teach a child before their first day of school?",
+    [
+      "Family photograph",
+      "Board game",
+      "School uniform",
+      "Homework diary",
+      "Storybook"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might look for at a children's birthday party?",
+    [
+      "Stroller",
+      "Lunch box",
+      "Toy",
+      "Snack box",
+      "Family photograph"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when a child loses a toy?",
+    [
+      "Baby wipes",
+      "Toy",
+      "Snack box",
+      "Family photograph",
+      "Stroller"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might plan during school holidays?",
+    [
+      "Homework diary",
+      "Stroller",
+      "Baby wipes",
+      "Colouring pencils",
+      "Snack box"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might need when travelling with a baby?",
+    [
+      "School bag",
+      "Stroller",
+      "Baby wipes",
+      "School uniform",
+      "Homework diary"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might ask relatives to help organise?",
+    [
+      "Storybook",
+      "Lunch box",
+      "School uniform",
+      "School bag",
+      "Family photograph"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do to encourage reading?",
+    [
+      "Lunch box",
+      "School uniform",
+      "Homework diary",
+      "Family photograph",
+      "Board game"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might prepare for a new baby?",
+    [
+      "Lunch box",
+      "Colouring pencils",
+      "Homework diary",
+      "Family photograph",
+      "Toy"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might keep in a family medicine cabinet?",
+    [
+      "Lunch box",
+      "School uniform",
+      "Homework diary",
+      "Storybook",
+      "Toy"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when a child has a school project?",
+    [
+      "Colouring pencils",
+      "School bag",
+      "Family photograph",
+      "Lunch box",
+      "Toy"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might choose for a family game night?",
+    [
+      "Homework diary",
+      "Family photograph",
+      "Board game",
+      "Toy",
+      "Lunch box"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might teach before a child uses the internet?",
+    [
+      "School bag",
+      "Storybook",
+      "Baby wipes",
+      "School uniform",
+      "Homework diary"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when a child gets a good result?",
+    [
+      "Toy",
+      "Snack box",
+      "Storybook",
+      "Baby wipes",
+      "Colouring pencils"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might pack for a weekend visit to grandparents?",
+    [
+      "Lunch box",
+      "School uniform",
+      "Homework diary",
+      "Stroller",
+      "Board game"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might buy as a reward for good behaviour?",
+    [
+      "Homework diary",
+      "Stroller",
+      "Baby wipes",
+      "School uniform",
+      "Family photograph"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might do when the family moves house?",
+    [
+      "School uniform",
+      "Homework diary",
+      "Stroller",
+      "Baby wipes",
+      "Colouring pencils"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might arrange before a parent-teacher meeting?",
+    [
+      "School uniform",
+      "Storybook",
+      "Toy",
+      "Stroller",
+      "Colouring pencils"
+    ]
+  ],
+  [
+    "Parenting and family life",
+    "In a family with children, a parent might keep as a family tradition?",
+    [
+      "Stroller",
+      "Board game",
+      "School uniform",
+      "School bag",
+      "Toy"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor notice first at the entrance?",
+    [
+      "Cultural clothing",
+      "Traditional music",
+      "Local food",
+      "Colourful fabric",
+      "Community elders"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor wear to show respect?",
+    [
+      "Traditional music",
+      "Local food",
+      "Storytelling",
+      "Cultural clothing",
+      "Beaded accessories"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor hear during a traditional ceremony?",
+    [
+      "Beaded accessories",
+      "Drumming",
+      "Handmade jewellery",
+      "Local food",
+      "Cultural clothing"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor buy from local craft sellers?",
+    [
+      "Colourful fabric",
+      "Drumming",
+      "Handmade jewellery",
+      "Craft market",
+      "Beaded accessories"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor do when elders arrive?",
+    [
+      "Storytelling",
+      "Cultural clothing",
+      "Handmade jewellery",
+      "Craft market",
+      "Traditional dance"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see during a harvest celebration?",
+    [
+      "Traditional dance",
+      "Handmade jewellery",
+      "Carved wood",
+      "Colourful fabric",
+      "Traditional music"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor ask a guide to explain?",
+    [
+      "Craft market",
+      "Beaded accessories",
+      "Cultural clothing",
+      "Traditional music",
+      "Colourful fabric"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor take home as a keepsake?",
+    [
+      "Carved wood",
+      "Beaded accessories",
+      "Drumming",
+      "Handmade jewellery",
+      "Cultural clothing"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see at a naming ceremony?",
+    [
+      "Handmade jewellery",
+      "Local food",
+      "Storytelling",
+      "Cultural clothing",
+      "Community elders"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor do during a community festival?",
+    [
+      "Craft market",
+      "Storytelling",
+      "Traditional dance",
+      "Community elders",
+      "Cultural clothing"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor look for at a cultural exhibition?",
+    [
+      "Community elders",
+      "Local food",
+      "Storytelling",
+      "Cultural clothing",
+      "Colourful fabric"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor hear from a traditional musician?",
+    [
+      "Handmade jewellery",
+      "Local food",
+      "Beaded accessories",
+      "Drumming",
+      "Traditional music"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see at a local art market?",
+    [
+      "Storytelling",
+      "Cultural clothing",
+      "Handmade jewellery",
+      "Local food",
+      "Colourful fabric"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor bring when visiting a host family?",
+    [
+      "Drumming",
+      "Traditional music",
+      "Carved wood",
+      "Colourful fabric",
+      "Cultural clothing"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor do during a dance performance?",
+    [
+      "Cultural clothing",
+      "Community elders",
+      "Craft market",
+      "Beaded accessories",
+      "Drumming"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor look for at a heritage site?",
+    [
+      "Craft market",
+      "Beaded accessories",
+      "Traditional dance",
+      "Handmade jewellery",
+      "Carved wood"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see at a traditional wedding?",
+    [
+      "Traditional dance",
+      "Community elders",
+      "Craft market",
+      "Storytelling",
+      "Drumming"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor ask about when visiting a village?",
+    [
+      "Carved wood",
+      "Beaded accessories",
+      "Drumming",
+      "Handmade jewellery",
+      "Craft market"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor buy from a local food stall?",
+    [
+      "Craft market",
+      "Beaded accessories",
+      "Cultural clothing",
+      "Traditional music",
+      "Local food"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see during a national celebration?",
+    [
+      "Traditional music",
+      "Colourful fabric",
+      "Handmade jewellery",
+      "Beaded accessories",
+      "Community elders"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor do when invited to join a dance?",
+    [
+      "Colourful fabric",
+      "Traditional dance",
+      "Handmade jewellery",
+      "Carved wood",
+      "Beaded accessories"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor look for at a craft workshop?",
+    [
+      "Storytelling",
+      "Drumming",
+      "Handmade jewellery",
+      "Carved wood",
+      "Beaded accessories"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor hear during a storytelling session?",
+    [
+      "Carved wood",
+      "Beaded accessories",
+      "Traditional dance",
+      "Community elders",
+      "Craft market"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor see in a traditional outfit?",
+    [
+      "Drumming",
+      "Local food",
+      "Traditional dance",
+      "Carved wood",
+      "Cultural clothing"
+    ]
+  ],
+  [
+    "African culture and community",
+    "At a community or cultural gathering in Africa, what might a visitor take a photograph of at a festival?",
+    [
+      "Community elders",
+      "Craft market",
+      "Colourful fabric",
+      "Traditional dance",
+      "Handmade jewellery"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user post to celebrate a milestone?",
+    [
+      "Video clip",
+      "Poll",
+      "Profile photo",
+      "Group chat",
+      "Voice note"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do after receiving a suspicious message?",
+    [
+      "Direct message",
+      "Voice note",
+      "Strong password",
+      "Privacy settings",
+      "Photo album"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user share in a family group?",
+    [
+      "Poll",
+      "Privacy settings",
+      "Photo album",
+      "Video clip",
+      "Profile photo"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user check before publishing a photo?",
+    [
+      "Video clip",
+      "Strong password",
+      "Privacy settings",
+      "Photo album",
+      "Status update"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user mute to avoid distractions?",
+    [
+      "Photo album",
+      "Video clip",
+      "Status update",
+      "Two-step verification",
+      "Group chat"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do when a post gets many comments?",
+    [
+      "Strong password",
+      "Profile photo",
+      "Direct message",
+      "Hashtag",
+      "Privacy settings"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user use to protect an account?",
+    [
+      "Two-step verification",
+      "Group chat",
+      "Voice note",
+      "Status update",
+      "Profile photo"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user look for in a creator's profile?",
+    [
+      "Voice note",
+      "Status update",
+      "Privacy settings",
+      "Photo album",
+      "Strong password"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do when a group becomes too noisy?",
+    [
+      "Two-step verification",
+      "Photo album",
+      "Voice note",
+      "Status update",
+      "Privacy settings"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user share during a live event?",
+    [
+      "Video clip",
+      "Poll",
+      "Privacy settings",
+      "Group chat",
+      "Voice note"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user use to edit a short video?",
+    [
+      "Photo album",
+      "Hashtag",
+      "Status update",
+      "Two-step verification",
+      "Group chat"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do after sending a message to the wrong chat?",
+    [
+      "Status update",
+      "Profile photo",
+      "Group chat",
+      "Voice note",
+      "Strong password"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user check before accepting a friend request?",
+    [
+      "Privacy settings",
+      "Group chat",
+      "Hashtag",
+      "Strong password",
+      "Profile photo"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user follow to learn a new skill?",
+    [
+      "Strong password",
+      "Privacy settings",
+      "Group chat",
+      "Hashtag",
+      "Status update"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do when an account is impersonated?",
+    [
+      "Strong password",
+      "Two-step verification",
+      "Group chat",
+      "Video clip",
+      "Status update"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user use to organise online work?",
+    [
+      "Status update",
+      "Profile photo",
+      "Direct message",
+      "Video clip",
+      "Poll"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user share to promote a small business?",
+    [
+      "Group chat",
+      "Voice note",
+      "Strong password",
+      "Privacy settings",
+      "Direct message"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do when a video buffers repeatedly?",
+    [
+      "Profile photo",
+      "Voice note",
+      "Two-step verification",
+      "Video clip",
+      "Privacy settings"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user look for before joining an online community?",
+    [
+      "Poll",
+      "Privacy settings",
+      "Photo album",
+      "Hashtag",
+      "Strong password"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user use to save an interesting post?",
+    [
+      "Poll",
+      "Two-step verification",
+      "Photo album",
+      "Hashtag",
+      "Privacy settings"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do after forgetting a password?",
+    [
+      "Photo album",
+      "Voice note",
+      "Poll",
+      "Privacy settings",
+      "Strong password"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user check before forwarding breaking news?",
+    [
+      "Direct message",
+      "Voice note",
+      "Status update",
+      "Privacy settings",
+      "Poll"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user use to create a group poll?",
+    [
+      "Video clip",
+      "Poll",
+      "Profile photo",
+      "Group chat",
+      "Two-step verification"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user do when strangers leave abusive comments?",
+    [
+      "Strong password",
+      "Two-step verification",
+      "Group chat",
+      "Video clip",
+      "Privacy settings"
+    ]
+  ],
+  [
+    "Digital and social media",
+    "On social media or a messaging app, what might a user share to remember a special occasion?",
+    [
+      "Poll",
+      "Two-step verification",
+      "Direct message",
+      "Voice note",
+      "Strong password"
+    ]
+  ]
+];
+export default rows.map(([category,q,answers]) => ({
+  category,
+  q,
+  a: answers.map((answer,index) => [answer,scores[index]])
+}));
