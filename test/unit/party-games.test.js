@@ -67,7 +67,8 @@ describe('multiplayer party-game registration', () => {
   });
   it('ships a substantial Family Feud bank with ranked answers', () => {
     expect(familyFeudSurveys.length).toBeGreaterThanOrEqual(500);
-    expect(new Set(familyFeudSurveys.map(item => item.q)).size).toBeGreaterThanOrEqual(500);\n    expect(new Set(familyFeudSurveys.map(item => item.category)).size).toBeGreaterThanOrEqual(15);
+    expect(new Set(familyFeudSurveys.map(item => item.q)).size).toBeGreaterThanOrEqual(500);
+    expect(new Set(familyFeudSurveys.map(item => item.category)).size).toBeGreaterThanOrEqual(15);
     for (const survey of familyFeudSurveys) {
       expect(survey.a).toHaveLength(5);
       expect(survey.a.reduce((sum, answer) => sum + answer[1], 0)).toBe(100);
