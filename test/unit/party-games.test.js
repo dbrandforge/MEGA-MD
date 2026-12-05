@@ -105,6 +105,18 @@ describe('multiplayer party-game registration', () => {
     expect(saved.maxRounds).toBe(familyFeudSurveys.length);
   });
 
+  it('migrates an older Family Feud lobby without carrying automatic player assignments forward', async () => {
+    state.values.set(GROUP+':partyGame_familyfeud',{type:'familyfeud',status:'lobby',id:'A1B2C3',host:HOST,players:[HOST,'old@s.whatsapp.net'],createdAt:Date.now(),updatedAt:Date.now()});
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const player='new@s.whatsapp.net';
+    const message={key:{remoteJid:GROUP,participant:player},message:{conversation:'.familyfeud join A1B2C3 blue'}};
+    await runPartyGame('familyfeud',sock,message,['join','A1B2C3','blue'],{chatId:GROUP,senderId:player,config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.joinCode).toBe('A1B2C3');
+    expect(saved.players).toEqual([player]);
+    expect(saved.teams).toEqual({red:[],blue:[player]});
+  });
+
   it('rotates into the only unused Family Feud question instead of repeating an earlier survey', async () => {
     const red='red@s.whatsapp.net';
     const blue='blue@s.whatsapp.net';
