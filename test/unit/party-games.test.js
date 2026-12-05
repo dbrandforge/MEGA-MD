@@ -22,6 +22,7 @@ import codenames from '../../plugins/codenames.js';
 import impostor from '../../plugins/impostor.js';
 import pictionary from '../../plugins/pictionary.js';
 import { runPartyGame, restorePartyGameTimers } from '../../lib/partyGames.js';
+import familyFeudSurveys from '../../data/familyFeudSurveys.js';
 
 const GROUP='120363000000000001@g.us';
 const HOST='2348000000001@s.whatsapp.net';
@@ -53,13 +54,75 @@ describe('multiplayer party-game registration', () => {
       const message={key:{remoteJid:GROUP,participant:HOST},message:{conversation:'.'+type+' start'}};
       await runPartyGame(type,sock,message,['start'],{chatId:GROUP,senderId:HOST,config:{prefix:'.'},channelInfo:{}});
       const saved=state.values.get(GROUP+':partyGame_'+type);
-      expect(saved).toMatchObject({type,status:'lobby',host:HOST,players:[HOST]});
+      if (type === 'familyfeud') {
+        expect(saved).toMatchObject({type,status:'lobby',host:HOST,players:[],teams:{red:[],blue:[]},joinCode:saved.id});
+      } else {
+        expect(saved).toMatchObject({type,status:'lobby',host:HOST,players:[HOST]});
+      }
       expect(saved.id).toMatch(/^[A-F0-9]{6}$/);
       ids.push(saved.id);
     }
     expect(new Set(ids).size).toBe(5);
     expect(sock.sendMessage).toHaveBeenCalledTimes(5);
   });
+  it('ships a substantial Family Feud bank with ranked answers', () => {
+    expect(familyFeudSurveys.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(familyFeudSurveys.map(item => item.q)).size).toBe(familyFeudSurveys.length);
+    for (const survey of familyFeudSurveys) {
+      expect(survey.a).toHaveLength(5);
+      expect(survey.a.reduce((sum, answer) => sum + answer[1], 0)).toBe(100);
+    }
+  });
+
+  it('requires every Family Feud player, including the host, to use the join code and choose a family', async () => {
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const createMessage={key:{remoteJid:GROUP,participant:HOST},message:{conversation:'.familyfeud start'}};
+    await runPartyGame('familyfeud',sock,createMessage,['start'],{chatId:GROUP,senderId:HOST,config:{prefix:'.'},channelInfo:{}});
+    let saved=state.values.get(GROUP+':partyGame_familyfeud');
+    const code=saved.joinCode;
+    expect(saved.players).toEqual([]);
+    expect(saved.host).toBe(HOST);
+
+    const join = async (player, team, suppliedCode=code) => {
+      const message={key:{remoteJid:GROUP,participant:player},message:{conversation:'.familyfeud join'}};
+      await runPartyGame('familyfeud',sock,message,['join',suppliedCode,team],{chatId:GROUP,senderId:player,config:{prefix:'.'},channelInfo:{}});
+    };
+    await join(HOST,'red','WRONG1');
+    expect(state.values.get(GROUP+':partyGame_familyfeud').players).toEqual([]);
+    await join(HOST,'red');
+    await join('p2@s.whatsapp.net','red');
+    await join('p3@s.whatsapp.net','blue');
+    await join('p4@s.whatsapp.net','blue');
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.players).toEqual([HOST,'p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net']);
+    expect(saved.teams).toEqual({red:[HOST,'p2@s.whatsapp.net'],blue:['p3@s.whatsapp.net','p4@s.whatsapp.net']});
+
+    const beginMessage={key:{remoteJid:GROUP,participant:HOST},message:{conversation:'.familyfeud begin'}};
+    await runPartyGame('familyfeud',sock,beginMessage,['begin'],{chatId:GROUP,senderId:HOST,config:{prefix:'.'},channelInfo:{}});
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.status).toBe('active');
+    expect(saved.teams).toEqual({red:[HOST,'p2@s.whatsapp.net'],blue:['p3@s.whatsapp.net','p4@s.whatsapp.net']});
+    expect(saved.maxRounds).toBe(familyFeudSurveys.length);
+  });
+
+  it('rotates into the only unused Family Feud question instead of repeating an earlier survey', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const usedQuestions=Array.from({length:familyFeudSurveys.length-1},(_,index)=>index);
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:familyFeudSurveys.length-1,maxRounds:familyFeudSurveys.length,usedQuestions,host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:familyFeudSurveys[0],revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    for (const [answer] of game.question.a) {
+      const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer '+answer}};
+      await runPartyGame('familyfeud',sock,message,['answer',answer],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    }
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(familyFeudSurveys.length);
+    expect(saved.question.q).toBe(familyFeudSurveys.at(-1).q);
+    expect(saved.usedQuestions).toHaveLength(familyFeudSurveys.length);
+    expect(new Set(saved.usedQuestions).size).toBe(familyFeudSurveys.length);
+  });
+
   it('advances Mafia after a complete tied day vote instead of leaving the room stuck', async () => {
     const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
     const game={type:'mafia',chatId:GROUP,status:'active',phase:'day',round:1,host:players[0],players,alive:[...players],roles:{[players[0]]:'mafia',[players[1]]:'detective',[players[2]]:'town',[players[3]]:'town'},votes:{},nightVotes:{}};
