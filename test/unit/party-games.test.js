@@ -223,7 +223,7 @@ describe('multiplayer party-game registration', () => {
     expect(saved.result).toBe('impostor');
   });
 
-  it('uses ten questions per match, accepts Nigerian answer variants, ignores duplicate answers, and alternates the controlling family', async () => {
+  it('uses ten questions per match, accepts Nigerian answer variants, ignores duplicate answers, and keeps control with the family that clears the board', async () => {
     const red='red@s.whatsapp.net';
     const blue='blue@s.whatsapp.net';
     const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'What can someone use to organise clothes?',a:[['Wardrobe',35],['Hanger',25],['Drawer',18],['Clothes rack',12],['Cupboard',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
@@ -248,7 +248,7 @@ describe('multiplayer party-game registration', () => {
     saved=state.values.get(GROUP+':partyGame_familyfeud');
     expect(saved.round).toBe(2);
     expect(saved.maxRounds).toBe(10);
-    expect(saved.turn).toBe('blue');
+    expect(saved.turn).toBe('red');
     expect(saved.revealed).toEqual([]);
   });
 
