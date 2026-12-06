@@ -103,7 +103,7 @@ describe('multiplayer party-game registration', () => {
     saved=state.values.get(GROUP+':partyGame_familyfeud');
     expect(saved.status).toBe('active');
     expect(saved.teams).toEqual({red:[HOST,'p2@s.whatsapp.net'],blue:['p3@s.whatsapp.net','p4@s.whatsapp.net']});
-    expect(saved.maxRounds).toBe(familyFeudSurveys.length);
+    expect(saved.maxRounds).toBe(10);
   });
 
   it('migrates an older Family Feud lobby without carrying automatic player assignments forward', async () => {
@@ -166,9 +166,45 @@ describe('multiplayer party-game registration', () => {
     expect(saved.status).toBe('finished');
     expect(saved.result).toBe('impostor');
   });
+
+  it('uses ten questions per match, accepts Nigerian answer variants, ignores duplicate answers, and alternates the controlling family', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'What can someone use to organise clothes?',a:[['Wardrobe',35],['Hanger',25],['Drawer',18],['Clothes rack',12],['Cupboard',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const answer=async value=>{
+      const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer '+value}};
+      await runPartyGame('familyfeud',sock,message,['answer',value],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    };
+    await answer('clothes hanger');
+    let saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.revealed).toContain('Hanger');
+    expect(saved.teamScores.red).toBe(25);
+    await answer('hanger');
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.strikesByTeam.red).toBe(0);
+    expect(saved.teamScores.red).toBe(25);
+    await answer('wardrobe');
+    await answer('drawer');
+    await answer('clothes rail');
+    await answer('cupboard');
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.maxRounds).toBe(10);
+    expect(saved.turn).toBe('blue');
+    expect(saved.revealed).toEqual([]);
+  });
+
+  it('keeps wardrobe and hanger among the accepted answers for the clothes-organisation survey', () => {
+    const survey=familyFeudSurveys.find(item=>item.q==='Around the home, what might a family use to organise clothes?');
+    expect(survey).toBeTruthy();
+    expect(survey.a.map(([answer])=>answer)).toEqual(expect.arrayContaining(['Wardrobe','Hanger','Clothes rack']));
+  });
+
   it('finishes the final Family Feud round and declares the higher-scoring team', async () => {
     const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
-    const game={type:'familyfeud',chatId:GROUP,status:'active',round:5,maxRounds:5,usedQuestions:[0,1,2,3,4],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:10,maxRounds:10,usedQuestions:[0,1,2,3,4,5,6,7,8,9],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
     state.values.set(GROUP+':partyGame_familyfeud',game);
     const sock={sendMessage:vi.fn(async()=>({}))};
     const message={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.familyfeud answer Alpha'}};
