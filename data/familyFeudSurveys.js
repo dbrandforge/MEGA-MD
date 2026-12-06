@@ -2482,275 +2482,275 @@ const rows = [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple argue about while planning?",
     [
+      "Wedding budget",
       "Guest list",
-      "Wedding outfits",
-      "Rings",
-      "Wedding venue",
-      "Photography"
+      "Choice of venue",
+      "Family expectations",
+      "Wedding date"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple need to book months ahead?",
     [
-      "Wedding cake",
-      "Photography",
-      "Makeup artist",
-      "Transportation",
-      "Decorations"
+      "Wedding venue",
+      "Photographer",
+      "Caterer",
+      "Wedding planner",
+      "Makeup artist"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask their friends to help with?",
     [
-      "Wedding venue",
-      "Photography",
-      "Music and DJ",
-      "Rings",
-      "Decorations"
+      "Choose outfits",
+      "Plan the bridal shower",
+      "Arrange transport",
+      "Help with invitations",
+      "Coordinate the programme"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple spend a large part of the budget on?",
     [
-      "Photography",
+      "Venue and catering",
       "Wedding outfits",
-      "Catering",
+      "Photography and video",
       "Decorations",
-      "Guest list"
+      "Music and entertainment"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple forget on the wedding morning?",
     [
-      "Rings",
-      "Wedding venue",
-      "Guest list",
-      "Makeup artist",
-      "Transportation"
+      "Wedding rings",
+      "Marriage documents",
+      "Wedding shoes",
+      "Bouquet",
+      "Emergency sewing kit"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple choose together?",
     [
-      "Rings",
-      "Wedding cake",
-      "Wedding planner",
-      "Music and DJ",
-      "Guest list"
+      "Wedding date",
+      "Venue",
+      "Wedding colours",
+      "Guest list",
+      "Honeymoon destination"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple give guests as a keepsake?",
     [
-      "Makeup artist",
-      "Transportation",
-      "Wedding venue",
-      "Guest list",
-      "Music and DJ"
+      "Small chops box",
+      "Personalised souvenir",
+      "Thank-you card",
+      "Mini gift",
+      "Photo keepsake"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do during the reception?",
     [
+      "Wedding invitations",
+      "Aso-ebi fabric",
       "Wedding cake",
-      "Photography",
-      "Makeup artist",
-      "Rings",
-      "Wedding venue"
+      "Souvenirs",
+      "Programme booklet"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple need for a traditional ceremony?",
     [
-      "Photography",
-      "Makeup artist",
-      "Catering",
-      "Wedding venue",
-      "Wedding planner"
+      "Choose wedding attire",
+      "Attend fittings",
+      "Plan the ceremony",
+      "Prepare vows",
+      "Arrange transport"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the photographer to capture?",
     [
-      "Decorations",
-      "Photography",
-      "Makeup artist",
-      "Rings",
-      "Wedding planner"
+      "Wedding cake",
+      "Wedding rings",
+      "Bouquet",
+      "Wedding shoes",
+      "Marriage documents"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple wear for the engagement?",
     [
-      "Makeup artist",
-      "Catering",
-      "Wedding venue",
-      "Guest list",
-      "Wedding outfits"
+      "Wedding rings",
+      "Marriage certificate",
+      "Wedding vows",
+      "Bouquet",
+      "Wedding shoes"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple organise for guests travelling in?",
     [
-      "Wedding planner",
-      "Wedding outfits",
-      "Rings",
-      "Decorations",
-      "Photography"
+      "Caterer",
+      "Photographer",
+      "Makeup artist",
+      "DJ or live band",
+      "Decorator"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do after exchanging vows?",
     [
-      "Decorations",
-      "Wedding planner",
-      "Makeup artist",
-      "Transportation",
-      "Wedding outfits"
+      "Confirm the guest list",
+      "Check the outfits",
+      "Attend a final fitting",
+      "Reconfirm vendors",
+      "Prepare the wedding programme"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple discuss with both families?",
     [
-      "Photography",
-      "Wedding outfits",
-      "Catering",
-      "Wedding venue",
-      "Rings"
+      "Aso-ebi fabric",
+      "Wedding invitation",
+      "Wedding shoes",
+      "Gift for the couple",
+      "Head tie or accessories"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple include in the programme?",
     [
-      "Makeup artist",
-      "Rings",
-      "Wedding cake",
-      "Photography",
-      "Decorations"
+      "Traditional attire",
+      "Formal suit",
+      "Aso-ebi outfit",
+      "Dress shoes",
+      "Matching accessories"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple need to confirm with the venue?",
     [
-      "Guest list",
-      "Wedding outfits",
-      "Transportation",
-      "Wedding venue",
-      "Wedding planner"
+      "Wedding vows",
+      "First dance",
+      "Exchange of rings",
+      "Cutting the cake",
+      "Couple's entrance"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the bridal party to carry?",
     [
-      "Wedding venue",
-      "Wedding planner",
-      "Wedding outfits",
-      "Transportation",
-      "Photography"
+      "Wedding gift",
+      "Souvenir",
+      "Programme booklet",
+      "Aso-ebi accessory",
+      "Photographs"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple choose for the first dance?",
     [
-      "Wedding cake",
-      "Guest list",
-      "Wedding outfits",
-      "Rings",
-      "Wedding venue"
+      "Live band",
+      "Traditional drummers",
+      "MC",
+      "DJ",
+      "Cultural dancers"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do when it starts raining outdoors?",
     [
-      "Decorations",
-      "Wedding planner",
-      "Music and DJ",
-      "Transportation",
-      "Wedding cake"
+      "Graduation or wedding gift",
+      "Gift card",
+      "Money in an envelope",
+      "Home appliance",
+      "Personalised keepsake"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple prepare for guests with children?",
     [
-      "Makeup artist",
-      "Transportation",
-      "Wedding venue",
-      "Photography",
-      "Wedding outfits"
+      "Welcome the couple",
+      "Take photographs",
+      "Join the reception",
+      "Congratulate the families",
+      "Find their assigned table"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple buy at the last minute?",
     [
+      "Venue",
+      "Caterer",
+      "Photographer",
       "Makeup artist",
-      "Catering",
-      "Wedding cake",
-      "Guest list",
-      "Wedding venue"
+      "Decorator"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple keep as a wedding memory?",
     [
-      "Photography",
-      "Makeup artist",
-      "Transportation",
-      "Decorations",
-      "Wedding planner"
+      "Wedding cake",
+      "Flowers",
+      "Aso-ebi colours",
+      "Table centrepieces",
+      "Photo backdrop"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the MC to announce?",
     [
-      "Music and DJ",
-      "Transportation",
-      "Decorations",
-      "Photography",
-      "Wedding outfits"
+      "Jollof rice",
+      "Fried rice",
+      "Small chops",
+      "Pepper soup",
+      "Grilled chicken"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple arrange before the reception begins?",
     [
-      "Rings",
-      "Wedding cake",
-      "Guest list",
-      "Makeup artist",
-      "Catering"
+      "Keep the secret",
+      "Coordinate guests",
+      "Prepare the surprise",
+      "Arrange decorations",
+      "Capture the couple's reaction"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do after the celebration ends?",
     [
-      "Wedding outfits",
-      "Catering",
-      "Decorations",
-      "Photography",
-      "Makeup artist"
+      "The couple's entrance",
+      "Food and drinks",
+      "Music and dancing",
+      "Family speeches",
+      "Photographs"
     ]
   ],
   [
