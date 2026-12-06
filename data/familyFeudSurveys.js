@@ -1932,275 +1932,275 @@ const rows = [
     "Phones and technology",
     "When using a smartphone, what might someone do immediately after buying it?",
     [
-      "Screen protector",
-      "Password",
-      "Wi-Fi",
-      "Phone case",
-      "Fingerprint lock"
+      "Transfer contacts",
+      "Install essential apps",
+      "Set a screen lock",
+      "Connect to Wi-Fi",
+      "Charge the battery"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone check before leaving home?",
     [
-      "Camera",
-      "Mobile data",
-      "Screen protector",
-      "Storage space",
-      "Fingerprint lock"
+      "Battery level",
+      "Mobile data balance",
+      "Wallet and keys",
+      "Weather forecast",
+      "Route or map"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone install before travelling?",
     [
-      "Wi-Fi",
-      "Cloud backup",
-      "Fingerprint lock",
-      "Password",
-      "Charger"
+      "Maps app",
+      "Translation app",
+      "Ride-hailing app",
+      "Travel booking app",
+      "Offline entertainment"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when the screen freezes?",
     [
-      "Screen protector",
-      "Storage space",
-      "Charger",
-      "Cloud backup",
-      "Earphones"
+      "Restart the phone",
+      "Close and reopen the app",
+      "Force restart the device",
+      "Update the software",
+      "Visit a repair technician"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to protect personal information?",
     [
-      "Password",
-      "Camera",
-      "Cloud backup",
-      "Earphones",
-      "Storage space"
+      "Strong screen lock",
+      "Two-factor authentication",
+      "Privacy settings",
+      "App permissions",
+      "Secure password manager"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone forget to back up?",
     [
-      "Wi-Fi",
-      "Phone case",
-      "Screen protector",
-      "Storage space",
-      "Earphones"
+      "Photos and videos",
+      "Contacts",
+      "Documents",
+      "WhatsApp chats",
+      "Important app data"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone buy after breaking a charger?",
     [
-      "Charger",
-      "Phone case",
-      "Fingerprint lock",
-      "Storage space",
-      "Mobile data"
+      "Replacement charging cable",
+      "Compatible charger",
+      "Power bank",
+      "Charging port repair",
+      "Wireless charger"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when storage is full?",
     [
-      "Storage space",
-      "Wi-Fi",
-      "Mobile data",
-      "Fingerprint lock",
-      "Password"
+      "Delete unused apps",
+      "Remove duplicate photos",
+      "Clear app cache",
+      "Move files to cloud storage",
+      "Add a memory card if supported"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to share a large file?",
     [
-      "Storage space",
-      "Camera",
-      "Mobile data",
-      "Earphones",
-      "Power bank"
+      "Cloud storage link",
+      "Email attachment",
+      "Bluetooth or nearby sharing",
+      "File-transfer app",
+      "USB cable"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone check before joining a video call?",
     [
-      "Screen protector",
-      "Charger",
-      "Earphones",
-      "Wi-Fi",
-      "Fingerprint lock"
+      "Internet connection",
+      "Camera and microphone",
+      "Battery level",
+      "Headphones",
+      "Quiet location"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when mobile data finishes?",
     [
-      "Screen protector",
-      "Power bank",
-      "Wi-Fi",
-      "Cloud backup",
-      "Password"
+      "Buy a data bundle",
+      "Connect to Wi-Fi",
+      "Use a hotspot",
+      "Reduce background data",
+      "Wait for the next renewal"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone change after losing a phone?",
     [
-      "Storage space",
-      "Wi-Fi",
-      "Cloud backup",
-      "Fingerprint lock",
-      "Phone case"
+      "Block the SIM card",
+      "Change account passwords",
+      "Use phone tracking",
+      "Contact the network provider",
+      "Report the loss"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to pay without cash?",
     [
-      "Phone case",
-      "Screen protector",
-      "Power bank",
-      "Camera",
-      "Mobile data"
+      "Mobile banking app",
+      "USSD banking",
+      "Contactless payment",
+      "QR code payment",
+      "Mobile wallet"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when an app keeps crashing?",
     [
-      "Earphones",
-      "Storage space",
-      "Charger",
-      "Phone case",
-      "Fingerprint lock"
+      "Update the app",
+      "Clear its cache",
+      "Restart the phone",
+      "Reinstall the app",
+      "Check for compatibility issues"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone look for in a new phone?",
     [
-      "Charger",
-      "Phone case",
-      "Fingerprint lock",
-      "Power bank",
-      "Wi-Fi"
+      "Battery life",
+      "Camera quality",
+      "Storage capacity",
+      "Price",
+      "Network compatibility"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to take better pictures?",
     [
-      "Wi-Fi",
-      "Cloud backup",
-      "Fingerprint lock",
-      "Password",
-      "Mobile data"
+      "Clean the camera lens",
+      "Use natural lighting",
+      "Steady the phone",
+      "Adjust focus",
+      "Use portrait or night mode"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when the battery overheats?",
     [
-      "Earphones",
-      "Power bank",
-      "Wi-Fi",
-      "Mobile data",
-      "Screen protector"
+      "Stop charging temporarily",
+      "Close demanding apps",
+      "Move it away from heat",
+      "Remove the case",
+      "Have the battery checked"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone turn off during an important meeting?",
     [
-      "Cloud backup",
-      "Screen protector",
-      "Password",
-      "Camera",
-      "Phone case"
+      "Turn on silent mode",
+      "Mute notifications",
+      "Enable Do Not Disturb",
+      "Lower the volume",
+      "Put the phone away"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone check before selling an old device?",
     [
-      "Password",
-      "Wi-Fi",
-      "Phone case",
-      "Earphones",
-      "Camera"
+      "Back up personal files",
+      "Sign out of accounts",
+      "Factory reset the device",
+      "Remove the SIM and memory card",
+      "Check for physical damage"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to find a lost phone?",
     [
-      "Wi-Fi",
-      "Phone case",
-      "Earphones",
-      "Power bank",
-      "Screen protector"
+      "Use Find My Device",
+      "Call the phone",
+      "Check its last known location",
+      "Lock it remotely",
+      "Contact the network provider"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do when the network is slow?",
     [
-      "Phone case",
-      "Power bank",
-      "Mobile data",
-      "Password",
-      "Cloud backup"
+      "Switch to another network",
+      "Move to an area with better signal",
+      "Restart mobile data",
+      "Enable airplane mode briefly",
+      "Use Wi-Fi"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone need for wireless listening?",
     [
-      "Screen protector",
-      "Password",
-      "Wi-Fi",
-      "Mobile data",
-      "Earphones"
+      "Bluetooth earphones",
+      "Wireless headphones",
+      "Bluetooth speaker",
+      "Wired earphones",
+      "Audio adapter"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone use to scan a document?",
     [
-      "Password",
-      "Wi-Fi",
-      "Mobile data",
-      "Fingerprint lock",
-      "Power bank"
+      "Scan with the phone camera",
+      "Use a document scanner app",
+      "Save as PDF",
+      "Crop the document",
+      "Share by email"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone do before updating the operating system?",
     [
-      "Power bank",
-      "Camera",
-      "Phone case",
-      "Screen protector",
-      "Storage space"
+      "Back up important data",
+      "Charge the battery",
+      "Connect to Wi-Fi",
+      "Check available storage",
+      "Read the update notes"
     ]
   ],
   [
     "Phones and technology",
     "When using a smartphone, what might someone check before clicking an unknown link?",
     [
-      "Camera",
-      "Phone case",
-      "Screen protector",
-      "Storage space",
-      "Wi-Fi"
+      "Check the sender",
+      "Inspect the web address",
+      "Avoid entering passwords",
+      "Verify with the organisation",
+      "Delete or report the message"
     ]
   ],
   [
