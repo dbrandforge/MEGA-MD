@@ -122,7 +122,7 @@ describe('multiplayer party-game registration', () => {
     const red='red@s.whatsapp.net';
     const blue='blue@s.whatsapp.net';
     const usedQuestions=Array.from({length:familyFeudSurveys.length-1},(_,index)=>index);
-    const game={type:'familyfeud',chatId:GROUP,status:'active',round:familyFeudSurveys.length-1,maxRounds:familyFeudSurveys.length,usedQuestions,host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:familyFeudSurveys[0],revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:9,maxRounds:10,usedQuestions,host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:familyFeudSurveys[0],revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
     state.values.set(GROUP+':partyGame_familyfeud',game);
     const sock={sendMessage:vi.fn(async()=>({}))};
     for (const [answer] of game.question.a) {
@@ -130,7 +130,7 @@ describe('multiplayer party-game registration', () => {
       await runPartyGame('familyfeud',sock,message,['answer',answer],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
     }
     const saved=state.values.get(GROUP+':partyGame_familyfeud');
-    expect(saved.round).toBe(familyFeudSurveys.length);
+    expect(saved.round).toBe(10);
     expect(saved.question.q).toBe(familyFeudSurveys.at(-1).q);
     expect(saved.usedQuestions).toHaveLength(familyFeudSurveys.length);
     expect(new Set(saved.usedQuestions).size).toBe(familyFeudSurveys.length);
