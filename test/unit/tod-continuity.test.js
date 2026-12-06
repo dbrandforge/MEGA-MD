@@ -154,6 +154,38 @@ describe('Truth or Dare reply continuity', () => {
     expect(sock.sendMessage.mock.calls[0][1].text).toContain('requires a voice note');
   });
 
+  it('does not let a non-player advance the active Truth or Dare turn', async () => {
+    const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn() };
+    const other = '234800000009@s.whatsapp.net';
+    const message = {
+      key: { fromMe: false },
+      message: { extendedTextMessage: { contextInfo: { mentionedJid: ['234899999999@s.whatsapp.net'] } } }
+    };
+    const handled = await handleTodReply(sock, chatId, other, '@234899999999 I have a detailed answer to the question.', message);
+    expect(handled).toBe(false);
+    expect(store.saveSettingVerified).not.toHaveBeenCalled();
+    expect(sock.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('accepts a voice-note proof when the active dare explicitly requires one', async () => {
+    store.getSetting.mockImplementation(async () => ({
+      tod_1: {
+        ...activeSession().tod_1,
+        currentType: 'dare',
+        currentPrompt: 'Send a 15-second voice note explaining your favourite Nigerian snack.'
+      }
+    }));
+    const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn().mockResolvedValue({}) };
+    const message = {
+      key: { fromMe: false },
+      message: { audioMessage: { ptt: true, seconds: 12, contextInfo: { stanzaId: 'prompt-message-1' } } }
+    };
+    const handled = await handleTodReply(sock, chatId, senderId, '', message);
+    expect(handled).toBe(true);
+    expect(store.saveSettingVerified).toHaveBeenCalled();
+    expect(sock.sendMessage.mock.calls[0][1].text).toContain('is done');
+  });
+
   it('accepts a direct bot mention from the player currently expected to answer', async () => {
     const sock = {
       user: { id: '234899999999:1@s.whatsapp.net' },
