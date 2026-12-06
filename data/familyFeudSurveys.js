@@ -3582,275 +3582,275 @@ const rows = [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when their favourite song plays?",
     [
-      "Playlist",
-      "Concert ticket",
-      "Fan merchandise",
-      "Speaker",
-      "Comedy show"
+      "Sing along",
+      "Dance",
+      "Turn up the volume",
+      "Record a video",
+      "Share the song"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone buy before a concert?",
     [
-      "Comedy show",
-      "Headphones",
-      "Streaming subscription",
-      "Speaker",
-      "Music video"
+      "Concert ticket",
+      "Transport booking",
+      "Outfit",
+      "Accommodation",
+      "Meet-and-greet pass"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone look for at a cinema?",
     [
-      "Popcorn",
-      "Cinema ticket",
-      "Music video",
-      "Microphone",
-      "Speaker"
+      "Comfortable seats",
+      "Good sound system",
+      "Snacks",
+      "Film schedule",
+      "Ticket counter"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone ask a DJ to play?",
     [
-      "Speaker",
-      "Playlist",
-      "Concert ticket",
-      "Streaming subscription",
-      "Headphones"
+      "Afrobeats hit",
+      "Old-school classic",
+      "Gospel song",
+      "Highlife",
+      "The celebrant's favourite"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone wear to a music festival?",
     [
-      "Streaming subscription",
-      "Speaker",
-      "Cinema ticket",
-      "Concert ticket",
-      "Fan merchandise"
+      "Comfortable shoes",
+      "Festival outfit",
+      "Hat or cap",
+      "Sunglasses",
+      "Light clothing"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when a film becomes boring?",
     [
-      "Music video",
-      "Fan merchandise",
-      "Movie poster",
-      "Comedy show",
-      "Headphones"
+      "Stop watching",
+      "Check the time",
+      "Skip to another film",
+      "Look at the phone",
+      "Ask to change the film"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone use to stream a movie?",
     [
-      "Speaker",
-      "Cinema ticket",
-      "Headphones",
-      "Microphone",
-      "Movie poster"
+      "Streaming service",
+      "Smart TV app",
+      "Laptop",
+      "Phone or tablet",
+      "Set-top box"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone talk about after a big premiere?",
     [
-      "Popcorn",
-      "Cinema ticket",
-      "Music video",
-      "Streaming subscription",
-      "Playlist"
+      "Storyline",
+      "Acting performances",
+      "Soundtrack",
+      "Visual effects",
+      "Reviews"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone bring to a live show?",
     [
-      "Popcorn",
-      "Comedy show",
-      "Music video",
-      "Streaming subscription",
-      "Speaker"
+      "Ticket",
+      "Phone",
+      "Water bottle",
+      "Light jacket",
+      "Small bag"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when the sound is too low?",
     [
-      "Movie poster",
-      "Cinema ticket",
-      "Music video",
-      "Microphone",
-      "Speaker"
+      "Increase the volume",
+      "Check the speaker connection",
+      "Adjust the sound settings",
+      "Move closer",
+      "Ask the technician to fix it"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone follow to discover new music?",
     [
-      "Streaming subscription",
-      "Speaker",
-      "Comedy show",
-      "Concert ticket",
-      "Microphone"
+      "Music charts",
+      "Curated playlists",
+      "Radio",
+      "Music blogs",
+      "Friends' recommendations"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone buy as a gift for a fan?",
     [
-      "Streaming subscription",
-      "Speaker",
-      "Comedy show",
-      "Headphones",
-      "Microphone"
+      "Artist merchandise",
+      "Concert ticket",
+      "Vinyl or CD",
+      "Poster",
+      "Signed photograph"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone watch during a quiet evening?",
     [
-      "Music video",
-      "Streaming subscription",
-      "Popcorn",
-      "Cinema ticket",
-      "Concert ticket"
+      "A film",
+      "Comedy show",
+      "Documentary",
+      "Series",
+      "Music performance"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when a concert is sold out?",
     [
-      "Comedy show",
-      "Music video",
-      "Fan merchandise",
-      "Movie poster",
-      "Cinema ticket"
+      "Buy from an official resale platform",
+      "Join a waiting list",
+      "Look for another show",
+      "Watch the livestream",
+      "Choose a different event"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone use to listen privately?",
     [
-      "Speaker",
-      "Playlist",
-      "Music video",
-      "Microphone",
-      "Movie poster"
+      "Earphones",
+      "Headphones",
+      "Bluetooth earbuds",
+      "Audio player",
+      "Noise-cancelling headset"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone look for in a good comedy?",
     [
-      "Cinema ticket",
-      "Headphones",
-      "Microphone",
-      "Popcorn",
-      "Comedy show"
+      "Good timing",
+      "Relatable jokes",
+      "Strong performers",
+      "Clever writing",
+      "Unexpected punchlines"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when the power goes off mid-film?",
     [
-      "Movie poster",
-      "Cinema ticket",
-      "Concert ticket",
-      "Streaming subscription",
-      "Popcorn"
+      "Use a charged device",
+      "Switch to mobile data",
+      "Continue listening to audio",
+      "Wait for power to return",
+      "Move to another room"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone ask an actor about?",
     [
-      "Microphone",
-      "Movie poster",
-      "Playlist",
-      "Music video",
-      "Fan merchandise"
+      "Their role in the film",
+      "How they prepared",
+      "Favourite scene",
+      "Career journey",
+      "Future projects"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone collect from a favourite artist?",
     [
-      "Concert ticket",
-      "Microphone",
-      "Speaker",
-      "Playlist",
-      "Fan merchandise"
+      "T-shirts",
+      "Posters",
+      "Albums",
+      "Signed items",
+      "Concert photographs"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone use to record a performance?",
     [
-      "Cinema ticket",
-      "Concert ticket",
-      "Microphone",
-      "Speaker",
-      "Fan merchandise"
+      "Use a phone camera",
+      "Use a video camera",
+      "Set up a tripod",
+      "Check the microphone",
+      "Record from a clear position"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do during a movie trailer?",
     [
-      "Fan merchandise",
-      "Popcorn",
-      "Playlist",
-      "Concert ticket",
-      "Speaker"
+      "Watch the preview",
+      "Read the film details",
+      "Share the trailer",
+      "Decide whether to watch",
+      "Discuss it with friends"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone look for at a book fair?",
     [
-      "Popcorn",
-      "Cinema ticket",
-      "Music video",
-      "Microphone",
-      "Movie poster"
+      "Books",
+      "Author talks",
+      "Book signings",
+      "Publishers' stalls",
+      "Reading events"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone watch with family on a weekend?",
     [
-      "Playlist",
-      "Concert ticket",
-      "Microphone",
-      "Speaker",
-      "Music video"
+      "Family film",
+      "Comedy",
+      "Animation",
+      "Documentary",
+      "Adventure series"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone do when a series ends?",
     [
-      "Headphones",
-      "Popcorn",
-      "Concert ticket",
-      "Speaker",
-      "Music video"
+      "Discuss the ending",
+      "Recommend another series",
+      "Rewatch favourite episodes",
+      "Read fan theories",
+      "Start a new series"
     ]
   ],
   [
     "Music and entertainment",
     "When enjoying music, film or live entertainment, what might someone share after discovering a new song?",
     [
-      "Playlist",
-      "Headphones",
-      "Fan merchandise",
-      "Popcorn",
-      "Speaker"
+      "Send the song to friends",
+      "Add it to a playlist",
+      "Post it on social media",
+      "Shazam or identify it",
+      "Follow the artist"
     ]
   ],
   [
