@@ -56,21 +56,29 @@ export default {
             const announcementArgs = ['all', 'everyone', 'everybody', '@all'].includes(requestedGender) ? args.slice(1) : args;
             const suppliedText = announcementArgs.join(' ').trim();
             const quotedText = getQuotedText(replyMessage);
-            const originalIsMedia = Boolean(replyMessage?.imageMessage || replyMessage?.videoMessage
-                || replyMessage?.documentMessage || replyMessage?.audioMessage || replyMessage?.stickerMessage);
-            if (replyMessage && originalIsMedia && typeof sock.copyNForward === 'function') {
-                const forwarded = {
-                    key: {
-                        remoteJid: chatId,
-                        id: contextInfo?.stanzaId,
-                        participant: contextInfo?.participant,
-                        fromMe: false
-                    },
-                    message: replyMessage,
-                    messageTimestamp: contextInfo?.messageTimestamp
-                };
-                await sock.copyNForward(chatId, forwarded, true);
-                return sendGroupAll(sock, chatId, suppliedText || '👆 *Please see the forwarded message above.*', channelInfo, { quoted: message });
+            const mediaEntries = [
+                ['imageMessage', 'image'],
+                ['videoMessage', 'video'],
+                ['documentMessage', 'document'],
+                ['audioMessage', 'audio'],
+                ['stickerMessage', 'sticker']
+            ];
+            if (replyMessage) {
+                for (const [messageKey, mediaType] of mediaEntries) {
+                    const mediaMessage = replyMessage[messageKey];
+                    if (!mediaMessage) continue;
+                    const filePath = await downloadMediaMessage(mediaMessage, mediaType);
+                    const caption = ['image', 'video', 'document'].includes(mediaType)
+                        ? `@all ${suppliedText || mediaMessage.caption || quotedText || '🔊 Everyone, please see this.'}`
+                        : undefined;
+                    const mediaPayload = {
+                        [mediaType]: { url: filePath },
+                        ...(caption ? { caption } : {}),
+                        mentionAll: true,
+                        ...channelInfo
+                    };
+                    return sock.sendMessage(chatId, mediaPayload, { quoted: message });
+                }
             }
             const announcementText = suppliedText || quotedText || '🔊 *Hello Everyone!*';
             return sendGroupAll(sock, chatId, announcementText, channelInfo, { quoted: message });
