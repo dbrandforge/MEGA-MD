@@ -56,6 +56,7 @@ function validateTodSubmission(session, message, fallbackText = '') {
     if (!message?.message) return { accepted: false, reason: 'missing', reply: 'Reply to the current prompt with your actual answer or requested proof. A .done command alone cannot complete a turn.' };
     const mediaKind = getPickYourSinMediaKind(message);
     if (session.currentType === 'truth') {
+        if (mediaKind !== 'text') return { accepted: false, reason: 'wrong-proof-type', reply: 'A truth requires a written answer with your own explanation. Reply with a substantive answer of at least 12 words.' };
         const answer = validatePickYourSinTruthAnswer(getTodSubmissionText(message, fallbackText));
         return answer.accepted
             ? { accepted: true, reason: 'substantive-truth' }
@@ -73,6 +74,7 @@ function validateTodSubmission(session, message, fallbackText = '') {
         return { accepted: false, reason: 'wrong-proof-type', reply: '📸 This dare requires a photo/image submission. Send the requested picture as your reply to the dare prompt; text or a .done command will not count.' };
     }
     if (expected === 'text') {
+        if (mediaKind !== 'text') return { accepted: false, reason: 'wrong-proof-type', reply: 'This dare requires a written response. Complete the task and reply with text; a different media type will not count.' };
         const answer = getTodSubmissionText(message, fallbackText);
         const words = answer.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
         const unique = new Set(words.map(word => word.toLowerCase()));
