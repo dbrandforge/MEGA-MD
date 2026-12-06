@@ -1525,7 +1525,7 @@ const rows = [
     "Around the home, what might a family use to organise clothes?",
     [
       "Wardrobe",
-      "Hangers",
+      "Hanger",
       "Chest of drawers",
       "Clothes rack",
       "Laundry basket"
