@@ -18,11 +18,21 @@ async function downloadMediaMessage(message, mediaType) {
     fs.writeFileSync(filePath, buffer);
     return filePath;
 }
+function unwrapQuotedContent(content) {
+    let current = content;
+    for (let depth = 0; depth < 8 && current; depth += 1) {
+        const wrapper = current.ephemeralMessage || current.viewOnceMessage
+            || current.viewOnceMessageV2 || current.viewOnceMessageV2Extension;
+        if (!wrapper?.message) break;
+        current = wrapper.message;
+    }
+    return current || {};
+}
 function getQuotedMessage(message) {
     const contextInfo = message.message?.extendedTextMessage?.contextInfo
         || message.message?.imageMessage?.contextInfo
         || message.message?.videoMessage?.contextInfo;
-    return { quoted: contextInfo?.quotedMessage, contextInfo };
+    return { quoted: unwrapQuotedContent(contextInfo?.quotedMessage), contextInfo };
 }
 function getQuotedText(quoted) {
     return quoted?.conversation || quoted?.extendedTextMessage?.text
