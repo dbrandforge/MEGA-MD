@@ -2207,275 +2207,275 @@ const rows = [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do as soon as the music starts?",
     [
-      "Party jollof",
-      "Drinks",
-      "MC or DJ",
-      "Small chops",
-      "Dance floor"
+      "Join the dance floor",
+      "Sing along",
+      "Record a video",
+      "Clap and cheer",
+      "Find friends"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest look for before sitting down?",
     [
-      "Photographer",
-      "Gift bag",
-      " aso-ebi outfit",
-      "Music",
-      "Balloons"
+      "Find their assigned seat",
+      "Look for the food table",
+      "Greet the host",
+      "Check the programme",
+      "Find the dance floor"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest take home after the event?",
     [
-      " aso-ebi outfit",
-      "Drinks",
-      "MC or DJ",
-      "Gift bag",
-      "Party jollof"
+      "Souvenir or party favour",
+      "Small chops pack",
+      "Thank-you gift",
+      "Leftover cake",
+      "Photographs"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest wear to stand out?",
     [
-      "Balloons",
-      "Jollof rice",
-      "Music",
-      "Birthday cake",
-      "Gift bag"
+      "Aso-ebi outfit",
+      "Traditional attire",
+      "Smart dress",
+      "Matching accessories",
+      "Fresh haircut or hairstyle"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest ask the DJ to play?",
     [
-      "Birthday cake",
-      "Gift bag",
-      "Party jollof",
-      "Music",
-      " aso-ebi outfit"
+      "Afrobeats hit",
+      "Old-school party song",
+      "Gospel song",
+      "Highlife",
+      "The celebrant's favourite song"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do when the food is served?",
     [
-      "Birthday cake",
-      "Small chops",
-      "Jollof rice",
-      "Dance floor",
-      "Photographer"
+      "Join the food queue",
+      "Take a plate",
+      "Serve children first",
+      "Find a seat",
+      "Take food home"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest bring for the celebrant?",
     [
-      "Small chops",
-      "Jollof rice",
-      "Dance floor",
-      "MC or DJ",
-      " aso-ebi outfit"
+      "Gift",
+      "Money in an envelope",
+      "Flowers",
+      "Personalised item",
+      "Greeting card"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest see on the decoration table?",
     [
-      "Jollof rice",
-      "Dance floor",
-      "MC or DJ",
-      "Gift bag",
-      "Party jollof"
+      "Balloons",
+      "Flowers",
+      "Backdrop",
+      "Table centrepieces",
+      "Banners"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest use to take memorable pictures?",
     [
-      "Drinks",
-      "Photographer",
-      "Gift bag",
-      "Jollof rice",
-      "MC or DJ"
+      "Smartphone",
+      "Digital camera",
+      "Ring light",
+      "Selfie stick",
+      "Tripod"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do when the MC calls for a game?",
     [
-      "Birthday cake",
-      "Gift bag",
-      "Party jollof",
-      "Dance floor",
-      "MC or DJ"
+      "Join the game",
+      "Volunteer to participate",
+      "Cheer for contestants",
+      "Laugh with the crowd",
+      "Ask for the rules"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest look for at a children's party?",
     [
-      "Party jollof",
-      "Music",
-      "Birthday cake",
-      "Small chops",
-      "Jollof rice"
+      "Bouncy castle",
+      "Party games",
+      "Cartoon character",
+      "Face painting",
+      "Birthday cake"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest buy on the way to the venue?",
     [
-      "Dance floor",
-      "Photographer",
-      "Balloons",
-      "Party jollof",
-      "Small chops"
+      "Gift",
+      "Drinks",
+      "Flowers",
+      "Snacks",
+      "A greeting card"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do when the cake is brought out?",
     [
-      "Photographer",
-      "Balloons",
-      "Party jollof",
-      "Music",
-      "Birthday cake"
+      "Sing along",
+      "Take photographs",
+      "Clap and cheer",
+      "Join the celebrant",
+      "Record the moment"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest expect from the event host?",
     [
-      "Drinks",
-      "Photographer",
-      "Small chops",
-      "Party jollof",
-      "Music"
+      "Good food",
+      "Music and entertainment",
+      "A welcoming atmosphere",
+      "Well-organised programme",
+      "Comfortable seating"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest wear to a themed party?",
     [
-      "Music",
-      "Photographer",
-      "Balloons",
-      "Party jollof",
-      "Drinks"
+      "Costume",
+      "Themed accessories",
+      "Matching colours",
+      "Creative makeup",
+      "Special shoes"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do when the dance floor opens?",
     [
-      "Small chops",
-      "Jollof rice",
-      "Drinks",
-      "MC or DJ",
-      "Music"
+      "Dance",
+      "Invite friends to join",
+      "Record a dance video",
+      "Cheer for others",
+      "Request a song"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest take when leaving the venue?",
     [
-      "Photographer",
-      "Small chops",
-      " aso-ebi outfit",
-      "Drinks",
-      "Jollof rice"
+      "Souvenir",
+      "Gift bag",
+      "Personal belongings",
+      "Photographs",
+      "Leftover food pack"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest hear during a traditional celebration?",
     [
-      "Party jollof",
-      "Drinks",
-      "MC or DJ",
-      "Small chops",
-      "Jollof rice"
+      "Drumming",
+      "Traditional songs",
+      "Cultural dance",
+      "Praise singing",
+      "Live band music"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest look for at a graduation party?",
     [
-      "Dance floor",
-      "MC or DJ",
-      "Balloons",
-      " aso-ebi outfit",
-      "Drinks"
+      "Graduation cake",
+      "Photo backdrop",
+      "Graduation gown",
+      "Gift table",
+      "Decorated venue"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest give as a thank-you gift?",
     [
-      "Small chops",
-      "Jollof rice",
-      "Dance floor",
-      "Photographer",
-      "Gift bag"
+      "Flowers",
+      "Gift card",
+      "Personalised keepsake",
+      "Book",
+      "Gift hamper"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do when the celebrant arrives late?",
     [
-      "Small chops",
-      " aso-ebi outfit",
-      "Music",
-      "MC or DJ",
-      "Party jollof"
+      "Welcome the celebrant",
+      "Continue the programme",
+      "Make an announcement",
+      "Keep guests entertained",
+      "Take photographs"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest use to decorate the venue?",
     [
-      "Party jollof",
-      "Drinks",
-      "Birthday cake",
-      "Small chops",
-      "Jollof rice"
+      "Balloons",
+      "Flowers",
+      "Fabric draping",
+      "Fairy lights",
+      "Photo backdrop"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest ask the caterer to serve?",
     [
-      "Music",
+      "Jollof rice",
+      "Fried rice",
       "Small chops",
-      "Drinks",
-      "Gift bag",
-      "Dance floor"
+      "Grilled chicken",
+      "Pepper soup"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest do during a surprise party?",
     [
-      "Small chops",
-      "Jollof rice",
-      "Dance floor",
-      "MC or DJ",
-      "Balloons"
+      "Keep the surprise secret",
+      "Hide until the celebrant arrives",
+      "Shout surprise",
+      "Record the reaction",
+      "Present the cake"
     ]
   ],
   [
     "Parties and celebrations",
     "At a lively celebration, what might a guest remember most after the event?",
     [
-      "Jollof rice",
-      "Birthday cake",
-      "Party jollof",
-      "Photographer",
-      " aso-ebi outfit"
+      "Good music",
+      "Food",
+      "Time with friends",
+      "Photos and videos",
+      "The celebrant's speech"
     ]
   ],
   [
