@@ -3857,275 +3857,275 @@ const rows = [
     "Friendship and social life",
     "Among friends, what might someone do to celebrate good news?",
     [
-      "Advice",
-      "A listening ear",
-      "Photograph",
-      "Phone call",
-      "Honest feedback"
+      "Call or send a message",
+      "Take them out",
+      "Give a thoughtful gift",
+      "Organise a small celebration",
+      "Post a congratulatory message"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone borrow and forget to return?",
     [
-      "Helping hand",
-      "Photograph",
-      "Invitation",
-      "Advice",
-      "Money"
+      "Clothes",
+      "Books",
+      "Money",
+      "Phone charger",
+      "Favourite food container"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone suggest for a weekend hangout?",
     [
-      "Birthday gift",
-      "Ride home",
-      "Food",
-      "Money",
-      "Advice"
+      "Go out for food",
+      "Watch a film",
+      "Attend an event",
+      "Visit a beach or park",
+      "Play games together"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when a friend is upset?",
     [
-      "Honest feedback",
-      "Ride home",
-      "Food",
-      "Invitation",
-      "Helping hand"
+      "Listen to them",
+      "Offer practical help",
+      "Give encouragement",
+      "Check in later",
+      "Spend time with them"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone bring to a house visit?",
     [
-      "Birthday gift",
-      "Ride home",
-      "Funny story",
-      "Phone call",
-      "A listening ear"
+      "Food or snacks",
+      "Drinks",
+      "A small gift",
+      "Dessert",
+      "A thank-you card"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone talk about during a reunion?",
     [
-      "Honest feedback",
-      "A listening ear",
-      "Photograph",
-      "Phone call",
-      "Birthday gift"
+      "Old memories",
+      "School or work stories",
+      "Family updates",
+      "Career progress",
+      "Funny past experiences"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when plans change suddenly?",
     [
-      "Birthday gift",
-      "Helping hand",
-      "Food",
-      "Money",
-      "Advice"
+      "Suggest a new time",
+      "Choose another venue",
+      "Ask the group to vote",
+      "Reschedule",
+      "Make a backup plan"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone ask a close friend for?",
     [
-      "Honest feedback",
-      "Helping hand",
-      "Photograph",
-      "Phone call",
-      "Birthday gift"
+      "Honest advice",
+      "Emotional support",
+      "A favour",
+      "Help with a decision",
+      "A recommendation"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone remember about an old friendship?",
     [
-      "A listening ear",
-      "Food",
-      "Money",
-      "Advice",
-      "Invitation"
+      "Shared experiences",
+      "Inside jokes",
+      "Old photographs",
+      "Important milestones",
+      "Time spent together"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do to apologise sincerely?",
     [
-      "Funny story",
-      "Invitation",
-      "Birthday gift",
-      "Ride home",
-      "Food"
+      "Admit the mistake",
+      "Give a sincere apology",
+      "Listen to their feelings",
+      "Make amends",
+      "Avoid repeating the behaviour"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone organise for a friend's birthday?",
     [
-      "Food",
-      "Money",
-      "Birthday gift",
-      "Helping hand",
-      "Photograph"
+      "Surprise party",
+      "Dinner outing",
+      "Gift",
+      "Picnic",
+      "Video montage"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone share during a long phone call?",
     [
-      "Advice",
-      "Ride home",
-      "Funny story",
-      "Money",
-      "Honest feedback"
+      "Life updates",
+      "Relationship stories",
+      "Work and business",
+      "Family news",
+      "Plans for the future"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when a friend moves away?",
     [
-      "Helping hand",
-      "Funny story",
-      "Phone call",
-      "Advice",
-      "Ride home"
+      "Stay in touch",
+      "Visit them",
+      "Send a farewell gift",
+      "Help with moving",
+      "Plan a reunion"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone ask a friend to keep secret?",
     [
-      "Helping hand",
-      "Food",
-      "Invitation",
-      "Birthday gift",
-      "Funny story"
+      "Personal relationship issue",
+      "Family matter",
+      "Private conversation",
+      "A surprise plan",
+      "Sensitive work issue"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone bring to a picnic?",
     [
-      "Ride home",
-      "Photograph",
-      "Money",
-      "Advice",
-      "Food"
+      "Snacks",
+      "Drinks",
+      "Fruit",
+      "Sandwiches",
+      "Games"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when two friends disagree?",
     [
-      "Money",
-      "Honest feedback",
-      "Ride home",
-      "Photograph",
-      "Phone call"
+      "Listen to both sides",
+      "Encourage calm discussion",
+      "Help them find common ground",
+      "Avoid taking sides",
+      "Suggest a break"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone send after meeting someone new?",
     [
-      "Food",
-      "Invitation",
-      "Honest feedback",
-      "A listening ear",
-      "Helping hand"
+      "Send a follow-up message",
+      "Share contact details",
+      "Connect on social media",
+      "Suggest meeting again",
+      "Send a thank-you note"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone plan for a group holiday?",
     [
-      "Phone call",
-      "Honest feedback",
-      "Helping hand",
-      "Funny story",
-      "Advice"
+      "Accommodation",
+      "Transport",
+      "Itinerary",
+      "Travel budget",
+      "Group activities"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when a friend gets a new job?",
     [
-      "Birthday gift",
-      "A listening ear",
-      "Food",
-      "Invitation",
-      "Helping hand"
+      "Congratulate them",
+      "Celebrate with them",
+      "Offer a gift",
+      "Share the news",
+      "Ask about the new role"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone look forward to at a reunion?",
     [
-      "Food",
-      "Money",
-      "Honest feedback",
-      "Helping hand",
-      "Photograph"
+      "Seeing old friends",
+      "Sharing memories",
+      "Taking photographs",
+      "Catching up",
+      "Meeting new people"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do when someone feels left out?",
     [
-      "Advice",
-      "Food",
-      "Birthday gift",
-      "Funny story",
-      "Honest feedback"
+      "Invite them into the conversation",
+      "Sit with them",
+      "Ask for their opinion",
+      "Introduce them to others",
+      "Include them in the activity"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone give as a small appreciation gift?",
     [
-      "Ride home",
-      "Food",
-      "Money",
-      "Birthday gift",
-      "Helping hand"
+      "A book",
+      "Flowers",
+      "A personalised card",
+      "Chocolate",
+      "A small useful item"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone ask a friend to recommend?",
     [
-      "Funny story",
-      "Money",
-      "Birthday gift",
-      "Ride home",
-      "Food"
+      "Restaurant recommendation",
+      "Career advice",
+      "A reliable service",
+      "A good book",
+      "Travel suggestions"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone do after a misunderstanding?",
     [
-      "Birthday gift",
-      "Ride home",
-      "Photograph",
-      "Phone call",
-      "Advice"
+      "Talk it through",
+      "Clarify what happened",
+      "Apologise",
+      "Listen without interrupting",
+      "Agree how to move forward"
     ]
   ],
   [
     "Friendship and social life",
     "Among friends, what might someone share when celebrating an achievement?",
     [
-      "Photograph",
-      "Phone call",
-      "Honest feedback",
-      "Ride home",
-      "Food"
+      "A congratulatory message",
+      "A thoughtful gift",
+      "A celebratory meal",
+      "A social media post",
+      "A toast"
     ]
   ],
   [
