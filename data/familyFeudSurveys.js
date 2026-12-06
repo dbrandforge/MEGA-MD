@@ -4407,241 +4407,241 @@ const rows = [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do to start the morning well?",
     [
-      "Exercise mat",
-      "Walking",
-      "Relaxation time",
-      "Stretching",
-      "Water"
+      "Drink water",
+      "Eat breakfast",
+      "Stretch",
+      "Take a shower",
+      "Plan the day"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person pack for a long walk?",
     [
-      "Walking",
-      "Relaxation time",
-      "Stretching",
-      "Exercise mat",
-      "Regular sleep"
+      "Water bottle",
+      "Comfortable shoes",
+      "Phone",
+      "Hat or cap",
+      "Light snack"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person choose instead of a sugary drink?",
     [
-      "Regular sleep",
-      "Vegetables",
-      "Stretching",
-      "Exercise mat",
-      "Toothbrush"
+      "Water",
+      "Unsweetened tea",
+      "Fresh juice",
+      "Coconut water",
+      "Infused water"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do when feeling stressed?",
     [
-      "Fresh fruit",
-      "Water",
-      "Regular sleep",
-      "Vegetables",
-      "Hand soap"
+      "Take a walk",
+      "Practise deep breathing",
+      "Talk to someone",
+      "Listen to music",
+      "Take a break"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person make time for after work?",
     [
-      "Hand soap",
-      "Toothbrush",
-      "Sunscreen",
-      "Stretching",
-      "Water"
+      "Exercise",
+      "Hobbies",
+      "Time with family",
+      "Reading",
+      "Relaxation"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person remember before going outdoors?",
     [
-      "Vegetables",
-      "Comfortable shoes",
-      "Hand soap",
-      "Toothbrush",
-      "Relaxation time"
+      "Apply sunscreen",
+      "Wear a hat",
+      "Carry water",
+      "Use sunglasses",
+      "Check the weather"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do to improve sleep routine?",
     [
-      "Vegetables",
-      "Stretching",
-      "Hand soap",
-      "Walking",
-      "Sunscreen"
+      "Go to bed at a regular time",
+      "Avoid screens before bed",
+      "Limit late caffeine",
+      "Keep the room comfortable",
+      "Follow a calming routine"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person include in a balanced meal?",
     [
-      "Exercise mat",
-      "Regular sleep",
       "Vegetables",
-      "Stretching",
-      "Hand soap"
+      "Fruits",
+      "Protein",
+      "Whole grains",
+      "Healthy fats"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person ask a trainer to demonstrate?",
     [
-      "Regular sleep",
-      "Vegetables",
-      "Comfortable shoes",
-      "Exercise mat",
-      "Walking"
+      "Correct exercise technique",
+      "Safe lifting",
+      "Stretching",
+      "Breathing technique",
+      "Equipment use"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do when sitting all day?",
     [
-      "Walking",
-      "Fresh fruit",
-      "Regular sleep",
-      "Comfortable shoes",
-      "Toothbrush"
+      "Stand up regularly",
+      "Stretch",
+      "Take a short walk",
+      "Adjust chair posture",
+      "Rest the eyes"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person keep in a first-aid box?",
     [
-      "Hand soap",
-      "Walking",
-      "Sunscreen",
-      "Stretching",
-      "Regular sleep"
+      "Plasters and bandages",
+      "Antiseptic",
+      "Gauze",
+      "Thermometer",
+      "Disposable gloves"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person use to relax after a busy week?",
     [
-      "Fresh fruit",
-      "Exercise mat",
-      "Walking",
-      "Sunscreen",
-      "Stretching"
+      "Read a book",
+      "Listen to music",
+      "Take a walk",
+      "Spend time with friends",
+      "Take a relaxing bath"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do before a strenuous activity?",
     [
-      "Stretching",
-      "Water",
-      "Walking",
-      "Vegetables",
-      "Comfortable shoes"
+      "Warm up",
+      "Drink water",
+      "Wear suitable clothing",
+      "Check equipment",
+      "Start gradually"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person carry on a hot day?",
     [
-      "Regular sleep",
-      "Relaxation time",
-      "Stretching",
-      "Water",
-      "Comfortable shoes"
+      "Water bottle",
+      "Hat or cap",
+      "Sunscreen",
+      "Light clothing",
+      "Electrolyte drink"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person schedule as a regular check-up?",
     [
-      "Regular sleep",
-      "Vegetables",
-      "Stretching",
-      "Water",
-      "Sunscreen"
+      "Dental check-up",
+      "Eye examination",
+      "Blood pressure check",
+      "General health review",
+      "Routine screening"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do when they need a mental break?",
     [
-      "Comfortable shoes",
-      "Hand soap",
-      "Walking",
-      "Sunscreen",
-      "Regular sleep"
+      "Step away from work",
+      "Take a walk",
+      "Sit quietly",
+      "Listen to music",
+      "Talk to someone"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person choose for an active weekend?",
     [
-      "Fresh fruit",
-      "Exercise mat",
-      "Toothbrush",
-      "Vegetables",
-      "Comfortable shoes"
+      "Go for a walk",
+      "Play a sport",
+      "Visit a park",
+      "Ride a bicycle",
+      "Swim"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person use to protect their skin?",
     [
-      "Stretching",
-      "Water",
-      "Regular sleep",
-      "Vegetables",
-      "Exercise mat"
+      "Sunscreen",
+      "Protective clothing",
+      "Hat",
+      "Sunglasses",
+      "Shade"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do to maintain good hygiene?",
     [
-      "Hand soap",
-      "Walking",
-      "Relaxation time",
-      "Fresh fruit",
-      "Exercise mat"
+      "Wash hands",
+      "Brush teeth",
+      "Bathe regularly",
+      "Wear clean clothes",
+      "Keep nails clean"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person avoid before bedtime?",
     [
-      "Regular sleep",
-      "Sunscreen",
-      "Stretching",
-      "Exercise mat",
-      "Walking"
+      "Caffeine",
+      "Heavy meals",
+      "Alcohol",
+      "Screen time",
+      "Intense exercise"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do when they feel exhausted?",
     [
-      "Toothbrush",
-      "Relaxation time",
-      "Comfortable shoes",
-      "Exercise mat",
-      "Walking"
+      "Rest",
+      "Drink water",
+      "Take a break",
+      "Eat a balanced meal",
+      "Review sleep habits"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person prepare for a morning workout?",
     [
-      "Stretching",
-      "Water",
-      "Regular sleep",
-      "Relaxation time",
+      "Workout clothes",
+      "Trainers",
+      "Water bottle",
+      "Towel",
       "Exercise mat"
     ]
   ],
@@ -4649,33 +4649,33 @@ const rows = [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person keep consistent during a busy month?",
     [
-      "Regular sleep",
-      "Vegetables",
-      "Fresh fruit",
-      "Water",
-      "Relaxation time"
+      "Sleep routine",
+      "Meal planning",
+      "Exercise schedule",
+      "Hydration",
+      "Personal downtime"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person do to spend more time outside?",
     [
-      "Hand soap",
-      "Toothbrush",
-      "Sunscreen",
-      "Stretching",
-      "Exercise mat"
+      "Take a walk",
+      "Garden",
+      "Visit a park",
+      "Exercise outdoors",
+      "Spend time in nature"
     ]
   ],
   [
     "Everyday wellbeing",
     "To maintain everyday wellbeing, what might a person ask a professional for guidance about?",
     [
-      "Relaxation time",
-      "Stretching",
-      "Exercise mat",
-      "Regular sleep",
-      "Sunscreen"
+      "Nutrition advice",
+      "Fitness guidance",
+      "Mental health support",
+      "Medical advice",
+      "Sleep guidance"
     ]
   ],
   [
