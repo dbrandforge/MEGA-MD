@@ -44,18 +44,19 @@ export function getTodDareResponseType(prompt = '') {
     return 'text';
 }
 
-function getTodSubmissionText(message) {
+function getTodSubmissionText(message, fallback = '') {
     const content = message?.message || {};
-    return String(content.conversation || content.extendedTextMessage?.text
+    const raw = content.conversation || content.extendedTextMessage?.text
         || content.imageMessage?.caption || content.videoMessage?.caption
-        || content.documentMessage?.caption || '').trim();
+        || content.documentMessage?.caption || fallback || '';
+    return String(raw).replace(/@\\d{5,16}/g, ' ').replace(/\\s+/g, ' ').trim();
 }
 
-function validateTodSubmission(session, message) {
+function validateTodSubmission(session, message, fallbackText = '') {
     if (!message?.message) return { accepted: false, reason: 'missing', reply: 'Reply to the current prompt with your actual answer or requested proof. A .done command alone cannot complete a turn.' };
     const mediaKind = getPickYourSinMediaKind(message);
     if (session.currentType === 'truth') {
-        const answer = validatePickYourSinTruthAnswer(getTodSubmissionText(message));
+        const answer = validatePickYourSinTruthAnswer(getTodSubmissionText(message, fallbackText));
         return answer.accepted
             ? { accepted: true, reason: 'substantive-truth' }
             : { accepted: false, reason: answer.reason, reply: 'That truth answer is too short or does not contain enough personal detail. Give a proper answer (at least 12 words with a real explanation or story), then reply to the current prompt again.' };
@@ -72,7 +73,7 @@ function validateTodSubmission(session, message) {
         return { accepted: false, reason: 'wrong-proof-type', reply: '📸 This dare requires a photo/image submission. Send the requested picture as your reply to the dare prompt; text or a .done command will not count.' };
     }
     if (expected === 'text') {
-        const answer = getTodSubmissionText(message);
+        const answer = getTodSubmissionText(message, fallbackText);
         const words = answer.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu) || [];
         const unique = new Set(words.map(word => word.toLowerCase()));
         if (answer.length < 25 || words.length < 5 || unique.size < 4) {
@@ -248,7 +249,7 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
     if (!session) return false;
     if (session.advancing) return true;
 
-    const validation = validateTodSubmission(session, options.message);
+    const validation = validateTodSubmission(session, options.message, options.text);
     if (!validation.accepted) {
         await sock.sendMessage(chatId, { text: validation.reply }, options.message ? { quoted: options.message } : undefined);
         return true;
@@ -641,5 +642,5 @@ export async function handleTodReply(sock, chatId, senderId, text, message) {
     const replied = Boolean(session.questionMessageId && context.stanzaId === session.questionMessageId);
     if (!replied && !tagged) return false;
 
-    return completeTodTurn(sock, chatId, senderId, { message });
+    return completeTodTurn(sock, chatId, senderId, { message, text });
 }
