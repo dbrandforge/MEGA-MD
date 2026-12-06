@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { isRelevantSearchResult, isTimeSensitiveQuestion, resolveContextualBusinessFollowup, formatLiveKnowledgeUnavailable } from '../../lib/liveKnowledge.js';
+import { isRelevantSearchResult, isTimeSensitiveQuestion, isExplicitWebSearchRequest, resolveContextualBusinessFollowup, formatLiveKnowledgeUnavailable } from '../../lib/liveKnowledge.js';
 
 describe('Forge Guard live-information routing', () => {
+    it('routes explicit user requests to search or verify information online', () => {
+        expect(isExplicitWebSearchRequest('Please search the web for the latest policy update')).toBe(true);
+        expect(isExplicitWebSearchRequest('Look this up online and find reliable sources')).toBe(true);
+        expect(isExplicitWebSearchRequest('Can you Google this for me?')).toBe(true);
+        expect(isExplicitWebSearchRequest('What is accounting?')).toBe(false);
+        expect(isExplicitWebSearchRequest('I have been feeling better recently')).toBe(false);
+    });
     it('routes local business recommendations through current evidence', () => {
         expect(isTimeSensitiveQuestion('Where can I get the best shawarma around Ojo?')).toBe(true);
     });
