@@ -4682,275 +4682,275 @@ const rows = [
     "Parenting and family life",
     "In a family with children, a parent might pack before a school outing?",
     [
-      "Baby wipes",
-      "Toy",
-      "Snack box",
-      "Family photograph",
-      "School uniform"
+      "Snacks and drinks",
+      "Water bottle",
+      "First-aid kit",
+      "Change of clothes",
+      "Permission slip"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when a child refuses bedtime?",
     [
-      "School bag",
-      "Storybook",
-      "Board game",
-      "School uniform",
-      "Homework diary"
+      "Read a bedtime story",
+      "Keep a consistent routine",
+      "Offer reassurance",
+      "Set a clear bedtime",
+      "Reduce screen time"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might buy at the start of a school year?",
     [
+      "School uniform",
       "School bag",
-      "Family photograph",
-      "Board game",
-      "Colouring pencils",
-      "Snack box"
+      "Shoes",
+      "Notebooks and stationery",
+      "Lunch box"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might ask a child to help with?",
     [
-      "Family photograph",
-      "Baby wipes",
-      "School uniform",
-      "Homework diary",
-      "Storybook"
+      "Tidy toys",
+      "Set the table",
+      "Put away clothes",
+      "Feed a pet",
+      "Water plants"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might prepare for a family road trip?",
     [
-      "Family photograph",
-      "Baby wipes",
-      "Toy",
-      "Snack box",
-      "Lunch box"
+      "Snacks and water",
+      "First-aid kit",
+      "Entertainment",
+      "Spare clothes",
+      "Travel documents"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might keep ready for a rainy afternoon?",
     [
-      "Lunch box",
-      "Toy",
-      "Snack box",
-      "Family photograph",
-      "Homework diary"
+      "Colouring books",
+      "Board games",
+      "Storybooks",
+      "Indoor toys",
+      "Craft supplies"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when siblings start arguing?",
     [
-      "Lunch box",
-      "School uniform",
-      "Homework diary",
-      "Storybook",
-      "Board game"
+      "Separate the children",
+      "Listen to each child",
+      "Set clear rules",
+      "Encourage them to apologise",
+      "Help them take turns"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might teach a child before their first day of school?",
     [
-      "Family photograph",
-      "Board game",
-      "School uniform",
-      "Homework diary",
-      "Storybook"
+      "Follow instructions",
+      "Pack a school bag",
+      "Practise basic reading",
+      "Learn classroom manners",
+      "Know their parent's contact"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might look for at a children's birthday party?",
     [
-      "Stroller",
-      "Lunch box",
-      "Toy",
-      "Snack box",
-      "Family photograph"
+      "Games and activities",
+      "Cake",
+      "Party decorations",
+      "Gift table",
+      "Food and drinks"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when a child loses a toy?",
     [
-      "Baby wipes",
-      "Toy",
-      "Snack box",
-      "Family photograph",
-      "Stroller"
+      "Look for it",
+      "Ask family members",
+      "Retrace their steps",
+      "Check the last place they played",
+      "Offer a replacement if necessary"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might plan during school holidays?",
     [
-      "Homework diary",
-      "Stroller",
-      "Baby wipes",
-      "Colouring pencils",
-      "Snack box"
+      "Holiday activities",
+      "Family visits",
+      "Reading practice",
+      "Sports or swimming",
+      "Creative hobbies"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might need when travelling with a baby?",
     [
-      "School bag",
-      "Stroller",
+      "Nappies",
       "Baby wipes",
-      "School uniform",
-      "Homework diary"
+      "Milk or feeding supplies",
+      "Change of clothes",
+      "Baby carrier or stroller"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might ask relatives to help organise?",
     [
-      "Storybook",
-      "Lunch box",
-      "School uniform",
-      "School bag",
-      "Family photograph"
+      "Venue booking",
+      "Food and refreshments",
+      "Transport",
+      "Guest invitations",
+      "Activity planning"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do to encourage reading?",
     [
-      "Lunch box",
-      "School uniform",
-      "Homework diary",
-      "Family photograph",
-      "Board game"
+      "Read together",
+      "Visit a library",
+      "Choose age-appropriate books",
+      "Set a daily reading time",
+      "Let the child pick a story"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might prepare for a new baby?",
     [
-      "Lunch box",
-      "Colouring pencils",
-      "Homework diary",
-      "Family photograph",
-      "Toy"
+      "Baby clothes",
+      "Cot or crib",
+      "Nappies",
+      "Feeding supplies",
+      "Baby bath items"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might keep in a family medicine cabinet?",
     [
-      "Lunch box",
-      "School uniform",
-      "Homework diary",
-      "Storybook",
-      "Toy"
+      "Thermometer",
+      "Plasters",
+      "Antiseptic",
+      "Prescribed medicines",
+      "First-aid supplies"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when a child has a school project?",
     [
-      "Colouring pencils",
-      "School bag",
-      "Family photograph",
-      "Lunch box",
-      "Toy"
+      "Help with research",
+      "Gather materials",
+      "Make a project plan",
+      "Review the work",
+      "Practise the presentation"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might choose for a family game night?",
     [
-      "Homework diary",
-      "Family photograph",
-      "Board game",
-      "Toy",
-      "Lunch box"
+      "Board games",
+      "Card games",
+      "Puzzles",
+      "Charades",
+      "Family quiz"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might teach before a child uses the internet?",
     [
-      "School bag",
-      "Storybook",
-      "Baby wipes",
-      "School uniform",
-      "Homework diary"
+      "Online safety rules",
+      "Privacy protection",
+      "Never share personal details",
+      "Ask before downloading",
+      "Report inappropriate content"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when a child gets a good result?",
     [
-      "Toy",
-      "Snack box",
-      "Storybook",
-      "Baby wipes",
-      "Colouring pencils"
+      "Praise the child",
+      "Give a small reward",
+      "Celebrate together",
+      "Tell relatives",
+      "Display the result"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might pack for a weekend visit to grandparents?",
     [
-      "Lunch box",
-      "School uniform",
-      "Homework diary",
-      "Stroller",
-      "Board game"
+      "Clothes and shoes",
+      "Toiletries",
+      "Favourite toys",
+      "Books",
+      "Comfort items"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might buy as a reward for good behaviour?",
     [
-      "Homework diary",
-      "Stroller",
-      "Baby wipes",
-      "School uniform",
-      "Family photograph"
+      "Toy",
+      "Book",
+      "Bicycle",
+      "Art supplies",
+      "Special outing"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might do when the family moves house?",
     [
-      "School uniform",
-      "Homework diary",
-      "Stroller",
-      "Baby wipes",
-      "Colouring pencils"
+      "Pack and label boxes",
+      "Arrange transport",
+      "Notify the school",
+      "Update the address",
+      "Set up the child's room"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might arrange before a parent-teacher meeting?",
     [
-      "School uniform",
-      "Storybook",
-      "Toy",
-      "Stroller",
-      "Colouring pencils"
+      "Review the child's progress",
+      "Prepare questions",
+      "Bring school reports",
+      "Discuss learning needs",
+      "Confirm the meeting time"
     ]
   ],
   [
     "Parenting and family life",
     "In a family with children, a parent might keep as a family tradition?",
     [
-      "Stroller",
-      "Board game",
-      "School uniform",
-      "School bag",
-      "Toy"
+      "Family meals",
+      "Annual celebrations",
+      "Storytelling",
+      "Holiday visits",
+      "Special family traditions"
     ]
   ],
   [
