@@ -2757,275 +2757,275 @@ const rows = [
     "Travel and tourism",
     "Before or during a trip, what might a traveller check before booking a hotel?",
     [
-      "Sunscreen",
       "Comfortable shoes",
-      "Hotel booking",
-      "Camera",
-      "Passport"
+      "Travel documents",
+      "Weather forecast",
+      "Accommodation booking",
+      "Local transport plan"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller pack in hand luggage?",
     [
-      "Sunscreen",
-      "Comfortable shoes",
-      "Local currency",
-      "Boarding pass",
-      "Passport"
+      "Hotel booking",
+      "Flight or bus ticket",
+      "Travel itinerary",
+      "Travel insurance",
+      "Airport transfer"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when a flight is delayed?",
     [
-      "Map",
-      "Water bottle",
-      "Travel adapter",
-      "Suitcase",
-      "Hotel booking"
+      "Passport and visa",
+      "Flight details",
+      "Accommodation confirmation",
+      "Travel itinerary",
+      "Emergency contacts"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller buy as a souvenir?",
     [
-      "Comfortable shoes",
-      "Hotel booking",
-      "Boarding pass",
-      "Passport",
-      "Water bottle"
+      "Travel adapter",
+      "Phone charger",
+      "Power bank",
+      "Universal plug",
+      "Charging cable"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller ask a local guide about?",
     [
-      "Comfortable shoes",
-      "Hotel booking",
-      "Camera",
-      "Passport",
-      "Travel insurance"
+      "Sunscreen",
+      "Hat or cap",
+      "Water bottle",
+      "Sunglasses",
+      "Light clothing"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need to cross a border?",
     [
-      "Travel adapter",
-      "Sunscreen",
       "Travel insurance",
-      "Water bottle",
-      "Boarding pass"
+      "Passport validity",
+      "Vaccination requirements",
+      "Weather conditions",
+      "Local safety advice"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a tourist attraction?",
     [
-      "Suitcase",
-      "Comfortable shoes",
-      "Hotel booking",
-      "Travel adapter",
-      "Passport"
+      "Passport",
+      "Boarding pass",
+      "Hotel reservation",
+      "Travel insurance",
+      "Emergency contact details"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do to avoid missing a flight?",
     [
-      "Map",
-      "Hotel booking",
-      "Boarding pass",
-      "Sunscreen",
-      "Travel insurance"
-    ]
-  ],
-  [
-    "Travel and tourism",
-    "Before or during a trip, what might a traveller carry on a long journey?",
-    [
-      "Suitcase",
-      "Comfortable shoes",
-      "Water bottle",
-      "Travel adapter",
-      "Travel insurance"
-    ]
-  ],
-  [
-    "Travel and tourism",
-    "Before or during a trip, what might a traveller check before renting a car?",
-    [
-      "Local currency",
-      "Travel adapter",
-      "Sunscreen",
-      "Comfortable shoes",
-      "Water bottle"
-    ]
-  ],
-  [
-    "Travel and tourism",
-    "Before or during a trip, what might a traveller do when luggage goes missing?",
-    [
-      "Local currency",
-      "Camera",
-      "Sunscreen",
+      "Passport",
+      "Visa",
+      "Flight ticket",
       "Travel insurance",
       "Hotel booking"
     ]
   ],
   [
     "Travel and tourism",
+    "Before or during a trip, what might a traveller carry on a long journey?",
+    [
+      "Water bottle",
+      "Snacks",
+      "Travel pillow",
+      "Entertainment",
+      "Light jacket"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller check before renting a car?",
+    [
+      "Passport",
+      "Phone",
+      "Wallet",
+      "Travel documents",
+      "Keys"
+    ]
+  ],
+  [
+    "Travel and tourism",
+    "Before or during a trip, what might a traveller do when luggage goes missing?",
+    [
+      "Map or navigation app",
+      "Hotel address",
+      "Local transport",
+      "Tour guide",
+      "Emergency contact"
+    ]
+  ],
+  [
+    "Travel and tourism",
     "Before or during a trip, what might a traveller book before arriving?",
     [
-      "Camera",
-      "Suitcase",
-      "Comfortable shoes",
-      "Water bottle",
-      "Travel adapter"
+      "Passport",
+      "Boarding pass",
+      "Travel itinerary",
+      "Hotel confirmation",
+      "Travel insurance"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller use to navigate a new city?",
     [
-      "Suitcase",
-      "Comfortable shoes",
-      "Water bottle",
-      "Boarding pass",
-      "Map"
+      "Local cash",
+      "Bank card",
+      "Exchange rate",
+      "ATM location",
+      "Mobile banking access"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need for a beach holiday?",
     [
-      "Water bottle",
-      "Camera",
-      "Sunscreen",
-      "Travel insurance",
-      "Suitcase"
+      "Hotel booking",
+      "Transport booking",
+      "Weather forecast",
+      "Passport validity",
+      "Travel budget"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when the weather changes?",
     [
-      "Hotel booking",
-      "Travel adapter",
-      "Sunscreen",
+      "Travel pillow",
+      "Neck pillow",
       "Comfortable shoes",
-      "Water bottle"
+      "Light jacket",
+      "Eye mask"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a national park?",
     [
-      "Map",
-      "Water bottle",
-      "Boarding pass",
-      "Sunscreen",
-      "Travel adapter"
+      "Carry a raincoat",
+      "Check the forecast",
+      "Move outdoor plans indoors",
+      "Use waterproof bags",
+      "Find shelter"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller ask hotel staff to provide?",
     [
-      "Hotel booking",
-      "Camera",
-      "Sunscreen",
-      "Travel insurance",
-      "Water bottle"
+      "Pack raincoat",
+      "Carry an umbrella",
+      "Wear waterproof shoes",
+      "Protect electronics",
+      "Check road conditions"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller keep safe while sightseeing?",
     [
-      "Suitcase",
-      "Map",
-      "Local currency",
-      "Boarding pass",
-      "Comfortable shoes"
+      "Weather forecast",
+      "Safe accommodation",
+      "Travel documents",
+      "Emergency contacts",
+      "Suitable clothing"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when travelling with children?",
     [
-      "Map",
-      "Hotel booking",
-      "Camera",
       "Sunscreen",
-      "Travel insurance"
+      "Hat",
+      "Sunglasses",
+      "Water bottle",
+      "Light clothing"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller buy before boarding a train?",
     [
-      "Map",
-      "Local currency",
-      "Boarding pass",
-      "Suitcase",
-      "Travel adapter"
+      "Stay indoors",
+      "Avoid exposed areas",
+      "Secure loose objects",
+      "Check weather alerts",
+      "Keep away from trees"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller check before leaving the hotel?",
     [
-      "Map",
-      "Hotel booking",
-      "Boarding pass",
-      "Suitcase",
-      "Comfortable shoes"
+      "Rain cover",
+      "Umbrella",
+      "Waterproof bag",
+      "Towel",
+      "Emergency kit"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller use to remember the trip?",
     [
-      "Water bottle",
-      "Travel adapter",
-      "Suitcase",
-      "Travel insurance",
-      "Boarding pass"
+      "Weather forecast",
+      "Suitable clothing",
+      "Water supply",
+      "Route conditions",
+      "Emergency supplies"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when a passport expires?",
     [
-      "Map",
-      "Water bottle",
-      "Camera",
-      "Passport",
-      "Comfortable shoes"
+      "Drink water",
+      "Wear breathable clothing",
+      "Stay in shade",
+      "Use a fan",
+      "Take breaks"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a busy airport?",
     [
-      "Boarding pass",
-      "Sunscreen",
-      "Comfortable shoes",
-      "Local currency",
-      "Water bottle"
+      "Warm coat",
+      "Thermal clothing",
+      "Gloves",
+      "Scarf",
+      "Weatherproof shoes"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need when travelling on a budget?",
     [
-      "Hotel booking",
-      "Camera",
-      "Suitcase",
-      "Map",
-      "Water bottle"
+      "Check the forecast",
+      "Pack suitable clothing",
+      "Confirm transport",
+      "Book accommodation",
+      "Prepare travel documents"
     ]
   ],
   [
