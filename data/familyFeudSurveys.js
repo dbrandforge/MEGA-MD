@@ -1657,55 +1657,55 @@ const rows = [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household switch on during a blackout?",
     [
-      "Solar panel",
-      "Rechargeable fan",
-      "Voltage protector",
-      "Water storage tank",
-      "Power bank"
+      "Rechargeable lamp",
+      "Torch",
+      "Phone flashlight",
+      "Candles",
+      "Emergency light"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household charge before power goes off?",
     [
-      "Generator",
-      "Torch",
-      "Fuel",
-      "Solar panel",
-      "Rechargeable fan"
+      "Phone",
+      "Power bank",
+      "Laptop",
+      "Rechargeable fan",
+      "Emergency lamp"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do when the water stops running?",
     [
-      "Rechargeable lamp",
-      "Solar panel",
-      "Rechargeable fan",
-      "Extension cable",
-      "Fuel"
+      "Fetch water from a storage tank",
+      "Buy water from a vendor",
+      "Use stored water",
+      "Call the water supplier",
+      "Ask a neighbour for water"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household use to keep food cold?",
     [
-      "Rechargeable fan",
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Generator"
+      "Generator",
+      "Inverter and battery",
+      "Ice packs or cooler",
+      "Solar power system",
+      "Move food to a working freezer"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household check before starting a generator?",
     [
-      "Rechargeable fan",
-      "Extension cable",
-      "Rechargeable lamp",
-      "Solar panel",
-      "Generator"
+      "Fuel level",
+      "Oil level",
+      "Generator load",
+      "Exhaust area",
+      "Generator condition"
     ]
   ],
   [
@@ -1713,76 +1713,76 @@ const rows = [
     "When electricity or water supply is unreliable, what might a household buy to provide backup power?",
     [
       "Generator",
-      "Extension cable",
-      "Fuel",
-      "Solar panel",
-      "Inverter"
+      "Inverter",
+      "Solar power system",
+      "Rechargeable power station",
+      "Backup battery"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do when fuel is running low?",
     [
-      "Solar panel",
-      "Rechargeable fan",
-      "Torch",
-      "Fuel",
-      "Voltage protector"
+      "Reduce generator use",
+      "Buy fuel",
+      "Share transport or power costs",
+      "Switch off nonessential appliances",
+      "Use an alternative power source"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household use to light a dark room?",
     [
-      "Solar panel",
-      "Generator",
-      "Extension cable",
-      "Rechargeable lamp",
-      "Prepaid meter token"
+      "Rechargeable lantern",
+      "Torch",
+      "Candles",
+      "Phone flashlight",
+      "Emergency lamp"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household complain about on a hot evening?",
     [
-      "Rechargeable fan",
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Power bank",
-      "Generator"
+      "Heat",
+      "No electricity",
+      "No running water",
+      "Noise from generators",
+      "High electricity costs"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household store for an unexpected outage?",
     [
+      "Drinking water",
       "Fuel",
-      "Solar panel",
-      "Rechargeable fan",
-      "Torch",
-      "Water storage tank"
+      "Phone charge",
+      "Battery-powered lights",
+      "Basic food supplies"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household switch off to save electricity?",
     [
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Generator",
-      "Fuel"
+      "Air conditioner",
+      "Water heater",
+      "Iron",
+      "Unused lights",
+      "Television"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do when the prepaid meter beeps?",
     [
-      "Inverter",
-      "Torch",
-      "Fuel",
-      "Solar panel",
-      "Voltage protector"
+      "Buy electricity units",
+      "Check the meter balance",
+      "Load a prepaid token",
+      "Reduce power usage",
+      "Contact the electricity provider"
     ]
   ],
   [
@@ -1790,142 +1790,142 @@ const rows = [
     "When electricity or water supply is unreliable, what might a household use when the fan stops working?",
     [
       "Rechargeable fan",
-      "Extension cable",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Torch"
+      "Hand fan",
+      "Open windows",
+      "Move to a cooler room",
+      "Use an alternative power source"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household ask a neighbour to borrow?",
     [
-      "Generator",
       "Extension cable",
-      "Water storage tank",
-      "Solar panel",
-      "Voltage protector"
+      "Phone charger",
+      "Bucket of water",
+      "Torch",
+      "Power bank"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household need to repair after a surge?",
     [
-      "Generator",
-      "Torch",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Voltage protector"
+      "Television",
+      "Refrigerator",
+      "Computer",
+      "Router",
+      "Other sensitive electronics"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do when the generator is noisy?",
     [
-      "Rechargeable fan",
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Inverter"
+      "Switch it off",
+      "Move it farther from neighbours",
+      "Repair the exhaust",
+      "Use it only when needed",
+      "Inform the neighbours"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household use to pump water upstairs?",
     [
-      "Solar panel",
+      "Water pump",
       "Generator",
-      "Extension cable",
-      "Water storage tank",
-      "Prepaid meter token"
+      "Inverter",
+      "Water tank",
+      "Plumbing fittings"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household check when the bill seems high?",
     [
-      "Generator",
-      "Extension cable",
-      "Fuel",
-      "Power bank",
-      "Inverter"
+      "Meter reading",
+      "Appliance usage",
+      "Faulty wiring",
+      "Tariff or billing rate",
+      "Estimated bill details"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household keep ready for a long outage?",
     [
+      "Drinking water",
       "Fuel",
-      "Solar panel",
-      "Generator",
-      "Extension cable",
-      "Rechargeable lamp"
+      "Rechargeable lights",
+      "Charged power banks",
+      "Non-perishable food"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do to protect electronics?",
     [
-      "Power bank",
-      "Generator",
-      "Torch",
-      "Fuel",
-      "Solar panel"
+      "Voltage protector",
+      "Surge protector",
+      "Unplug devices",
+      "Inverter with protection",
+      "Proper earthing"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household buy when moving into a new flat?",
     [
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Prepaid meter token",
-      "Rechargeable fan",
-      "Torch"
+      "Generator",
+      "Inverter and batteries",
+      "Rechargeable lamps",
+      "Water storage tank",
+      "Extension cables"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household use to conserve water?",
     [
-      "Torch",
-      "Rechargeable lamp",
-      "Power bank",
-      "Rechargeable fan",
-      "Voltage protector"
+      "Fix leaking taps",
+      "Use a bucket instead of a running hose",
+      "Reuse suitable water",
+      "Install low-flow fittings",
+      "Turn taps off promptly"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household do when a pipe bursts?",
     [
-      "Rechargeable fan",
-      "Voltage protector",
-      "Rechargeable lamp",
-      "Power bank",
-      "Inverter"
+      "Turn off the main water valve",
+      "Call a plumber",
+      "Move valuables away",
+      "Use buckets to contain water",
+      "Notify building management"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household look for during a heatwave?",
     [
-      "Inverter",
-      "Extension cable",
-      "Water storage tank",
-      "Solar panel",
-      "Generator"
+      "Rechargeable fan",
+      "Cold drinking water",
+      "Light clothing",
+      "Shade or curtains",
+      "Air conditioner"
     ]
   ],
   [
     "Power and utilities",
     "When electricity or water supply is unreliable, what might a household use to power a small appliance?",
     [
-      "Torch",
-      "Water storage tank",
-      "Power bank",
       "Inverter",
-      "Extension cable"
+      "Solar power system",
+      "Generator",
+      "Power bank",
+      "Rechargeable battery"
     ]
   ],
   [
