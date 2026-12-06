@@ -7,6 +7,7 @@ import {
 import {
   baseGuyTruths, baseLadyTruths, baseGuyDares, baseLadyDares
 } from './todBase.js';
+import { nigeriaTruths, nigeriaDares } from './todNigeria.js';
 
 const truthStyleDare = /^(?:confess|admit|have you|ever\b|what\b|who\b|when\b|where\b|which\b|why\b|how often\b|how many\b|favorite\b|favourite\b|biggest\b|worst\b|best\b|last time\b|tell (?:us|the group)\b|share (?:your|the)\b|body count\b|describe (?:your|the last|a time)\b)/i;
 
@@ -20,12 +21,12 @@ function splitPromptPools(truths, dares) {
 }
 
 const guyPools = splitPromptPools(
-  [...baseGuyTruths, ...extraGuyTruths, ...megaGuyTruths],
-  [...baseGuyDares, ...extraGuyDares, ...megaGuyDares]
+  [...baseGuyTruths, ...extraGuyTruths, ...megaGuyTruths, ...nigeriaTruths],
+  [...baseGuyDares, ...extraGuyDares, ...megaGuyDares, ...nigeriaDares]
 );
 const ladyPools = splitPromptPools(
-  [...baseLadyTruths, ...extraLadyTruths, ...megaLadyTruths],
-  [...baseLadyDares, ...extraLadyDares, ...megaLadyDares]
+  [...baseLadyTruths, ...extraLadyTruths, ...megaLadyTruths, ...nigeriaTruths],
+  [...baseLadyDares, ...extraLadyDares, ...megaLadyDares, ...nigeriaDares]
 );
 
 export const guyTruths = guyPools.truths;
@@ -39,7 +40,10 @@ export function getTruths(gender) {
 export function getDares(gender) {
   return gender === 'lady' ? ladyDares : guyDares;
 }
+const nigeriaPromptSet = new Set([...nigeriaTruths, ...nigeriaDares]);
 export function randomFrom(arr) {
+  const localPrompts = Array.isArray(arr) ? arr.filter(prompt => nigeriaPromptSet.has(prompt)) : [];
+  if (localPrompts.length && Math.random() < 0.55) return localPrompts[Math.floor(Math.random() * localPrompts.length)];
   return arr[Math.floor(Math.random() * arr.length)];
 }
 export default { guyTruths, ladyTruths, guyDares, ladyDares, getTruths, getDares, randomFrom };
