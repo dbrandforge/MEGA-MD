@@ -12,7 +12,7 @@ vi.mock('../../plugins/daylock.js', () => ({
 }));
 
 import store from '../../lib/lightweight_store.js';
-import { handleTodReply } from '../../plugins/tod.js';
+import { handleTodReply, getTodDareResponseType } from '../../plugins/tod.js';
 
 const chatId = '120363000000000000@g.us';
 const senderId = '234800000000@s.whatsapp.net';
@@ -112,6 +112,15 @@ describe('Truth or Dare reply continuity', () => {
     expect(handled).toBe(false);
     expect(store.saveSettingVerified).not.toHaveBeenCalled();
     expect(sock.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['Send a 20-second voice note explaining your answer.', 'voice'],
+    ['Take a fresh photo of your favourite meal.', 'image'],
+    ['Record a short video acting out the scene.', 'video'],
+    ['Write a five-line advert in Pidgin.', 'text']
+  ])('classifies the required proof type for a dare', (prompt, expected) => {
+    expect(getTodDareResponseType(prompt)).toBe(expected);
   });
 
   it('rejects a one-word truth answer without advancing the active round', async () => {
