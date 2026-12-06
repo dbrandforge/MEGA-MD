@@ -32,7 +32,7 @@ function getQuotedMessage(message) {
     const contextInfo = message.message?.extendedTextMessage?.contextInfo
         || message.message?.imageMessage?.contextInfo
         || message.message?.videoMessage?.contextInfo;
-    return { quoted: unwrapQuotedContent(contextInfo?.quotedMessage), contextInfo };
+    return { quoted: contextInfo?.quotedMessage ? unwrapQuotedContent(contextInfo.quotedMessage) : null, contextInfo };
 }
 function getQuotedText(quoted) {
     return quoted?.conversation || quoted?.extendedTextMessage?.text
@@ -87,7 +87,11 @@ export default {
                         mentionAll: true,
                         ...channelInfo
                     };
-                    return sock.sendMessage(chatId, mediaPayload, { quoted: message });
+                    await sock.sendMessage(chatId, mediaPayload, { quoted: message });
+                    if (!caption) {
+                        return sendGroupAll(sock, chatId, '👆 *Please see the media above.*', channelInfo, { quoted: message });
+                    }
+                    return;
                 }
             }
             const announcementText = suppliedText || quotedText || '🔊 *Hello Everyone!*';
