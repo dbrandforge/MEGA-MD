@@ -3307,275 +3307,275 @@ const rows = [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they wear before joining a football match?",
     [
-      "Whistle",
-      "Gym bag",
       "Football boots",
-      "Water bottle",
-      "Ball"
+      "Jersey",
+      "Shorts",
+      "Shin guards",
+      "Sports socks"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they shout after a goal?",
     [
-      "Whistle",
-      "Gym bag",
-      "Sports towel",
-      "Team scarf",
-      "Medal"
+      "Cheer loudly",
+      "Celebrate with teammates",
+      "Sing the team song",
+      "Wave a flag",
+      "Take photographs"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they bring to a training session?",
     [
-      "Team scarf",
-      "Whistle",
-      "Jersey",
-      "Sports towel",
-      "Medal"
+      "Water bottle",
+      "Training shoes",
+      "Towel",
+      "Gym clothes",
+      "Sports bag"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do when their team loses?",
     [
-      "Team scarf",
-      "Ball",
-      "Training cones",
-      "Sports towel",
-      "Running shoes"
+      "Encourage the team",
+      "Analyse what went wrong",
+      "Blame poor officiating",
+      "Train harder",
+      "Support the team next time"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they buy before a major tournament?",
     [
+      "Team jersey",
+      "Match ticket",
       "Team scarf",
-      "Ball",
-      "Gym bag",
-      "Sports towel",
-      "Medal"
+      "Flag",
+      "Face paint"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they use to keep score?",
     [
-      "Sports towel",
-      "Running shoes",
-      "Whistle",
-      "Gym bag",
-      "Football boots"
+      "Scoreboard",
+      "Referee's whistle",
+      "Score sheet",
+      "Stopwatch",
+      "Sports app"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they argue about after a match?",
     [
-      "Goalkeeper gloves",
-      "Running shoes",
-      "Ball",
-      "Gym bag",
-      "Whistle"
+      "Referee's decision",
+      "Offside call",
+      "Missed chances",
+      "Player performance",
+      "Team selection"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they need before going swimming?",
     [
-      "Running shoes",
-      "Ball",
-      "Gym bag",
-      "Sports towel",
-      "Training cones"
+      "Swimsuit",
+      "Goggles",
+      "Swimming cap",
+      "Towel",
+      "Waterproof bag"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do to warm up?",
     [
-      "Team scarf",
-      "Ball",
-      "Jersey",
-      "Goalkeeper gloves",
-      "Running shoes"
+      "Jogging",
+      "Dynamic stretches",
+      "Light cardio",
+      "Mobility exercises",
+      "Practice drills"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they watch on a weekend afternoon?",
     [
-      "Water bottle",
-      "Ball",
-      "Jersey",
-      "Football boots",
-      "Team scarf"
+      "Football match",
+      "Live sports",
+      "Highlights",
+      "Sports analysis",
+      "A major tournament"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they carry to a stadium?",
     [
-      "Gym bag",
-      "Goalkeeper gloves",
-      "Running shoes",
-      "Medal",
-      "Sports towel"
+      "Match ticket",
+      "Team scarf",
+      "Water bottle",
+      "Flag",
+      "Phone"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they ask a coach to improve?",
     [
-      "Football boots",
-      "Running shoes",
-      "Medal",
-      "Jersey",
-      "Sports towel"
+      "Passing",
+      "Shooting accuracy",
+      "Fitness",
+      "Teamwork",
+      "Defensive skills"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do when it starts raining mid-game?",
     [
-      "Water bottle",
-      "Ball",
-      "Gym bag",
-      "Football boots",
-      "Running shoes"
+      "Pause the game",
+      "Move to shelter",
+      "Cover the equipment",
+      "Wait for safe conditions",
+      "Resume when the ground is safe"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they use during a long run?",
     [
-      "Gym bag",
-      "Football boots",
       "Running shoes",
-      "Medal",
-      "Jersey"
+      "Water bottle",
+      "Sports watch",
+      "Headphones",
+      "Reflective clothing"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they celebrate after winning a trophy?",
     [
-      "Running shoes",
-      "Ball",
-      "Gym bag",
-      "Football boots",
-      "Medal"
+      "Trophy",
+      "Medal",
+      "Team photograph",
+      "Celebration party",
+      "Victory parade"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they need for a tennis match?",
     [
-      "Training cones",
-      "Football boots",
-      "Running shoes",
-      "Ball",
-      "Sports towel"
+      "Tennis racket",
+      "Tennis balls",
+      "Court shoes",
+      "Sportswear",
+      "Water bottle"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do during half-time?",
     [
-      "Football boots",
-      "Whistle",
-      "Sports towel",
-      "Ball",
-      "Goalkeeper gloves"
+      "Rest and hydrate",
+      "Listen to the coach",
+      "Discuss tactics",
+      "Stretch",
+      "Have a snack"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they look for at a basketball court?",
     [
-      "Team scarf",
-      "Ball",
-      "Gym bag",
-      "Sports towel",
-      "Water bottle"
+      "Basketball",
+      "Hoop and net",
+      "Court shoes",
+      "Scoreboard",
+      "Players"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they use to protect their knees?",
     [
-      "Ball",
-      "Jersey",
-      "Goalkeeper gloves",
-      "Running shoes",
-      "Whistle"
+      "Knee pads",
+      "Knee braces",
+      "Compression sleeves",
+      "Proper shoes",
+      "Protective sportswear"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they practise before a competition?",
     [
-      "Water bottle",
-      "Medal",
-      "Gym bag",
-      "Sports towel",
-      "Football boots"
+      "Passing drills",
+      "Shooting practice",
+      "Fitness training",
+      "Team tactics",
+      "Footwork"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do when a referee makes a call?",
     [
-      "Training cones",
-      "Sports towel",
-      "Team scarf",
-      "Whistle",
-      "Gym bag"
+      "Question the decision",
+      "Ask the referee for clarification",
+      "Complain to teammates",
+      "Accept the call",
+      "Review the match later"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they take to a gym class?",
     [
-      "Running shoes",
-      "Ball",
-      "Jersey",
-      "Football boots",
-      "Team scarf"
+      "Gym clothes",
+      "Trainers",
+      "Towel",
+      "Water bottle",
+      "Exercise mat"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they watch during the Olympics?",
     [
-      "Whistle",
-      "Gym bag",
-      "Goalkeeper gloves",
-      "Water bottle",
-      "Medal"
+      "Athletics",
+      "Swimming",
+      "Gymnastics",
+      "Football",
+      "Basketball"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they need for a cycling trip?",
     [
-      "Running shoes",
-      "Whistle",
-      "Jersey",
-      "Football boots",
-      "Water bottle"
+      "Helmet",
+      "Bicycle",
+      "Water bottle",
+      "Reflective gear",
+      "Repair kit"
     ]
   ],
   [
     "Sports and recreation",
     "When people gather to play or watch sport, what might they do after finishing a marathon?",
     [
-      "Medal",
-      "Jersey",
-      "Goalkeeper gloves",
-      "Team scarf",
-      "Ball"
+      "Cool down",
+      "Stretch",
+      "Rehydrate",
+      "Take a shower",
+      "Rest"
     ]
   ],
   [
