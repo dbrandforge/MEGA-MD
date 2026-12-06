@@ -23,6 +23,8 @@ const activeSession = () => ({
     players: [senderId],
     mode: 'solo',
     starterGender: 'guy',
+    currentType: 'truth',
+    currentPrompt: 'Tell the group about a difficult decision you made and what you learned from it.',
     waitingFor: senderId,
     round: 3,
     questionMessageId: 'prompt-message-1',
@@ -53,7 +55,7 @@ describe('Truth or Dare reply continuity', () => {
       message: { extendedTextMessage: { contextInfo: { stanzaId: 'prompt-message-1' } } }
     };
 
-    const handled = await handleTodReply(sock, chatId, senderId, 'My answer', message);
+    const handled = await handleTodReply(sock, chatId, senderId, 'I chose to change my course after talking with my family because I realised the first option was not right for me.', message);
 
     expect(handled).toBe(true);
     expect(store.saveSettingVerified).toHaveBeenCalledWith(
@@ -81,7 +83,7 @@ describe('Truth or Dare reply continuity', () => {
       message: { extendedTextMessage: { contextInfo: { stanzaId: 'prompt-message-1' } } }
     };
 
-    await handleTodReply(sock, chatId, senderId, 'Done', message);
+    await handleTodReply(sock, chatId, senderId, 'I spoke with my family and explained why I made that difficult decision.', message);
 
     expect(store.saveSettingVerified).toHaveBeenCalledWith(
       chatId,
@@ -126,7 +128,7 @@ describe('Truth or Dare reply continuity', () => {
       }
     };
 
-    const handled = await handleTodReply(sock, chatId, senderId, '@234899999999 done', message);
+    const handled = await handleTodReply(sock, chatId, senderId, '@234899999999 I want to explain what happened and why I made that choice.', message);
 
     expect(handled).toBe(true);
     expect(store.saveSettingVerified).toHaveBeenCalled();
