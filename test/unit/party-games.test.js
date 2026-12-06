@@ -69,10 +69,17 @@ describe('multiplayer party-game registration', () => {
     expect(familyFeudSurveys.length).toBeGreaterThanOrEqual(500);
     expect(new Set(familyFeudSurveys.map(item => item.q)).size).toBeGreaterThanOrEqual(500);
     expect(new Set(familyFeudSurveys.map(item => item.category)).size).toBeGreaterThanOrEqual(15);
+    const categoryCounts = new Map();
     for (const survey of familyFeudSurveys) {
+      categoryCounts.set(survey.category, (categoryCounts.get(survey.category) || 0) + 1);
       expect(survey.a).toHaveLength(5);
+      expect(new Set(survey.a.map(([answer]) => answer.trim().toLowerCase())).size).toBe(5);
+      expect(survey.a.every(([answer]) => answer.trim().length > 0)).toBe(true);
       expect(survey.a.reduce((sum, answer) => sum + answer[1], 0)).toBe(100);
+      expect(survey.a.map(([, score]) => score)).toEqual([35, 25, 18, 12, 10]);
     }
+    expect(categoryCounts.size).toBe(20);
+    for (const count of categoryCounts.values()) expect(count).toBe(25);
   });
 
   it('requires every Family Feud player, including the host, to use the join code and choose a family', async () => {
