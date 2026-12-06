@@ -281,198 +281,198 @@ const rows = [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone serve a guest who arrives hungry?",
     [
-      "Egusi soup",
-      "Beans and bread",
-      "Fried rice",
       "Jollof rice",
-      "Puff-puff"
+      "Fried rice",
+      "Egusi soup with swallow",
+      "Beans and plantain",
+      "Pepper soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone add to a pot of stew?",
     [
-      "Beans and bread",
-      "Fried rice",
-      "Jollof rice",
-      "Egusi soup",
-      "Moi moi"
+      "Tomatoes",
+      "Pepper",
+      "Onions",
+      "Palm oil",
+      "Seasoning cubes"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone order at a roadside bukka?",
     [
-      "Egusi soup",
-      "Pounded yam",
-      "Fried rice",
-      "Pepper soup",
-      "Puff-puff"
+      "Jollof rice",
+      "Amala and ewedu",
+      "Rice and stew",
+      "Pounded yam and egusi",
+      "Pepper soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone choose for a quick breakfast?",
     [
-      "Fried rice",
-      "Suya",
-      "Egusi soup",
-      "Pounded yam",
-      "Jollof rice"
+      "Akara and pap",
+      "Bread and tea",
+      "Yam and egg",
+      "Moi moi",
+      "Ogi"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone request with a plate of rice?",
     [
-      "Jollof rice",
-      "Amala",
-      "Pounded yam",
-      "Akara",
-      "Suya"
+      "Stew",
+      "Fried plantain",
+      "Beans",
+      "Chicken or fish",
+      "Vegetable salad"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone buy from a street food seller?",
     [
-      "Egusi soup",
-      "Pounded yam",
-      "Plantain",
-      "Pepper soup",
-      "Puff-puff"
+      "Roasted plantain",
+      "Suya",
+      "Akara",
+      "Puff-puff",
+      "Roasted corn"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone prepare for a large family?",
     [
-      "Moi moi",
-      "Akara",
       "Jollof rice",
-      "Amala",
-      "Pepper soup"
+      "Fried rice",
+      "Pepper soup",
+      "Egusi soup",
+      "Moi moi"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone take to work for lunch?",
     [
+      "Rice and stew",
       "Jollof rice",
-      "Puff-puff",
-      "Pounded yam",
-      "Fried rice",
-      "Suya"
+      "Beans and plantain",
+      "Yam and egg sauce",
+      "Swallow and soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone serve at a naming ceremony?",
     [
+      "Jollof rice",
       "Fried rice",
       "Pepper soup",
-      "Puff-puff",
-      "Pounded yam",
-      "Amala"
+      "Small chops",
+      "Moi moi"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone ask for when eating swallow?",
     [
-      "Fried rice",
-      "Suya",
-      "Puff-puff",
-      "Pounded yam",
-      "Akara"
+      "Egusi soup",
+      "Efo riro",
+      "Okra soup",
+      "Ogbono soup",
+      "Afang soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone keep for a visitor who may arrive late?",
     [
-      "Fried rice",
       "Jollof rice",
-      "Amala",
-      "Pounded yam",
-      "Akara"
+      "Fried rice",
+      "Rice and stew",
+      "Pounded yam and soup",
+      "Beans and plantain"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone choose when there is little time to cook?",
     [
-      "Egusi soup",
-      "Moi moi",
+      "Noodles",
+      "Eggs",
+      "Bread and tea",
       "Akara",
-      "Suya",
-      "Fried rice"
+      "Leftover rice"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone look for at a local food market?",
     [
-      "Puff-puff",
-      "Pounded yam",
-      "Akara",
-      "Pepper soup",
-      "Egusi soup"
+      "Tomatoes",
+      "Pepper",
+      "Onions",
+      "Fresh fish",
+      "Yam or cassava"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone pair with a cold drink?",
     [
-      "Egusi soup",
-      "Pounded yam",
-      "Plantain",
-      "Jollof rice",
-      "Amala"
+      "Suya",
+      "Roasted plantain",
+      "Grilled fish",
+      "Small chops",
+      "Pepper soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone pack for a long bus trip?",
     [
-      "Suya",
-      "Puff-puff",
-      "Pounded yam",
-      "Plantain",
-      "Jollof rice"
+      "Meat pie",
+      "Gala or sausage roll",
+      "Chin chin",
+      "Groundnuts",
+      "Puff-puff"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone serve to children after school?",
     [
-      "Plantain",
-      "Suya",
       "Puff-puff",
-      "Pounded yam",
-      "Egusi soup"
+      "Akara",
+      "Moi moi",
+      "Boiled yam",
+      "Fruit"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone order at a beach outing?",
     [
-      "Akara",
+      "Grilled fish",
+      "Suya",
+      "Roasted plantain",
       "Jollof rice",
-      "Puff-puff",
-      "Pounded yam",
-      "Fried rice"
+      "Shawarma"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone prepare during a festive season?",
     [
-      "Beans and bread",
+      "Jollof rice",
       "Fried rice",
       "Pepper soup",
-      "Egusi soup",
-      "Plantain"
+      "Chicken",
+      "Moin-moin"
     ]
   ],
   [
@@ -480,76 +480,76 @@ const rows = [
     "At a Nigerian meal or food gathering, what might someone buy as an evening snack?",
     [
       "Puff-puff",
-      "Moi moi",
       "Akara",
-      "Pepper soup",
-      "Pounded yam"
+      "Boli (roasted plantain)",
+      "Suya",
+      "Chin chin"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone ask a caterer to include?",
     [
-      "Plantain",
-      "Suya",
-      "Egusi soup",
-      "Pounded yam",
-      "Akara"
+      "Jollof rice",
+      "Fried rice",
+      "Chicken",
+      "Small chops",
+      "Moi moi"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone choose at a hotel buffet?",
     [
-      "Egusi soup",
-      "Moi moi",
-      "Fried rice",
       "Jollof rice",
-      "Amala"
+      "Fried rice",
+      "Grilled chicken",
+      "Salad",
+      "Pasta"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone make with leftover rice?",
     [
-      "Suya",
-      "Puff-puff",
-      "Pounded yam",
-      "Plantain",
-      "Pepper soup"
+      "Fried rice",
+      "Rice pancakes",
+      "Rice balls",
+      "Rice porridge",
+      "Rice and egg"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone serve at a family reunion?",
     [
-      "Amala",
-      "Moi moi",
-      "Akara",
-      "Suya",
-      "Beans and bread"
+      "Jollof rice",
+      "Pounded yam and soup",
+      "Amala and ewedu",
+      "Fried rice",
+      "Pepper soup"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone look for at a night market?",
     [
-      "Moi moi",
-      "Fried rice",
       "Suya",
-      "Egusi soup",
-      "Pepper soup"
+      "Grilled fish",
+      "Roasted plantain",
+      "Puff-puff",
+      "Akara"
     ]
   ],
   [
     "Nigerian food",
     "At a Nigerian meal or food gathering, what might someone request when a meal is too spicy?",
     [
-      "Puff-puff",
-      "Beans and bread",
-      "Fried rice",
-      "Suya",
-      "Egusi soup"
+      "Water",
+      "Yoghurt",
+      "Fruit",
+      "Bread",
+      "Plain rice"
     ]
   ],
   [
