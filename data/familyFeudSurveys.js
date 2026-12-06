@@ -4957,55 +4957,55 @@ const rows = [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor notice first at the entrance?",
     [
-      "Cultural clothing",
-      "Traditional music",
-      "Local food",
-      "Colourful fabric",
-      "Community elders"
+      "Traditional attire",
+      "Decorated entrance",
+      "Drummers or musicians",
+      "Welcome greetings",
+      "Cultural displays"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor wear to show respect?",
     [
-      "Traditional music",
-      "Local food",
-      "Storytelling",
-      "Cultural clothing",
-      "Beaded accessories"
+      "Traditional attire",
+      "Respectful greeting",
+      "Head covering where customary",
+      "Modest clothing",
+      "Appropriate footwear"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor hear during a traditional ceremony?",
     [
-      "Beaded accessories",
       "Drumming",
-      "Handmade jewellery",
-      "Local food",
-      "Cultural clothing"
+      "Traditional songs",
+      "Praise poetry",
+      "Chanting",
+      "Dance music"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor buy from local craft sellers?",
     [
-      "Colourful fabric",
-      "Drumming",
-      "Handmade jewellery",
-      "Craft market",
-      "Beaded accessories"
+      "Beaded jewellery",
+      "Woven baskets",
+      "Carved wooden items",
+      "Local textiles",
+      "Pottery"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor do when elders arrive?",
     [
-      "Storytelling",
-      "Cultural clothing",
-      "Handmade jewellery",
-      "Craft market",
-      "Traditional dance"
+      "Offer a greeting",
+      "Stand to welcome them",
+      "Make room for them",
+      "Offer a seat",
+      "Listen respectfully"
     ]
   ],
   [
@@ -5013,219 +5013,219 @@ const rows = [
     "At a community or cultural gathering in Africa, what might a visitor see during a harvest celebration?",
     [
       "Traditional dance",
-      "Handmade jewellery",
-      "Carved wood",
-      "Colourful fabric",
-      "Traditional music"
+      "Music and drumming",
+      "Local dishes",
+      "Colourful clothing",
+      "Community procession"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor ask a guide to explain?",
     [
-      "Craft market",
-      "Beaded accessories",
-      "Cultural clothing",
-      "Traditional music",
-      "Colourful fabric"
+      "History of the community",
+      "Meaning of the ceremony",
+      "Traditional clothing",
+      "Local customs",
+      "Significance of symbols"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor take home as a keepsake?",
     [
-      "Carved wood",
-      "Beaded accessories",
-      "Drumming",
-      "Handmade jewellery",
-      "Cultural clothing"
+      "Beaded jewellery",
+      "Woven fabric",
+      "Carved craft",
+      "Pottery",
+      "Traditional artwork"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor see at a naming ceremony?",
     [
-      "Handmade jewellery",
-      "Local food",
-      "Storytelling",
-      "Cultural clothing",
-      "Community elders"
+      "Traditional clothing",
+      "Naming prayers or blessings",
+      "Family elders",
+      "Music and celebration",
+      "Food and refreshments"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor do during a community festival?",
     [
-      "Craft market",
-      "Storytelling",
-      "Traditional dance",
-      "Community elders",
-      "Cultural clothing"
+      "Join traditional dances",
+      "Enjoy local food",
+      "Watch performances",
+      "Visit craft stalls",
+      "Meet community members"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor look for at a cultural exhibition?",
     [
-      "Community elders",
-      "Local food",
-      "Storytelling",
-      "Cultural clothing",
-      "Colourful fabric"
+      "Traditional clothing",
+      "Artworks and sculpture",
+      "Craft demonstrations",
+      "Historical objects",
+      "Cultural photographs"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor hear from a traditional musician?",
     [
-      "Handmade jewellery",
-      "Local food",
-      "Beaded accessories",
       "Drumming",
-      "Traditional music"
+      "Talking drums",
+      "Flute music",
+      "Traditional songs",
+      "Praise singing"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor see at a local art market?",
     [
-      "Storytelling",
-      "Cultural clothing",
       "Handmade jewellery",
-      "Local food",
-      "Colourful fabric"
+      "Textiles",
+      "Pottery",
+      "Wood carvings",
+      "Paintings"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor bring when visiting a host family?",
     [
-      "Drumming",
-      "Traditional music",
-      "Carved wood",
-      "Colourful fabric",
-      "Cultural clothing"
+      "Food or refreshments",
+      "A small gift",
+      "Fruit",
+      "Traditional fabric",
+      "A greeting card"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor do during a dance performance?",
     [
-      "Cultural clothing",
-      "Community elders",
-      "Craft market",
-      "Beaded accessories",
-      "Drumming"
+      "Join the dance",
+      "Clap along",
+      "Watch the performers",
+      "Record the performance",
+      "Encourage the dancers"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor look for at a heritage site?",
     [
-      "Craft market",
-      "Beaded accessories",
-      "Traditional dance",
-      "Handmade jewellery",
-      "Carved wood"
+      "Historical artefacts",
+      "Traditional architecture",
+      "Guided tours",
+      "Cultural symbols",
+      "Local stories"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor see at a traditional wedding?",
     [
-      "Traditional dance",
-      "Community elders",
-      "Craft market",
-      "Storytelling",
-      "Drumming"
+      "Traditional attire",
+      "Family procession",
+      "Music and dancing",
+      "Ceremonial greetings",
+      "Food and hospitality"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor ask about when visiting a village?",
     [
-      "Carved wood",
-      "Beaded accessories",
-      "Drumming",
-      "Handmade jewellery",
-      "Craft market"
+      "Local history",
+      "Traditional occupations",
+      "Community customs",
+      "Local language",
+      "Historic landmarks"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor buy from a local food stall?",
     [
-      "Craft market",
-      "Beaded accessories",
-      "Cultural clothing",
-      "Traditional music",
-      "Local food"
+      "Local snacks",
+      "Traditional meals",
+      "Roasted food",
+      "Regional delicacies",
+      "Fresh drinks"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor see during a national celebration?",
     [
-      "Traditional music",
-      "Colourful fabric",
-      "Handmade jewellery",
-      "Beaded accessories",
-      "Community elders"
+      "Join the dance",
+      "Follow the steps",
+      "Clap to the rhythm",
+      "Encourage the performers",
+      "Invite others to join"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor do when invited to join a dance?",
     [
-      "Colourful fabric",
-      "Traditional dance",
-      "Handmade jewellery",
       "Carved wood",
-      "Beaded accessories"
+      "Beadwork",
+      "Pottery",
+      "Weaving",
+      "Traditional painting"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor look for at a craft workshop?",
     [
-      "Storytelling",
-      "Drumming",
-      "Handmade jewellery",
-      "Carved wood",
-      "Beaded accessories"
+      "Folktales",
+      "Ancestral stories",
+      "Moral lessons",
+      "Community history",
+      "Legends"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor hear during a storytelling session?",
     [
-      "Carved wood",
-      "Beaded accessories",
-      "Traditional dance",
-      "Community elders",
-      "Craft market"
+      "Beads and jewellery",
+      "Traditional fabric",
+      "Embroidery",
+      "Headwear",
+      "Ceremonial accessories"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor see in a traditional outfit?",
     [
-      "Drumming",
-      "Local food",
-      "Traditional dance",
-      "Carved wood",
-      "Cultural clothing"
+      "Traditional dancers",
+      "Colourful costumes",
+      "Drummers",
+      "Festival procession",
+      "Decorated floats"
     ]
   ],
   [
     "African culture and community",
     "At a community or cultural gathering in Africa, what might a visitor take a photograph of at a festival?",
     [
-      "Community elders",
-      "Craft market",
-      "Colourful fabric",
-      "Traditional dance",
-      "Handmade jewellery"
+      "Traditional dancers",
+      "Musicians",
+      "Cultural costumes",
+      "Craft displays",
+      "Festival decorations"
     ]
   ],
   [
