@@ -1381,143 +1381,143 @@ const rows = [
     "Home and household",
     "Around the home, what might a family repair before guests arrive?",
     [
-      "Fan",
-      "Air freshener",
-      "Bucket",
-      "Mop",
-      "Extension socket"
+      "Leaking tap",
+      "Faulty light bulb",
+      "Broken door handle",
+      "Blocked drain",
+      "Damaged window"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family run out of unexpectedly?",
     [
-      "Bucket",
-      "Laundry basket",
-      "Fan",
-      "Air freshener",
-      "Television remote"
+      "Cooking gas",
+      "Drinking water",
+      "Toilet paper",
+      "Bread",
+      "Laundry detergent"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family keep near the front door?",
     [
-      "Air freshener",
-      "Extension socket",
-      "Laundry basket",
-      "Cleaning cloth",
-      "Basin"
+      "House keys",
+      "Shoes",
+      "Umbrella",
+      "Hand sanitiser",
+      "Shopping bags"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family clean every weekend?",
     [
-      "Basin",
-      "Bucket",
-      "Television remote",
-      "Broom",
-      "Air freshener"
+      "Floors",
+      "Bathroom",
+      "Kitchen",
+      "Windows",
+      "Furniture"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family buy when moving house?",
     [
-      "Extension socket",
-      "Laundry basket",
-      "Cleaning cloth",
-      "Air freshener",
-      "Door key"
+      "Mattress",
+      "Cooking pots",
+      "Curtains",
+      "Buckets",
+      "Broom and mop"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family argue about sharing?",
     [
-      "Air freshener",
-      "Extension socket",
-      "Mop",
-      "Cleaning cloth",
-      "Basin"
+      "Television remote",
+      "Bathroom time",
+      "Household chores",
+      "Food",
+      "Shared bedroom space"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family store in a kitchen cupboard?",
     [
-      "Mop",
-      "Fan",
-      "Basin",
-      "Extension socket",
-      "Broom"
+      "Plates and cups",
+      "Cooking pots",
+      "Food containers",
+      "Dry goods",
+      "Cleaning supplies"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family look for when the lights go out?",
     [
-      "Bucket",
-      "Television remote",
-      "Broom",
-      "Basin",
-      "Door key"
+      "Torch",
+      "Rechargeable lamp",
+      "Phone flashlight",
+      "Candles",
+      "Power bank"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family use to keep a room cool?",
     [
-      "Bucket",
-      "Mop",
-      "Broom",
-      "Basin",
-      "Fan"
+      "Ceiling fan",
+      "Standing fan",
+      "Air conditioner",
+      "Open windows",
+      "Cold water"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family replace when it stops working?",
     [
-      "Basin",
-      "Extension socket",
-      "Mop",
+      "Refrigerator",
+      "Washing machine",
+      "Television",
       "Fan",
-      "Air freshener"
+      "Water pump"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family do before going on holiday?",
     [
-      "Torch",
-      "Bucket",
-      "Mop",
-      "Broom",
-      "Extension socket"
+      "Lock doors and windows",
+      "Unplug appliances",
+      "Arrange someone to watch the house",
+      "Dispose of rubbish",
+      "Secure valuables"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family keep beside the television?",
     [
-      "Extension socket",
-      "Mop",
-      "Fan",
-      "Torch",
-      "Bucket"
+      "Television remote",
+      "Set-top box remote",
+      "Speaker",
+      "Game controller",
+      "TV guide"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family need during a plumbing problem?",
     [
-      "Mop",
-      "Broom",
-      "Torch",
+      "Plumber",
+      "Pipe wrench",
       "Bucket",
-      "Television remote"
+      "Plumbing tape",
+      "Replacement tap"
     ]
   ],
   [
@@ -1525,10 +1525,10 @@ const rows = [
     "Around the home, what might a family use to organise clothes?",
     [
       "Wardrobe",
-      "Hanger",
-      "Drawer",
+      "Hangers",
+      "Chest of drawers",
       "Clothes rack",
-      "Cupboard"
+      "Laundry basket"
     ],
     ["Garment bag", "Storage box", "Suitcase", "Wardrobe organiser"]
   ],
@@ -1536,121 +1536,121 @@ const rows = [
     "Home and household",
     "Around the home, what might a family forget to switch off?",
     [
-      "Basin",
-      "Bucket",
-      "Mop",
-      "Cleaning cloth",
-      "Torch"
+      "Lights",
+      "Fan or air conditioner",
+      "Iron",
+      "Television",
+      "Kitchen appliances"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family keep for unexpected visitors?",
     [
-      "Cleaning cloth",
-      "Torch",
-      "Door key",
-      "Laundry basket",
-      "Broom"
+      "Extra bedding",
+      "Towels",
+      "Toiletries",
+      "Drinking water",
+      "Snacks"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family use to clean a tiled floor?",
     [
-      "Fan",
-      "Air freshener",
+      "Broom",
+      "Mop",
+      "Floor cleaner",
       "Bucket",
-      "Television remote",
-      "Broom"
+      "Scrubbing brush"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family move when rearranging furniture?",
     [
-      "Laundry basket",
-      "Broom",
-      "Torch",
-      "Bucket",
-      "Television remote"
+      "Sofa",
+      "Dining table",
+      "Bed",
+      "Television stand",
+      "Bookshelf"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family check before locking up?",
     [
-      "Torch",
-      "Extension socket",
-      "Mop",
-      "Cleaning cloth",
-      "Basin"
+      "House keys",
+      "Padlock",
+      "Windows",
+      "Gas cooker",
+      "Electrical appliances"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family buy during a home makeover?",
     [
-      "Air freshener",
-      "Extension socket",
-      "Laundry basket",
-      "Broom",
-      "Door key"
+      "Curtains",
+      "Rugs",
+      "Wall paint",
+      "Cushions",
+      "Light fixtures"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family use to store drinking water?",
     [
-      "Extension socket",
-      "Television remote",
-      "Broom",
-      "Basin",
-      "Bucket"
+      "Water tank",
+      "Water dispenser",
+      "Covered buckets",
+      "Water bottles",
+      "Jerry cans"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family keep in a bedside drawer?",
     [
-      "Cleaning cloth",
-      "Basin",
-      "Extension socket",
-      "Laundry basket",
-      "Broom"
+      "Medication",
+      "Phone charger",
+      "Glasses",
+      "Watch",
+      "Important documents"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family repair instead of replacing?",
     [
-      "Torch",
-      "Door key",
-      "Laundry basket",
-      "Broom",
-      "Basin"
+      "Repair a chair",
+      "Fix a loose handle",
+      "Mend clothing",
+      "Repair a fan",
+      "Patch a leaking pipe"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family do when a tap starts leaking?",
     [
-      "Basin",
-      "Door key",
-      "Laundry basket",
-      "Cleaning cloth",
-      "Air freshener"
+      "Turn off the water supply",
+      "Call a plumber",
+      "Place a bucket underneath",
+      "Tighten the tap",
+      "Check the pipe connection"
     ]
   ],
   [
     "Home and household",
     "Around the home, what might a family use to make a room smell fresh?",
     [
-      "Basin",
-      "Door key",
-      "Laundry basket",
-      "Broom",
-      "Mop"
+      "Air freshener",
+      "Scented candles",
+      "Fresh flowers",
+      "Room diffuser",
+      "Open windows"
     ]
   ],
   [
