@@ -122,6 +122,29 @@ describe('multiplayer party-game registration', () => {
     expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('0 points');
   });
 
+  it('hands the same question to the other family after three strikes and advances only when the 100-point board is complete', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const question=familyFeudSurveys[0];
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question,revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const wrong=async()=>runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer impossible'}},['answer','impossible'],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    await wrong(); await wrong(); await wrong();
+    let saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.turn).toBe('blue');
+    expect(saved.round).toBe(1);
+    expect(saved.question.q).toBe(question.q);
+    for(const [answer] of question.a){
+      await runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:blue},message:{conversation:'.familyfeud answer '+answer}},['answer',answer],{chatId:GROUP,senderId:blue,config:{prefix:'.'},channelInfo:{}});
+    }
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.turn).toBe('red');
+    expect(saved.teamScores.blue).toBe(100);
+    expect(saved.question.q).not.toBe(question.q);
+  });
+
   it('migrates an older Family Feud lobby without carrying automatic player assignments forward', async () => {
     state.values.set(GROUP+':partyGame_familyfeud',{type:'familyfeud',status:'lobby',id:'A1B2C3',host:HOST,players:[HOST,'old@s.whatsapp.net'],createdAt:Date.now(),updatedAt:Date.now()});
     const sock={sendMessage:vi.fn(async()=>({}))};
