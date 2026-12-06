@@ -5232,275 +5232,275 @@ const rows = [
     "Digital and social media",
     "On social media or a messaging app, what might a user post to celebrate a milestone?",
     [
-      "Video clip",
-      "Poll",
-      "Profile photo",
-      "Group chat",
-      "Voice note"
+      "Photo or video",
+      "Celebratory message",
+      "Thank-you post",
+      "Achievement announcement",
+      "Milestone graphic"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do after receiving a suspicious message?",
     [
-      "Direct message",
-      "Voice note",
-      "Strong password",
-      "Privacy settings",
-      "Photo album"
+      "Block the sender",
+      "Report the message",
+      "Avoid clicking links",
+      "Verify the sender",
+      "Delete the message"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user share in a family group?",
     [
-      "Poll",
-      "Privacy settings",
-      "Photo album",
-      "Video clip",
-      "Profile photo"
+      "Family photographs",
+      "Voice notes",
+      "Event invitations",
+      "Funny videos",
+      "Family updates"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user check before publishing a photo?",
     [
-      "Video clip",
-      "Strong password",
-      "Privacy settings",
-      "Photo album",
-      "Status update"
+      "Check who is visible",
+      "Review the background",
+      "Check privacy settings",
+      "Get permission from others",
+      "Check the caption"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user mute to avoid distractions?",
     [
-      "Photo album",
-      "Video clip",
-      "Status update",
-      "Two-step verification",
-      "Group chat"
+      "Noisy group chat",
+      "Unwanted notifications",
+      "Spam accounts",
+      "Distracting conversations",
+      "Repeated promotional posts"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do when a post gets many comments?",
     [
-      "Strong password",
-      "Profile photo",
-      "Direct message",
-      "Hashtag",
-      "Privacy settings"
+      "Reply to comments",
+      "Thank followers",
+      "Pin a useful comment",
+      "Share the post again",
+      "Check the engagement"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user use to protect an account?",
     [
-      "Two-step verification",
-      "Group chat",
-      "Voice note",
-      "Status update",
-      "Profile photo"
+      "Two-factor authentication",
+      "Strong password",
+      "Login alerts",
+      "Biometric lock",
+      "Recovery email or phone"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user look for in a creator's profile?",
     [
-      "Voice note",
-      "Status update",
-      "Privacy settings",
-      "Photo album",
-      "Strong password"
+      "Clear biography",
+      "Consistent content",
+      "Portfolio or work samples",
+      "Contact details",
+      "Audience engagement"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do when a group becomes too noisy?",
     [
-      "Two-step verification",
-      "Photo album",
-      "Voice note",
-      "Status update",
-      "Privacy settings"
+      "Mute notifications",
+      "Archive the chat",
+      "Leave the group",
+      "Ask admins to reduce spam",
+      "Turn on Do Not Disturb"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user share during a live event?",
     [
-      "Video clip",
-      "Poll",
-      "Privacy settings",
-      "Group chat",
-      "Voice note"
+      "Live video",
+      "Event photographs",
+      "Location update",
+      "Behind-the-scenes clips",
+      "Live commentary"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user use to edit a short video?",
     [
-      "Photo album",
-      "Hashtag",
-      "Status update",
-      "Two-step verification",
-      "Group chat"
+      "Video editing app",
+      "Trim and crop tools",
+      "Captions and subtitles",
+      "Music and sound effects",
+      "Colour correction"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do after sending a message to the wrong chat?",
     [
-      "Status update",
-      "Profile photo",
-      "Group chat",
-      "Voice note",
-      "Strong password"
+      "Delete the message for everyone",
+      "Apologise to the recipient",
+      "Explain the mistake",
+      "Send a correction",
+      "Check the chat before sending again"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user check before accepting a friend request?",
     [
-      "Privacy settings",
-      "Group chat",
-      "Hashtag",
-      "Strong password",
-      "Profile photo"
+      "Mutual friends",
+      "Profile authenticity",
+      "Recent activity",
+      "Shared interests",
+      "Suspicious links or requests"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user follow to learn a new skill?",
     [
-      "Strong password",
-      "Privacy settings",
-      "Group chat",
-      "Hashtag",
-      "Status update"
+      "Educational creators",
+      "Online courses",
+      "Tutorial channels",
+      "Professional communities",
+      "Industry newsletters"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do when an account is impersonated?",
     [
-      "Strong password",
-      "Two-step verification",
-      "Group chat",
-      "Video clip",
-      "Status update"
+      "Report the fake profile",
+      "Warn followers",
+      "Contact the platform",
+      "Secure the real account",
+      "Share the official profile link"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user use to organise online work?",
     [
-      "Status update",
-      "Profile photo",
-      "Direct message",
-      "Video clip",
-      "Poll"
+      "Calendar app",
+      "Task management app",
+      "Cloud documents",
+      "Project board",
+      "Shared spreadsheet"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user share to promote a small business?",
     [
-      "Group chat",
-      "Voice note",
-      "Strong password",
-      "Privacy settings",
-      "Direct message"
+      "Product photographs",
+      "Customer testimonials",
+      "Promotional video",
+      "Price list",
+      "Business contact details"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do when a video buffers repeatedly?",
     [
-      "Profile photo",
-      "Voice note",
-      "Two-step verification",
-      "Video clip",
-      "Privacy settings"
+      "Check internet connection",
+      "Lower video quality",
+      "Restart the app",
+      "Close other apps",
+      "Move to a stronger signal"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user look for before joining an online community?",
     [
-      "Poll",
-      "Privacy settings",
-      "Photo album",
-      "Hashtag",
-      "Strong password"
+      "Community rules",
+      "Active moderation",
+      "Relevant discussions",
+      "Member quality",
+      "Privacy and safety"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user use to save an interesting post?",
     [
-      "Poll",
-      "Two-step verification",
-      "Photo album",
-      "Hashtag",
-      "Privacy settings"
+      "Save or bookmark the post",
+      "Copy the link",
+      "Add it to a collection",
+      "Take a screenshot",
+      "Share it with yourself"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do after forgetting a password?",
     [
-      "Photo album",
-      "Voice note",
-      "Poll",
-      "Privacy settings",
-      "Strong password"
+      "Use password recovery",
+      "Verify identity",
+      "Reset the password",
+      "Check recovery email",
+      "Enable two-factor authentication"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user check before forwarding breaking news?",
     [
-      "Direct message",
-      "Voice note",
-      "Status update",
-      "Privacy settings",
-      "Poll"
+      "Verify the original source",
+      "Check the publication date",
+      "Compare trusted news outlets",
+      "Read beyond the headline",
+      "Confirm images and videos"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user use to create a group poll?",
     [
-      "Video clip",
-      "Poll",
-      "Profile photo",
-      "Group chat",
-      "Two-step verification"
+      "Use the app's poll feature",
+      "Write clear options",
+      "Set a poll duration",
+      "Share it in the group",
+      "Invite members to vote"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user do when strangers leave abusive comments?",
     [
-      "Strong password",
-      "Two-step verification",
-      "Group chat",
-      "Video clip",
-      "Privacy settings"
+      "Block the abusive account",
+      "Report the comments",
+      "Hide or delete comments",
+      "Restrict the account",
+      "Save evidence if necessary"
     ]
   ],
   [
     "Digital and social media",
     "On social media or a messaging app, what might a user share to remember a special occasion?",
     [
-      "Poll",
-      "Two-step verification",
-      "Direct message",
-      "Voice note",
-      "Strong password"
+      "Photographs",
+      "Video montage",
+      "Personal message",
+      "Event recap",
+      "Thank-you post"
     ]
   ]
 ];
