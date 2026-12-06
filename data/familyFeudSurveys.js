@@ -556,11 +556,11 @@ const rows = [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer bargain over before paying?",
     [
-      "Vegetables",
-      "Fresh fish",
       "Tomatoes",
+      "Pepper",
+      "Onions",
       "Rice",
-      "Detergent"
+      "Fresh fish"
     ]
   ],
   [
@@ -568,120 +568,120 @@ const rows = [
     "When shopping at a Nigerian market, what might a buyer inspect carefully before buying?",
     [
       "Fresh fish",
+      "Meat",
       "Tomatoes",
-      "Rice",
       "Eggs",
-      "Detergent"
+      "Fruit"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer ask a trader to measure?",
     [
-      "Soap",
       "Rice",
-      "Onions",
+      "Beans",
+      "Garri",
       "Pepper",
-      "Cooking oil"
+      "Groundnuts"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer carry home in a reusable bag?",
     [
-      "Soap",
-      "Plastic storage containers",
       "Vegetables",
+      "Tomatoes",
+      "Onions",
       "Pepper",
-      "Bread"
+      "Fruit"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy in bulk to save money?",
     [
-      "Soap",
-      "Bread",
-      "Vegetables",
-      "Detergent",
-      "Eggs"
+      "Rice",
+      "Beans",
+      "Garri",
+      "Cooking oil",
+      "Detergent"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer compare at several stalls?",
     [
-      "Soap",
-      "Plastic storage containers",
-      "Onions",
+      "Tomatoes",
       "Pepper",
-      "Bread"
+      "Onions",
+      "Rice",
+      "Cooking oil"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer forget on the shopping list?",
     [
-      "Vegetables",
-      "Pepper",
       "Tomatoes",
-      "Rice",
-      "Detergent"
+      "Pepper",
+      "Onions",
+      "Salt",
+      "Seasoning cubes"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer ask the seller to add as a bonus?",
     [
+      "Pepper",
+      "Tomatoes",
+      "Onions",
       "Vegetables",
-      "Detergent",
-      "Cooking oil",
-      "Rice",
-      "Eggs"
+      "Fruit"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer check for freshness?",
     [
-      "Rice",
-      "Eggs",
       "Fresh fish",
+      "Meat",
       "Tomatoes",
-      "Plastic storage containers"
+      "Leafy vegetables",
+      "Eggs"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy most often at month-end?",
     [
-      "Detergent",
-      "Soap",
       "Rice",
-      "Onions",
-      "Pepper"
+      "Beans",
+      "Cooking oil",
+      "Garri",
+      "Noodles"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer purchase for a new home?",
     [
-      "Rice",
-      "Onions",
-      "Pepper",
-      "Tomatoes",
-      "Eggs"
+      "Broom and mop",
+      "Cooking pots",
+      "Plates and cutlery",
+      "Buckets",
+      "Bedding"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer look for during the rainy season?",
     [
-      "Fresh fish",
-      "Tomatoes",
-      "Plastic storage containers",
-      "Vegetables",
-      "Soap"
+      "Umbrella",
+      "Raincoat",
+      "Waterproof footwear",
+      "Plastic sheets",
+      "Rain boots"
     ]
   ],
   [
@@ -689,109 +689,109 @@ const rows = [
     "When shopping at a Nigerian market, what might a buyer need to replace after it spoils?",
     [
       "Fresh fish",
-      "Soap",
-      "Rice",
-      "Eggs",
-      "Pepper"
+      "Meat",
+      "Leafy vegetables",
+      "Tomatoes",
+      "Milk"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer ask a trader to reduce in price?",
     [
-      "Soap",
-      "Plastic storage containers",
-      "Eggs",
-      "Detergent",
-      "Bread"
+      "Tomatoes",
+      "Pepper",
+      "Onions",
+      "Rice",
+      "Beans"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy for a child's school lunch?",
     [
-      "Detergent",
-      "Cooking oil",
       "Bread",
-      "Onions",
-      "Pepper"
+      "Eggs",
+      "Sardines",
+      "Peanut butter",
+      "Fruit"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer choose from a roadside stall?",
     [
-      "Vegetables",
-      "Pepper",
-      "Tomatoes",
-      "Rice",
-      "Onions"
+      "Fresh fruit",
+      "Roasted corn",
+      "Groundnuts",
+      "Boli",
+      "Snacks"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer check before leaving the shop?",
     [
-      "Rice",
-      "Onions",
-      "Fresh fish",
-      "Cooking oil",
-      "Bread"
+      "Correct change",
+      "Shopping list",
+      "Receipt",
+      "Purchased items",
+      "Mobile phone"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy when unexpected visitors arrive?",
     [
-      "Vegetables",
-      "Pepper",
-      "Soap",
-      "Plastic storage containers",
-      "Onions"
+      "Rice",
+      "Drinks",
+      "Meat or chicken",
+      "Tomatoes and pepper",
+      "Snacks"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer purchase for a weekend cookout?",
     [
-      "Plastic storage containers",
-      "Onions",
-      "Pepper",
+      "Meat",
+      "Fish",
+      "Chicken",
       "Tomatoes",
-      "Bread"
+      "Onions"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer look for in a provision store?",
     [
-      "Pepper",
-      "Tomatoes",
       "Rice",
-      "Eggs",
-      "Fresh fish"
+      "Beans",
+      "Noodles",
+      "Milk",
+      "Canned tomatoes"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy from a neighbourhood pharmacy?",
     [
-      "Cooking oil",
-      "Plastic storage containers",
-      "Eggs",
-      "Fresh fish",
-      "Rice"
+      "Pain reliever",
+      "Antiseptic",
+      "Plasters",
+      "Cough medicine",
+      "Thermometer"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer ask for by weight?",
     [
-      "Onions",
-      "Pepper",
-      "Cooking oil",
       "Rice",
-      "Eggs"
+      "Beans",
+      "Meat",
+      "Fish",
+      "Tomatoes"
     ]
   ],
   [
@@ -799,32 +799,32 @@ const rows = [
     "When shopping at a Nigerian market, what might a buyer carry in a shopping basket?",
     [
       "Vegetables",
-      "Detergent",
-      "Soap",
+      "Fruit",
       "Bread",
-      "Onions"
+      "Eggs",
+      "Packaged groceries"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer return because it is damaged?",
     [
-      "Rice",
-      "Onions",
-      "Fresh fish",
-      "Cooking oil",
-      "Pepper"
+      "Cracked eggs",
+      "Damaged packaging",
+      "Spoiled food",
+      "Leaking containers",
+      "Torn bags"
     ]
   ],
   [
     "Markets and shopping",
     "When shopping at a Nigerian market, what might a buyer buy as a last-minute gift?",
     [
-      "Fresh fish",
-      "Tomatoes",
-      "Bread",
-      "Onions",
-      "Detergent"
+      "Perfume",
+      "Gift hamper",
+      "Clothing",
+      "Flowers",
+      "Chocolate"
     ]
   ],
   [
