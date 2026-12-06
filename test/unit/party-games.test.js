@@ -106,7 +106,7 @@ describe('multiplayer party-game registration', () => {
     expect(saved.maxRounds).toBe(10);
   });
 
-  it('accepts additional Family Feud answers without awarding points or adding strikes', async () => {
+  it('awards small bonus points for additional Family Feud answers without adding strikes', async () => {
     const red='red@s.whatsapp.net';
     const blue='blue@s.whatsapp.net';
     const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'What might someone use to organise clothes?',a:[['Wardrobe',35],['Hanger',25],['Drawer',18],['Clothes rack',12],['Cupboard',10]],extraAnswers:['Garment bag','Storage box']},revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
@@ -117,9 +117,9 @@ describe('multiplayer party-game registration', () => {
     const saved=state.values.get(GROUP+':partyGame_familyfeud');
     expect(saved.extraRevealed).toContain('Garment bag');
     expect(saved.revealed).toEqual([]);
-    expect(saved.teamScores.red).toBe(0);
+    expect(saved.teamScores.red).toBe(2);
     expect(saved.strikesByTeam.red).toBe(0);
-    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('0 points');
+    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('+2 bonus points');
   });
 
   it('hands the same question to the other family after three strikes and advances only when the 100-point board is complete', async () => {
@@ -140,8 +140,25 @@ describe('multiplayer party-game registration', () => {
     }
     saved=state.values.get(GROUP+':partyGame_familyfeud');
     expect(saved.round).toBe(2);
-    expect(saved.turn).toBe('red');
+    expect(saved.turn).toBe('blue');
     expect(saved.teamScores.blue).toBe(100);
+    expect(saved.question.q).not.toBe(question.q);
+  });
+
+  it('keeps the last family in control of the next question when both families strike out', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const question=familyFeudSurveys[0];
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question,revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const submit=async(sender)=>runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:sender},message:{conversation:'.familyfeud answer impossible'}},['answer','impossible'],{chatId:GROUP,senderId:sender,config:{prefix:'.'},channelInfo:{}});
+    await submit(red); await submit(red); await submit(red);
+    await submit(blue); await submit(blue); await submit(blue);
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.turn).toBe('blue');
+    expect(saved.strikesByTeam).toEqual({red:0,blue:0});
     expect(saved.question.q).not.toBe(question.q);
   });
 
