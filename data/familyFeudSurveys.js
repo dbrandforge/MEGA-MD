@@ -831,32 +831,32 @@ const rows = [
     "School and learning",
     "At school or while studying, what might a student pack the night before class?",
     [
-      "Textbook",
-      "Notebook",
-      "Pencil",
-      "Pen",
-      "Calculator"
+      "Textbooks",
+      "Notebooks",
+      "Pens and pencils",
+      "School uniform",
+      "Lunch box"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student borrow from a classmate?",
     [
-      "Water bottle",
-      "Exercise book",
-      "School ID",
+      "Pen",
+      "Calculator",
       "Ruler",
-      "Highlighter"
+      "Textbook",
+      "Class notes"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student forget on examination day?",
     [
-      "Backpack",
-      "Pen",
-      "School ID",
-      "Notebook",
+      "Pen or pencil",
+      "Calculator",
+      "Examination slip or ID",
+      "Writing materials",
       "Water bottle"
     ]
   ],
@@ -864,242 +864,242 @@ const rows = [
     "School and learning",
     "At school or while studying, what might a student do when a lesson is difficult?",
     [
-      "Ruler",
-      "Backpack",
-      "Laptop",
-      "Textbook",
-      "Notebook"
+      "Ask the teacher for help",
+      "Read the textbook again",
+      "Ask a classmate",
+      "Search for an explanation",
+      "Attend extra lessons"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student use to prepare for a test?",
     [
-      "Backpack",
-      "Pen",
+      "Past questions",
       "Textbook",
-      "Notebook",
-      "Pencil"
+      "Class notes",
+      "Study timetable",
+      "Practice exercises"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student buy at the start of a term?",
     [
-      "Notebook",
-      "Backpack",
-      "Laptop",
-      "School ID",
-      "Ruler"
+      "Notebooks",
+      "Textbooks",
+      "School uniform",
+      "School shoes",
+      "Stationery"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student ask a teacher to explain?",
     [
-      "Notebook",
-      "Water bottle",
-      "Laptop",
-      "School ID",
-      "Ruler"
+      "A difficult topic",
+      "An assignment instruction",
+      "A worked example",
+      "Exam topics",
+      "A confusing term"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do during a long break?",
     [
-      "Notebook",
-      "Water bottle",
-      "Exercise book",
-      "School ID",
-      "Ruler"
+      "Eat lunch",
+      "Play with friends",
+      "Rest or nap",
+      "Visit the library",
+      "Play sports"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student carry to a group project?",
     [
-      "Pencil",
       "Laptop",
-      "School ID",
+      "Project materials",
       "Notebook",
-      "Highlighter"
+      "Pens and markers",
+      "USB drive"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student use when studying at night?",
     [
-      "Highlighter",
-      "Ruler",
-      "Water bottle",
-      "Exercise book",
-      "Pen"
+      "Desk lamp",
+      "Textbook",
+      "Notebook",
+      "Reading glasses",
+      "Quiet study space"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do after receiving a poor grade?",
     [
-      "Pencil",
-      "Laptop",
-      "School ID",
-      "Notebook",
-      "Exercise book"
+      "Review mistakes",
+      "Ask the teacher for feedback",
+      "Study harder",
+      "Attend extra lessons",
+      "Discuss with classmates"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student need for a science practical?",
     [
-      "Backpack",
-      "Exercise book",
-      "Highlighter",
-      "Ruler",
-      "Water bottle"
+      "Lab coat",
+      "Safety goggles",
+      "Calculator",
+      "Practical notebook",
+      "Science equipment"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student look for in a school library?",
     [
-      "School ID",
-      "Calculator",
-      "Pencil",
-      "Laptop",
-      "Highlighter"
+      "Textbooks",
+      "Reference books",
+      "Past examination papers",
+      "Quiet study space",
+      "Research journals"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do when a lecturer is late?",
     [
-      "Exercise book",
-      "Highlighter",
-      "Calculator",
-      "Backpack",
-      "Pen"
+      "Read ahead",
+      "Revise notes",
+      "Ask classmates for updates",
+      "Wait for the lecturer",
+      "Work on an assignment"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student use to remember an assignment?",
     [
-      "Textbook",
-      "Notebook",
-      "Pencil",
-      "Exercise book",
-      "Ruler"
+      "Diary or planner",
+      "Phone calendar",
+      "Sticky notes",
+      "Assignment notebook",
+      "Reminder app"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student take to a school sports day?",
     [
-      "Calculator",
+      "Sportswear",
+      "Trainers",
       "Water bottle",
-      "Pen",
-      "Textbook",
-      "Notebook"
+      "Cap",
+      "Towel"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do when group members disagree?",
     [
-      "Backpack",
-      "Laptop",
-      "Highlighter",
-      "Ruler",
-      "Water bottle"
+      "Discuss each person's idea",
+      "Divide the tasks",
+      "Vote on a decision",
+      "Ask the teacher to mediate",
+      "Set clear roles"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student ask a parent to pay for?",
     [
-      "Notebook",
-      "Pencil",
-      "Laptop",
-      "School ID",
-      "Calculator"
+      "School fees",
+      "Textbooks",
+      "Uniform",
+      "Transport fare",
+      "Lesson or exam fees"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student keep in a locker?",
     [
-      "Water bottle",
-      "Laptop",
-      "Textbook",
-      "Calculator",
-      "Exercise book"
+      "Books",
+      "Stationery",
+      "Personal items",
+      "Sports kit",
+      "Lunch box"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student use to make a presentation?",
     [
-      "School ID",
-      "Calculator",
-      "Water bottle",
       "Laptop",
-      "Textbook"
+      "Projector",
+      "Presentation slides",
+      "Flash drive",
+      "Pointer"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do before submitting coursework?",
     [
-      "Pen",
-      "Highlighter",
-      "Ruler",
-      "Backpack",
-      "Laptop"
+      "Proofread the work",
+      "Check formatting",
+      "Confirm citations",
+      "Review instructions",
+      "Save a backup copy"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student need for online classes?",
     [
-      "Notebook",
-      "Pencil",
       "Laptop",
-      "Highlighter",
-      "Backpack"
+      "Reliable internet data",
+      "Headphones",
+      "Charger",
+      "Quiet workspace"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student take when going on a school trip?",
     [
-      "Pen",
-      "School ID",
-      "Calculator",
-      "Backpack",
-      "Exercise book"
+      "Water bottle",
+      "Snacks",
+      "Change of clothes",
+      "Permission slip",
+      "First-aid supplies"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student do after finishing an exam early?",
     [
-      "Highlighter",
-      "Ruler",
-      "Backpack",
-      "Exercise book",
-      "Textbook"
+      "Submit the paper",
+      "Review answers",
+      "Wait quietly",
+      "Check unanswered questions",
+      "Leave when permitted"
     ]
   ],
   [
     "School and learning",
     "At school or while studying, what might a student use to improve handwriting?",
     [
-      "Highlighter",
-      "Ruler",
-      "Pencil",
-      "Pen",
-      "School ID"
+      "Write slowly and neatly",
+      "Practise letter formation",
+      "Use lined paper",
+      "Improve pencil grip",
+      "Copy model handwriting"
     ]
   ],
   [
