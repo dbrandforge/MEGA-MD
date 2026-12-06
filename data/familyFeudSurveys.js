@@ -1526,9 +1526,9 @@ const rows = [
     [
       "Wardrobe",
       "Hanger",
-      "Chest of drawers",
+      "Drawer",
       "Clothes rack",
-      "Laundry basket"
+      "Cupboard"
     ],
     ["Garment bag", "Storage box", "Suitcase", "Wardrobe organiser"]
   ],
