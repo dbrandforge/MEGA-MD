@@ -75,7 +75,7 @@ export default {
             const slowEmoji = getRandomEmoji(slowEmojis);
             let menuText = `${menuEmoji} *${config.botName || 'Forge Guard'}* ${menuEmoji}\n\n`;
             menuText += `┏━━━━━━━━━━━━━━━━┓\n`;
-            menuText += `┃ 📱 *Bot:* ${config.botName || 'MEGA-MD'}\n`;
+            menuText += `┃ 📱 *Bot:* ${config.botName || 'Forge Guard'}\n`;
             menuText += `┃ 🔖 *Version:* ${config.version || '6.1.0'}\n`;
             menuText += `┃ 👤 *Owner:* ${config.botOwner || 'Unknown'}\n`;
             menuText += `┃ ⏰ *Time:* ${formatTime()}\n`;
