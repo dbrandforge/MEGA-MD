@@ -103,7 +103,63 @@ describe('multiplayer party-game registration', () => {
     saved=state.values.get(GROUP+':partyGame_familyfeud');
     expect(saved.status).toBe('active');
     expect(saved.teams).toEqual({red:[HOST,'p2@s.whatsapp.net'],blue:['p3@s.whatsapp.net','p4@s.whatsapp.net']});
-    expect(saved.maxRounds).toBe(familyFeudSurveys.length);
+    expect(saved.maxRounds).toBe(10);
+  });
+
+  it('awards small bonus points for additional Family Feud answers without adding strikes', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'What might someone use to organise clothes?',a:[['Wardrobe',35],['Hanger',25],['Drawer',18],['Clothes rack',12],['Cupboard',10]],extraAnswers:['Garment bag','Storage box']},revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer garment bag'}};
+    await runPartyGame('familyfeud',sock,message,['answer','garment','bag'],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.extraRevealed).toContain('Garment bag');
+    expect(saved.revealed).toEqual([]);
+    expect(saved.teamScores.red).toBe(2);
+    expect(saved.strikesByTeam.red).toBe(0);
+    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('+2 bonus points');
+  });
+
+  it('hands the same question to the other family after three strikes and advances only when the 100-point board is complete', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const question=familyFeudSurveys[0];
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question,revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const wrong=async()=>runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer impossible'}},['answer','impossible'],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    await wrong(); await wrong(); await wrong();
+    let saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.turn).toBe('blue');
+    expect(saved.round).toBe(1);
+    expect(saved.question.q).toBe(question.q);
+    for(const [answer] of question.a){
+      await runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:blue},message:{conversation:'.familyfeud answer '+answer}},['answer',answer],{chatId:GROUP,senderId:blue,config:{prefix:'.'},channelInfo:{}});
+    }
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.turn).toBe('blue');
+    expect(saved.teamScores.blue).toBe(100);
+    expect(saved.question.q).not.toBe(question.q);
+  });
+
+  it('keeps the last family in control of the next question when both families strike out', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const question=familyFeudSurveys[0];
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question,revealed:[],extraRevealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const submit=async(sender)=>runPartyGame('familyfeud',sock,{key:{remoteJid:GROUP,participant:sender},message:{conversation:'.familyfeud answer impossible'}},['answer','impossible'],{chatId:GROUP,senderId:sender,config:{prefix:'.'},channelInfo:{}});
+    await submit(red); await submit(red); await submit(red);
+    await submit(blue); await submit(blue); await submit(blue);
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.turn).toBe('blue');
+    expect(saved.strikesByTeam).toEqual({red:0,blue:0});
+    expect(saved.question.q).not.toBe(question.q);
   });
 
   it('migrates an older Family Feud lobby without carrying automatic player assignments forward', async () => {
@@ -122,7 +178,7 @@ describe('multiplayer party-game registration', () => {
     const red='red@s.whatsapp.net';
     const blue='blue@s.whatsapp.net';
     const usedQuestions=Array.from({length:familyFeudSurveys.length-1},(_,index)=>index);
-    const game={type:'familyfeud',chatId:GROUP,status:'active',round:familyFeudSurveys.length-1,maxRounds:familyFeudSurveys.length,usedQuestions,host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:familyFeudSurveys[0],revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:9,maxRounds:10,usedQuestions,host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:familyFeudSurveys[0],revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
     state.values.set(GROUP+':partyGame_familyfeud',game);
     const sock={sendMessage:vi.fn(async()=>({}))};
     for (const [answer] of game.question.a) {
@@ -130,7 +186,7 @@ describe('multiplayer party-game registration', () => {
       await runPartyGame('familyfeud',sock,message,['answer',answer],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
     }
     const saved=state.values.get(GROUP+':partyGame_familyfeud');
-    expect(saved.round).toBe(familyFeudSurveys.length);
+    expect(saved.round).toBe(10);
     expect(saved.question.q).toBe(familyFeudSurveys.at(-1).q);
     expect(saved.usedQuestions).toHaveLength(familyFeudSurveys.length);
     expect(new Set(saved.usedQuestions).size).toBe(familyFeudSurveys.length);
@@ -166,9 +222,60 @@ describe('multiplayer party-game registration', () => {
     expect(saved.status).toBe('finished');
     expect(saved.result).toBe('impostor');
   });
+
+  it('uses ten questions per match, accepts Nigerian answer variants, ignores duplicate answers, and keeps control with the family that clears the board', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:1,maxRounds:10,usedQuestions:[0],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'What can someone use to organise clothes?',a:[['Wardrobe',35],['Hanger',25],['Drawer',18],['Clothes rack',12],['Cupboard',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:0,blue:0}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const answer=async value=>{
+      const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud answer '+value}};
+      await runPartyGame('familyfeud',sock,message,['answer',value],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    };
+    await answer('clothes hanger');
+    let saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.revealed).toContain('Hanger');
+    expect(saved.teamScores.red).toBe(25);
+    await answer('hanger');
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.strikesByTeam.red).toBe(0);
+    expect(saved.teamScores.red).toBe(25);
+    await answer('wardrobe');
+    await answer('drawer');
+    await answer('clothes rail');
+    await answer('cupboard');
+    saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(2);
+    expect(saved.maxRounds).toBe(10);
+    expect(saved.turn).toBe('red');
+    expect(saved.revealed).toEqual([]);
+  });
+
+  it('keeps wardrobe and hanger among the accepted answers for the clothes-organisation survey', () => {
+    const survey=familyFeudSurveys.find(item=>item.q==='Around the home, what might a family use to organise clothes?');
+    expect(survey).toBeTruthy();
+    expect(survey.a.map(([answer])=>answer)).toEqual(expect.arrayContaining(['Wardrobe','Hanger','Clothes rack']));
+  });
+
+
+  it('migrates an already-running Family Feud game from the old 500-round limit to ten questions', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:3,maxRounds:500,usedQuestions:[0,1,2],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'A legacy question?',a:[['Wardrobe',35]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:50,blue:25}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud board'}};
+    await runPartyGame('familyfeud',sock,message,['board'],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(3);
+    expect(saved.maxRounds).toBe(10);
+    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('ROUND 3/10');
+  });
+
   it('finishes the final Family Feud round and declares the higher-scoring team', async () => {
     const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
-    const game={type:'familyfeud',chatId:GROUP,status:'active',round:5,maxRounds:5,usedQuestions:[0,1,2,3,4],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:10,maxRounds:10,usedQuestions:[0,1,2,3,4,5,6,7,8,9],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
     state.values.set(GROUP+':partyGame_familyfeud',game);
     const sock={sendMessage:vi.fn(async()=>({}))};
     const message={key:{remoteJid:GROUP,participant:players[0]},message:{conversation:'.familyfeud answer Alpha'}};

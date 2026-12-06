@@ -1524,12 +1524,13 @@ const rows = [
     "Home and household",
     "Around the home, what might a family use to organise clothes?",
     [
-      "Cleaning cloth",
-      "Torch",
-      "Door key",
-      "Television remote",
-      "Fan"
-    ]
+      "Wardrobe",
+      "Hanger",
+      "Drawer",
+      "Clothes rack",
+      "Cupboard"
+    ],
+    ["Garment bag", "Storage box", "Suitcase", "Wardrobe organiser"]
   ],
   [
     "Home and household",
@@ -5503,8 +5504,9 @@ const rows = [
     ]
   ]
 ];
-export default rows.map(([category,q,answers]) => ({
+export default rows.map(([category,q,answers,extraAnswers]) => ({
   category,
   q,
-  a: answers.map((answer,index) => [answer,scores[index]])
+  a: answers.map((answer,index) => [answer,scores[index]]),
+  extraAnswers: Array.isArray(extraAnswers) ? extraAnswers : []
 }));

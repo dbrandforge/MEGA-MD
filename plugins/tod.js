@@ -6,6 +6,7 @@ import { isGameAllowed } from './daylock.js';
 import { isFeatureGroup } from '../lib/featureGroups.js';
 import { savePendingGenderGame } from '../lib/genderGameContinuation.js';
 import { canonicalWhatsAppUserId, sameWhatsAppUser } from '../lib/whatsappIdentity.js';
+import { getPickYourSinMediaKind, getPickYourSinMessageContext, validatePickYourSinTruthAnswer } from '../lib/pickYourSinResponse.js';
 
 const SESSIONS_KEY = 'todSessions';
 const TIMEOUT_MS = 10 * 60 * 1000;
@@ -35,6 +36,66 @@ export async function hasActiveTodSession(chatId, userId, sock = global.__forgeS
     }
     return false;
 }
+export function getTodDareResponseType(prompt = '') {
+    const value = String(prompt || '').toLowerCase();
+    if (/\b(video|film yourself|record (?:a )?clip|make a video)\b/.test(value)) return 'video';
+    if (/\b(photo|picture|selfie|take (?:a )?(?:photo|picture))\b/.test(value)) return 'image';
+    if (/\b(voice note|voice message|audio recording|send a voice|record yourself saying|record a voice)\b/.test(value)) return 'voice';
+    return 'text';
+}
+
+function getTodSubmissionText(message, fallback = '') {
+    const content = message?.message || {};
+    const raw = content.conversation || content.extendedTextMessage?.text
+        || content.imageMessage?.caption || content.videoMessage?.caption
+        || content.documentMessage?.caption || fallback || '';
+    return String(raw).replace(/@\d{5,16}/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function validateTodSubmission(session, message, fallbackText = '') {
+    if (!message?.message) return { accepted: false, reason: 'missing', reply: 'Reply to the current prompt with your actual answer or requested proof. A .done command alone cannot complete a turn.' };
+    const mediaKind = getPickYourSinMediaKind(message);
+    if (session.currentType === 'truth') {
+        if (mediaKind !== 'text') return { accepted: false, reason: 'wrong-proof-type', reply: 'A truth requires a written answer with your own explanation. Reply with a substantive answer of at least 12 words.' };
+        const answer = validatePickYourSinTruthAnswer(getTodSubmissionText(message, fallbackText));
+        return answer.accepted
+            ? { accepted: true, reason: 'substantive-truth' }
+            : { accepted: false, reason: answer.reason, reply: 'That truth answer is too short or does not contain enough personal detail. Give a proper answer (at least 12 words with a real explanation or story), then reply to the current prompt again.' };
+    }
+
+    const expected = getTodDareResponseType(session.currentPrompt);
+    if (expected === 'voice' && mediaKind !== 'voice') {
+        return { accepted: false, reason: 'wrong-proof-type', reply: '🎙️ This dare requires a voice note. Send a WhatsApp voice note as your reply to the dare prompt; text or a .done command will not count.' };
+    }
+    if (expected === 'video' && mediaKind !== 'video') {
+        return { accepted: false, reason: 'wrong-proof-type', reply: '🎥 This dare requires a video submission. Send a video as your reply to the dare prompt; text or a .done command will not count.' };
+    }
+    if (expected === 'image' && mediaKind !== 'image') {
+        return { accepted: false, reason: 'wrong-proof-type', reply: '📸 This dare requires a photo/image submission. Send the requested picture as your reply to the dare prompt; text or a .done command will not count.' };
+    }
+    if (expected === 'text') {
+        if (mediaKind !== 'text') return { accepted: false, reason: 'wrong-proof-type', reply: 'This dare requires a written response. Complete the task and reply with text; a different media type will not count.' };
+        const answer = getTodSubmissionText(message, fallbackText);
+        const words = answer.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
+        const unique = new Set(words.map(word => word.toLowerCase()));
+        if (answer.length < 25 || words.length < 5 || unique.size < 4) {
+            return { accepted: false, reason: 'too-short-text-dare', reply: 'That dare needs a proper written submission, not a one-word response. Complete the task and reply with at least five meaningful words.' };
+        }
+    }
+    return { accepted: true, reason: 'proof-accepted', proofType: expected };
+}
+
+export async function isTodVoiceSubmissionExpected(chatId, senderId, sock = global.__forgeSock) {
+    if (!chatId?.endsWith('@g.us') || !senderId) return false;
+    const sessions = await getSessions(chatId);
+    for (const candidate of Object.values(sessions)) {
+        if (candidate.status !== 'active' || candidate.currentType !== 'dare'
+            || getTodDareResponseType(candidate.currentPrompt) !== 'voice' || !candidate.waitingFor) continue;
+        if (await sameWhatsAppUser(sock, candidate.waitingFor, senderId)) return true;
+    }
+    return false;
+}
+
 function mention(jid) {
     return `@${(jid || '').split('@')[0]}`;
 }
@@ -106,6 +167,7 @@ async function startRound(sock, chatId, session) {
     session.currentAnswerer = answerer;
     session.waitingFor = answerer;
     session.currentType = type;
+    session.currentResponseType = type === 'dare' ? getTodDareResponseType(content) : 'text';
     session.currentGender = gender;
 
     const sessions = await getSessions(chatId);
@@ -188,6 +250,12 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
     })();
     if (!session) return false;
     if (session.advancing) return true;
+
+    const validation = validateTodSubmission(session, options.message, options.text);
+    if (!validation.accepted) {
+        await sock.sendMessage(chatId, { text: validation.reply }, options.message ? { quoted: options.message } : undefined);
+        return true;
+    }
 
     // A manual/day lock blocks further rounds, but a participant who has
     // completed a prompt may still use `.done end` to close their session.
@@ -549,7 +617,7 @@ function isBotMentioned(sock, message, text = '') {
     const botId = sock.user?.id || '';
     const botNumber = botId.split(':')[0].split('@')[0];
     const botLid = sock.user?.lid || '';
-    const mentions = message?.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
+    const mentions = getPickYourSinMessageContext(message).mentionedJid || [];
     return mentions.some(jid => {
         const id = String(jid || '').split(':')[0].split('@')[0];
         return (botNumber && id === botNumber) || (botLid && jid === botLid);
@@ -558,10 +626,7 @@ function isBotMentioned(sock, message, text = '') {
 
 export async function handleTodReply(sock, chatId, senderId, text, message) {
     if (!chatId?.endsWith('@g.us') || message?.key?.fromMe || !senderId) return false;
-    const context = message?.message?.extendedTextMessage?.contextInfo
-        || message?.message?.imageMessage?.contextInfo
-        || message?.message?.videoMessage?.contextInfo
-        || message?.message?.documentMessage?.contextInfo || {};
+    const context = getPickYourSinMessageContext(message);
     const tagged = isBotMentioned(sock, message, text);
     if (!context.stanzaId && !tagged) return false;
 
@@ -579,5 +644,5 @@ export async function handleTodReply(sock, chatId, senderId, text, message) {
     const replied = Boolean(session.questionMessageId && context.stanzaId === session.questionMessageId);
     if (!replied && !tagged) return false;
 
-    return completeTodTurn(sock, chatId, senderId, { message });
+    return completeTodTurn(sock, chatId, senderId, { message, text });
 }
