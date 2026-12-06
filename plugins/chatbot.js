@@ -66,6 +66,16 @@ const MAX_HISTORY_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 // A participant may continue their own group conversation without re-tagging for 10 minutes.
 const GROUP_FOLLOWUP_WINDOW_MS = 10 * 60 * 1000;
 
+export function getLagosClockContext(now = new Date()) {
+    const date = new Intl.DateTimeFormat('en-NG', {
+        timeZone: 'Africa/Lagos', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }).format(now);
+    const time = new Intl.DateTimeFormat('en-NG', {
+        timeZone: 'Africa/Lagos', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+    }).format(now);
+    return `AUTHORITATIVE CURRENT LOCAL TIME: ${date}, ${time} WAT (UTC+1), Africa/Lagos. Use this timestamp for all relative time references and greetings. Never infer the weekday or time from conversation history. If the user says a different time, treat their statement as their local context rather than replacing this system clock.`;
+}
+
 export function getLagosClockReply(query, now = new Date(), language = 'english') {
     const text = String(query || '').toLowerCase();
     const asksDate = /\b(today'?s date|date today|current date|what date is it|wetin be today's date)\b/.test(text) || /ọjọ́ mélòó ni/i.test(text);
@@ -457,7 +467,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         const liveReply = await askFastAI(chatbotQuery, {
                             timeoutMs: 7500,
                             history: history.slice(0, -1).slice(-8),
-                            liveContext: [buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
+                            liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage
                         });
                         response = sanitizeAIResponse(liveReply, chatbotQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
@@ -507,7 +517,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         response = sanitizeAIResponse(await askFastAI(chatbotQuery, {
                             timeoutMs: 7500,
                             history: priorTurns,
-                            liveContext: combinedProfileContext,
+                            liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
                             responseMode: isStickerMedia ? 'sticker' : 'conversation'
                         }), chatbotQuery);

@@ -1,5 +1,26 @@
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 
+function unwrapMessageContent(message) {
+    let current = message;
+    for (let depth = 0; depth < 8 && current; depth += 1) {
+        const wrapper = current.ephemeralMessage
+            || current.viewOnceMessage
+            || current.viewOnceMessageV2
+            || current.viewOnceMessageV2Extension
+            || current.documentWithCaptionMessage;
+        if (!wrapper?.message) break;
+        current = wrapper.message;
+    }
+    return current || {};
+}
+
+async function streamToBuffer(message, mediaType) {
+    const stream = await downloadContentFromMessage(message, mediaType);
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    return Buffer.concat(chunks);
+}
+
 export default {
     command: 'viewonce',
     aliases: ['viewmedia', 'vv'],
@@ -10,42 +31,38 @@ export default {
     adminOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
-
         try {
-            const quoted = message.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-            const quotedImage = quoted?.imageMessage;
-            const quotedVideo = quoted?.videoMessage;
+            const quotedRaw = message.message?.extendedTextMessage?.contextInfo?.quotedMessage
+                || message.message?.imageMessage?.contextInfo?.quotedMessage
+                || message.message?.videoMessage?.contextInfo?.quotedMessage;
+            const quoted = unwrapMessageContent(quotedRaw);
+            const image = quoted.imageMessage;
+            const video = quoted.videoMessage;
+            const isViewOnce = Boolean(image?.viewOnce || video?.viewOnce || quotedRaw?.viewOnceMessage
+                || quotedRaw?.viewOnceMessageV2 || quotedRaw?.viewOnceMessageV2Extension);
 
-            if (quotedImage && quotedImage.viewOnce) {
-                const stream = await downloadContentFromMessage(quotedImage, 'image');
-                let buffer = Buffer.from([]);
-                for await (const chunk of stream)
-                    buffer = Buffer.concat([buffer, chunk]);
-                await sock.sendMessage(chatId, {
+            if (image && isViewOnce) {
+                const buffer = await streamToBuffer(image, 'image');
+                return sock.sendMessage(chatId, {
                     image: buffer,
                     fileName: 'media.jpg',
-                    caption: quotedImage.caption || ''
+                    caption: image.caption || ''
                 }, { quoted: message });
             }
-            else if (quotedVideo && quotedVideo.viewOnce) {
-                const stream = await downloadContentFromMessage(quotedVideo, 'video');
-                let buffer = Buffer.from([]);
-                for await (const chunk of stream)
-                    buffer = Buffer.concat([buffer, chunk]);
-                await sock.sendMessage(chatId, {
+            if (video && isViewOnce) {
+                const buffer = await streamToBuffer(video, 'video');
+                return sock.sendMessage(chatId, {
                     video: buffer,
                     fileName: 'media.mp4',
-                    caption: quotedVideo.caption || ''
+                    caption: video.caption || ''
                 }, { quoted: message });
             }
-            else {
-                await sock.sendMessage(chatId, {
-                    text: '*Please reply to a view-once image or video.*'
-                }, { quoted: message });
-            }
+            return sock.sendMessage(chatId, {
+                text: '*Please reply directly to a view-once image or video.*'
+            }, { quoted: message });
         } catch (error) {
             console.error('Error in viewonceCommand:', error);
-            await sock.sendMessage(chatId, {
+            return sock.sendMessage(chatId, {
                 text: '❌ Failed to retrieve the view-once media. Please try again later.'
             }, { quoted: message });
         }

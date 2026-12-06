@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLagosClockReply } from '../../plugins/chatbot.js';
+import { getLagosClockReply, getLagosClockContext } from '../../plugins/chatbot.js';
 
 describe('Lagos clock answers', () => {
   it('answers date and time together using Africa/Lagos timezone', () => {
@@ -16,6 +16,12 @@ describe('Lagos clock answers', () => {
     expect(getLagosClockReply('Wetin be the time for Lagos now?', now, 'pidgin')).toContain('Time for Lagos');
     expect(getLagosClockReply('Àkókò mélòó ni ní Èkó báyìí?', now, 'yoruba')).toContain('Àkókò ní Èkó');
     expect(getLagosClockReply('Ọjọ́ mélòó ni lónìí?', now, 'yoruba')).toContain('Òní ni');
+  });
+  it('supplies a live authoritative Lagos timestamp for ordinary AI conversations', () => {
+    const context = getLagosClockContext(new Date('2026-12-09T14:30:00.000Z'));
+    expect(context).toContain('Wednesday, 9 December 2026');
+    expect(context).toContain('3:30:00 pm WAT (UTC+1)');
+    expect(context).toContain('Never infer the weekday or time from conversation history');
   });
   it('does not intercept unrelated current-information questions', () => {
     expect(getLagosClockReply('Who is the president of Nigeria?')).toBeNull();
