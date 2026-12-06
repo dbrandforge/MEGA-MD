@@ -202,6 +202,21 @@ describe('multiplayer party-game registration', () => {
     expect(survey.a.map(([answer])=>answer)).toEqual(expect.arrayContaining(['Wardrobe','Hanger','Clothes rack']));
   });
 
+
+  it('migrates an already-running Family Feud game from the old 500-round limit to ten questions', async () => {
+    const red='red@s.whatsapp.net';
+    const blue='blue@s.whatsapp.net';
+    const game={type:'familyfeud',chatId:GROUP,status:'active',round:3,maxRounds:500,usedQuestions:[0,1,2],host:red,players:[red,blue],teams:{red:[red],blue:[blue]},turn:'red',question:{q:'A legacy question?',a:[['Wardrobe',35]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:50,blue:25}};
+    state.values.set(GROUP+':partyGame_familyfeud',game);
+    const sock={sendMessage:vi.fn(async()=>({}))};
+    const message={key:{remoteJid:GROUP,participant:red},message:{conversation:'.familyfeud board'}};
+    await runPartyGame('familyfeud',sock,message,['board'],{chatId:GROUP,senderId:red,config:{prefix:'.'},channelInfo:{}});
+    const saved=state.values.get(GROUP+':partyGame_familyfeud');
+    expect(saved.round).toBe(3);
+    expect(saved.maxRounds).toBe(10);
+    expect(sock.sendMessage.mock.calls.at(-1)[1].text).toContain('ROUND 3/10');
+  });
+
   it('finishes the final Family Feud round and declares the higher-scoring team', async () => {
     const players=['p1@s.whatsapp.net','p2@s.whatsapp.net','p3@s.whatsapp.net','p4@s.whatsapp.net'];
     const game={type:'familyfeud',chatId:GROUP,status:'active',round:10,maxRounds:10,usedQuestions:[0,1,2,3,4,5,6,7,8,9],host:players[0],players,teams:{red:[players[0],players[2]],blue:[players[1],players[3]]},turn:'red',question:{q:'Test question?',a:[['Alpha',10]]},revealed:[],strikesByTeam:{red:0,blue:0},teamScores:{red:40,blue:25}};
