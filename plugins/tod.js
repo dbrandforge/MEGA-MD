@@ -38,9 +38,9 @@ export async function hasActiveTodSession(chatId, userId, sock = global.__forgeS
 }
 export function getTodDareResponseType(prompt = '') {
     const value = String(prompt || '').toLowerCase();
-    if (/\\b(video|film yourself|record (?:a )?clip|make a video)\\b/.test(value)) return 'video';
-    if (/\\b(photo|picture|selfie|take (?:a )?(?:photo|picture))\\b/.test(value)) return 'image';
-    if (/\\b(voice note|voice message|audio recording|send a voice|record yourself saying|record a voice)\\b/.test(value)) return 'voice';
+    if (/\b(video|film yourself|record (?:a )?clip|make a video)\b/.test(value)) return 'video';
+    if (/\b(photo|picture|selfie|take (?:a )?(?:photo|picture))\b/.test(value)) return 'image';
+    if (/\b(voice note|voice message|audio recording|send a voice|record yourself saying|record a voice)\b/.test(value)) return 'voice';
     return 'text';
 }
 
@@ -49,7 +49,7 @@ function getTodSubmissionText(message, fallback = '') {
     const raw = content.conversation || content.extendedTextMessage?.text
         || content.imageMessage?.caption || content.videoMessage?.caption
         || content.documentMessage?.caption || fallback || '';
-    return String(raw).replace(/@\\d{5,16}/g, ' ').replace(/\\s+/g, ' ').trim();
+    return String(raw).replace(/@\d{5,16}/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function validateTodSubmission(session, message, fallbackText = '') {
@@ -74,7 +74,7 @@ function validateTodSubmission(session, message, fallbackText = '') {
     }
     if (expected === 'text') {
         const answer = getTodSubmissionText(message, fallbackText);
-        const words = answer.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu) || [];
+        const words = answer.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
         const unique = new Set(words.map(word => word.toLowerCase()));
         if (answer.length < 25 || words.length < 5 || unique.size < 4) {
             return { accepted: false, reason: 'too-short-text-dare', reply: 'That dare needs a proper written submission, not a one-word response. Complete the task and reply with at least five meaningful words.' };
