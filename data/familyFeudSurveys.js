@@ -2548,306 +2548,306 @@ const rows = [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple give guests as a keepsake?",
     [
-      "Small chops box",
       "Personalised souvenir",
+      "Small gift",
       "Thank-you card",
-      "Mini gift",
-      "Photo keepsake"
+      "Photo keepsake",
+      "Mini gift"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do during the reception?",
     [
-      "Wedding invitations",
-      "Aso-ebi fabric",
-      "Wedding cake",
-      "Souvenirs",
-      "Programme booklet"
+      "Have the first dance",
+      "Cut the cake",
+      "Greet guests",
+      "Give speeches",
+      "Dance with family"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple need for a traditional ceremony?",
     [
-      "Choose wedding attire",
-      "Attend fittings",
-      "Plan the ceremony",
-      "Prepare vows",
-      "Arrange transport"
+      "Traditional attire",
+      "Bride price items",
+      "Ceremonial gifts",
+      "Traditional drinks",
+      "Family representatives"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the photographer to capture?",
     [
-      "Wedding cake",
-      "Wedding rings",
-      "Bouquet",
-      "Wedding shoes",
-      "Marriage documents"
+      "Couple's portraits",
+      "Family photographs",
+      "Wedding party",
+      "Exchange of rings",
+      "First dance"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple wear for the engagement?",
     [
-      "Wedding rings",
-      "Marriage certificate",
-      "Wedding vows",
-      "Bouquet",
-      "Wedding shoes"
+      "Traditional engagement attire",
+      "Aso-ebi",
+      "Formal outfits",
+      "Matching accessories",
+      "Traditional headwear"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple organise for guests travelling in?",
     [
-      "Caterer",
-      "Photographer",
-      "Makeup artist",
-      "DJ or live band",
-      "Decorator"
+      "Hotel accommodation",
+      "Airport or station pickup",
+      "Shuttle transport",
+      "Guest itinerary",
+      "Welcome refreshments"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do after exchanging vows?",
     [
-      "Confirm the guest list",
-      "Check the outfits",
-      "Attend a final fitting",
-      "Reconfirm vendors",
-      "Prepare the wedding programme"
+      "Exchange rings",
+      "Sign the marriage register",
+      "Share a first kiss",
+      "Take photographs",
+      "Walk back down the aisle"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple discuss with both families?",
     [
-      "Aso-ebi fabric",
-      "Wedding invitation",
-      "Wedding shoes",
-      "Gift for the couple",
-      "Head tie or accessories"
+      "Guest list and invitations",
+      "Traditional requirements",
+      "Wedding budget",
+      "Ceremony arrangements",
+      "Family contributions"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple include in the programme?",
     [
-      "Traditional attire",
-      "Formal suit",
-      "Aso-ebi outfit",
-      "Dress shoes",
-      "Matching accessories"
+      "Order of events",
+      "Wedding party introductions",
+      "Speeches",
+      "First dance",
+      "Cake cutting"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple need to confirm with the venue?",
     [
-      "Wedding vows",
-      "First dance",
-      "Exchange of rings",
-      "Cutting the cake",
-      "Couple's entrance"
+      "Seating capacity",
+      "Catering arrangements",
+      "Decor and layout",
+      "Sound system",
+      "Rain or backup arrangements"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the bridal party to carry?",
     [
-      "Wedding gift",
-      "Souvenir",
-      "Programme booklet",
-      "Aso-ebi accessory",
-      "Photographs"
+      "Bouquet",
+      "Wedding rings",
+      "Ceremony programme",
+      "Confetti or petals",
+      "Small accessories"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple choose for the first dance?",
     [
-      "Live band",
-      "Traditional drummers",
-      "MC",
-      "DJ",
-      "Cultural dancers"
+      "Romantic song",
+      "Favourite shared song",
+      "Live band performance",
+      "DJ-selected song",
+      "Traditional song"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do when it starts raining outdoors?",
     [
-      "Graduation or wedding gift",
-      "Gift card",
-      "Money in an envelope",
-      "Home appliance",
-      "Personalised keepsake"
+      "Move the ceremony indoors",
+      "Arrange a tent or canopy",
+      "Protect sound equipment",
+      "Provide umbrellas",
+      "Update guests"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple prepare for guests with children?",
     [
-      "Welcome the couple",
-      "Take photographs",
-      "Join the reception",
-      "Congratulate the families",
-      "Find their assigned table"
+      "Children's activity area",
+      "Child-friendly meals",
+      "High chairs",
+      "Babysitter or childcare",
+      "Small gift packs"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple buy at the last minute?",
     [
-      "Venue",
-      "Caterer",
-      "Photographer",
-      "Makeup artist",
-      "Decorator"
+      "Extra wedding shoes",
+      "Makeup supplies",
+      "Safety pins and sewing kit",
+      "Last-minute accessories",
+      "Guest refreshments"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple keep as a wedding memory?",
     [
-      "Wedding cake",
-      "Flowers",
-      "Aso-ebi colours",
-      "Table centrepieces",
-      "Photo backdrop"
+      "Wedding photographs",
+      "Video recording",
+      "Wedding album",
+      "Guest messages",
+      "Keepsakes and souvenirs"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple ask the MC to announce?",
     [
-      "Jollof rice",
-      "Fried rice",
-      "Small chops",
-      "Pepper soup",
-      "Grilled chicken"
+      "Announce the couple's entrance",
+      "Introduce the wedding party",
+      "Announce the cake cutting",
+      "Invite guests to the dance floor",
+      "Call guests for photographs"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple arrange before the reception begins?",
     [
-      "Keep the secret",
-      "Coordinate guests",
-      "Prepare the surprise",
-      "Arrange decorations",
-      "Capture the couple's reaction"
+      "Arrange seating",
+      "Test sound and microphones",
+      "Set up decorations",
+      "Prepare the food service",
+      "Confirm the programme"
     ]
   ],
   [
     "Weddings and relationships",
     "At a wedding or during wedding planning, what might a couple do after the celebration ends?",
     [
-      "The couple's entrance",
-      "Food and drinks",
-      "Music and dancing",
-      "Family speeches",
-      "Photographs"
+      "Thank the guests",
+      "Collect gifts and cards",
+      "Arrange transport home",
+      "Preserve the wedding outfits",
+      "Share photographs with family"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller check before booking a hotel?",
     [
-      "Comfortable shoes",
-      "Travel documents",
-      "Weather forecast",
-      "Accommodation booking",
-      "Local transport plan"
+      "Room rate",
+      "Guest reviews",
+      "Location",
+      "Available amenities",
+      "Cancellation policy"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller pack in hand luggage?",
     [
-      "Hotel booking",
-      "Flight or bus ticket",
-      "Travel itinerary",
-      "Travel insurance",
-      "Airport transfer"
+      "Passport and travel documents",
+      "Phone and charger",
+      "Medication",
+      "Wallet and money",
+      "Change of clothes"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when a flight is delayed?",
     [
-      "Passport and visa",
-      "Flight details",
-      "Accommodation confirmation",
-      "Travel itinerary",
-      "Emergency contacts"
+      "Contact the airline",
+      "Check the updated departure time",
+      "Ask about rebooking",
+      "Arrange refreshments",
+      "Notify pickup or hotel"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller buy as a souvenir?",
     [
-      "Travel adapter",
-      "Phone charger",
-      "Power bank",
-      "Universal plug",
-      "Charging cable"
+      "Local crafts",
+      "Traditional clothing",
+      "Souvenirs",
+      "Artwork",
+      "Local snacks"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller ask a local guide about?",
     [
-      "Sunscreen",
-      "Hat or cap",
-      "Water bottle",
-      "Sunglasses",
-      "Light clothing"
+      "Local history",
+      "Cultural customs",
+      "Best places to visit",
+      "Local food",
+      "Transport routes"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need to cross a border?",
     [
-      "Travel insurance",
-      "Passport validity",
-      "Vaccination requirements",
-      "Weather conditions",
-      "Local safety advice"
+      "Valid passport",
+      "Visa or entry permit",
+      "Travel ticket",
+      "Required health documents",
+      "Proof of accommodation"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a tourist attraction?",
     [
-      "Passport",
-      "Boarding pass",
-      "Hotel reservation",
-      "Travel insurance",
-      "Emergency contact details"
+      "Opening hours",
+      "Entry fee",
+      "Guided tours",
+      "Facilities",
+      "Accessibility"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do to avoid missing a flight?",
     [
-      "Passport",
-      "Visa",
-      "Flight ticket",
-      "Travel insurance",
-      "Hotel booking"
+      "Arrive early",
+      "Check in online",
+      "Prepare travel documents",
+      "Arrange transport to the airport",
+      "Monitor flight updates"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller carry on a long journey?",
     [
-      "Water bottle",
-      "Snacks",
+      "Water and snacks",
       "Travel pillow",
+      "Phone and charger",
       "Entertainment",
       "Light jacket"
     ]
@@ -2856,184 +2856,206 @@ const rows = [
     "Travel and tourism",
     "Before or during a trip, what might a traveller check before renting a car?",
     [
-      "Passport",
-      "Phone",
-      "Wallet",
-      "Travel documents",
-      "Keys"
+      "Valid driving licence",
+      "Insurance coverage",
+      "Rental terms",
+      "Vehicle condition",
+      "Fuel policy"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when luggage goes missing?",
     [
-      "Map or navigation app",
-      "Hotel address",
-      "Local transport",
-      "Tour guide",
-      "Emergency contact"
+      "Report it to the airline",
+      "File a lost-luggage claim",
+      "Show the baggage tag",
+      "Contact airport staff",
+      "Arrange delivery if found"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller book before arriving?",
     [
-      "Passport",
-      "Boarding pass",
-      "Travel itinerary",
-      "Hotel confirmation",
-      "Travel insurance"
+      "Hotel accommodation",
+      "Airport transfer",
+      "Tours or activities",
+      "Restaurant reservation",
+      "Car rental"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller use to navigate a new city?",
     [
-      "Local cash",
-      "Bank card",
-      "Exchange rate",
-      "ATM location",
-      "Mobile banking access"
+      "Map or navigation app",
+      "Local transport map",
+      "GPS",
+      "Tour guide",
+      "Ask local residents"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need for a beach holiday?",
     [
-      "Hotel booking",
-      "Transport booking",
-      "Weather forecast",
-      "Passport validity",
-      "Travel budget"
+      "Swimsuit",
+      "Sunscreen",
+      "Beach towel",
+      "Sunglasses",
+      "Sandals"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when the weather changes?",
     [
-      "Travel pillow",
-      "Neck pillow",
-      "Comfortable shoes",
-      "Light jacket",
-      "Eye mask"
+      "Pack suitable clothing",
+      "Carry rain protection",
+      "Change outdoor plans",
+      "Check weather updates",
+      "Protect luggage and electronics"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a national park?",
     [
-      "Carry a raincoat",
-      "Check the forecast",
-      "Move outdoor plans indoors",
-      "Use waterproof bags",
-      "Find shelter"
+      "Wildlife",
+      "Walking trails",
+      "Guided safari",
+      "Scenic viewpoints",
+      "Visitor information"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller ask hotel staff to provide?",
     [
-      "Pack raincoat",
-      "Carry an umbrella",
-      "Wear waterproof shoes",
-      "Protect electronics",
-      "Check road conditions"
+      "Extra towels",
+      "Room service",
+      "A travel adapter",
+      "Laundry service",
+      "Late checkout"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller keep safe while sightseeing?",
     [
-      "Weather forecast",
-      "Safe accommodation",
+      "Passport and wallet",
+      "Phone",
+      "Camera",
       "Travel documents",
-      "Emergency contacts",
-      "Suitable clothing"
+      "Small valuables"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when travelling with children?",
     [
-      "Sunscreen",
-      "Hat",
-      "Sunglasses",
-      "Water bottle",
-      "Light clothing"
+      "Snacks and drinks",
+      "Entertainment",
+      "Spare clothes",
+      "Child safety seat",
+      "Travel games"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller buy before boarding a train?",
     [
-      "Stay indoors",
-      "Avoid exposed areas",
-      "Secure loose objects",
-      "Check weather alerts",
-      "Keep away from trees"
+      "Train ticket",
+      "Snacks",
+      "Water",
+      "Travel pillow",
+      "Newspaper or book"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller check before leaving the hotel?",
     [
-      "Rain cover",
-      "Umbrella",
-      "Waterproof bag",
-      "Towel",
-      "Emergency kit"
+      "Room key",
+      "Passport and valuables",
+      "Belongings",
+      "Checkout time",
+      "Transport booking"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller use to remember the trip?",
     [
-      "Weather forecast",
-      "Suitable clothing",
-      "Water supply",
-      "Route conditions",
-      "Emergency supplies"
+      "Photographs",
+      "Travel journal",
+      "Souvenirs",
+      "Postcards",
+      "Videos"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller do when a passport expires?",
     [
-      "Drink water",
-      "Wear breathable clothing",
-      "Stay in shade",
-      "Use a fan",
-      "Take breaks"
+      "Renew the passport",
+      "Contact the embassy or passport office",
+      "Check renewal requirements",
+      "Reschedule travel",
+      "Apply for an emergency document"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller look for at a busy airport?",
     [
-      "Warm coat",
-      "Thermal clothing",
-      "Gloves",
-      "Scarf",
-      "Weatherproof shoes"
+      "Departure gate",
+      "Flight information screens",
+      "Check-in counter",
+      "Security checkpoint",
+      "Airport lounge"
     ]
   ],
   [
     "Travel and tourism",
     "Before or during a trip, what might a traveller need when travelling on a budget?",
     [
-      "Check the forecast",
-      "Pack suitable clothing",
-      "Confirm transport",
-      "Book accommodation",
-      "Prepare travel documents"
+      "Compare transport options",
+      "Book affordable accommodation",
+      "Plan free activities",
+      "Set a daily spending limit",
+      "Travel off-peak"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone carry when dark clouds gather?",
     [
+      "Umbrella",
+      "Raincoat",
+      "Waterproof bag",
+      "Rain boots",
+      "Plastic cover"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do during a very hot afternoon?",
+    [
+      "Find shade",
+      "Drink water",
+      "Wear light clothing",
+      "Use a fan",
+      "Avoid strenuous activity"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone wear on a cold morning?",
+    [
       "Sweater",
-      "Light jacket",
+      "Jacket",
       "Long trousers",
       "Closed shoes",
       "Scarf"
@@ -3041,73 +3063,73 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone do during a very hot afternoon?",
-    [
-      "Umbrella",
-      "Phone",
-      "Bag",
-      "Shoes",
-      "Important documents"
-    ]
-  ],
-  [
-    "Weather and seasons",
-    "When the weather changes, what might someone wear on a cold morning?",
-    [
-      "Wear a sweater",
-      "Moisturise skin",
-      "Drink water",
-      "Protect against dust",
-      "Use warm bedding"
-    ]
-  ],
-  [
-    "Weather and seasons",
     "When the weather changes, what might someone protect during heavy rain?",
     [
-      "Umbrella",
-      "Raincoat",
-      "Rain boots",
-      "Waterproof bag",
-      "Drainage tools"
+      "Phone and electronics",
+      "Important documents",
+      "Clothes and shoes",
+      "Vehicle",
+      "Outdoor equipment"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when the harmattan begins?",
     [
-      "Hat or cap",
-      "Sunglasses",
-      "Light clothing",
-      "Water bottle",
-      "Portable fan"
+      "Moisturise skin",
+      "Wear warm clothing",
+      "Protect against dust",
+      "Drink water",
+      "Use lip balm"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone buy before the rainy season?",
     [
-      "Weather forecast",
-      "Rain probability",
-      "Temperature",
-      "Wind conditions",
-      "Venue conditions"
+      "Umbrella",
+      "Raincoat",
+      "Rain boots",
+      "Waterproof footwear",
+      "Drainage tools"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use to stay cool outdoors?",
     [
-      "Go indoors",
-      "Secure windows and doors",
-      "Avoid trees",
-      "Stay away from power lines",
-      "Check weather alerts"
+      "Hand fan",
+      "Portable fan",
+      "Umbrella for shade",
+      "Water bottle",
+      "Hat or cap"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone check before planning a picnic?",
+    [
+      "Weather forecast",
+      "Chance of rain",
+      "Temperature",
+      "Wind conditions",
+      "Ground conditions"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when strong winds begin?",
+    [
+      "Go indoors",
+      "Secure doors and windows",
+      "Move loose objects",
+      "Stay away from trees",
+      "Check weather alerts"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone keep ready for a flood warning?",
     [
       "Drinking water",
       "Emergency food",
@@ -3118,18 +3140,18 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone do when strong winds begin?",
+    "When the weather changes, what might someone wear during a dusty afternoon?",
     [
       "Face mask",
+      "Scarf",
       "Sunglasses",
       "Hat or cap",
-      "Long-sleeved clothing",
-      "Scarf"
+      "Long-sleeved clothing"
     ]
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone keep ready for a flood warning?",
+    "When the weather changes, what might someone use when the sun is too bright?",
     [
       "Sunglasses",
       "Hat or cap",
@@ -3140,7 +3162,7 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone wear during a dusty afternoon?",
+    "When the weather changes, what might someone do when the temperature drops?",
     [
       "Wear warmer clothes",
       "Use a blanket",
@@ -3151,51 +3173,51 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone use when the sun is too bright?",
-    [
-      "Outdoor furniture",
-      "Clothes on the line",
-      "Potted plants",
-      "Electronic devices",
-      "Loose decorations"
-    ]
-  ],
-  [
-    "Weather and seasons",
-    "When the weather changes, what might someone do when the temperature drops?",
-    [
-      "Store drinking water",
-      "Check water supply",
-      "Protect crops or plants",
-      "Plan water use",
-      "Prepare for high temperatures"
-    ]
-  ],
-  [
-    "Weather and seasons",
     "When the weather changes, what might someone move indoors during a storm?",
     [
-      "Clothesline",
-      "Drying rack",
-      "Washing machine dryer",
-      "Open-air space",
-      "Hanger"
+      "Outdoor furniture",
+      "Potted plants",
+      "Clothes on the line",
+      "Electronics",
+      "Loose decorations"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone prepare before a long dry spell?",
     [
-      "Slow down",
-      "Avoid flooded roads",
-      "Wear suitable footwear",
-      "Use a safer route",
-      "Wait for conditions to improve"
+      "Store drinking water",
+      "Prepare water containers",
+      "Plan water use",
+      "Protect crops or plants",
+      "Check water supply"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use to dry clothes quickly?",
+    [
+      "Clothesline",
+      "Drying rack",
+      "Electric dryer",
+      "Indoor drying rack",
+      "Hangers"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone do when roads become slippery?",
+    [
+      "Slow down",
+      "Avoid flooded roads",
+      "Use a safer route",
+      "Wear suitable footwear",
+      "Wait for conditions to improve"
+    ]
+  ],
+  [
+    "Weather and seasons",
+    "When the weather changes, what might someone keep in a car during rainy months?",
     [
       "Umbrella",
       "Raincoat",
@@ -3206,18 +3228,18 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone do when roads become slippery?",
+    "When the weather changes, what might someone look for during a heatwave?",
     [
-      "Drink water",
-      "Stay in the shade",
-      "Wear light clothing",
-      "Use a fan",
-      "Avoid strenuous activity"
+      "Shade",
+      "Drinking water",
+      "Air conditioning",
+      "Fan",
+      "Light clothing"
     ]
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone keep in a car during rainy months?",
+    "When the weather changes, what might someone wear to protect against dust?",
     [
       "Face mask",
       "Scarf",
@@ -3228,18 +3250,18 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone look for during a heatwave?",
+    "When the weather changes, what might someone do when thunder starts?",
     [
       "Go indoors",
       "Stay away from open spaces",
+      "Avoid trees",
       "Unplug sensitive electronics",
-      "Avoid standing under trees",
       "Wait for the storm to pass"
     ]
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone wear to protect against dust?",
+    "When the weather changes, what might someone use to cover outdoor furniture?",
     [
       "Tarpaulin",
       "Waterproof cover",
@@ -3250,21 +3272,21 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone do when thunder starts?",
+    "When the weather changes, what might someone check before a mountain hike?",
     [
       "Weather forecast",
-      "Water supply",
       "Suitable footwear",
+      "Water supply",
       "Route conditions",
       "Emergency supplies"
     ]
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone use to cover outdoor furniture?",
+    "When the weather changes, what might someone do when humidity becomes uncomfortable?",
     [
       "Use a fan",
-      "Wear breathable clothes",
+      "Wear breathable clothing",
       "Drink water",
       "Take a cool shower",
       "Stay in an airy room"
@@ -3272,35 +3294,13 @@ const rows = [
   ],
   [
     "Weather and seasons",
-    "When the weather changes, what might someone check before a mountain hike?",
+    "When the weather changes, what might someone pack for a trip during winter?",
     [
       "Warm coat",
       "Thermal layers",
       "Gloves",
       "Scarf",
       "Waterproof boots"
-    ]
-  ],
-  [
-    "Weather and seasons",
-    "When the weather changes, what might someone do when humidity becomes uncomfortable?",
-    [
-      "Check the weather forecast",
-      "Pack rain gear",
-      "Secure outdoor items",
-      "Charge devices",
-      "Plan an indoor alternative"
-    ]
-  ],
-  [
-    "Weather and seasons",
-    "When the weather changes, what might someone pack for a trip during winter?",
-    [
-      "Keep drinking water",
-      "Protect food and medicines",
-      "Prepare a power backup",
-      "Check drainage",
-      "Follow weather alerts"
     ]
   ],
   [
