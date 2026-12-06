@@ -1524,11 +1524,11 @@ const rows = [
     "Home and household",
     "Around the home, what might a family use to organise clothes?",
     [
-      "Cleaning cloth",
-      "Torch",
-      "Door key",
-      "Television remote",
-      "Fan"
+      "Wardrobe",
+      "Hanger",
+      "Drawer",
+      "Clothes rack",
+      "Cupboard"
     ]
   ],
   [
