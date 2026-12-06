@@ -4132,132 +4132,132 @@ const rows = [
     "Money and personal finance",
     "When managing personal money, what might someone save toward for several years?",
     [
-      "Utility bills",
-      "School fees",
-      "ATM card",
-      "Insurance",
-      "Budget notebook"
+      "Buying a home",
+      "Children's education",
+      "Retirement",
+      "Starting a business",
+      "Buying land"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone pay first after receiving salary?",
     [
-      "Insurance",
-      "Budget notebook",
       "Rent",
-      "ATM card",
-      "Bank app"
+      "Food and groceries",
+      "Transport",
+      "Utilities",
+      "Debt repayment"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone compare before borrowing?",
     [
-      "Utility bills",
-      "School fees",
-      "Receipt",
-      "Bank app",
-      "Food"
+      "Interest rate",
+      "Repayment period",
+      "Fees and charges",
+      "Total repayment amount",
+      "Penalties"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do when an unexpected bill arrives?",
     [
-      "Transport",
-      "Utility bills",
-      "Rent",
-      "Receipt",
-      "Budget notebook"
+      "Use emergency savings",
+      "Reduce other spending",
+      "Borrow responsibly",
+      "Negotiate a payment plan",
+      "Delay a nonessential purchase"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone use to track spending?",
     [
-      "Food",
-      "Rent",
-      "Receipt",
-      "Transport",
-      "School fees"
+      "Budget spreadsheet",
+      "Banking app",
+      "Expense tracker",
+      "Notebook",
+      "Receipts"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone forget to include in a budget?",
     [
-      "Emergency fund",
-      "Transport",
-      "Food",
-      "Rent",
-      "Receipt"
+      "Bank charges",
+      "Subscriptions",
+      "Transport costs",
+      "Medical expenses",
+      "Unexpected repairs"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone ask a bank to explain?",
     [
-      "Insurance",
-      "Utility bills",
-      "School fees",
-      "Receipt",
-      "Budget notebook"
+      "Account fees",
+      "Interest rates",
+      "Loan terms",
+      "Transaction limits",
+      "Security features"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do before making a big purchase?",
     [
-      "Receipt",
-      "Insurance",
-      "Food",
-      "Savings account",
-      "Emergency fund"
+      "Compare prices",
+      "Read reviews",
+      "Check affordability",
+      "Wait and save",
+      "Compare payment options"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone keep for emergencies?",
     [
-      "ATM card",
-      "Insurance",
-      "Food",
-      "School fees",
-      "Budget notebook"
+      "Emergency fund",
+      "Health insurance",
+      "Savings account",
+      "Cash reserve",
+      "Essential supplies"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone try to reduce every month?",
     [
-      "Utility bills",
-      "Savings account",
-      "Receipt",
-      "Bank app",
-      "Food"
+      "Subscriptions",
+      "Eating out",
+      "Transport costs",
+      "Impulse purchases",
+      "Utility usage"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone check before sending a transfer?",
     [
-      "Utility bills",
-      "School fees",
-      "ATM card",
-      "Insurance",
-      "Food"
+      "Account name",
+      "Account number",
+      "Bank details",
+      "Transfer amount",
+      "Recipient identity"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do when a card is declined?",
     [
-      "Rent",
-      "Emergency fund",
-      "Transport",
-      "Food",
-      "ATM card"
+      "Check account balance",
+      "Try another payment method",
+      "Contact the bank",
+      "Check card limits",
+      "Request a replacement card"
     ]
   ],
   [
@@ -4265,142 +4265,142 @@ const rows = [
     "When managing personal money, what might someone save for a child's future?",
     [
       "School fees",
-      "Receipt",
-      "Transport",
-      "Utility bills",
-      "Rent"
+      "University tuition",
+      "Books and supplies",
+      "Skills training",
+      "Education savings"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone compare before choosing a provider?",
     [
-      "Savings account",
-      "Emergency fund",
-      "Transport",
-      "Food",
-      "Bank app"
+      "Fees and charges",
+      "Interest rates",
+      "Customer service",
+      "Coverage or benefits",
+      "Provider reliability"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone use to pay a household bill?",
     [
-      "Budget notebook",
-      "School fees",
-      "ATM card",
-      "Transport",
-      "Savings account"
+      "Bank transfer",
+      "Mobile banking app",
+      "USSD code",
+      "ATM",
+      "Online payment portal"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do when prices rise?",
     [
-      "School fees",
-      "Emergency fund",
-      "Bank app",
-      "Budget notebook",
-      "Receipt"
+      "Review the budget",
+      "Buy in bulk",
+      "Switch to cheaper alternatives",
+      "Reduce nonessential spending",
+      "Compare suppliers"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone set aside before a holiday?",
     [
-      "Rent",
-      "Transport",
-      "Savings account",
-      "Bank app",
-      "School fees"
+      "Transport costs",
+      "Accommodation",
+      "Meals",
+      "Activities and tours",
+      "Emergency funds"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone need when opening an account?",
     [
-      "Savings account",
-      "ATM card",
-      "Insurance",
-      "Budget notebook",
-      "Rent"
+      "Valid identification",
+      "Proof of address",
+      "Phone number",
+      "Initial deposit",
+      "Completed application"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do after noticing an unfamiliar transaction?",
     [
-      "ATM card",
-      "Insurance",
-      "Food",
-      "Rent",
-      "Bank app"
+      "Contact the bank immediately",
+      "Freeze or block the card",
+      "Change passwords",
+      "Report the transaction",
+      "Review recent activity"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone ask an employer about?",
     [
-      "School fees",
-      "Emergency fund",
-      "Bank app",
-      "Food",
-      "ATM card"
+      "Salary and benefits",
+      "Tax deductions",
+      "Pension contributions",
+      "Allowances",
+      "Pay date"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone pay when moving into a new flat?",
     [
-      "Insurance",
-      "Food",
-      "Savings account",
-      "Emergency fund",
-      "Bank app"
+      "Rent deposit",
+      "Agency or legal fees",
+      "Utility connection",
+      "Moving costs",
+      "Basic furniture"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone use to avoid late fees?",
     [
-      "School fees",
-      "Receipt",
-      "Bank app",
-      "Utility bills",
-      "Rent"
+      "Calendar reminders",
+      "Automatic payments",
+      "Budget planner",
+      "Payment alerts",
+      "Standing orders"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone check before signing a loan agreement?",
     [
-      "ATM card",
-      "Transport",
-      "Budget notebook",
-      "School fees",
-      "Food"
+      "Interest rate",
+      "Repayment schedule",
+      "Total repayment",
+      "Late-payment penalties",
+      "Collateral requirements"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone do when a savings goal is reached?",
     [
-      "School fees",
-      "Receipt",
-      "Transport",
-      "Utility bills",
-      "Savings account"
+      "Set a new savings target",
+      "Move money to another goal",
+      "Investigate suitable options",
+      "Celebrate the milestone",
+      "Build an emergency reserve"
     ]
   ],
   [
     "Money and personal finance",
     "When managing personal money, what might someone keep as proof of payment?",
     [
-      "Rent",
       "Receipt",
-      "Transport",
-      "Budget notebook",
-      "Savings account"
+      "Bank transfer confirmation",
+      "Invoice",
+      "Payment reference",
+      "Email or SMS alert"
     ]
   ],
   [
