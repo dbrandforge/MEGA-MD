@@ -1106,275 +1106,275 @@ const rows = [
     "Work and office",
     "In a typical workplace, what might an employee do first after arriving?",
     [
-      "Pen",
-      "Headphones",
-      "Water bottle",
-      "Meeting agenda",
-      "Notebook"
+      "Check emails and messages",
+      "Review the day's schedule",
+      "Make a cup of tea or coffee",
+      "Greet colleagues",
+      "Turn on the computer"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee keep on their desk?",
     [
-      "ID card",
-      "Meeting agenda",
-      "Mouse",
-      "Office keys",
-      "Coffee"
+      "Laptop",
+      "Notebook and pen",
+      "Phone",
+      "Water bottle",
+      "Desk organiser"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee ask a colleague to help with?",
     [
-      "Water bottle",
-      "Coffee",
-      "Charger",
-      "Notebook",
-      "ID card"
+      "Review a document",
+      "Prepare a presentation",
+      "Solve a technical issue",
+      "Cover a task",
+      "Give feedback"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee need before a meeting?",
     [
-      "Laptop",
-      "Desk calendar",
-      "Charger",
-      "Notebook",
-      "Coffee"
+      "Meeting agenda",
+      "Previous meeting notes",
+      "Presentation slides",
+      "Laptop and charger",
+      "Relevant reports"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do when a deadline is close?",
     [
-      "Headphones",
-      "Water bottle",
-      "Desk calendar",
-      "Mouse",
-      "Notebook"
+      "Prioritise urgent tasks",
+      "Work extra hours",
+      "Ask for support",
+      "Update the team",
+      "Break the task into steps"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee use to organise daily tasks?",
     [
-      "Charger",
-      "Notebook",
-      "Laptop",
-      "Meeting agenda",
-      "Mouse"
+      "Calendar",
+      "Task management app",
+      "To-do list",
+      "Project board",
+      "Notebook or planner"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee forget before a presentation?",
     [
-      "Pen",
-      "Notebook",
-      "ID card",
-      "Meeting agenda",
-      "Mouse"
+      "Presentation slides",
+      "Laptop charger",
+      "Meeting notes",
+      "Printed handouts",
+      "Adapter or cable"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee bring for lunch?",
     [
-      "Pen",
-      "Office keys",
-      "Laptop",
-      "Coffee",
-      "Charger"
+      "Rice and stew",
+      "Sandwich",
+      "Salad",
+      "Leftovers from home",
+      "Fruit and yoghurt"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do during a short break?",
     [
-      "Office keys",
-      "ID card",
-      "Coffee",
-      "Pen",
-      "Notebook"
+      "Stretch or take a walk",
+      "Get a drink",
+      "Chat with colleagues",
+      "Check personal messages",
+      "Have a snack"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee ask a manager to approve?",
     [
-      "Laptop",
-      "Desk calendar",
-      "Mouse",
-      "Notebook",
-      "Water bottle"
+      "Leave approval",
+      "Expense claim",
+      "Budget",
+      "Project plan",
+      "Purchase request"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee use for a video call?",
     [
-      "Coffee",
-      "Charger",
-      "Headphones",
-      "Laptop",
-      "Meeting agenda"
+      "Laptop with webcam",
+      "Headset",
+      "Stable internet connection",
+      "Video meeting app",
+      "Quiet room"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do when the internet goes down?",
     [
-      "ID card",
-      "Desk calendar",
-      "Mouse",
-      "Notebook",
-      "Coffee"
+      "Use mobile hotspot",
+      "Restart the router",
+      "Contact IT support",
+      "Switch to a backup connection",
+      "Inform the team"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee wear for an important interview?",
     [
-      "Coffee",
-      "Mouse",
-      "Notebook",
-      "Laptop",
-      "Desk calendar"
+      "Smart formal outfit",
+      "Well-ironed shirt",
+      "Suit or blazer",
+      "Polished shoes",
+      "Neat grooming"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee keep in a work drawer?",
     [
-      "ID card",
-      "Coffee",
-      "Pen",
-      "Office keys",
-      "Laptop"
+      "Stationery",
+      "Chargers and cables",
+      "Personal documents",
+      "Snacks",
+      "Spare office supplies"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do when a customer is upset?",
     [
-      "Mouse",
-      "Headphones",
-      "ID card",
-      "Meeting agenda",
-      "Pen"
+      "Listen without interrupting",
+      "Apologise for the problem",
+      "Explain the solution",
+      "Escalate when necessary",
+      "Follow up after resolving it"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee need when working remotely?",
     [
-      "Coffee",
-      "Mouse",
-      "Headphones",
-      "ID card",
-      "Office keys"
+      "Laptop",
+      "Reliable internet",
+      "Headset",
+      "Desk and chair",
+      "Power backup"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee use to track a project?",
     [
-      "Mouse",
-      "Headphones",
-      "Laptop",
-      "Meeting agenda",
-      "Pen"
+      "Project management software",
+      "Timeline or Gantt chart",
+      "Task tracker",
+      "Progress report",
+      "Shared spreadsheet"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do after completing a major task?",
     [
-      "Meeting agenda",
-      "Pen",
-      "Headphones",
-      "ID card",
-      "Notebook"
+      "Inform the team",
+      "Document the result",
+      "Update the project tracker",
+      "Take a short break",
+      "Thank contributors"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee ask IT support to fix?",
     [
-      "Water bottle",
-      "Coffee",
-      "Mouse",
-      "Headphones",
-      "Desk calendar"
+      "Computer or laptop",
+      "Printer",
+      "Email access",
+      "Network connection",
+      "Software installation"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee carry when visiting a client?",
     [
-      "Desk calendar",
-      "Pen",
-      "Headphones",
       "Laptop",
-      "Meeting agenda"
+      "Business cards",
+      "Product samples",
+      "Client presentation",
+      "Notebook"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do when two meetings overlap?",
     [
-      "Headphones",
-      "Laptop",
-      "Meeting agenda",
-      "Charger",
-      "Notebook"
+      "Reschedule one meeting",
+      "Ask which meeting is urgent",
+      "Join one remotely",
+      "Delegate attendance",
+      "Inform both organisers"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee use to share a document?",
     [
-      "Water bottle",
-      "Coffee",
-      "Pen",
-      "Notebook",
-      "Laptop"
+      "Email attachment",
+      "Cloud storage link",
+      "Shared drive",
+      "Collaboration platform",
+      "USB drive"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee check before leaving the office?",
     [
-      "Laptop",
-      "Pen",
-      "ID card",
-      "Charger",
-      "Water bottle"
+      "Lock the computer",
+      "Save and close files",
+      "Clear the desk",
+      "Switch off equipment",
+      "Check tomorrow's schedule"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee bring to a team celebration?",
     [
-      "Charger",
-      "Headphones",
-      "Laptop",
-      "Coffee",
-      "Water bottle"
+      "Cake",
+      "Snacks",
+      "Drinks",
+      "A card or gift",
+      "Decorations"
     ]
   ],
   [
     "Work and office",
     "In a typical workplace, what might an employee do when work becomes overwhelming?",
     [
-      "Notebook",
-      "Desk calendar",
-      "Headphones",
-      "Coffee",
-      "Office keys"
+      "Prioritise the workload",
+      "Ask for help",
+      "Take a short break",
+      "Discuss deadlines with a manager",
+      "Break work into smaller tasks"
     ]
   ],
   [
