@@ -6,275 +6,275 @@ const rows = [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter check before leaving home?",
     [
-      "Power bank",
-      "Earphones",
-      "Water",
-      "Small bag",
-      "Transport card"
+      "Destination and route",
+      "Traffic conditions",
+      "Departure time",
+      "Bus fare or transport money",
+      "Weather forecast"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when a bus is full?",
     [
-      "Earphones",
-      "Exact change",
-      "Umbrella",
-      "Transport card",
-      "Phone with map"
+      "Wait for the next bus",
+      "Join another queue",
+      "Take a different route",
+      "Use a ride-hailing service",
+      "Call someone for a pickup"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter complain about during rush hour?",
     [
-      "Taxi or ride app",
-      "Travel ticket",
-      "Small bag",
-      "Power bank",
-      "Bus fare"
+      "Heavy traffic",
+      "High bus fares",
+      "Bad roads and potholes",
+      "Reckless driving",
+      "Long waiting times"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter carry for a long journey?",
     [
-      "Small bag",
-      "A seat near the window",
-      "Earphones",
-      "Water",
-      "Transport card"
+      "Water and snacks",
+      "Phone and charger",
+      "Travel documents or ticket",
+      "Change of clothes",
+      "Personal medication"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter ask a driver before boarding?",
     [
-      "Phone with map",
-      "Exact change",
-      "Bus fare",
-      "A seat near the window",
-      "Umbrella"
+      "Where the bus is going",
+      "How much the fare is",
+      "Whether it stops at their destination",
+      "When it will depart",
+      "Whether there is space for luggage"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when traffic stops moving?",
     [
-      "Bus fare",
-      "Transport card",
-      "Earphones",
-      "Water",
-      "Umbrella"
+      "Check an alternative route",
+      "Call to say they will be late",
+      "Get down and find another route",
+      "Use a navigation app",
+      "Wait for traffic to clear"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter look for at a bus park?",
     [
-      "Power bank",
-      "Taxi or ride app",
-      "Exact change",
-      "Bus fare",
-      "Transport card"
+      "A bus going to their destination",
+      "The departure time",
+      "The fare",
+      "A safe, recognised operator",
+      "A seat or available space"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do after missing the last bus?",
     [
-      "Transport card",
-      "Taxi or ride app",
-      "Travel ticket",
-      "Bus fare",
-      "Earphones"
+      "Call a ride-hailing service",
+      "Find another transport route",
+      "Ask about shared taxis",
+      "Call a friend or relative",
+      "Wait for morning"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter use to pay a transport fare?",
     [
-      "Exact change",
-      "Bus fare",
-      "Power bank",
-      "Phone with map",
-      "Water"
+      "Cash in small denominations",
+      "Bank transfer",
+      "Transport card",
+      "Mobile payment",
+      "USSD payment"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when it starts raining at a bus stop?",
     [
-      "Taxi or ride app",
-      "Water",
-      "Umbrella",
-      "Power bank",
-      "Exact change"
+      "Open an umbrella",
+      "Find shelter",
+      "Cover their bag",
+      "Call a ride",
+      "Wait for the rain to ease"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter forget before entering a taxi?",
     [
-      "Earphones",
-      "Water",
-      "Bus fare",
-      "Transport card",
-      "Travel ticket"
+      "Their destination",
+      "Their fare or payment",
+      "Their phone",
+      "Their bag",
+      "A ride booking or vehicle details"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter notice about a careful driver?",
     [
-      "Water",
-      "Small bag",
-      "Power bank",
-      "Earphones",
-      "Exact change"
+      "Obeys traffic rules",
+      "Drives at a safe speed",
+      "Avoids phone use",
+      "Keeps the vehicle maintained",
+      "Treats passengers respectfully"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do to make a long journey easier?",
     [
-      "Power bank",
-      "Earphones",
-      "Exact change",
-      "Bus fare",
-      "A seat near the window"
+      "Listen to music or a podcast",
+      "Carry snacks and water",
+      "Choose a comfortable seat",
+      "Charge the phone beforehand",
+      "Take planned rest stops"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter ask a stranger while finding a route?",
     [
-      "Travel ticket",
-      "Umbrella",
-      "Transport card",
-      "Phone with map",
-      "Exact change"
+      "Which direction to go",
+      "Where to find a bus stop",
+      "How far the destination is",
+      "Which bus goes there",
+      "How much the fare costs"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when a vehicle breaks down?",
     [
-      "Exact change",
-      "Bus fare",
-      "Transport card",
-      "Taxi or ride app",
-      "Travel ticket"
+      "Find another vehicle",
+      "Inform the passengers",
+      "Contact the transport operator",
+      "Arrange a replacement ride",
+      "Move luggage to safety"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter look for before travelling interstate?",
     [
-      "Travel ticket",
-      "Umbrella",
-      "A seat near the window",
-      "Earphones",
-      "Water"
+      "A valid ticket or booking",
+      "Departure time",
+      "Destination terminal",
+      "Reliable transport company",
+      "Luggage allowance"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter keep close in a crowded vehicle?",
     [
-      "Earphones",
-      "Water",
-      "Bus fare",
-      "A seat near the window",
-      "Taxi or ride app"
+      "Phone and wallet",
+      "Handbag or backpack",
+      "Travel documents",
+      "Small valuables",
+      "Luggage close at hand"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when a driver takes a wrong turn?",
     [
-      "Phone with map",
-      "Exact change",
-      "Small bag",
-      "Transport card",
-      "Water"
+      "Check the route on a map",
+      "Tell the driver the correct direction",
+      "Ask to stop safely",
+      "Use GPS navigation",
+      "Confirm the destination with the driver"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter buy at a motor park?",
     [
-      "Umbrella",
-      "A seat near the window",
-      "Phone with map",
-      "Water",
-      "Bus fare"
+      "Bottled water",
+      "Snacks",
+      "Travel ticket",
+      "Newspaper or magazine",
+      "Phone accessories"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter check before using a ride-hailing service?",
     [
-      "Power bank",
-      "Phone with map",
-      "Exact change",
-      "Small bag",
-      "Taxi or ride app"
+      "Driver and vehicle details",
+      "Number plate",
+      "Fare estimate",
+      "Driver rating or reviews",
+      "Pickup location"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do when there is no public transport?",
     [
-      "Water",
-      "Umbrella",
-      "A seat near the window",
-      "Taxi or ride app",
-      "Small bag"
+      "Share a taxi",
+      "Call a friend for a lift",
+      "Walk to a busy transport stop",
+      "Use a ride-hailing app",
+      "Wait for a private shuttle"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter use to identify their bus?",
     [
-      "Transport card",
-      "Earphones",
-      "Travel ticket",
-      "Small bag",
-      "A seat near the window"
+      "Route number or destination sign",
+      "Vehicle colour or make",
+      "Transport company name",
+      "Number plate",
+      "Driver or conductor's description"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do to avoid losing luggage?",
     [
-      "Umbrella",
-      "A seat near the window",
-      "Earphones",
-      "Water",
-      "Small bag"
+      "Label their bags",
+      "Keep luggage beside them",
+      "Use a secure luggage compartment",
+      "Avoid leaving bags unattended",
+      "Keep valuables in a smaller bag"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter expect from a conductor?",
     [
-      "Small bag",
-      "Power bank",
-      "Phone with map",
-      "Exact change",
-      "Bus fare"
+      "A clear fare",
+      "A ticket or receipt",
+      "Change",
+      "The destination and route",
+      "Help loading luggage"
     ]
   ],
   [
     "Nigerian transport",
     "In a Nigerian city, what might a commuter do after reaching their destination?",
     [
-      "Travel ticket",
-      "Small bag",
-      "Transport card",
-      "Phone with map",
-      "Bus fare"
+      "Collect their luggage",
+      "Call someone to pick them up",
+      "Find a connecting vehicle",
+      "Check directions to the final address",
+      "Notify someone they have arrived"
     ]
   ],
   [
