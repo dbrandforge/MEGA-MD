@@ -3032,275 +3032,275 @@ const rows = [
     "Weather and seasons",
     "When the weather changes, what might someone carry when dark clouds gather?",
     [
-      "Boots",
-      "Window curtains",
-      "Weather forecast",
-      "Towel",
-      "Umbrella"
+      "Sweater",
+      "Light jacket",
+      "Long trousers",
+      "Closed shoes",
+      "Scarf"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do during a very hot afternoon?",
     [
-      "Sweater",
-      "Light clothing",
-      "帽子 or cap",
-      "Sandals",
-      "Water bottle"
+      "Umbrella",
+      "Phone",
+      "Bag",
+      "Shoes",
+      "Important documents"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone wear on a cold morning?",
     [
-      "Towel",
-      "Umbrella",
-      "Window curtains",
-      "Sweater",
-      "Light clothing"
+      "Wear a sweater",
+      "Moisturise skin",
+      "Drink water",
+      "Protect against dust",
+      "Use warm bedding"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone protect during heavy rain?",
     [
-      "Light clothing",
-      "帽子 or cap",
-      "Sunscreen",
-      "Weather forecast",
-      "Towel"
+      "Umbrella",
+      "Raincoat",
+      "Rain boots",
+      "Waterproof bag",
+      "Drainage tools"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when the harmattan begins?",
     [
-      "Water bottle",
+      "Hat or cap",
+      "Sunglasses",
       "Light clothing",
-      "Umbrella",
-      "Sunscreen",
-      "Sweater"
+      "Water bottle",
+      "Portable fan"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone buy before the rainy season?",
     [
-      "Boots",
-      "Window curtains",
-      "Water bottle",
-      "Light clothing",
-      "Sunscreen"
+      "Weather forecast",
+      "Rain probability",
+      "Temperature",
+      "Wind conditions",
+      "Venue conditions"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use to stay cool outdoors?",
     [
-      "Raincoat",
-      "Umbrella",
-      "Sandals",
-      "Water bottle",
-      "Towel"
+      "Go indoors",
+      "Secure windows and doors",
+      "Avoid trees",
+      "Stay away from power lines",
+      "Check weather alerts"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone check before planning a picnic?",
     [
-      "Raincoat",
-      "Boots",
-      "Sunscreen",
-      "Sweater",
-      "Towel"
+      "Drinking water",
+      "Emergency food",
+      "Torch",
+      "First-aid kit",
+      "Important documents"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when strong winds begin?",
     [
-      "Sweater",
-      "Towel",
-      "Boots",
-      "Sandals",
-      "Weather forecast"
+      "Face mask",
+      "Sunglasses",
+      "Hat or cap",
+      "Long-sleeved clothing",
+      "Scarf"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone keep ready for a flood warning?",
     [
-      "帽子 or cap",
-      "Sandals",
-      "Sweater",
-      "Raincoat",
-      "Umbrella"
+      "Sunglasses",
+      "Hat or cap",
+      "Sunscreen",
+      "Umbrella",
+      "Shade"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone wear during a dusty afternoon?",
     [
-      "Weather forecast",
-      "Raincoat",
-      "Boots",
-      "Window curtains",
-      "Sweater"
+      "Wear warmer clothes",
+      "Use a blanket",
+      "Drink a warm beverage",
+      "Close windows",
+      "Turn on a heater"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use when the sun is too bright?",
     [
-      "Umbrella",
-      "Window curtains",
-      "Water bottle",
-      "Raincoat",
-      "Boots"
+      "Outdoor furniture",
+      "Clothes on the line",
+      "Potted plants",
+      "Electronic devices",
+      "Loose decorations"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when the temperature drops?",
     [
-      "Sweater",
-      "Light clothing",
-      "Umbrella",
-      "Window curtains",
-      "Raincoat"
+      "Store drinking water",
+      "Check water supply",
+      "Protect crops or plants",
+      "Plan water use",
+      "Prepare for high temperatures"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone move indoors during a storm?",
     [
-      "Water bottle",
-      "Towel",
-      "Umbrella",
-      "Sunscreen",
-      "Sweater"
+      "Clothesline",
+      "Drying rack",
+      "Washing machine dryer",
+      "Open-air space",
+      "Hanger"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone prepare before a long dry spell?",
     [
-      "Boots",
-      "Sunscreen",
-      "Sweater",
-      "Towel",
-      "Sandals"
+      "Slow down",
+      "Avoid flooded roads",
+      "Wear suitable footwear",
+      "Use a safer route",
+      "Wait for conditions to improve"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use to dry clothes quickly?",
     [
-      "Sandals",
-      "Weather forecast",
-      "Towel",
       "Umbrella",
-      "Window curtains"
+      "Raincoat",
+      "Torch",
+      "Waterproof footwear",
+      "First-aid kit"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when roads become slippery?",
     [
-      "Raincoat",
-      "Boots",
-      "Sunscreen",
-      "Sweater",
-      "Light clothing"
+      "Drink water",
+      "Stay in the shade",
+      "Wear light clothing",
+      "Use a fan",
+      "Avoid strenuous activity"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone keep in a car during rainy months?",
     [
-      "Boots",
-      "Sandals",
-      "Sweater",
-      "Raincoat",
-      "Umbrella"
+      "Face mask",
+      "Scarf",
+      "Sunglasses",
+      "Hat",
+      "Protective clothing"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone look for during a heatwave?",
     [
-      "Sunscreen",
-      "Weather forecast",
-      "Light clothing",
-      "帽子 or cap",
-      "Water bottle"
+      "Go indoors",
+      "Stay away from open spaces",
+      "Unplug sensitive electronics",
+      "Avoid standing under trees",
+      "Wait for the storm to pass"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone wear to protect against dust?",
     [
-      "Weather forecast",
-      "Raincoat",
-      "Boots",
-      "Sandals",
-      "Water bottle"
+      "Tarpaulin",
+      "Waterproof cover",
+      "Plastic sheet",
+      "Outdoor furniture cover",
+      "Secure storage box"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when thunder starts?",
     [
-      "帽子 or cap",
-      "Window curtains",
-      "Water bottle",
-      "Raincoat",
-      "Sandals"
+      "Weather forecast",
+      "Water supply",
+      "Suitable footwear",
+      "Route conditions",
+      "Emergency supplies"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone use to cover outdoor furniture?",
     [
-      "Sandals",
-      "Water bottle",
-      "Towel",
-      "Umbrella",
-      "Weather forecast"
+      "Use a fan",
+      "Wear breathable clothes",
+      "Drink water",
+      "Take a cool shower",
+      "Stay in an airy room"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone check before a mountain hike?",
     [
-      "Boots",
-      "Sunscreen",
-      "Weather forecast",
-      "Towel",
-      "帽子 or cap"
+      "Warm coat",
+      "Thermal layers",
+      "Gloves",
+      "Scarf",
+      "Waterproof boots"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone do when humidity becomes uncomfortable?",
     [
-      "Towel",
-      "Boots",
-      "Window curtains",
-      "Sweater",
-      "Raincoat"
+      "Check the weather forecast",
+      "Pack rain gear",
+      "Secure outdoor items",
+      "Charge devices",
+      "Plan an indoor alternative"
     ]
   ],
   [
     "Weather and seasons",
     "When the weather changes, what might someone pack for a trip during winter?",
     [
-      "Boots",
-      "Sandals",
-      "Water bottle",
-      "Light clothing",
-      "Weather forecast"
+      "Keep drinking water",
+      "Protect food and medicines",
+      "Prepare a power backup",
+      "Check drainage",
+      "Follow weather alerts"
     ]
   ],
   [
