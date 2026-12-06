@@ -114,6 +114,37 @@ describe('Truth or Dare reply continuity', () => {
     expect(sock.sendMessage).not.toHaveBeenCalled();
   });
 
+  it('rejects a one-word truth answer without advancing the active round', async () => {
+    const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn().mockResolvedValue({}) };
+    const message = {
+      key: { fromMe: false },
+      message: { conversation: 'nest', extendedTextMessage: { contextInfo: { stanzaId: 'prompt-message-1' } } }
+    };
+    const handled = await handleTodReply(sock, chatId, senderId, 'nest', message);
+    expect(handled).toBe(true);
+    expect(store.saveSettingVerified).not.toHaveBeenCalled();
+    expect(sock.sendMessage.mock.calls[0][1].text).toContain('at least 12 words');
+  });
+
+  it('requires the media type specified by an active dare before advancing', async () => {
+    store.getSetting.mockImplementation(async () => ({
+      tod_1: {
+        ...activeSession().tod_1,
+        currentType: 'dare',
+        currentPrompt: 'Send a 15-second voice note explaining your favourite Nigerian snack.'
+      }
+    }));
+    const sock = { user: { id: '234899999999:1@s.whatsapp.net' }, sendMessage: vi.fn().mockResolvedValue({}) };
+    const message = {
+      key: { fromMe: false },
+      message: { conversation: 'I have completed the dare now', extendedTextMessage: { contextInfo: { stanzaId: 'prompt-message-1' } } }
+    };
+    const handled = await handleTodReply(sock, chatId, senderId, 'I have completed the dare now', message);
+    expect(handled).toBe(true);
+    expect(store.saveSettingVerified).not.toHaveBeenCalled();
+    expect(sock.sendMessage.mock.calls[0][1].text).toContain('requires a voice note');
+  });
+
   it('accepts a direct bot mention from the player currently expected to answer', async () => {
     const sock = {
       user: { id: '234899999999:1@s.whatsapp.net' },
