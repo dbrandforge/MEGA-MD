@@ -17,6 +17,19 @@ const normalizeAnswer = value => String(value || '')
   .trim()
   .replace(/\s+/g, ' ');
 
+function isSingleAdjacentTransposition(left, right) {
+  if (left.length !== right.length) return false;
+  const differences = [];
+  for (let index = 0; index < left.length; index += 1) {
+    if (left[index] !== right[index]) differences.push(index);
+    if (differences.length > 2) return false;
+  }
+  return differences.length === 2
+    && differences[1] === differences[0] + 1
+    && left[differences[0]] === right[differences[1]]
+    && left[differences[1]] === right[differences[0]];
+}
+
 function editDistance(left, right) {
   if (left === right) return 0;
   if (!left.length) return right.length;
@@ -49,7 +62,8 @@ export function matchGuessAnswer(question, submitted) {
   let bestCount = 0;
   for (const candidate of accepted) {
     if (candidate.length < 5 || Math.abs(candidate.length - answer.length) > maxDistance) continue;
-    const distance = editDistance(answer, candidate);
+    const rawDistance = editDistance(answer, candidate);
+    const distance = rawDistance === 2 && isSingleAdjacentTransposition(answer, candidate) ? 1 : rawDistance;
     if (distance < bestDistance) {
       bestDistance = distance;
       bestCount = 1;
