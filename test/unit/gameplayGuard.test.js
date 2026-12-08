@@ -87,7 +87,7 @@ describe('gameplay-aware AI protection', () => {
             const pending = isGroupGameplayActive('120363000000000001@g.us');
             await vi.runAllTimersAsync();
             await expect(pending).resolves.toBe(false);
-            expect(store.getSettingOrThrow).toHaveBeenCalledTimes(14);
+            expect(store.getSettingOrThrow).toHaveBeenCalledTimes(15);
             expect(maximumInFlight).toBeLessThanOrEqual(3);
         } finally {
             vi.useRealTimers();
