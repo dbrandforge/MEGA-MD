@@ -12317,20 +12317,24 @@ const rows = [
     }
   ],
   [
-    "normal",
-    "history",
+    "easy",
+    "national-symbols",
     "nigeria",
-    "What do the white Y-shaped bands on Nigeria’s coat of arms represent?",
-    "The meeting point of the Niger and Benue rivers at Lokoja",
+    "What does the black shield on Nigeria’s coat of arms symbolize?",
+    "Nigeria’s fertile soil",
     [
-      "committee of experts"
+      "fertile soil",
+      "the country's fertile soil"
     ],
     [
-      "The coat of arms was adopted in May 1960.",
-      "Its symbols include an eagle, horses and a black shield."
-    ]
-  ],
-  [
+      "It is the black part of the national coat of arms.",
+      "The white Y-shaped pall above it represents the Niger and Benue rivers."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
+  ],  [
     "normal",
     "history",
     "nigeria",
@@ -18291,7 +18295,11 @@ const rows = [
     [
       "He is a Nigerian Afrobeats singer.",
       "He also released hit songs including Fall and If."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZIuc0y8NAUI"
+    }
   ]
 ];
 
