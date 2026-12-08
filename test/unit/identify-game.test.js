@@ -48,7 +48,7 @@ describe('GUESS game', () => {
 
   it('keeps prompts unique and the bank Nigeria-first with usable clues', () => {
     const normalize = value => value.normalize('NFKD')
-      .replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
+      .replace(/\\p{M}/gu, '').toLowerCase()
       .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\\s+/g, ' ');
     const prompts = GUESS_QUESTIONS.map(question => normalize(question.prompt));
     expect(new Set(prompts).size).toBe(prompts.length);
