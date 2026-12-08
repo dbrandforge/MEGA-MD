@@ -172,8 +172,8 @@ describe('GUESS game', () => {
   it('source-checks every state-capital and national-symbol clue', () => {
     const capitals = GUESS_QUESTIONS.filter(question =>
       question.category === 'state' &&
-      (/^What is the capital of .* State\\?$/i.test(question.prompt) ||
-       /^Which Nigerian state has .* as its capital\\?$/i.test(question.prompt))
+      (/^What is the capital of .* State\?$/i.test(question.prompt) ||
+       /^Which Nigerian state has .* as its capital\?$/i.test(question.prompt))
     );
     const symbols = GUESS_QUESTIONS.filter(question => question.category === 'national-symbols');
     expect(capitals).toHaveLength(37);
