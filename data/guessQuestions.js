@@ -8173,7 +8173,11 @@ const rows = [
     [
       "He competed in cross-country skiing.",
       "His Winter Olympic appearance was at Beijing 2022."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/148682"
+    }
   ],
   [
     "extreme",
@@ -8187,7 +8191,11 @@ const rows = [
     [
       "She competed at the PyeongChang 2018 Winter Olympics.",
       "She was the pilot of the two-woman bobsleigh."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/121996"
+    }
   ],
   [
     "extreme",
@@ -8910,7 +8918,11 @@ const rows = [
     [
       "It uses masks, music and dance.",
       "UNESCO inscribed its oral heritage in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00103"
+    }
   ],
   [
     "normal",
@@ -8942,7 +8954,11 @@ const rows = [
     [
       "The play is based on nineteenth-century Yoruba history.",
       "It explores the Ijaye war."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4725"
+    }
   ],
   [
     "normal",
@@ -8956,7 +8972,11 @@ const rows = [
     [
       "He is a Ghanaian writer, not Nigerian.",
       "The novel was published in 1968."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.waveland.com/browse.php?r=a%7C1045&t=398"
+    }
   ],
   [
     "normal",
@@ -8970,7 +8990,11 @@ const rows = [
     [
       "He was also a teacher and librarian.",
       "He died during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/labyrinths-4"
+    }
   ],
   [
     "normal",
@@ -8984,7 +9008,11 @@ const rows = [
     [
       "It was published in 1984.",
       "The story focuses on Li."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/stillborn-4"
+    }
   ],
   [
     "normal",
@@ -8998,7 +9026,11 @@ const rows = [
     [
       "She was a Ghanaian writer, not Nigerian.",
       "The play was first performed in 1964."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/dilemma-ghost-4"
+    }
   ],
   [
     "normal",
@@ -9048,7 +9080,11 @@ const rows = [
     [
       "He played for Arsenal and Ajax.",
       "He won the award after a successful year with Arsenal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -9062,7 +9098,11 @@ const rows = [
     [
       "He played for AS Monaco.",
       "He was nicknamed the Prince of Monaco."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -9076,7 +9116,11 @@ const rows = [
     [
       "They defeated Mexico in the final.",
       "The tournament was held in the United Arab Emirates."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -9090,7 +9134,11 @@ const rows = [
     [
       "They defeated Mali in the final.",
       "The tournament was held in Chile."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -9104,7 +9152,11 @@ const rows = [
     [
       "They defeated Spain in the final on penalties.",
       "The tournament was held in South Korea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -9118,7 +9170,11 @@ const rows = [
     [
       "It was part of the Disaster Monitoring Constellation.",
       "It was launched from Russia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasrda.gov.ng/nigersat-1/"
+    }
   ],
   [
     "normal",
@@ -9132,7 +9188,11 @@ const rows = [
     [
       "It was launched in 2007.",
       "It was designed to provide communications services."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://central.nasrda.gov.ng/space-missions/nigcomsat-1/"
+    }
   ],
   [
     "normal",
@@ -9146,7 +9206,11 @@ const rows = [
     [
       "Its remit includes medicines and food products.",
       "The acronym begins with the word National."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -9160,7 +9224,11 @@ const rows = [
     [
       "It develops and enforces standards.",
       "Its acronym is SON."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://son.gov.ng/son-mandate/"
+    }
   ],
   [
     "hard",
@@ -9182,17 +9250,19 @@ const rows = [
   ],
   [
     "hard",
-    "history",
+    "personality",
     "nigeria",
-    "Which Nigerian woman became the first female Deputy Governor of a state?",
+    "Who was Nigeria’s first elected female deputy governor?",
     "Alhaja Sinatu Ojikutu",
+    ["Sinatu Ojikutu"],
     [
-      "sinatu ojikutu"
+      "She served as deputy governor of Lagos State from 1992 to 1993.",
+      "She was elected alongside Governor Michael Otedola."
     ],
-    [
-      "She served in Lagos State from 1992.",
-      "She was deputy to Michael Otedola."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://factcheck.thecable.ng/fact-check-is-senator-kashim-shettima-correct-that-tinubu-was-the-first-governor-in-nigeria-to-appoint-woman-deputy-governor-in-nigeria/"
+    }
   ],
   [
     "hard",
@@ -9206,7 +9276,11 @@ const rows = [
     [
       "It advocated for the interests of the talakawa.",
       "It was active in Northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanostate.gov.ng/History/"
+    }
   ],
   [
     "hard",
@@ -9220,7 +9294,11 @@ const rows = [
     [
       "He founded the Action Group in 1951.",
       "He later became a leading national opposition figure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "hard",
@@ -9234,7 +9312,11 @@ const rows = [
     [
       "He later declared the Republic of Biafra.",
       "He was a lieutenant-colonel in the Nigerian Army."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/biography/Chukwuemeka-Odumegwu-Ojukwu"
+    }
   ],
   [
     "hard",
@@ -9248,7 +9330,11 @@ const rows = [
     [
       "It is a tributary of the Niger.",
       "The city takes its name from the river."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Kaduna-Nigeria"
+    }
   ],
   [
     "hard",
@@ -9262,7 +9348,11 @@ const rows = [
     [
       "It is sacred to the Yoruba deity Osun.",
       "The grove is located along its banks."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1118/"
+    }
   ],
   [
     "hard",
@@ -9276,7 +9366,11 @@ const rows = [
     [
       "It is part of the drainage system around Ibadan.",
       "The city is in Oyo State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/099550008022264037/pdf/P130840008becc05081c50cd3138701975.pdf#page=31"
+    }
   ],
   [
     "hard",
@@ -9309,7 +9403,11 @@ const rows = [
     [
       "The falls are in Ifelodun Local Government Area.",
       "They are located near Owa Kajola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/wp-content/uploads/Invest-in-Kwara.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -9323,7 +9421,11 @@ const rows = [
     [
       "The park surrounds the Kainji Lake area.",
       "It includes the Borgu and Zugurma sectors."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -9337,7 +9439,11 @@ const rows = [
     [
       "It protects savanna woodland.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -9351,7 +9457,11 @@ const rows = [
     [
       "The park protects rainforest ecosystems.",
       "It has the Oban and Okwangwo divisions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -9365,7 +9475,11 @@ const rows = [
     [
       "The canoe was discovered in Yobe State.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://d-nb.info/1106136411/34#page=1"
+    }
   ],
   [
     "hard",
@@ -9379,7 +9493,11 @@ const rows = [
     [
       "The finds date to around the ninth century.",
       "They demonstrate advanced metalworking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "hard",
