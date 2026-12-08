@@ -875,7 +875,7 @@ const rows = [
     "normal",
     "literature",
     "nigeria",
-    "Who wrote the novel The Man Died?",
+    "Which Nigerian writer wrote the prison memoir The Man Died?",
     "Wole Soyinka",
     [
       "soyinka"
@@ -7062,8 +7062,8 @@ const rows = [
   [
     "normal",
     "literature",
-    "nigeria",
-    "Who wrote the novel The Beautiful Ones Are Not Yet Born?",
+    "international",
+    "Who wrote the novel The Beautyful Ones Are Not Yet Born?",
     "Ayi Kwei Armah",
     [
       "ayi kwei armah"
@@ -7104,8 +7104,8 @@ const rows = [
   [
     "normal",
     "literature",
-    "nigeria",
-    "Who wrote the novel The Dilemma of a Ghost?",
+    "international",
+    "Who wrote the play The Dilemma of a Ghost?",
     "Ama Ata Aidoo",
     [
       "ama ata aidoo"
