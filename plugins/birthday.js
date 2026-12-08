@@ -2,6 +2,7 @@ import {
     loadBirthdayRegistry,
     saveBirthdayRegistry,
     normalizeBirthdayUserId,
+    findBirthdayRecordKey,
     parseBirthdayDate,
     formatBirthdayDate,
     refreshBirthdayCache,
@@ -56,7 +57,7 @@ export default {
         const action = String(args?.[0] || '').toLowerCase();
         const mentioned = message.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
         const registry = await loadBirthdayRegistry();
-        const ownKey = normalizeBirthdayUserId(senderId);
+        const ownKey = await findBirthdayRecordKey(sock, registry, senderId);
         const ownRecord = registry.users[ownKey];
 
         if (!action || action === 'help') {
@@ -75,7 +76,7 @@ export default {
                     ...context.channelInfo
                 }, { quoted: message });
             }
-            const targetKey = normalizeBirthdayUserId(targetJid);
+            const targetKey = await findBirthdayRecordKey(sock, registry, targetJid);
             const targetRecord = registry.users[targetKey];
             if (!targetRecord?.birthday) {
                 return sock.sendMessage(chatId, {
@@ -99,7 +100,7 @@ export default {
             if (!mentioned.length || (!isCreatorOrBot && !(await senderIsGroupAdmin(sock, chatId, senderId, message)))) {
                 return sock.sendMessage(chatId, { text: 'Only a group admin, the creator or the bot can remove a birthday registration. Mention the member: *.birthday remove @member*.', ...context.channelInfo }, { quoted: message });
             }
-            const targetKey = normalizeBirthdayUserId(mentioned[0]);
+            const targetKey = await findBirthdayRecordKey(sock, registry, mentioned[0]);
             if (!registry.users[targetKey]) {
                 return sock.sendMessage(chatId, { text: 'I could not find a saved birthday for that member.', ...context.channelInfo }, { quoted: message });
             }
