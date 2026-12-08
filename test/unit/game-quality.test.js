@@ -146,7 +146,7 @@ describe('game quality foundations', () => {
 
   it('exposes admin lock controls for every game, including scheduled games', () => {
     expect(Object.keys(getManualLockableGames()).sort()).toEqual([
-      'anonymous', 'basket', 'checkers', 'chess', 'hangman', 'hotseat', 'math', 'pickyoursin', 'scrabble', 'sudoku', 'tictactoe', 'tod', 'trivia', 'wcw', 'wyr'
+      'anonymous', 'basket', 'checkers', 'chess', 'hangman', 'hotseat', 'identify', 'math', 'pickyoursin', 'scrabble', 'sudoku', 'tictactoe', 'tod', 'trivia', 'wcw', 'wyr'
     ]);
   });
 
