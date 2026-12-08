@@ -2383,7 +2383,7 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "In which year was Chinua Achebe’s Things Fall Apart first published?",
+    "Which year marks the first publication of Chinua Achebe’s Things Fall Apart?",
     "1958",
     [
       "nineteen fifty eight"
