@@ -12359,7 +12359,11 @@ const rows = [
     [
       "The motto is Unity and Faith, Peace and Progress.",
       "It appears beneath the coat of arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "normal",
@@ -13871,7 +13875,11 @@ const rows = [
     [
       "Its surface contains iron oxide.",
       "It is the fourth planet from the Sun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/mars/facts/"
+    }
   ],
   [
     "easy",
@@ -13899,7 +13907,11 @@ const rows = [
     [
       "It covers more area than all Earth's land combined.",
       "It lies between Asia, Australia and the Americas."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oceanservice.noaa.gov/facts/biggestocean.html"
+    }
   ],
   [
     "easy",
@@ -13913,7 +13925,11 @@ const rows = [
     [
       "It is the world’s largest hot desert.",
       "It stretches across northern Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://media.nationalgeographic.org/assets/reference/assets/africa-physical-geography-4.pdf#page=1"
+    }
   ],
   [
     "easy",
@@ -13956,7 +13972,11 @@ const rows = [
     [
       "It is the same temperature as 32 degrees Fahrenheit.",
       "It is the point at which water becomes ice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nist.gov/pml/owm/si-units-temperature"
+    }
   ],
   [
     "easy",
@@ -13970,7 +13990,11 @@ const rows = [
     [
       "It lives in the ocean.",
       "It can grow longer than 25 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/blue-whale"
+    }
   ],
   [
     "easy",
@@ -14070,7 +14094,11 @@ const rows = [
     [
       "It is in the province of Ontario.",
       "It lies on the Ottawa River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html"
+    }
   ],
   [
     "easy",
@@ -14809,7 +14837,11 @@ const rows = [
     [
       "It was Japan’s imperial capital for more than a thousand years.",
       "It is known for historic temples and gardens."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/688/"
+    }
   ],
   [
     "normal",
@@ -14823,7 +14855,11 @@ const rows = [
     [
       "It was a major centre of Islamic scholarship.",
       "It lies near the Niger River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/119"
+    }
   ],
   [
     "normal",
@@ -14837,7 +14873,11 @@ const rows = [
     [
       "It was developed by the Nabataeans.",
       "Its buildings are carved into sandstone cliffs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/"
+    }
   ],
   [
     "normal",
@@ -14851,7 +14891,11 @@ const rows = [
     [
       "The site includes Angkor Wat.",
       "It was the centre of the Khmer Empire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/668/"
+    }
   ],
   [
     "normal",
@@ -14865,7 +14909,11 @@ const rows = [
     [
       "It was built by the Inca.",
       "It lies high in the Andes Mountains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/274"
+    }
   ],
   [
     "normal",
@@ -14879,7 +14927,11 @@ const rows = [
     [
       "It was an important oasis city on trade routes.",
       "Its ruins include monumental Roman-era architecture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/23"
+    }
   ],
   [
     "normal",
@@ -14893,7 +14945,11 @@ const rows = [
     [
       "It is the continent’s largest country by area.",
       "Portuguese is its official language."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZJ&most_recent_value_desc=true"
+    }
   ],
   [
     "normal",
@@ -14907,7 +14963,11 @@ const rows = [
     [
       "It lies off Queensland’s coast.",
       "It is visible from space only in broad patterns, not as a single structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/154/"
+    }
   ],
   [
     "normal",
@@ -15005,7 +15065,11 @@ const rows = [
     [
       "It is in Tanzania.",
       "Its highest point is Uhuru Peak."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/403/"
+    }
   ],
   [
     "normal",
