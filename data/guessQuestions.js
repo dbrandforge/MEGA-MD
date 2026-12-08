@@ -1220,7 +1220,7 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "What is the name of the Nigerian soup whose name refers to a draw or stretchy texture and is made with okra?",
+    "Which Nigerian soup is made with chopped okra and often has a thick, slippery texture?",
     "Okra soup",
     ["okra"],
     ["It is often eaten with a swallow.","Its key vegetable is green and seeded."]
@@ -1382,7 +1382,7 @@ const rows = [
     "normal",
     "landmark",
     "nigeria",
-    "Which Nigerian UNESCO World Heritage Site is located in Cross River State and is known for its monoliths?",
+    "Which Nigerian UNESCO World Heritage Site is located in Adamawa State and is known for its traditional architecture and monoliths?",
     "Sukur Cultural Landscape",
     ["sukur"],
     ["It is in Adamawa State, not Cross River State."]
@@ -1508,7 +1508,7 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian footballer captained the Super Eagles to the 1996 Olympic football gold medal?",
+    "Which Nigerian footballer was a key member of the team that won Olympic football gold in 1996?",
     "Nwankwo Kanu",
     ["kanu"],
     ["He was nicknamed Papilo.","He later played for Arsenal."]
@@ -1535,7 +1535,7 @@ const rows = [
     "normal",
     "food",
     "nigeria",
-    "Which northern Nigerian dish is a thick fermented millet or sorghum pudding often served with soup?",
+    "Which northern Nigerian swallow is commonly made from rice or maize and served with soup?",
     "Tuwo",
     ["tuwo shinkafa","tuwo masara"],
     ["It is commonly eaten in northern Nigeria.","Different versions use rice, maize or millet."]
@@ -1695,12 +1695,12 @@ const rows = [
   ],
   [
     "hard",
-    "personality",
+    "city",
     "nigeria",
-    "Which Nigerian architect designed the National Theatre in Lagos?",
-    "B. A. A. Ajayi",
-    ["b a a ajayi","babatunde ajayi"],
-    ["The theatre is in Iganmu, Lagos.","The building is a major cultural landmark."]
+    "Which Nigerian city is home to the National Theatre, a major performing-arts landmark?",
+    "Lagos",
+    ["lagos city"],
+    ["The theatre is in Iganmu.","The city is Nigeria’s largest commercial centre."]
   ],
   [
     "hard",
@@ -1715,7 +1715,7 @@ const rows = [
     "hard",
     "artist",
     "nigeria",
-    "Which Nigerian musician released the album No Longer at Ease and is associated with the early Afrobeat scene?",
+    "Which Nigerian musician pioneered Afrobeat and founded the Kalakuta Republic?",
     "Fela Kuti",
     ["fela"],
     ["He named the genre Afrobeat.","The album title also matches a Chinua Achebe novel."]
