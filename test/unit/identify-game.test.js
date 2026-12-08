@@ -222,7 +222,7 @@ describe('GUESS game', () => {
       'Which Nigerian long jumper won silver in the women’s long jump at the 2022 World Athletics Championships?',
       'Which university in Zaria was named after Ahmadu Bello?',
       'Which year marks the end of the Nigerian Civil War under Yakubu Gowon?',
-      'In which year was Chinua Achebe’s Things Fall Apart first published?',
+      'Which year marks the first publication of Chinua Achebe’s Things Fall Apart?',
       'Which Nigerian football club won the Nigeria FA Cup in 2013?',
       'Which Anambra town is home to Agulu Lake?',
       'Which street in Benin City is renowned for traditional bronze casters using the lost-wax technique?',
