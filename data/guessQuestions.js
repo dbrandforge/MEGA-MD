@@ -12441,10 +12441,6 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://akwaibomstate.gov.ng/wp-content/uploads/2024/07/2023-AKS-ANNUAL-FINANCIAL-STATEMENTS-AFS.pdf#page=7"
-    },
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://akwaibomstate.gov.ng/about-akwa-ibom/"
     }
   ],
   [
@@ -16497,10 +16493,6 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://zimbabweheritage.org/foundations/great-zimbabwe/"
-    },
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://zimbabweheritage.org/foundations/great-zimbabwe/"
     }
   ],
   [
@@ -17639,10 +17631,6 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/schroedinger.html"
-    },
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/schroedinger.html"
     }
   ],
   [
@@ -17859,10 +17847,6 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1966/23/enacted/data.html"
-    },
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1966/23/enacted/data.html"
     }
   ],
   [
@@ -17881,10 +17865,6 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/46/body/enacted"
-    },
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/46/body/enacted"
     }
   ],
   [
@@ -17900,10 +17880,6 @@ const rows = [
       "It became independent in 1964.",
       "Its capital is Lusaka."
     ],
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/65/england/enacted"
-    },
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/65/england/enacted"
