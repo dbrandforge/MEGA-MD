@@ -113,23 +113,47 @@ function difficultyPoints(difficulty) {
 
 function renderClue(prompt) {
   const text = String(prompt || '').trim().replace(/[?؟]+$/, '');
-  let match = text.match(/^Which (.+?) (is|was|are|were) (.+)$/i);
+  let match;
+
+  match = text.match(/^Which (.+?) (is|was|are|were) (.+)$/i);
   if (match) return 'The ' + match[1] + ' that ' + match[2].toLowerCase() + ' ' + match[3] + ' is _____.';
   match = text.match(/^Which (.+?) (.+)$/i);
   if (match) return 'The ' + match[1] + ' that ' + match[2] + ' is _____.';
-  match = text.match(/^Who (.+)$/i);
-  if (match) return 'The person who ' + match[1].replace(/[.]$/, '') + ' is _____.';
-  match = text.match(/^(?:On|In) what (date|day|year|month) did (.+)$/i);
+
+  match = text.match(/^On what (date|day|year|month) did (.+)$/i);
   if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
-  match = text.match(/^In which (year|month|date) did (.+)$/i);
+
+  match = text.match(/^In which (city|country|state) is (.+?) located$/i);
+  if (match) return match[2] + ' is located in _____.';
+  match = text.match(/^In which (city|country|state) is (.+)$/i);
+  if (match) return match[2] + ' is in _____.';
+  match = text.match(/^In (?:which|what) (year|date|month) did (.+)$/i);
   if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
-  match = text.match(/^What (is|was) (.+)$/i);
-  if (match) return 'The ' + match[2].replace(/[.]$/, '') + ' ' + match[1].toLowerCase() + ' _____.';
+  match = text.match(/^In which (year|month|date) was (.+)$/i);
+  if (match) return 'The ' + match[2] + ' took place in _____.';
+
+  match = text.match(/^What is (.+)$/i);
+  if (match) return match[1] + ' is _____.';
+  match = text.match(/^What was (.+)$/i);
+  if (match) return match[1] + ' was _____.';
   match = text.match(/^What (year|date|day|month) did (.+)$/i);
   if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
-  match = text.match(/^In which (year|month|date|city|country|state) (?:did|was|is) (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' was _____. Clue: ' + match[2] + '.';
-  return 'Complete the clue: ' + text + ' — _____.';
+
+  match = text.match(/^Who wrote (.+)$/i);
+  if (match) return match[1] + ' was written by _____.';
+  match = text.match(/^Who was (.+)$/i);
+  if (match) return match[1] + ' was _____.';
+  match = text.match(/^Who became (.+)$/i);
+  if (match) return 'The person who became ' + match[1] + ' was _____.';
+  match = text.match(/^Who (.+)$/i);
+  if (match) return 'The person who ' + match[1].replace(/[.]$/, '') + ' is _____.';
+
+  match = text.match(/^How many (.+?) (make up|were created in|does|did|has|have) (.+)$/i);
+  if (match) return 'The number of ' + match[1] + ' ' + match[2] + ' ' + match[3] + ' is _____.';
+  match = text.match(/^Why (.+)$/i);
+  if (match) return 'The reason ' + match[1] + ' is _____.';
+
+  return 'Complete the statement: ' + text + ' — _____.';
 }
 
 function questionText(game) {
