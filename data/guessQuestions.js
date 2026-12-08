@@ -1076,7 +1076,11 @@ const rows = [
     [
       "It is held in Cross River State.",
       "It is often promoted as Africa’s biggest street party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://carnival.crossriverstate.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -1090,7 +1094,11 @@ const rows = [
     [
       "The celebration is associated with the Osun River.",
       "The sacred grove nearby is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunosogbo.ng/about"
+    }
   ],
   [
     "normal",
@@ -1104,7 +1112,11 @@ const rows = [
     [
       "Ezeulu is a chief priest.",
       "The story is set during colonial rule."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/chinua-achebe/religion-and-power-in-africa-arrow-of-god/403261F8A985C214DDC60156C5E50151"
+    }
   ],
   [
     "normal",
@@ -1118,7 +1130,11 @@ const rows = [
     [
       "It is a prison memoir.",
       "It recounts his detention during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.statehouse.gov.ng/cgi-bin/koha/opac-detail.pl?biblionumber=8216"
+    }
   ],
   [
     "normal",
@@ -1132,7 +1148,11 @@ const rows = [
     [
       "It features the spirit-child Azaro.",
       "It won the Booker Prize in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "normal",
@@ -1146,7 +1166,11 @@ const rows = [
     [
       "It was published in 2017.",
       "The novel explores marriage, family and grief."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ayobamiadebayo.com/about-ayobami/"
+    }
   ],
   [
     "normal",
@@ -1160,7 +1184,11 @@ const rows = [
     [
       "It was published in 2010.",
       "The story is set in a polygamous household."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://serpentstail.com/work/the-secret-lives-of-baba-segis-wives/"
+    }
   ],
   [
     "normal",
@@ -1174,7 +1202,11 @@ const rows = [
     [
       "The final was played in Tunis.",
       "Emmanuel Amunike scored both Nigerian goals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/media/05ebfeih/ultimate-media-guide-afcon25.pdf#page=68"
+    }
   ],
   [
     "normal",
@@ -1188,7 +1220,11 @@ const rows = [
     [
       "The final was played in Johannesburg.",
       "Sunday Mba scored the only goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=lak02786kNU"
+    }
   ],
   [
     "normal",
@@ -1202,7 +1238,11 @@ const rows = [
     [
       "He scored against Bulgaria in 1994.",
       "His goal celebration became an iconic image."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/news/yekini-unforgettable-celebration-1628761"
+    }
   ],
   [
     "normal",
@@ -1216,7 +1256,11 @@ const rows = [
     [
       "He was a member of the 1996 Olympic gold-winning team.",
       "He played for Ajax and Arsenal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -1230,7 +1274,11 @@ const rows = [
     [
       "She finished behind Gail Devers.",
       "She later competed for Spain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/88320"
+    }
   ],
   [
     "normal",
@@ -1283,7 +1331,11 @@ const rows = [
     [
       "They defeated Angola in the final.",
       "It was Nigeria’s first title in the competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fiba.basketball/en/news/team-profile-what-has-happened-to-nigeria-since-their-historic-2015-title"
+    }
   ],
   [
     "normal",
@@ -1298,7 +1350,11 @@ const rows = [
     [
       "It is commonly abbreviated NNPC Ltd.",
       "It became a limited liability company in 2022."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nnpcgroup.com/who-we-are/"
+    }
   ],
   [
     "normal",
@@ -1312,7 +1368,11 @@ const rows = [
     [
       "It was established in 1958.",
       "It began operations in 1959."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "normal",
@@ -1326,21 +1386,29 @@ const rows = [
     [
       "The African Development Bank is headquartered in Abidjan.",
       "Its Nigeria Country Department is based in the capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.afdb.org/en/about-us/organisational-structure/complexes/country-regional-programs-policy/country-office-contacts"
+    }
   ],
   [
     "hard",
     "history",
     "nigeria",
-    "Which nationalist newspaper did Herbert Macaulay help establish in 1927?",
-    "Lagos Daily News",
+    "Which Nigerian nationalist bought the Lagos Daily News in 1927?",
+    "Herbert Macaulay",
     [
       "the lagos daily news"
     ],
     [
       "It became an influential nationalist newspaper.",
       "Macaulay was a founder of the NNDP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid:ece31052-81b7-45e7-be91-0cad322334a5/files/m5fea6294fac7f18da88a78b73cac105b"
+    }
   ],
   [
     "hard",
@@ -1354,13 +1422,17 @@ const rows = [
     [
       "It emerged in Lagos.",
       "It preceded the major regional parties of the 1950s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=16"
+    }
   ],
   [
     "hard",
     "history",
     "nigeria",
-    "Which women’s protest movement began in south-eastern Nigeria in 1929?",
+    "Which women’s protest movement took place in southeastern Nigeria in 1929?",
     "Aba Women’s War",
     [
       "aba women riot",
@@ -1370,7 +1442,11 @@ const rows = [
     [
       "It protested taxation and warrant chiefs.",
       "The protests spread across parts of present-day Abia and Imo States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781405198073.wbierp1604"
+    }
   ],
   [
     "hard",
@@ -1384,7 +1460,11 @@ const rows = [
     [
       "He was a journalist and politician.",
       "The motion was debated in the House of Representatives."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.cambridge.org/97810093/37182/frontmatter/9781009337182_frontmatter.pdf#page=17"
+    }
   ],
   [
     "hard",
@@ -1398,7 +1478,11 @@ const rows = [
     [
       "He was Premier of Northern Nigeria.",
       "He founded Ahmadu Bello University."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/FeaturesCoins.html"
+    }
   ],
   [
     "hard",
@@ -1413,7 +1497,11 @@ const rows = [
     [
       "He came to power in January 1966.",
       "He was assassinated later that year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/005d18cc-9cf0-48c7-908e-43bcf9679557"
+    }
   ],
   [
     "hard",
@@ -1427,7 +1515,11 @@ const rows = [
     [
       "Shehu Shagari became president.",
       "The 1979 Constitution introduced a presidential system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archive.ipu.org/parline-e/reports/arc/NIGERIA_1979_E.PDF#page=2"
+    }
   ],
   [
     "hard",
@@ -1441,7 +1533,11 @@ const rows = [
     [
       "He was re-elected in 1983.",
       "His government was overthrown in December 1983."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1979-october-1-alhaji-shehu-shagari-was-sworn-in-as-president/"
+    }
   ],
   [
     "hard",
@@ -1455,7 +1551,11 @@ const rows = [
     [
       "He became Head of State in 1998.",
       "The Fourth Republic began on 29 May 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/global/human_rights/1998_hrp_report/nigeria.html"
+    }
   ],
   [
     "hard",
@@ -1469,21 +1569,26 @@ const rows = [
     [
       "It is in Plateau State.",
       "Tin mining historically shaped the region’s economy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/hill-refuges-of-the-jos-plateau-a-historiographical-examination/807BFC2C95251469CA06352502EC3EFF"
+    }
   ],
   [
     "hard",
     "geography",
     "nigeria",
     "Which Nigerian mountain range includes Chappal Waddi?",
-    "Shebshi Mountains",
+    "Gotel Mountains",
     [
-      "shebshi"
+      "The range lies in the highlands near the Nigeria–Cameroon border.",
+      "Gangirwal is another prominent peak in the same mountain area."
     ],
-    [
-      "The range is in Taraba State.",
-      "Chappal Waddi is Nigeria’s highest peak."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "hard",
@@ -1497,7 +1602,11 @@ const rows = [
     [
       "It joins the Niger at Lokoja.",
       "It is one of the country’s two principal rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "hard",
@@ -1511,7 +1620,11 @@ const rows = [
     [
       "The falls are on the Gurara River.",
       "They lie near Suleja and Abuja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "hard",
@@ -1525,7 +1638,11 @@ const rows = [
     [
       "Its terracotta figures date back more than two millennia.",
       "The culture is named after a village in Kaduna State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "hard",
