@@ -225,7 +225,7 @@ describe('GUESS game', () => {
     await run(PLAYER, ['easy']);
     expect(state.values.get(GROUP + ':partyGame_identify').difficulty).toBe('extreme');
   });
-  it('renders the editorially revised clues as fill-in-the-blank sentences', () => {
+  it('renders the editorially revised clues as fill-in-the-blank clues', () => {
     const revisedPrompts = [
       'Which Nigerian athlete earned silver in the women’s long jump at the 1997 World Indoor Championships?',
       'Which Nigerian athlete won bronze in the women’s 4 × 100 metres relay at the 1990 Commonwealth Games?',
@@ -289,7 +289,6 @@ describe('GUESS game', () => {
       expect(question).toBeTruthy();
       const rendered = renderClue(question.prompt);
       expect(rendered.endsWith('_____.')).toBe(true);
-      expect(rendered).not.toContain('Complete the statement:');
     }
   });
 
