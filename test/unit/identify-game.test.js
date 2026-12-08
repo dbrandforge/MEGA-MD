@@ -216,6 +216,10 @@ describe('GUESS game', () => {
       'Nnamdi Azikiwe’s federal legislative office before becoming Governor-General was _____.',
       'Which month marks the beginning of the Yoruba Traditional New Year at the Sango Festival of Oyo?',
       'What are the two Eid celebrations marked by Durbar in Kano?',
+      'Which Nigerian athlete won bronze as part of Nigeria’s women’s 4 × 100 metres relay at the 1992 Barcelona Olympics?',
+      'Which Nigerian sprinter won the women’s 100 metres at the 1998 African Championships?',
+      'Which Nigerian long jumper won bronze in the women’s long jump at the 2019 World Athletics Championships?',
+      'Which Nigerian long jumper won silver in the women’s long jump at the 2022 World Athletics Championships?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
