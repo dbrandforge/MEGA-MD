@@ -5789,18 +5789,18 @@ const rows = [
     "normal",
     "artist",
     "nigeria",
-    "Which Nigerian singer released the album African Giant?",
-    "Burna Boy",
+    "Which Burna Boy album was nominated for Best World Music Album at the 2020 Grammys?",
+    "African Giant",
     [
-      "damini ogulu"
+      "african giant album"
     ],
     [
-      "The album was nominated for a Grammy.",
-      "He is known as the African Giant."
+      "It is his 2019 fourth studio album.",
+      "It earned a Grammy nomination in the Best World Music Album category."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://music.apple.com/us/album/african-giant/1471446047"
+      "sourceUrl": "https://www.grammy.com/albums/african-giant/"
     }
   ],
   [
