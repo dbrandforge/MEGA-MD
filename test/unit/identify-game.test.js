@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(661);
+    expect(reviewed).toHaveLength(691);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 661);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 691);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -209,6 +209,17 @@ describe('GUESS game', () => {
     expect(igboUkwu.answer).toBe('Igbo-Ukwu');
     const nigercomsat = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian satellite was launched in 2007 to provide communications services?');
     expect(nigercomsat.answer).toBe('NigComSat-1');
+  });
+
+  it('checks source-reviewed textile, university, theatre and football-club facts', () => {
+    const akwete = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian town is famous for the production of Akwete cloth?');
+    expect(akwete.answer).toBe('Akwete');
+    const ofala = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian state is associated with the annual Ofala Festival of the Obi of Onitsha?');
+    expect(ofala.answer).toBe('Anambra State');
+    const ekwe = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian traditional instrument is a slit wooden drum used to send messages?');
+    expect(ekwe.answer).toBe('Ekwe');
+    const rangers = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian football club is based in Enugu and is nicknamed the Flying Antelopes?');
+    expect(rangers.answer).toBe('Rangers International');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
