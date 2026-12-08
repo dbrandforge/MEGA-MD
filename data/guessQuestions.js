@@ -4198,7 +4198,7 @@ const rows = [
     "extreme",
     "personality",
     "nigeria",
-    "Which Nigerian jurist chaired the 1976 Constitution Drafting Committee?",
+    "Which Nigerian jurist chaired the committee whose 1976 report helped shape the 1979 Constitution?",
     "Chief Rotimi Williams",
     [
       "rotimi williams",
@@ -4797,16 +4797,16 @@ const rows = [
   ],
   [
     "normal",
-    "personality",
+    "landmark",
     "nigeria",
-    "Which Nigerian architect designed the National Mosque in Abuja?",
-    "Farrukh Erkan",
+    "Which architectural firm designed the National Mosque in Abuja?",
+    "AIM Consultants Limited",
     [
-      "farrukh erkan"
+      "aim consultants"
     ],
     [
-      "The mosque is a major landmark in the Federal Capital Territory.",
-      "It was completed in the 1980s."
+      "The mosque was built in 1984.",
+      "The firm is listed as the architect/planner in the Archnet record."
     ]
   ],
   [
