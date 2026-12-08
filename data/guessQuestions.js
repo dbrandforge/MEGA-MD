@@ -721,7 +721,7 @@ const rows = [
   ],
   [
     "hard",
-    "artist",
+    "personality",
     "nigeria",
     "Which Nigerian politician became the country’s first President when Nigeria became a republic in 1963?",
     "Nnamdi Azikiwe",
