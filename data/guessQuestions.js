@@ -15125,7 +15125,11 @@ const rows = [
     [
       "It connects to the Atlantic through the Strait of Gibraltar.",
       "It is bordered by three continents."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://msi.nga.mil/api/publications/download?key=16694492%2FSFH00000%2FPub140bk.pdf#page=443"
+    }
   ],
   [
     "normal",
@@ -15139,7 +15143,11 @@ const rows = [
     [
       "It lies between Spain and Morocco.",
       "It is a key maritime passage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-strait-of-gibraltar"
+    }
   ],
   [
     "normal",
@@ -15195,7 +15203,11 @@ const rows = [
     [
       "It is the third-largest ocean.",
       "It includes the Arabian Sea and Bay of Bengal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Indian_Ocean"
+    }
   ],
   [
     "normal",
@@ -15227,7 +15239,11 @@ const rows = [
     [
       "It forms a natural border between the countries.",
       "It extends from the Bay of Biscay to the Mediterranean."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unvis.it/www.britannica.com/place/Pyrenees"
+    }
   ],
   [
     "normal",
@@ -15241,7 +15257,11 @@ const rows = [
     [
       "It is a large semi-arid sandy savanna.",
       "It is home to diverse wildlife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://botswanatourism.co.bw/explore/kalahari-desert"
+    }
   ],
   [
     "normal",
@@ -15533,7 +15553,11 @@ const rows = [
     [
       "He painted it in 1889.",
       "The work depicts a view from an asylum in Saint-Rémy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.moma.org/collection/works/79802"
+    }
   ],
   [
     "normal",
@@ -15547,7 +15571,11 @@ const rows = [
     [
       "The painting was completed in 1937.",
       "It responds to the bombing of the Basque town during the Spanish Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.museoreinasofia.es/en/collections/artwork/guernica-0/"
+    }
   ],
   [
     "normal",
@@ -15561,7 +15589,11 @@ const rows = [
     [
       "The tragedy is set in Denmark.",
       "It includes the line about being or not being."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.folger.edu/explore/shakespeares-works/hamlet/"
+    }
   ],
   [
     "normal",
@@ -15575,7 +15607,11 @@ const rows = [
     [
       "It is a landmark of magical realism.",
       "The story centres on the Buendía family."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.history.com/this-day-in-history/may-30/one-hundred-years-of-solitude-is-published"
+    }
   ],
   [
     "normal",
@@ -15589,7 +15625,11 @@ const rows = [
     [
       "The character first appeared in A Study in Scarlet.",
       "Holmes lives at 221B Baker Street in the stories."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.arthurconandoyle.com/"
+    }
   ],
   [
     "normal",
@@ -15617,7 +15657,11 @@ const rows = [
     [
       "It premiered in 1824.",
       "The final movement includes a chorus."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.loc.gov/item/2021668114/"
+    }
   ],
   [
     "normal",
@@ -15685,7 +15729,11 @@ const rows = [
     [
       "It lies northeast of present-day Mexico City.",
       "Its builders’ precise ethnic identity remains uncertain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/414/"
+    }
   ],
   [
     "normal",
@@ -16222,7 +16270,11 @@ const rows = [
     [
       "The site is in present-day Guatemala.",
       "It was a major Classic-period Maya city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/64/"
+    }
   ],
   [
     "hard",
@@ -16355,7 +16407,11 @@ const rows = [
     [
       "It is known as Río Bravo in Mexico.",
       "It flows into the Gulf of Mexico."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fws.gov/rivers/carp/sites/rivers/files/2023-02/rio-grande-tx-eis.pdf#page=18"
+    }
   ],
   [
     "hard",
