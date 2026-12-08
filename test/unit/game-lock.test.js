@@ -45,6 +45,14 @@ describe('group-wide game lock', () => {
     }
   });
 
+  it('allows admins to lock GUESS independently', async () => {
+    const chatId = '120363000000000000@g.us';
+    await setManualGameLock(chatId, 'identify', true);
+    const result = await isGameAllowed(chatId, 'identify');
+    expect(result.ok).toBe(false);
+    expect(result.locked).toBe(true);
+  });
+
   it('fails closed when the global game-lock record cannot be read', async () => {
     const store = (await import('../../lib/lightweight_store.js')).default;
     store.getSettingOrThrow.mockRejectedValueOnce(new Error('Mongo read failed'));
