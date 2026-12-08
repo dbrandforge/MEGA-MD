@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(140);
+    expect(reviewed).toHaveLength(144);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 140);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 144);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -99,7 +99,11 @@ describe('GUESS game', () => {
       'Which Nigerian state contains the Lake Chad Wetlands Ramsar site?',
       'Which Nigerian state is home to Mungo Park House in Asaba?',
       'Which Nigerian state contains the Apoi Creek Forests Ramsar site?',
-      'Which Nigerian state is home to the Igogo Festival, held in Owo?'
+      'Which Nigerian state is home to the Igogo Festival, held in Owo?',
+      'Which Nigerian state is home to the ancient Nri Kingdom?',
+      'Which Nigerian state is home to Awhum Waterfall, a cave-and-waterfall site in Udi LGA?',
+      'Which natural warm spring is located within Yankari National Park?',
+      'Which Nigerian state is home to Olowo Wildlife Park in Owo?',
     ];
     for (const prompt of replacementPrompts) {
       const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
