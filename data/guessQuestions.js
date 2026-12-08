@@ -11347,7 +11347,11 @@ const rows = [
     [
       "Onitsha is an important river port.",
       "The Niger is one of West Africa’s longest rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.zhiyanbao.cn/index/partFile/5/unhabitat/2022-03/5_18838.pdf#page=6"
+    }
   ],
   [
     "hard",
@@ -11717,7 +11721,7 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian mountain range is home to the Mambilla Plateau?",
+    "Which Nigerian mountain range lies in Adamawa State between the Benue and Taraba rivers?",
     "Shebshi Mountains",
     [
       "shebshi"
@@ -11725,7 +11729,11 @@ const rows = [
     [
       "The range is in Taraba State.",
       "It includes Nigeria’s highest peak, Chappal Waddi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigerianheritage.ng/tour-detail.php?id=801"
+    }
   ],
   [
     "extreme",
@@ -13933,7 +13941,11 @@ const rows = [
     [
       "It can be prepared with seafood or meat.",
       "It is eaten with many Nigerian swallows."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/virtual-science-museum/food-and-heritage/nigeria"
+    }
   ],
   [
     "easy",
@@ -15193,7 +15205,11 @@ const rows = [
     [
       "It passes landmarks such as the Louvre and Notre-Dame.",
       "It flows into the English Channel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://water.jrc.ec.europa.eu/pdf/seine-fs.pdf"
+    }
   ],
   [
     "normal",
@@ -15225,7 +15241,11 @@ const rows = [
     [
       "It is associated with the founding legends of Rome.",
       "It flows into the Tyrrhenian Sea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://apnews.com/article/d42fbed89b54530bd5c381aa53a1884b"
+    }
   ],
   [
     "normal",
@@ -16509,7 +16529,11 @@ const rows = [
     [
       "The strait lies between Spain and Morocco.",
       "It is bordered by Europe, Africa and Asia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-strait-of-gibraltar"
+    }
   ],
   [
     "hard",
@@ -16541,7 +16565,11 @@ const rows = [
     [
       "It is one of the two major rivers of Mesopotamia.",
       "The Euphrates is the other."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Tigris-River"
+    }
   ],
   [
     "hard",
@@ -16591,7 +16619,11 @@ const rows = [
     [
       "The desert stretches along the Pacific coast of northern Chile.",
       "It is one of the driest non-polar deserts."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Atacama-Desert"
+    }
   ],
   [
     "hard",
@@ -16894,7 +16926,11 @@ const rows = [
     [
       "The NUC began as an advisory body in 1962.",
       "The decree gave it statutory status."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nuc.edu.ng/about-us/"
+    }
   ],
   [
     "extreme",
@@ -17288,7 +17324,11 @@ const rows = [
     [
       "It combines quantum mechanics and special relativity.",
       "It predicted the existence of antimatter."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ias.edu/scholars/dirac"
+    }
   ],
   [
     "extreme",
@@ -17483,7 +17523,11 @@ const rows = [
     [
       "He identified the organism in 1854.",
       "Robert Koch later independently described it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.asm.org/doi/full/10.1128/microbiolspec.poh-0012-2015"
+    }
   ],
   [
     "extreme",
@@ -17533,7 +17577,11 @@ const rows = [
     [
       "The theory explains the origin of mitochondria and chloroplasts.",
       "She published a major formulation in 1967."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins"
+    }
   ],
   [
     "extreme",
@@ -17547,7 +17595,11 @@ const rows = [
     [
       "She shared the 2009 Nobel Prize in Chemistry.",
       "Her work helped reveal how antibiotics interact with ribosomes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.iucr.org/what-we-do/awards-and-prizes/nobel-prize/yonath"
+    }
   ],
   [
     "extreme",
@@ -17919,7 +17971,11 @@ const rows = [
     [
       "It became independent in 1977.",
       "Its capital shares the country’s name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/record/44495/files/1977-78%2520E.pdf#page=212"
+    }
   ],
   [
     "extreme",
@@ -18203,7 +18259,11 @@ const rows = [
     [
       "It stretches across eastern Europe and northern Asia.",
       "Its capital city is Moscow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thefactbook.org/russia"
+    }
   ],
   [
     "easy",
