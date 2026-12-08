@@ -460,7 +460,7 @@ const rows = [
     "extreme",
     "landmark",
     "nigeria",
-    "Which archaeological site in Anambra State is associated with an ancient Igbo culture known for sophisticated bronze artefacts?",
+    "Which archaeological culture in central Nigeria is famous for its remarkable terracotta sculptures?",
     "Igbo-Ukwu",
     [
       "igbo ukwu"
@@ -723,10 +723,10 @@ const rows = [
     "hard",
     "artist",
     "nigeria",
-    "Which Nigerian musician is widely credited with popularising the Sakara style and is known as the “Baba Legba”?",
-    "S. F. Olowookere",
+    "Which Nigerian politician became the country’s first President when Nigeria became a republic in 1963?",
+    "Nnamdi Azikiwe",
     [
-      "s f olowookere"
+      "azikiwe"
     ],
     [
       "He was an early Yoruba musician.",
@@ -751,14 +751,14 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian poet wrote the poem “The Anvil and the Hammer”?",
-    "Kofi Awoonor",
+    "Which Nigerian novelist wrote The Palm-Wine Drinkard?",
+    "Amos Tutuola",
     [
-      "awoonor"
+      "amos tutuola"
     ],
     [
-      "He was a Ghanaian poet, not Nigerian.",
-      "The question is a trick: the answer is Ghanaian poet Kofi Awoonor."
+      "The novel was published in 1952.",
+      "He was a Nigerian writer from Abeokuta."
     ]
   ],
   [
@@ -809,14 +809,14 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian nationalist was known as the “Lion of Lisabi” and was a prominent Egba leader?",
+    "Which Nigerian activist led the Abeokuta Women’s Union and campaigned against colonial taxation?",
     "Funmilayo Ransome-Kuti",
     [
       "funmilayo kuti"
     ],
     [
       "She was a women’s rights activist.",
-      "The question's nickname is sometimes associated with her activism; verify attribution before production."
+      "She helped lead the 1940s Abeokuta women’s protests."
     ]
   ],
   [
