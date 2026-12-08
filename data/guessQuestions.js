@@ -1385,7 +1385,7 @@ const rows = [
     "Which Nigerian UNESCO World Heritage Site is located in Adamawa State and is known for its traditional architecture and monoliths?",
     "Sukur Cultural Landscape",
     ["sukur"],
-    ["It is in the Mandara Mountains area of Adamawa State."]
+    ["It is a cultural landscape in northeastern Nigeria.","Its traditional settlement layout and stone structures are part of its heritage."]
   ],
   [
     "normal",
