@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(539);
+    expect(reviewed).toHaveLength(569);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 539);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 569);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -176,6 +176,17 @@ describe('GUESS game', () => {
     expect(constitution.answer).toBe('Constitution Drafting Committee and Constituent Assembly');
     const porsche = GUESS_QUESTIONS.find(item => item.prompt === 'Which German automaker makes the 911 and Cayenne?');
     expect(porsche.answer).toBe('Porsche');
+  });
+
+  it('checks UNESCO and Olympic source-reviewed facts and records', () => {
+    const sukur = GUESS_QUESTIONS.find(item => item.prompt === 'Which three UNESCO criteria were used to inscribe the Sukur Cultural Landscape?');
+    expect(sukur.answer).toBe('Criteria iii, v and vi');
+    const core = GUESS_QUESTIONS.find(item => item.prompt === 'What is the area of the core zone of the Sukur Cultural Landscape, in hectares?');
+    expect(core.answer).toBe('764.4 hectares');
+    const boycott = GUESS_QUESTIONS.find(item => item.prompt === 'Which Summer Olympic Games did Nigeria boycott?');
+    expect(boycott.answer).toBe('Montreal 1976');
+    const relay = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian women’s relay team won silver in the 4 × 400 metres at the 1996 Atlanta Olympics?');
+    expect(relay.answer).toBe('Nigeria women’s 4 × 400 metres relay team');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
