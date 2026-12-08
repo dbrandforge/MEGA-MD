@@ -9511,7 +9511,11 @@ const rows = [
     [
       "Owo is in Ondo State.",
       "The town is also known for archaeological discoveries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ajol.info/index.php/mjas/article/download/129685/119884#page=17"
+    }
   ],
   [
     "hard",
@@ -9525,21 +9529,27 @@ const rows = [
     [
       "They are on Nigeria’s UNESCO Tentative List.",
       "The walls historically enclosed the old city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "hard",
     "culture",
     "nigeria",
-    "Which Nigerian festival is celebrated by the people of the Itsekiri kingdom in honour of their monarch?",
-    "Ine Festival",
+    "Which Itsekiri festival marks the annual coronation anniversary of the Olu of Warri?",
+    "Oye-Ekoro Festival",
+    ["Uge Oyo Ekoro", "Oye Ekoro"],
     [
-      "ine festival"
+      "It is celebrated yearly by the Itsekiri Nation.",
+      "It marks the coronation anniversary of the reigning Olu of Warri."
     ],
-    [
-      "It is associated with the Olu of Warri.",
-      "It is a traditional royal festival."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://warrikingdom.org/cultural-events-and-ceremonies-in-warri-kingdom/"
+    }
   ],
   [
     "hard",
@@ -9553,7 +9563,11 @@ const rows = [
     [
       "It won the 2012 Nigeria Prize for Literature in children’s literature.",
       "The story is set in a Nigerian secondary school."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.paaopaa.com/product-category/the-last-days-at-forcados-high-school/"
+    }
   ],
   [
     "hard",
@@ -9567,7 +9581,11 @@ const rows = [
     [
       "It won the 2021 Nigeria Prize for Literature.",
       "It explores class, gender and family history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "hard",
@@ -9581,7 +9599,11 @@ const rows = [
     [
       "It was published in 2020.",
       "The story is narrated by a young Nigerian girl."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguin.co.uk/books/314189/the-girl-with-the-louding-voice-by-dare-abi/9781529110843"
+    }
   ],
   [
     "hard",
@@ -9614,7 +9636,11 @@ const rows = [
     [
       "He ran the anchor leg in the relay final.",
       "Nigeria finished third behind the United States and Australia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/66180"
+    }
   ],
   [
     "hard",
@@ -9628,7 +9654,11 @@ const rows = [
     [
       "She had also won bronze in 1992.",
       "She was a member of the women’s 4 × 100 metres relay team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/88317"
+    }
   ],
   [
     "hard",
@@ -9642,7 +9672,11 @@ const rows = [
     [
       "He scored twice in the 4–3 extra-time victory.",
       "His second goal sent Nigeria into the Olympic final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/atlanta1996/articles/nigeria-brazil-olympic-football-semi-final-kanu"
+    }
   ],
   [
     "hard",
@@ -9656,7 +9690,11 @@ const rows = [
     [
       "He represented Nigeria at Glasgow 2014.",
       "He finished fifth in the final behind the medalists."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://results.glasgow2014.com/event/ATH/athletics_mens_100m.html"
+    }
   ],
   [
     "hard",
@@ -9671,7 +9709,11 @@ const rows = [
     [
       "She clocked 56.39 seconds in the final.",
       "Jamaica’s Janieve Russell won the race."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://resources.cwg-qbr.pulselive.com/qbr-commonwealth-games/document/2022/11/24/d64c5087-f083-46f8-a3d3-f395c2928973/GC2018_ATH_ResultsBook.pdf#page=193"
+    }
   ],
   [
     "hard",
@@ -9685,7 +9727,11 @@ const rows = [
     [
       "The exchange was founded in 1961.",
       "Its trading floor is in the financial district of Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ngxgroup.com/about/contact/"
+    }
   ],
   [
     "extreme",
@@ -9699,7 +9745,11 @@ const rows = [
     [
       "It established Nigeria’s parliamentary system.",
       "The Governor-General represented the British monarch."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1960/1652/pdfs/uksi_19601652_en.pdf"
+    }
   ],
   [
     "extreme",
@@ -9765,7 +9815,11 @@ const rows = [
     [
       "The FCT was created by Decree No. 6 of 1976.",
       "Abuja was selected to replace Lagos as the capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://statehouse.gov.ng/presidential-villa/the-villa/"
+    }
   ],
   [
     "extreme",
@@ -9779,7 +9833,11 @@ const rows = [
     [
       "The scheme was created after the Civil War.",
       "It aimed to promote national unity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nysc.gov.ng/downloads/report.pdf#page=16"
+    }
   ],
   [
     "extreme",
@@ -9829,7 +9887,11 @@ const rows = [
     [
       "The Sokoto and Rima rivers are tributaries of the Niger.",
       "The system drains parts of north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/406021468292894907/pdf/E44540V30ESIA000Box382151B00PUBLIC0.pdf#page=101"
+    }
   ],
   [
     "extreme",
@@ -9843,7 +9905,11 @@ const rows = [
     [
       "The project is planned in the Mambilla Plateau region.",
       "The Donga is a tributary of the Benue."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.au-pida.org/view-project/113/"
+    }
   ],
   [
     "extreme",
@@ -9857,7 +9923,11 @@ const rows = [
     [
       "It flows eastward toward Lake Chad.",
       "It drains parts of northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "extreme",
@@ -9889,21 +9959,27 @@ const rows = [
     [
       "It protects endangered primates and forest habitat.",
       "It is near the Cameroon border."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeria.wcs.org/Wild-Places/Afi-Mountain-Wildlife-Sanctuary.aspx"
+    }
   ],
   [
     "extreme",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological site yielded the famous bronze objects dated to the ninth century?",
+    "Which Nigerian archaeological site yielded the bronze objects that are sometimes dated to around the ninth century?",
     "Igbo-Ukwu",
+    ["Igbo Ukwu"],
     [
-      "igbo ukwu"
+      "The site is in present-day Anambra State.",
+      "Its metalwork includes elaborate ritual vessels and regalia."
     ],
-    [
-      "The discoveries were made by accident in 1938.",
-      "They demonstrate sophisticated lost-wax casting."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/es/essays/igbo-ukwu-ca-9th-century"
+    }
   ],
   [
     "extreme",
@@ -9917,7 +9993,11 @@ const rows = [
     [
       "It is associated with Yoruba religious knowledge.",
       "Gelede oral heritage was inscribed in the same year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ifa-divination-system-00146"
+    }
   ],
   [
     "extreme",
@@ -9931,7 +10011,11 @@ const rows = [
     [
       "It takes place in Kebbi State.",
       "It is known for a large traditional fishing contest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "extreme",
@@ -9945,7 +10029,11 @@ const rows = [
     [
       "It is a Tiv theatrical tradition.",
       "It blends puppetry, masks and storytelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00683"
+    }
   ],
   [
     "extreme",
@@ -9959,7 +10047,11 @@ const rows = [
     [
       "The novel was published in 2019.",
       "It explores the lives of two women across different social backgrounds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "extreme",
@@ -9973,7 +10065,11 @@ const rows = [
     [
       "The story is set in a Nigerian secondary school.",
       "Its author is also known by the name A.H. Mohammed."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.paaopaa.com/product-category/the-last-days-at-forcados-high-school/"
+    }
   ],
   [
     "extreme",
@@ -9987,7 +10083,11 @@ const rows = [
     [
       "He based plays on indigenous history, culture and folktales.",
       "He won the 2014 Nigeria Prize with Iredi War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/new-theatre-quarterly/article/abs/folkism-towards-a-national-aesthetic-principle-for-nigerian-dramaturgy/14734F36BF4A9E60132F1DC7157046F5"
+    }
   ],
   [
     "extreme",
@@ -10056,7 +10156,11 @@ const rows = [
     [
       "It was launched from Xichang in China.",
       "It was Nigeria’s first communications satellite."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://central.nasrda.gov.ng/space-missions/nigcomsat-1/"
+    }
   ],
   [
     "extreme",
@@ -10070,7 +10174,11 @@ const rows = [
     [
       "The satellites support Earth observation and disaster monitoring.",
       "NigeriaSat-2 and NigeriaSat-X were launched together in 2011."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasrda.gov.ng/earth-observation-satellites/"
+    }
   ],
   [
     "extreme",
@@ -10084,7 +10192,11 @@ const rows = [
     [
       "It was established in 2000.",
       "Its responsibilities include public debt management."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dmo.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -10098,7 +10210,11 @@ const rows = [
     [
       "It is the present-day capital of Sokoto State.",
       "The caliphate was established in the early nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=61"
+    }
   ],
   [
     "easy",
