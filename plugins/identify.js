@@ -175,109 +175,6 @@ export function getGuessQuestionBankStats() {
   return stats;
 }
 
-export default {
-  command: 'identify',
-  aliases: ['identifygame'],
-  category: 'games',
-  description: 'Mixed Nigerian-first recognition and deduction guessing game.',
-  usage: '.identify <easy|normal|hard|extreme> | status | score | leaderboard | stop',
-  groupOnly: true,
-  cooldown: 700,
-  async handler(sock, message, args, context) {
-    const chatId = context.chatId || message.key.remoteJid;
-    const senderId = context.senderId || message.key.participant || chatId;
-    const action = String(args?.[0] || 'help').toLowerCase();
-    const send = text => sock.sendMessage(chatId, { text, ...(context.channelInfo || {}) }, message ? { quoted: message } : {});
-
-    if (!String(chatId).endsWith('@g.us')) {
-      return sock.sendMessage(chatId, { text: 'GUESS is a group game. Start it in a WhatsApp group.' });
-    }
-
-    return withQueue(chatId, async () => {
-      const game = await readGame(chatId);
-      if (game?.status === 'active' && Date.now() - Number(game.updatedAt || game.startedAt || 0) > 12 * 60 * 60 * 1000) {
-        game.status = 'expired';
-        game.finishedAt = Date.now();
-        await saveGame(chatId, game);
-      }
-      const controlActions = ['help', 'rules', 'status', 'score', 'leaderboard', 'stop'];
-      const access = await isGameAllowed(chatId, 'identify');
-      if (!access.ok && !controlActions.includes(action)) return send(access.msg);
-
-      if (action === 'help' || action === 'rules') {
-        return send('🎯 *GUESS — FORGE GUARD*\n\nA timed, mixed Nigerian-first multiplayer guessing game. Clues are presented as fill-in-the-blank statements.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* Reply directly to the current question with your guess. No answer command, options, hints or passes.\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Easy 20s · Normal 30s · Hard 45s · Extreme 60s. One submission per player per question. The first correct answer wins and immediately advances the game. If nobody answers correctly before time expires, the answer is revealed and the next clue appears.');
-      }
-
-      if (GUESS_DIFFICULTIES.includes(action)) {
-        if (game?.status === 'active') return send('A GUESS session is already active. Use *.identify status* or finish it first.');
-        const history = await store.getSettingOrThrow(chatId, HISTORY_KEY) || {};
-        const previouslyUsed = new Set(Array.isArray(history[action]) ? history[action] : []);
-        const pool = shuffle(GUESS_QUESTIONS.filter(question =>
-          question.difficulty === action && !previouslyUsed.has(question.id)
-        ));
-        if (pool.length < QUESTIONS_PER_SESSION) {
-          return send('Only ' + pool.length + ' fresh questions remain at this difficulty. GUESS will not recycle recent questions. The bank needs more questions at this grade before another full session can start.');
-        }
-        const selected = pool.slice(0, QUESTIONS_PER_SESSION);
-        history[action] = [...previouslyUsed, ...selected.map(question => question.id)];
-        if (!await store.saveSettingVerified(chatId, HISTORY_KEY, history)) {
-          throw new Error('GUESS question history could not be saved.');
-        }
-        const nextGame = {
-          type: 'identify',
-          status: 'active',
-          host: senderId,
-          difficulty: action,
-          questionIds: selected.map(question => question.id),
-          questionIndex: 0,
-          scores: {},
-          answeredBy: {},
-          submittedBy: {},
-          startedAt: Date.now(),
-          updatedAt: Date.now()
-        };
-        await postNextQuestion(sock, chatId, nextGame, send);
-        return;
-      }
-
-      if (action === 'leaderboard') {
-        const records = await store.getSettingOrThrow(chatId, RECORD_KEY) || {};
-        const rows = Object.entries(records).sort((a, b) => Number(b[1]?.points || 0) - Number(a[1]?.points || 0)).slice(0, 10);
-        return send('🏆 *GUESS ALL-TIME LEADERBOARD*\n\n' + (rows.length
-          ? rows.map(([jid, record], index) => (index + 1) + '. ' + mention(jid) + ' — *' + record.points + '* pts · ' + record.matches + ' matches').join('\n')
-          : 'No completed GUESS sessions yet.'));
-      }
-
-      if (action === 'score') {
-        if (!game) return send('No GUESS session has been recorded in this group yet.');
-        return send('📊 *GUESS SCORES*\n\n' + scoreLines(game.scores));
-      }
-
-      if (action === 'status') {
-        if (!game || game.status !== 'active') return send('There is no active GUESS session.');
-        armRoundTimer(sock, chatId, game);
-        return send('🎯 *GUESS STATUS*\nQuestion: *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '*\nDifficulty: *' + game.difficulty.toUpperCase() + '*\n\n' + scoreLines(game.scores) + '\n\n' + questionText(game));
-      }
-
-      if (action === 'stop') {
-        if (!game || game.status !== 'active') return send('There is no active GUESS session.');
-        if (game.host !== senderId && !context.isCreatorOrBot) return send('Only the session host or a creator can stop this game.');
-        game.status = 'stopped';
-        game.finishedAt = Date.now();
-        await saveGame(chatId, game);
-        return send('🛑 GUESS session stopped by ' + mention(senderId) + '.');
-      }
-
-      if (!game || game.status !== 'active') {
-        return send('There is no active GUESS session. Start one with *.identify easy*, *.identify normal*, *.identify hard* or *.identify extreme*.');
-      }
-
-      return send('GUESS answers are submitted by replying directly to the current question. Use *.identify status* to check the round or *.identify stop* to end the session.');
-
-      return send('Unknown GUESS command. Use *.identify help* to see the available controls.');
-    });
-  }
-
 function roundDuration(game) {
   return ROUND_MS[game.difficulty] || ROUND_MS.easy;
 }
@@ -382,5 +279,110 @@ export async function handleIdentifyContinuity(sock, chatId, message, senderId) 
     return true;
   });
 }
+
+export default {
+  command: 'identify',
+  aliases: ['identifygame'],
+  category: 'games',
+  description: 'Mixed Nigerian-first recognition and deduction guessing game.',
+  usage: '.identify <easy|normal|hard|extreme> | status | score | leaderboard | stop',
+  groupOnly: true,
+  cooldown: 700,
+  async handler(sock, message, args, context) {
+    const chatId = context.chatId || message.key.remoteJid;
+    const senderId = context.senderId || message.key.participant || chatId;
+    const action = String(args?.[0] || 'help').toLowerCase();
+    const send = text => sock.sendMessage(chatId, { text, ...(context.channelInfo || {}) }, message ? { quoted: message } : {});
+
+    if (!String(chatId).endsWith('@g.us')) {
+      return sock.sendMessage(chatId, { text: 'GUESS is a group game. Start it in a WhatsApp group.' });
+    }
+
+    return withQueue(chatId, async () => {
+      const game = await readGame(chatId);
+      if (game?.status === 'active' && Date.now() - Number(game.updatedAt || game.startedAt || 0) > 12 * 60 * 60 * 1000) {
+        game.status = 'expired';
+        game.finishedAt = Date.now();
+        await saveGame(chatId, game);
+      }
+      const controlActions = ['help', 'rules', 'status', 'score', 'leaderboard', 'stop'];
+      const access = await isGameAllowed(chatId, 'identify');
+      if (!access.ok && !controlActions.includes(action)) return send(access.msg);
+
+      if (action === 'help' || action === 'rules') {
+        return send('🎯 *GUESS — FORGE GUARD*\n\nA timed, mixed Nigerian-first multiplayer guessing game. Clues are presented as fill-in-the-blank statements.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* Reply directly to the current question with your guess. No answer command, options, hints or passes.\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Easy 20s · Normal 30s · Hard 45s · Extreme 60s. One submission per player per question. The first correct answer wins and immediately advances the game. If nobody answers correctly before time expires, the answer is revealed and the next clue appears.');
+      }
+
+      if (GUESS_DIFFICULTIES.includes(action)) {
+        if (game?.status === 'active') return send('A GUESS session is already active. Use *.identify status* or finish it first.');
+        const history = await store.getSettingOrThrow(chatId, HISTORY_KEY) || {};
+        const previouslyUsed = new Set(Array.isArray(history[action]) ? history[action] : []);
+        const pool = shuffle(GUESS_QUESTIONS.filter(question =>
+          question.difficulty === action && !previouslyUsed.has(question.id)
+        ));
+        if (pool.length < QUESTIONS_PER_SESSION) {
+          return send('Only ' + pool.length + ' fresh questions remain at this difficulty. GUESS will not recycle recent questions. The bank needs more questions at this grade before another full session can start.');
+        }
+        const selected = pool.slice(0, QUESTIONS_PER_SESSION);
+        history[action] = [...previouslyUsed, ...selected.map(question => question.id)];
+        if (!await store.saveSettingVerified(chatId, HISTORY_KEY, history)) {
+          throw new Error('GUESS question history could not be saved.');
+        }
+        const nextGame = {
+          type: 'identify',
+          status: 'active',
+          host: senderId,
+          difficulty: action,
+          questionIds: selected.map(question => question.id),
+          questionIndex: 0,
+          scores: {},
+          answeredBy: {},
+          submittedBy: {},
+          startedAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        await send('🔥 *GUESS SESSION STARTED*\nDifficulty: *' + action.toUpperCase() + '*\nQuestions: *' + QUESTIONS_PER_SESSION + '*\nParticipation: *OPEN TO EVERYONE*\n\nFirst correct answer wins each round.');
+        await postNextQuestion(sock, chatId, nextGame, send);
+        return;
+      }
+
+      if (action === 'leaderboard') {
+        const records = await store.getSettingOrThrow(chatId, RECORD_KEY) || {};
+        const rows = Object.entries(records).sort((a, b) => Number(b[1]?.points || 0) - Number(a[1]?.points || 0)).slice(0, 10);
+        return send('🏆 *GUESS ALL-TIME LEADERBOARD*\n\n' + (rows.length
+          ? rows.map(([jid, record], index) => (index + 1) + '. ' + mention(jid) + ' — *' + record.points + '* pts · ' + record.matches + ' matches').join('\n')
+          : 'No completed GUESS sessions yet.'));
+      }
+
+      if (action === 'score') {
+        if (!game) return send('No GUESS session has been recorded in this group yet.');
+        return send('📊 *GUESS SCORES*\n\n' + scoreLines(game.scores));
+      }
+
+      if (action === 'status') {
+        if (!game || game.status !== 'active') return send('There is no active GUESS session.');
+        armRoundTimer(sock, chatId, game);
+        return send('🎯 *GUESS STATUS*\nQuestion: *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '*\nDifficulty: *' + game.difficulty.toUpperCase() + '*\n\n' + scoreLines(game.scores) + '\n\n' + questionText(game));
+      }
+
+      if (action === 'stop') {
+        if (!game || game.status !== 'active') return send('There is no active GUESS session.');
+        if (game.host !== senderId && !context.isCreatorOrBot) return send('Only the session host or a creator can stop this game.');
+        game.status = 'stopped';
+        game.finishedAt = Date.now();
+        await saveGame(chatId, game);
+        return send('🛑 GUESS session stopped by ' + mention(senderId) + '.');
+      }
+
+      if (!game || game.status !== 'active') {
+        return send('There is no active GUESS session. Start one with *.identify easy*, *.identify normal*, *.identify hard* or *.identify extreme*.');
+      }
+
+      return send('GUESS answers are submitted by replying directly to the current question. Use *.identify status* to check the round or *.identify stop* to end the session.');
+
+      return send('Unknown GUESS command. Use *.identify help* to see the available controls.');
+    });
+  }
+
 
 };
