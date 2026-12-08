@@ -9,7 +9,8 @@ const stats = {
   total: GUESS_QUESTIONS.length,
   difficulty: {},
   region: {},
-  category: {}
+  category: {},
+  reviewStatus: {}
 };
 
 const normalize = value => String(value || '').normalize('NFKD')
@@ -38,7 +39,7 @@ for (const question of GUESS_QUESTIONS) {
   if (question.reviewStatus !== 'initial-seed' && question.reviewStatus !== 'editorially-reviewed') {
     errors.push('Invalid editorial review status: ' + question.id);
   }
-  if (releaseAudit && question.reviewStatus !== 'editorially-reviewed') {
+  if (question.reviewStatus === 'editorially-reviewed' && !/^https?:\\/\\//i.test(String(question.sourceUrl || ''))) {\n    errors.push('Editorially reviewed question is missing a valid source URL: ' + question.id);\n  }\n  stats.reviewStatus[question.reviewStatus] = (stats.reviewStatus[question.reviewStatus] || 0) + 1;\n  if (releaseAudit && question.reviewStatus !== 'editorially-reviewed') {
     errors.push('Question has not passed editorial review: ' + question.id);
   }
   stats.difficulty[question.difficulty] = (stats.difficulty[question.difficulty] || 0) + 1;
