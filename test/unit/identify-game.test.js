@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(359);
+    expect(reviewed).toHaveLength(389);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 359);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 389);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -107,6 +107,17 @@ describe('GUESS game', () => {
     expect(jollof.answer).toBe('Jollof rice');
     const edikang = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian soup is popularly prepared with waterleaf and fluted pumpkin leaves?');
     expect(edikang.answer).toBe('Edikang ikong');
+  });
+
+  it('checks source-reviewed Nigerian heritage, food, geography and constitutional clues', () => {
+    const waterfall = GUESS_QUESTIONS.find(item => item.prompt === 'Which famous waterfall is located in Erin-Ijesha, Osun State?');
+    expect(waterfall.answer).toBe('Olumirin Waterfalls');
+    const park = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian national park contains the Gotel Mountains near the Nigeria–Cameroon border?');
+    expect(park.answer).toBe('Gashaka-Gumti National Park');
+    const constitution = GUESS_QUESTIONS.find(item => item.prompt === 'Which 1946 constitution established Nigeria’s three regions as fundamental political units?');
+    expect(constitution.answer).toBe('Richards Constitution');
+    const snack = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian street snack is made from roasted corn?');
+    expect(snack.answer).toBe('Roasted corn');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
