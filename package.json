@@ -86,6 +86,7 @@
     "simple-git": "^4.0.2",
     "stickers-formatter": "^1.0.0",
     "syntax-error": "^1.4.0",
+    "tldts": "^6.1.86",
     "yt-search": "^2.12.1"
   },
   "devDependencies": {
