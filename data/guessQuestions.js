@@ -2840,7 +2840,7 @@ const rows = [
   ["easy","capital","nigeria","What is the capital city of Nigeria?","Abuja",["federal capital territory"],["It became Nigeria’s capital in 1991.","It is located in the Federal Capital Territory."]],
   ["easy","geography","nigeria","How many states make up the Federal Republic of Nigeria?","36",["thirty six","thirty-six"],["The Federal Capital Territory is counted separately.","The number is more than thirty and fewer than forty."]],
   ["easy","language","nigeria","What is the official language of Nigeria?","English",["the english language"],["It is widely used in government and formal education.","It was inherited from the colonial period."]],
-  ["easy","currency","nigeria","What is the official currency of Nigeria?","Naira",["nigerian naira","₦"],["Its symbol is ₦.","One naira is subdivided into 100 kobo."]],
+  ["easy","currency","nigeria","Which monetary unit is used for everyday transactions in Nigeria?","Naira",["nigerian naira","₦"],["Its symbol is ₦.","One naira is subdivided into 100 kobo."]],
   ["easy","geography","nigeria","How many Local Government Areas does Nigeria have?","774",["seven hundred and seventy four","seven hundred seventy four"],["They are spread across the 36 states and the FCT.","The number is commonly used in descriptions of Nigeria’s administrative structure."]],
   ["normal","sport","nigeria","In which year did Nigeria first compete at the Summer Olympic Games?","1952",["nineteen fifty two"],["The host city was Helsinki.","It was the Games held in Finland."]],
   ["normal","sport","nigeria","Which Nigerian boxer won the country’s first Olympic medal?","Nojim Maiyegun",["nojim"],["He won a boxing bronze medal.","The medal came at the 1964 Tokyo Olympics."]],
