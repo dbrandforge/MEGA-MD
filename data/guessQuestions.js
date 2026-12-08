@@ -819,7 +819,7 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "During which two Eid celebrations is Durbar in Kano held?",
+    "What are the two Eid celebrations marked by Durbar in Kano?",
     "Eid al-Fitr and Eid al-Kabir",
     [
       "eid ul fitr and eid ul adha",
@@ -2671,7 +2671,7 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which federal office did Nnamdi Azikiwe hold before becoming Governor-General?",
+    "Nnamdi Azikiwe’s federal legislative office before becoming Governor-General was _____.",
     "President of the Senate",
     [
       "senate president",
@@ -6927,7 +6927,7 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "In which month does the Sango Festival of Oyo mark the beginning of the Yoruba Traditional New Year?",
+    "Which month marks the beginning of the Yoruba Traditional New Year at the Sango Festival of Oyo?",
     "August",
     [
       "august"
