@@ -14,7 +14,7 @@ vi.mock('../../plugins/daylock.js', () => ({
   isGameAllowed: vi.fn(async () => ({ ok: true }))
 }));
 
-import identify, { handleIdentifyContinuity, matchGuessAnswer, getGuessQuestionBankStats } from '../../plugins/identify.js';
+import identify, { handleIdentifyContinuity, matchGuessAnswer, getGuessQuestionBankStats, renderClue } from '../../plugins/identify.js';
 import { GUESS_QUESTIONS, getGuessQuestionId } from '../../data/guessQuestions.js';
 
 const GROUP = '120363000000000001@g.us';
@@ -60,6 +60,19 @@ describe('GUESS game', () => {
     expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer)).toBe(true);
     const nigeriaCount = GUESS_QUESTIONS.filter(question => question.region === 'nigeria').length;
     expect(nigeriaCount / GUESS_QUESTIONS.length).toBeGreaterThanOrEqual(0.75);
+  });
+
+  it('converts plural, symbol-definition and activity prompts into natural fill-in clues', () => {
+    expect(renderClue('What are the two colours on Nigeria’s national flag?'))
+      .toBe('The the two colours on Nigeria’s national flag are _____.');
+    expect(renderClue('What does the white band on Nigeria’s flag symbolise?'))
+      .toBe('What the the white band on Nigeria’s flag symbolise is _____.');
+    expect(renderClue('What do the white horses supporting Nigeria’s coat of arms represent?'))
+      .toBe('What the the white horses supporting Nigeria’s coat of arms represent is _____.');
+    expect(renderClue('What historic industrial activity is especially documented by the remains at Sukur?'))
+      .toBe('The historic industrial activity especially documented by the remains at Sukur is _____.');
+    expect(renderClue('What title is used for the traditional political and spiritual head of the Sukur community?'))
+      .toBe('The title used for the traditional political and spiritual head of the Sukur community is _____.');
   });
 
   it('accepts canonical answers, aliases, answer-containing replies and minor spelling errors', () => {
