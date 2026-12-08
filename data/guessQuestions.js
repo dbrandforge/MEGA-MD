@@ -5239,14 +5239,15 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian educationist founded the University of Nigeria, Nsukka as its first vice-chancellor?",
-    "George M. Johnson",
+    "Who was the first vice-chancellor of the University of Nigeria, Nsukka?",
+    "George Marion Johnson",
     [
+      "george m johnson",
       "george johnson"
     ],
     [
-      "The university opened in 1960.",
-      "It was inspired by the land-grant university model."
+      "He was an American academic and lawyer.",
+      "He served from 1960 to 1964."
     ]
   ],
   [
@@ -8802,14 +8803,14 @@ const rows = [
     "normal",
     "science",
     "nigeria",
-    "Which Nigerian scientist developed the first indigenous Nigerian-made computer, Zinox?",
+    "Which Nigerian entrepreneur founded Zinox Technologies?",
     "Leo Stan Ekeh",
     [
       "leo stan"
     ],
     [
-      "He founded Zinox Technologies.",
-      "The company launched its first computer in 2001."
+      "He established the technology company in 2001.",
+      "The company is associated with Nigerian-branded computers."
     ]
   ],
   [
@@ -9448,14 +9449,14 @@ const rows = [
     "extreme",
     "science",
     "nigeria",
-    "Which Nigerian-born engineer was a co-inventor of the first IBM personal computer?",
+    "Which Nigerian-born computer scientist won the 1989 Gordon Bell Prize for price-performance in supercomputing?",
     "Philip Emeagwali",
     [
       "emeagwali"
     ],
     [
-      "This is a false premise: Emeagwali did not invent the IBM PC.",
-      "He is known for contributions to high-performance computing."
+      "His award-winning work involved oil-reservoir simulation.",
+      "The prize recognised his use of massively parallel computing."
     ]
   ],
   [
