@@ -37,7 +37,7 @@ describe('group-wide game lock', () => {
     for (const game of [
       'hangman', 'math', 'trivia', 'wyr', 'tictactoe', 'basket', 'wcw',
       'hotseat', 'anonymous', 'tod', 'pickyoursin', 'sudoku', 'chess',
-      'checkers', 'scrabble'
+      'checkers', 'scrabble', 'identify'
     ]) {
       const result = await isGameAllowed('120363000000000000@g.us', game);
       expect(result.ok).toBe(false);
