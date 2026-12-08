@@ -10498,7 +10498,11 @@ const rows = [
     [
       "It is often worn for ceremonies.",
       "Its name refers to cloth from the hinterland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/cloth-of-a-continent-africa-fashion"
+    }
   ],
   [
     "easy",
@@ -10512,7 +10516,11 @@ const rows = [
     [
       "The cloth is traditionally made by resist-dyeing.",
       "Abeokuta is a major centre of the craft."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles"
+    }
   ],
   [
     "easy",
@@ -10526,7 +10534,11 @@ const rows = [
     [
       "It is in Abia State.",
       "The cloth is traditionally woven by women."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.akwete.co/story"
+    }
   ],
   [
     "easy",
@@ -10540,7 +10552,11 @@ const rows = [
     [
       "The festival takes place in Onitsha.",
       "It is a major Igbo royal celebration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ofala.org/the-ofala/"
+    }
   ],
   [
     "easy",
@@ -10554,7 +10570,11 @@ const rows = [
     [
       "It can imitate the tones of speech.",
       "It is also known as dùndún."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/acm_2003.0032.0362"
+    }
   ],
   [
     "easy",
@@ -10568,7 +10588,11 @@ const rows = [
     [
       "It is associated with Igbo communities.",
       "Its tones can carry signals across a village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collections.maa.cam.ac.uk/objects/529612/"
+    }
   ],
   [
     "easy",
@@ -10582,7 +10606,11 @@ const rows = [
     [
       "It can be soaked in cold water.",
       "It is also used to prepare eba."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5458e/x5458e05.htm"
+    }
   ],
   [
     "easy",
@@ -10596,7 +10624,11 @@ const rows = [
     [
       "It is commonly sold as street food.",
       "The dough is usually yeast-raised."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/puff-puff/"
+    }
   ],
   [
     "easy",
@@ -10610,7 +10642,11 @@ const rows = [
     [
       "It is made from flour, sugar and fat.",
       "It is commonly served at celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/chin-chin/"
+    }
   ],
   [
     "easy",
@@ -10624,7 +10660,11 @@ const rows = [
     [
       "Its main ingredient is shredded dried cassava.",
       "It is especially associated with Igbo cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/abacha/"
+    }
   ],
   [
     "normal",
@@ -10638,7 +10678,11 @@ const rows = [
     [
       "It was formally opened in 1960.",
       "It is in Enugu State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/mission-vision-statement/"
+    }
   ],
   [
     "normal",
@@ -10652,7 +10696,11 @@ const rows = [
     [
       "It became a full university in 1962.",
       "It is Nigeria’s oldest university."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ui.edu.ng/content/history"
+    }
   ],
   [
     "normal",
@@ -10685,7 +10733,11 @@ const rows = [
     [
       "It was established in 1962.",
       "It is one of Nigeria’s largest universities by land area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "normal",
@@ -10699,7 +10751,11 @@ const rows = [
     [
       "It opened in 1960.",
       "Its motto is To Restore the Dignity of Man."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/mission-vision-statement/"
+    }
   ],
   [
     "normal",
@@ -10747,7 +10803,11 @@ const rows = [
     [
       "He helped found the NNDP.",
       "He was a civil engineer and political activist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "normal",
@@ -10761,7 +10821,11 @@ const rows = [
     [
       "He was a journalist and Pan-Africanist.",
       "The newspaper was published in Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edinburgh-scholarship-online/book/60401/chapter-abstract/520859015"
+    }
   ],
   [
     "normal",
@@ -10775,7 +10839,11 @@ const rows = [
     [
       "It was established in Ibadan.",
       "It remains one of Nigeria’s oldest surviving newspapers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tribuneonlineng.com/tribune-at-75-celebrating-75-years-of-courage-audacity-impact/amp/"
+    }
   ],
   [
     "normal",
@@ -10789,7 +10857,11 @@ const rows = [
     [
       "The society has a long history in the Cross River region.",
       "It is also known in some communities as Mgbe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://escholarship.org/uc/item/06j8f6r4"
+    }
   ],
   [
     "normal",
@@ -10803,7 +10875,11 @@ const rows = [
     [
       "It is a traditional performance from Rivers State.",
       "The name also refers to a facial mask in Ekpeye."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/44676437E04F3AFAAD526A07E2D8ED6A/S0002020622000877a.pdf/african_studies_keyword_oka.pdf#page=21"
+    }
   ],
   [
     "normal",
@@ -10817,7 +10893,11 @@ const rows = [
     [
       "The guilds worked for the royal court.",
       "The craft is associated with the Benin Bronzes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/fr/perspectives/bronze-casters-igun-street"
+    }
   ],
   [
     "normal",
@@ -10831,7 +10911,11 @@ const rows = [
     [
       "It was established in Ibadan in 1961.",
       "It brought together writers, artists and intellectuals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.africanstudies.ox.ac.uk/event/african-studies-research-seminar-the-town-and-gown-in-ibadan-re-exploring-the-legends-of-mbari"
+    }
   ],
   [
     "normal",
@@ -10845,7 +10929,11 @@ const rows = [
     [
       "It won the 2008 Nigeria Prize for Literature.",
       "The novel explores oil exploitation in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Yellow_yellow.html?id=x9xlAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -10859,7 +10947,11 @@ const rows = [
     [
       "It won the 2016 Nigeria Prize for Literature.",
       "The story is set in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -10873,7 +10965,11 @@ const rows = [
     [
       "It won the 2017 Nigeria Prize for Literature.",
       "The work is an epic poem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -10887,7 +10983,11 @@ const rows = [
     [
       "It won the 2006 Nigeria Prize for Literature.",
       "The play deals with the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -10901,7 +11001,11 @@ const rows = [
     [
       "The play was the winning work in the drama category.",
       "It explores conflict and violence."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -10915,7 +11019,11 @@ const rows = [
     [
       "The club was founded in 1970.",
       "It is one of Nigeria’s historic football clubs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rangersintl.com/"
+    }
   ],
   [
     "normal",
@@ -10929,7 +11037,11 @@ const rows = [
     [
       "The club has won the Nigerian league.",
       "Its home ground is Sani Abacha Stadium."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanopillars.com.ng/news/sai-masu-gida-players-earn-n1-4m-reward-for-remo-stars-victory/"
+    }
   ],
   [
     "normal",
@@ -10961,7 +11073,11 @@ const rows = [
     [
       "She also won the 200 metres at the same Games.",
       "The event was held in Glasgow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-indoor-tour/news/commonwealth-games-okagbare-bailey-cole-richa"
+    }
   ],
   [
     "normal",
