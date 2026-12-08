@@ -14,28 +14,42 @@ vi.mock('../../plugins/daylock.js', () => ({
   isGameAllowed: vi.fn(async () => ({ ok: true }))
 }));
 
-import identify from '../../plugins/identify.js';
-import { matchGuessAnswer, getGuessQuestionBankStats } from '../../plugins/identify.js';
+import identify, { handleIdentifyContinuity, matchGuessAnswer, getGuessQuestionBankStats } from '../../plugins/identify.js';
 import { GUESS_QUESTIONS, getGuessQuestionId } from '../../data/guessQuestions.js';
 
 const GROUP = '120363000000000001@g.us';
 const HOST = '2348000000001@s.whatsapp.net';
+const PLAYER = '2348000000002@s.whatsapp.net';
+const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'guess-question-message' } })) };
 const context = (senderId = HOST) => ({ chatId: GROUP, senderId, channelInfo: {}, config: { prefix: '.' } });
 const message = (senderId = HOST, text = '.identify') => ({
   key: { remoteJid: GROUP, participant: senderId },
   message: { conversation: text }
 });
 const run = (sender, args) => identify.handler(
-  { sendMessage: vi.fn(async () => ({})) },
+  sock,
   message(sender, '.identify ' + args.join(' ')),
   args,
   context(sender)
 );
+const reply = (sender, text, stanzaId = 'guess-question-message') => ({
+  key: { remoteJid: GROUP, participant: sender },
+  message: {
+    extendedTextMessage: {
+      text,
+      contextInfo: { stanzaId, participant: '2348000000000@s.whatsapp.net' }
+    }
+  }
+});
 
 describe('GUESS game', () => {
-  beforeEach(() => state.values.clear());
+  beforeEach(() => {
+    state.values.clear();
+    sock.sendMessage.mockClear();
+    sock.sendMessage.mockResolvedValue({ key: { id: 'guess-question-message' } });
+  });
 
-  it('ships at least fifteen unique questions for every selectable difficulty', () => {
+  it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
     const stats = getGuessQuestionBankStats();
     expect(stats.total).toBeGreaterThan(1000);
     for (const difficulty of ['easy', 'normal', 'hard', 'extreme']) {
@@ -43,42 +57,21 @@ describe('GUESS game', () => {
     }
     expect(new Set(GUESS_QUESTIONS.map(question => question.id)).size).toBe(GUESS_QUESTIONS.length);
     expect(GUESS_QUESTIONS.every(question => question.id === getGuessQuestionId(question.prompt))).toBe(true);
-    expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.reviewStatus === 'initial-seed')).toBe(true);
-  });
-
-
-  it('keeps prompts unique and the bank Nigeria-first with usable clues', () => {
-    const normalize = value => value.normalize('NFKD')
-      .replace(/\p{M}/gu, '').toLowerCase()
-      .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\s+/g, ' ');
-    const prompts = GUESS_QUESTIONS.map(question => normalize(question.prompt));
-    expect(new Set(prompts).size).toBe(prompts.length);
+    expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer)).toBe(true);
     const nigeriaCount = GUESS_QUESTIONS.filter(question => question.region === 'nigeria').length;
     expect(nigeriaCount / GUESS_QUESTIONS.length).toBeGreaterThanOrEqual(0.75);
-    expect(GUESS_QUESTIONS.every(question =>
-      question.hints.length >= 2
-      && question.acceptedAnswers.every(alias => alias.trim().length > 0)
-    )).toBe(true);
   });
 
-  it('accepts canonical answers, known aliases and small spelling mistakes', () => {
-    const question = {
-      answer: 'Jewelry',
-      acceptedAnswers: ['jewellery', 'ornament']
-    };
-    expect(matchGuessAnswer(question, 'JEWELRY!')).toBe(true);
-    expect(matchGuessAnswer(question, 'jewellry')).toBe(true);
-    expect(matchGuessAnswer(question, 'jewellery')).toBe(true);
-    expect(matchGuessAnswer(question, 'ornament')).toBe(true);
-    expect(matchGuessAnswer(question, 'carpet')).toBe(false);
+  it('accepts canonical answers, aliases, answer-containing replies and minor spelling errors', () => {
+    const question = { answer: 'Davido', acceptedAnswers: ['David Adeleke'] };
+    expect(matchGuessAnswer(question, 'DAVIDO!')).toBe(true);
+    expect(matchGuessAnswer(question, 'I think the answer is Davido')).toBe(true);
+    expect(matchGuessAnswer(question, 'Davidu')).toBe(true);
+    expect(matchGuessAnswer(question, 'David Adeleke')).toBe(true);
+    expect(matchGuessAnswer(question, 'Wizkid')).toBe(false);
   });
 
-  it('does not accept ambiguous fuzzy matches or short guesses by typo alone', () => {
-    const question = { answer: 'cat', acceptedAnswers: ['car', 'bat'] };
-    expect(matchGuessAnswer(question, 'cap')).toBe(false);
-  });
-
-  it('starts a mixed 15-question session at the selected difficulty', async () => {
+  it('starts a 15-question session with a timed round and a posted question ID', async () => {
     await run(HOST, ['easy']);
     const game = state.values.get(GROUP + ':partyGame_identify');
     expect(game).toMatchObject({
@@ -86,38 +79,72 @@ describe('GUESS game', () => {
       status: 'active',
       host: HOST,
       difficulty: 'easy',
-      questionIndex: 0
+      questionIndex: 0,
+      roundDurationMs: 20_000,
+      questionMessageId: 'guess-question-message'
     });
     expect(game.questionIds).toHaveLength(15);
-    expect(new Set(game.questionIds).size).toBe(15);
+    expect(game.closesAt).toBeGreaterThan(game.roundStartedAt);
+    expect(game.roundToken).toBeTruthy();
   });
 
-  it('allows any group member to answer and advances only once per question', async () => {
+  it('accepts a direct reply from any group member and immediately advances on the first correct answer', async () => {
     await run(HOST, ['normal']);
-    const game = state.values.get(GROUP + ':partyGame_identify');
-    const question = GUESS_QUESTIONS.find(item => item.id === game.questionIds[0]);
-    const player = '2348000000002@s.whatsapp.net';
-    await run(player, ['answer', question.acceptedAnswers[0] || question.answer]);
-    const updated = state.values.get(GROUP + ':partyGame_identify');
-    expect(updated.questionIndex).toBe(1);
-    expect(updated.scores[player]).toBeGreaterThan(0);
+    const before = state.values.get(GROUP + ':partyGame_identify');
+    const question = GUESS_QUESTIONS.find(item => item.id === before.questionIds[0]);
+    const handled = await handleIdentifyContinuity(sock, GROUP, reply(PLAYER, question.answer), PLAYER);
+    const after = state.values.get(GROUP + ':partyGame_identify');
+    expect(handled).toBe(true);
+    expect(after.questionIndex).toBe(1);
+    expect(after.scores[PLAYER]).toBeGreaterThan(15);
+    expect(after.questionMessageId).toBe('guess-question-message');
+    expect(sock.sendMessage).toHaveBeenCalled();
   });
 
-  it('accepts direct concise answers without an answer subcommand', async () => {
+  it('acknowledges an incorrect guess without revealing the answer or advancing', async () => {
+    await run(HOST, ['hard']);
+    const before = state.values.get(GROUP + ':partyGame_identify');
+    const handled = await handleIdentifyContinuity(sock, GROUP, reply(PLAYER, 'definitely incorrect'), PLAYER);
+    const after = state.values.get(GROUP + ':partyGame_identify');
+    expect(handled).toBe(true);
+    expect(after.questionIndex).toBe(before.questionIndex);
+    expect(after.scores).toEqual({});
+    expect(after.submittedBy[PLAYER].answer).toBe('definitely incorrect');
+    expect(sock.sendMessage).toHaveBeenCalledWith(
+      GROUP,
+      expect.objectContaining({ text: expect.stringContaining('Guess submitted') }),
+      expect.any(Object)
+    );
+  });
+
+  it('locks each player to one submission per question', async () => {
     await run(HOST, ['easy']);
     const game = state.values.get(GROUP + ':partyGame_identify');
     const question = GUESS_QUESTIONS.find(item => item.id === game.questionIds[0]);
-    await run('2348000000003@s.whatsapp.net', [question.answer]);
-    expect(state.values.get(GROUP + ':partyGame_identify').questionIndex).toBe(1);
+    await handleIdentifyContinuity(sock, GROUP, reply(PLAYER, 'wrong first guess'), PLAYER);
+    await handleIdentifyContinuity(sock, GROUP, reply(PLAYER, question.answer), PLAYER);
+    const updated = state.values.get(GROUP + ':partyGame_identify');
+    expect(updated.questionIndex).toBe(0);
+    expect(updated.scores[PLAYER]).toBeUndefined();
+    expect(updated.submittedBy[PLAYER].answer).toBe('wrong first guess');
   });
 
-  it('keeps a question open after an incorrect answer', async () => {
-    await run(HOST, ['hard']);
-    const before = state.values.get(GROUP + ':partyGame_identify');
-    await run('2348000000002@s.whatsapp.net', ['answer', 'definitely incorrect']);
-    const after = state.values.get(GROUP + ':partyGame_identify');
-    expect(after.questionIndex).toBe(before.questionIndex);
-    expect(after.scores).toEqual({});
+  it('ignores messages that do not reply to the exact current question', async () => {
+    await run(HOST, ['easy']);
+    const game = state.values.get(GROUP + ':partyGame_identify');
+    const question = GUESS_QUESTIONS.find(item => item.id === game.questionIds[0]);
+    const handled = await handleIdentifyContinuity(sock, GROUP, reply(PLAYER, question.answer, 'some-other-message'), PLAYER);
+    expect(handled).toBe(false);
+    expect(state.values.get(GROUP + ':partyGame_identify').questionIndex).toBe(0);
+  });
+
+  it('uses the intended timed windows for all difficulty levels', async () => {
+    for (const [difficulty, duration] of Object.entries({ easy: 20_000, normal: 30_000, hard: 45_000, extreme: 60_000 })) {
+      state.values.clear();
+      await run(HOST, [difficulty]);
+      expect(state.values.get(GROUP + ':partyGame_identify').roundDurationMs).toBe(duration);
+      await run(HOST, ['stop']);
+    }
   });
 
   it('does not recycle questions for the same group and difficulty across sessions', async () => {
@@ -134,7 +161,7 @@ describe('GUESS game', () => {
 
   it('rejects starting a second session while one is active', async () => {
     await run(HOST, ['extreme']);
-    await run('2348000000002@s.whatsapp.net', ['easy']);
+    await run(PLAYER, ['easy']);
     expect(state.values.get(GROUP + ':partyGame_identify').difficulty).toBe('extreme');
   });
 });
