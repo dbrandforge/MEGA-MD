@@ -130,7 +130,7 @@ export function renderClue(prompt) {
     return 'The ' + match[1].toLowerCase() + ' on which ' + match[2] + ' ' + thirdPerson + ' ' + match[4] + ' is _____.';
   }
   match = text.match(/^On what (date|day|year|month) did (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is ____: ' + match[2] + '.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is _____: ' + match[2] + '.';
 
   match = text.match(/^In which (?:Nigerian )?state (is|are) (.+?) located$/i);
   if (match) return 'The state where ' + match[2] + ' ' + match[1].toLowerCase() + ' located is _____.';
@@ -141,9 +141,9 @@ export function renderClue(prompt) {
   match = text.match(/^In which (city|country|state) is (.+)$/i);
   if (match) return match[2] + ' is in _____.';
   match = text.match(/^In (?:which|what) (year|date|month) did (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is ____: ' + match[2] + '.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is _____: ' + match[2] + '.';
   match = text.match(/^In which (year|month|date) was (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' associated with this event is ____: ' + match[2] + '.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' associated with this event is _____: ' + match[2] + '.';
 
   match = text.match(/^What are (.+)$/i);
   if (match) return 'The ' + match[1].replace(/^the\s+/i, '') + ' are _____.';
