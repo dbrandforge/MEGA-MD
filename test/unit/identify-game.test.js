@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(569);
+    expect(reviewed).toHaveLength(627);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 569);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 627);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -187,6 +187,17 @@ describe('GUESS game', () => {
     expect(boycott.answer).toBe('Montreal 1976');
     const relay = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian women’s relay team won silver in the 4 × 400 metres at the 1996 Atlanta Olympics?');
     expect(relay.answer).toBe('Nigeria women’s 4 × 400 metres relay team');
+  });
+
+  it('checks source-reviewed satellite, agency, geography and elected-office facts', () => {
+    const nigeriaSat = GUESS_QUESTIONS.find(item => item.prompt === 'What was the name of Nigeria’s first Earth-observation satellite launched in 2003?');
+    expect(nigeriaSat.answer).toBe('NigeriaSat-1');
+    const commsSat = GUESS_QUESTIONS.find(item => item.prompt === 'What is the name of Nigeria’s first communication satellite?');
+    expect(commsSat.answer).toBe('NigComSat-1');
+    const deputy = GUESS_QUESTIONS.find(item => item.prompt === 'Who was Nigeria’s first elected female deputy governor?');
+    expect(deputy.answer).toBe('Alhaja Sinatu Ojikutu');
+    const river = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian river flows through the city of Ibadan?');
+    expect(river.answer).toBe('Ona River');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
