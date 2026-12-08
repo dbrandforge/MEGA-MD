@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(627);
+    expect(reviewed).toHaveLength(661);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 627);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 661);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -198,6 +198,17 @@ describe('GUESS game', () => {
     expect(deputy.answer).toBe('Alhaja Sinatu Ojikutu');
     const river = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian river flows through the city of Ibadan?');
     expect(river.answer).toBe('Ona River');
+  });
+
+  it('checks corrected Itsekiri, Senate, satellite and archaeological records', () => {
+    const warri = GUESS_QUESTIONS.find(item => item.prompt === 'Which Itsekiri festival marks the annual coronation anniversary of the Olu of Warri?');
+    expect(warri.answer).toBe('Oye-Ekoro Festival');
+    const okadigbo = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian Senate President was removed from office in August 2000 amid allegations of financial impropriety?');
+    expect(okadigbo.answer).toBe('Chuba Okadigbo');
+    const igboUkwu = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian archaeological site yielded the bronze objects that are sometimes dated to around the ninth century?');
+    expect(igboUkwu.answer).toBe('Igbo-Ukwu');
+    const nigercomsat = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian satellite was launched in 2007 to provide communications services?');
+    expect(nigercomsat.answer).toBe('NigComSat-1');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
