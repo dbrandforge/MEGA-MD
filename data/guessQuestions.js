@@ -7974,10 +7974,6 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-       [
-    "extreme",
-    "sport",
-    "nigeria",
     "Which Nigerian athlete won bronze in the women’s 4 × 100 metres relay at the 1992 Barcelona Olympics?",
     "Nigeria women’s 4 × 100 metres relay team",
     [
