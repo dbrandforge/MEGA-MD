@@ -819,14 +819,15 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "Which festival in northern Nigeria is associated with a grand horse-riding procession after Eid?",
-    "Durbar",
+    "During which two Eid celebrations is Durbar in Kano held?",
+    "Eid al-Fitr and Eid al-Kabir",
     [
-      "kano durbar"
+      "eid ul fitr and eid ul adha",
+      "eid al adha and eid al fitr"
     ],
     [
-      "It features emirs’ retinues and mounted horsemen.",
-      "Kano’s Durbar is on UNESCO’s intangible heritage list."
+      "The celebrations fall in the ninth and twelfth months of the Muslim calendar.",
+      "The Kano procession centres on the Emir and his retinue."
     ]
   ],
   [
@@ -2670,14 +2671,15 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian politician became the country’s first President when Nigeria became a republic in 1963?",
-    "Nnamdi Azikiwe",
+    "Which federal office did Nnamdi Azikiwe hold before becoming Governor-General?",
+    "President of the Senate",
     [
-      "azikiwe"
+      "senate president",
+      "president of senate"
     ],
     [
-      "He was a leading nationalist and journalist.",
-      "He became president in 1963."
+      "He later served as Nigeria’s Governor-General and President.",
+      "The office was in the federal legislature."
     ]
   ],
   [
@@ -4355,15 +4357,15 @@ const rows = [
     "extreme",
     "culture",
     "nigeria",
-    "Which ceremonial parade features elaborately dressed horsemen in northern Nigerian emirates?",
-    "Durbar",
+    "Which method transmits the skills related to Durbar in Kano?",
+    "Informal training and hands-on practice",
     [
-      "durbar horsemen",
-      "durbar"
+      "informal training",
+      "hands on practice"
     ],
     [
-      "It features elaborately dressed horsemen.",
-      "It is held during major Islamic celebrations in some emirates."
+      "Skills such as horse preparation, riding and drumming are passed on this way.",
+      "The knowledge is transmitted within groups associated with the element."
     ]
   ],
   [
@@ -6925,14 +6927,14 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "Which Nigerian festival honours the Yoruba deity Sango in Oyo?",
-    "Sango Festival",
+    "In which month does the Sango Festival of Oyo mark the beginning of the Yoruba Traditional New Year?",
+    "August",
     [
-      "sango"
+      "august"
     ],
     [
-      "It is linked to the Alaafin of Oyo’s cultural traditions.",
-      "It joined UNESCO’s intangible heritage list in 2023."
+      "The festival begins on the Yoruba New Year’s Eve.",
+      "It is celebrated in Oyo and commemorates the deity Sango."
     ]
   ],
   [
