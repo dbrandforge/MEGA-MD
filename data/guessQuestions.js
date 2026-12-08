@@ -13080,14 +13080,14 @@ const rows = [
     "hard",
     "international",
     "international",
-    "Which country contains the Atacama Desert?",
+    "Which South American country contains most of the Atacama Desert?",
     "Chile",
     [
       "chile"
     ],
     [
-      "It is one of the driest non-polar deserts.",
-      "It lies along the Pacific coast of South America."
+      "The desert stretches along the Pacific coast of northern Chile.",
+      "It is one of the driest non-polar deserts."
     ]
   ],
   [
@@ -13108,14 +13108,14 @@ const rows = [
     "hard",
     "international",
     "international",
-    "Which country contains the Danakil Depression?",
+    "Which country contains the Dallol hydrothermal field in the Danakil Depression?",
     "Ethiopia",
     [
       "ethiopia"
     ],
     [
-      "It is part of the Afar Triangle.",
-      "It is known for extreme heat and volcanic landscapes."
+      "It lies in the Afar Region.",
+      "The area is known for colourful salt and geothermal formations."
     ]
   ],
   [
