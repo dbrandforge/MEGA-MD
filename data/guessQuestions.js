@@ -12995,7 +12995,7 @@ const rows = [
   [
     "hard",
     "international",
-    "international",
+    "nigeria",
     "Which African kingdom was centred at Benin City’s namesake in present-day Nigeria?",
     "Kingdom of Benin",
     [
