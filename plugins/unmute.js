@@ -6,6 +6,7 @@ import { getCachedGroupMetadata } from '../lib/isOwner.js';
 import { cancelTimedGroupMuteTimer } from './schedule.js';
 import { cancelQuickLock, restoreQuickLock } from './grouplock.js';
 import { scheduleTimedGroupMuteExpiry } from './schedule.js';
+import { sendGroupAll } from '../lib/groupMentions.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
 
 function mention(jid) {
@@ -89,10 +90,7 @@ export default {
                 try { await setManualGroupUnlockOverride(chatId); }
                 catch (error) { console.error('[UNMUTE] Manual schedule override could not be saved:', error.message); }
             }
-            return sock.sendMessage(chatId, {
-                text: '🔊 The group has been unlocked. Members can send messages again.',
-                ...channelInfo
-            }, { quoted: message });
+            return sendGroupAll(sock, chatId, '🔊 The group has been unlocked. Members can send messages again.', channelInfo, { quoted: message });
         });
 
         await softUnmuteUser(chatId, user, sock);
