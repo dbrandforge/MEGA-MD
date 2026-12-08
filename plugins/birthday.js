@@ -22,7 +22,9 @@ async function senderIsGroupAdmin(sock, chatId, senderId, message) {
             normalizeBirthdayUserId(message.key?.participantAlt)
         ].filter(Boolean));
         return (metadata.participants || []).some(participant =>
-            identities.has(normalizeBirthdayUserId(participant.id)) && Boolean(participant.admin)
+            [participant.id, participant.phoneNumber, participant.lid]
+                .filter(Boolean)
+                .some(value => identities.has(normalizeBirthdayUserId(value))) && Boolean(participant.admin)
         );
     } catch (error) {
         console.error('[BIRTHDAY] Could not verify group admin:', error.message);
@@ -35,7 +37,7 @@ function birthdayHelp(isGroup) {
 
 • *.birthday 24/09* — register your birthday once
 • *.birthday* — view your saved date
-${isGroup ? '• *.birthday @member 24/09* — admin registers or changes a member\'s date\\n• *.birthday wish @member* — send a greeting to every shared group and DM\\n• *.birthday test @member* — test the group and DM greeting\\n• *.birthday remove @member* — admin removes a registration' : '• Creators can register or change a member with *.birthday @member 24/09*'}
+${isGroup ? '• *.birthday @member 24/09* — admin registers or changes a member\'s date\n• *.birthday wish @member* — send a greeting to every shared group and DM\n• *.birthday test @member* — test the group and DM greeting\n• *.birthday remove @member* — admin removes a registration' : '• Creators can register or change a member with *.birthday @member 24/09*'}
 
 Your date is stored as day/month only. Members cannot change their own date after registration. Forge Guard sends the greeting to every group where the member and bot are both present, and also sends a DM.`;
 }
@@ -45,7 +47,7 @@ export default {
     aliases: ['bday', 'birthdays'],
     category: 'general',
     description: 'Register and manage birthday greetings.',
-    usage: '.birthday 24/09 | .birthday dm on/off | .birthday list',
+    usage: '.birthday 24/09 | .birthday @member 24/09 | .birthday wish @member | .birthday test @member',
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const senderId = context.senderId || message.key.participant || chatId;
@@ -64,6 +66,35 @@ export default {
             return sock.sendMessage(chatId, { text, ...context.channelInfo }, { quoted: message });
         }
 
+        if (action === 'wish' || action === 'test') {
+            const targetJid = mentioned[0] || (!isGroup ? chatId : null);
+            const authorized = isCreatorOrBot || await senderIsGroupAdmin(sock, chatId, senderId, message);
+            if (!targetJid || !authorized) {
+                return sock.sendMessage(chatId, {
+                    text: 'Only a group admin or creator can use .birthday ' + action + ' @member. Mention the member to continue.',
+                    ...context.channelInfo
+                }, { quoted: message });
+            }
+            const targetKey = normalizeBirthdayUserId(targetJid);
+            const targetRecord = registry.users[targetKey];
+            if (!targetRecord?.birthday) {
+                return sock.sendMessage(chatId, {
+                    text: 'That member has no registered birthday yet. Register it first with .birthday @member DD/MM.',
+                    ...context.channelInfo
+                }, { quoted: message });
+            }
+            const result = await sendBirthdayGreetingsToUser(sock, targetJid, cleanName(targetRecord.name, targetKey), {
+                groupId: action === 'test' && isGroup ? chatId : null,
+                test: action === 'test'
+            });
+            return sock.sendMessage(chatId, {
+                text: result.failed
+                    ? '⚠️ Birthday ' + action + ' completed with ' + result.failed + ' delivery failure(s). Check the logs for failed destinations.'
+                    : '✅ Birthday ' + action + ' sent: ' + result.groupsSent + ' group greeting(s), ' + result.dmsSent + ' DM greeting(s).',
+                ...context.channelInfo
+            }, { quoted: message });
+        }
+
         if (action === 'remove') {
             if (!mentioned.length || (!isCreatorOrBot && !(await senderIsGroupAdmin(sock, chatId, senderId, message)))) {
                 return sock.sendMessage(chatId, { text: 'Only a group admin, the creator or the bot can remove a birthday registration. Mention the member: *.birthday remove @member*.', ...context.channelInfo }, { quoted: message });
@@ -74,6 +105,7 @@ export default {
             }
             delete registry.users[targetKey];
             await saveBirthdayRegistry(registry);
+            await refreshBirthdayCache(sock).catch(error => console.error('[BIRTHDAY] Cache refresh failed:', error.message));
             return sock.sendMessage(chatId, { text: `✅ Birthday registration removed for @${mentioned[0].split('@')[0]}.`, mentions: [mentioned[0]], ...context.channelInfo }, { quoted: message });
         }
 
