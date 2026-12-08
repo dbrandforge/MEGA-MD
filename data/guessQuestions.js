@@ -863,6 +863,331 @@ const rows = [
       "She was born in Warsaw."
     ]
   ]
+,
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Abia State?",
+    "Umuahia",
+    ["umuahia city"],
+    ["It is in southeastern Nigeria.","It is the seat of Abia State government."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Adamawa State?",
+    "Yola",
+    ["yola city"],
+    ["It is in northeastern Nigeria.","It is on the Benue River basin."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Akwa Ibom State?",
+    "Uyo",
+    ["uyo city"],
+    ["It is in the South-South region.","It is known for its stadium and urban development."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Anambra State?",
+    "Awka",
+    ["awka city"],
+    ["It is in southeastern Nigeria.","It is also known for metalworking traditions."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Bauchi State?",
+    "Bauchi",
+    ["bauchi city"],
+    ["The city shares its name with the state.","It is in northeastern Nigeria."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Bayelsa State?",
+    "Yenagoa",
+    ["yenagoa city"],
+    ["It is in the Niger Delta.","It became a state capital when Bayelsa was created in 1996."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Benue State?",
+    "Makurdi",
+    ["makurdi city"],
+    ["It lies along the Benue River.","It is a major agricultural centre."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Borno State?",
+    "Maiduguri",
+    ["maiduguri city"],
+    ["It is in northeastern Nigeria.","It is also known as the Borno State capital city."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Cross River State?",
+    "Calabar",
+    ["calabar city"],
+    ["It is a historic coastal city.","It hosts the annual Calabar Carnival."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Delta State?",
+    "Asaba",
+    ["asaba city"],
+    ["It is on the western bank of the Niger River.","It became the state capital after Delta State was created."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Ebonyi State?",
+    "Abakaliki",
+    ["abakaliki city"],
+    ["It is in southeastern Nigeria.","The area is known for rice production."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Edo State?",
+    "Benin City",
+    ["benin"],
+    ["It is the historic centre of the Benin Kingdom.","It is in southern Nigeria."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Ekiti State?",
+    "Ado-Ekiti",
+    ["ado ekiti","ado"],
+    ["It is in southwestern Nigeria.","The city gives the state capital its name."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Enugu State?",
+    "Enugu",
+    ["enugu city"],
+    ["It is associated with Nigeria’s coal-mining history.","It is in the southeast."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Gombe State?",
+    "Gombe",
+    ["gombe city"],
+    ["The city shares its name with the state.","It is in northeastern Nigeria."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Imo State?",
+    "Owerri",
+    ["owerri city"],
+    ["It is in southeastern Nigeria.","It is known for its hospitality and food culture."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Jigawa State?",
+    "Dutse",
+    ["dutse city"],
+    ["It is in northern Nigeria.","It became the capital when Jigawa State was created in 1991."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Kaduna State?",
+    "Kaduna",
+    ["kaduna city"],
+    ["It is an important northern Nigerian centre.","The city shares its name with the state."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Kano State?",
+    "Kano",
+    ["kano city"],
+    ["It is a historic commercial centre.","It is one of northern Nigeria’s largest cities."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Katsina State?",
+    "Katsina",
+    ["katsina city"],
+    ["The city shares its name with the state.","It is known for its historic emirate."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Kebbi State?",
+    "Birnin Kebbi",
+    ["birnin kebbi city"],
+    ["It is in northwestern Nigeria.","It is the seat of the Kebbi State government."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Kogi State?",
+    "Lokoja",
+    ["lokoja city"],
+    ["It is near the confluence of the Niger and Benue rivers.","It has an important place in Nigerian colonial history."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Kwara State?",
+    "Ilorin",
+    ["ilorin city"],
+    ["It is a major city in north-central Nigeria.","It is the centre of the Ilorin Emirate."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Lagos State?",
+    "Ikeja",
+    ["ikeja city"],
+    ["It is in the Lagos metropolitan area.","The state government is headquartered there."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Nasarawa State?",
+    "Lafia",
+    ["lafia city"],
+    ["It is in north-central Nigeria.","It is the seat of the state government."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Niger State?",
+    "Minna",
+    ["minna city"],
+    ["It is in north-central Nigeria.","It is a major railway town."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Ogun State?",
+    "Abeokuta",
+    ["abeokuta city"],
+    ["Its name is often translated as 'under the rock'.","Olumo Rock is a major landmark there."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Ondo State?",
+    "Akure",
+    ["akure city"],
+    ["It is in southwestern Nigeria.","It is the seat of the Ondo State government."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Osun State?",
+    "Osogbo",
+    ["osogbo city"],
+    ["It is associated with the Osun-Osogbo Sacred Grove.","It is in southwestern Nigeria."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Oyo State?",
+    "Ibadan",
+    ["ibadan city"],
+    ["It is one of West Africa’s largest historic cities.","The University of Ibadan is located there."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Plateau State?",
+    "Jos",
+    ["jos city"],
+    ["It is known for its cooler climate and plateau setting.","It has a history linked to tin mining."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Rivers State?",
+    "Port Harcourt",
+    ["portharcourt","port harcourt city"],
+    ["It is a major Niger Delta port city.","It is an important centre for Nigeria’s oil industry."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Sokoto State?",
+    "Sokoto",
+    ["sokoto city"],
+    ["It is a historic centre of the Sokoto Caliphate.","It is in northwestern Nigeria."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Taraba State?",
+    "Jalingo",
+    ["jalingo city"],
+    ["It is in northeastern Nigeria.","It is the seat of the Taraba State government."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Yobe State?",
+    "Damaturu",
+    ["damaturu city"],
+    ["It is in northeastern Nigeria.","It became the state capital when Yobe was created in 1991."]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "What is the capital of Zamfara State?",
+    "Gusau",
+    ["gusau city"],
+    ["It is in northwestern Nigeria.","It is the seat of the state government."]
+  ]
 ];
 
 export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
