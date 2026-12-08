@@ -87,6 +87,14 @@ describe('GUESS game', () => {
     expect(updated.scores[player]).toBeGreaterThan(0);
   });
 
+  it('accepts direct concise answers without an answer subcommand', async () => {
+    await run(HOST, ['easy']);
+    const game = state.values.get(GROUP + ':partyGame_identify');
+    const question = GUESS_QUESTIONS.find(item => item.id === game.questionIds[0]);
+    await run('2348000000003@s.whatsapp.net', [question.answer]);
+    expect(state.values.get(GROUP + ':partyGame_identify').questionIndex).toBe(1);
+  });
+
   it('keeps a question open after an incorrect answer', async () => {
     await run(HOST, ['hard']);
     const before = state.values.get(GROUP + ':partyGame_identify');
