@@ -65,14 +65,22 @@ describe('durable daily birthday cache', () => {
     });
 
     it('does not resend completed greetings during the same Lagos day', async () => {
+        mockStore.values.set('global:' + BIRTHDAY_KEY, {
+            users: {
+                '2348000000000': {
+                    userId: '2348000000000', jid: USER, name: 'Ada',
+                    birthday: { day: 13, month: 11 }, groups: {}, deliveries: {}
+                }
+            }
+        });
         const sock = {
             groupFetchAllParticipating: vi.fn(async () => ({
                 [GROUP_A]: { participants: [{ id: USER }] }
             })),
             sendMessage: vi.fn(async () => ({ key: { id: 'sent-message' } }))
         };
-        await checkBirthdayGreetings(sock, new Date('2026-11-12T07:00:00.000Z'));
-        await checkBirthdayGreetings(sock, new Date('2026-11-12T08:00:00.000Z'));
+        await checkBirthdayGreetings(sock, new Date('2026-11-13T07:00:00.000Z'));
+        await checkBirthdayGreetings(sock, new Date('2026-11-13T08:00:00.000Z'));
         expect(sock.sendMessage).toHaveBeenCalledTimes(2);
         expect(sock.groupFetchAllParticipating).toHaveBeenCalledTimes(1);
     });
