@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(480);
+    expect(reviewed).toHaveLength(510);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 480);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 510);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -152,6 +152,19 @@ describe('GUESS game', () => {
     expect(rock.answer).toBe('Zuma Rock');
     const mosque = GUESS_QUESTIONS.find(item => item.prompt === 'Which architectural firm designed the National Mosque in Abuja?');
     expect(mosque.answer).toBe('AIM Consultants Limited');
+  });
+
+  it('corrects the Argungu, Richards Constitution, Chief Justice, poetry and Owu Falls clues', () => {
+    const argungu = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian state hosts the annual Argungu International Fishing and Cultural Festival?');
+    expect(argungu.answer).toBe('Kebbi State');
+    const richards = GUESS_QUESTIONS.find(item => item.prompt === 'In what year did the Richards Constitution come into force in Nigeria?');
+    expect(richards.answer).toBe('1946');
+    const cj = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian jurist became the first indigenous Chief Justice of Nigeria?');
+    expect(cj.answer).toBe('Adetokunbo Ademola');
+    const poet = GUESS_QUESTIONS.find(item => item.prompt === 'Which Ghanaian poet wrote The Anvil and the Hammer?');
+    expect(poet.answer).toBe('Kofi Awoonor');
+    const falls = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian state is home to Owu Falls near Owa-Onire and Owa-Kajola?');
+    expect(falls.answer).toBe('Kwara State');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
