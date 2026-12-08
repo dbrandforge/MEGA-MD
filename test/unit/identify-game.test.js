@@ -68,7 +68,7 @@ describe('GUESS game', () => {
     expect(renderClue('What does the white band on Nigeria’s flag symbolise?'))
       .toBe('The white band on Nigeria’s flag symbolises _____.');
     expect(renderClue('What do the white horses supporting Nigeria’s coat of arms represent?'))
-      .toBe('The white horses supporting Nigeria’s coat of arms represents _____.');
+      .toBe('The white horses supporting Nigeria’s coat of arms represent _____.');
     expect(renderClue('What historic industrial activity is especially documented by the remains at Sukur?'))
       .toBe('The historic industrial activity especially documented by the remains at Sukur is _____.');
     expect(renderClue('What title is used for the traditional political and spiritual head of the Sukur community?'))
