@@ -11587,10 +11587,10 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian military Head of State established the National Directorate of Employment in 1986?",
-    "Ibrahim Babangida",
+    "In which year did the Federal Government approve the establishment of the National Directorate of Employment?",
+    "1986",
     [
-      "babaginda",
+      "nineteen eighty six",
       "ibb"
     ],
     [
@@ -11628,7 +11628,11 @@ const rows = [
     [
       "The constitution commenced on 29 May 1999.",
       "He was the last military Head of State before the Fourth Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://punchng.com/its-false-to-say-military-wrote-1999-constitution-abdulsalami/"
+    }
   ],
   [
     "extreme",
@@ -11718,7 +11722,11 @@ const rows = [
     [
       "It spans Niger and Kwara States.",
       "The park was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -11732,7 +11740,11 @@ const rows = [
     [
       "The objects date to around the ninth century.",
       "They demonstrate advanced copper-alloy casting."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/pt/essays/igbo-ukwu-ca-9th-century"
+    }
   ],
   [
     "extreme",
@@ -11746,7 +11758,11 @@ const rows = [
     [
       "It was practised by specialist guilds.",
       "The works were commissioned by the Oba of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/recovering-benin-bronze"
+    }
   ],
   [
     "extreme",
@@ -12114,7 +12130,11 @@ const rows = [
     [
       "Its capital is Uyo.",
       "The state was created in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://akwaibomstate.gov.ng/about-akwa-ibom/"
+    }
   ],
   [
     "easy",
@@ -12230,7 +12250,11 @@ const rows = [
     [
       "It was the country’s original anthem at independence.",
       "It replaced Arise, O Compatriots."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -12244,21 +12268,29 @@ const rows = [
     [
       "She was a British expatriate living in Nigeria.",
       "The anthem was first adopted in 1960."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
     "Who composed the music for Nigeria’s original national anthem?",
-    "Frances Benda",
+    "Frances Berda",
     [
       "frances benda"
     ],
     [
       "The anthem was called Nigeria, We Hail Thee.",
       "It was adopted at independence."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -12273,7 +12305,11 @@ const rows = [
     [
       "The change took place on 1 October 1978.",
       "The anthem remained in use until 2024."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -12301,7 +12337,11 @@ const rows = [
     [
       "Its capital is Uyo.",
       "It was created alongside Katsina State in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://akwaibomstate.gov.ng/wp-content/uploads/2024/07/2023-AKS-ANNUAL-FINANCIAL-STATEMENTS-AFS.pdf#page=7"
+    }
   ],
   [
     "normal",
@@ -12315,7 +12355,11 @@ const rows = [
     [
       "The exercise brought the country to 36 states.",
       "It took place on 1 October 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archivi.ng/the-archivist/stories/issue-4/independence-day-speeches-nigeria/1996-independence-day-speech"
+    }
   ],
   [
     "normal",
@@ -12330,7 +12374,11 @@ const rows = [
     [
       "The exercise increased the federation to 36 states.",
       "It was the last major state-creation exercise."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archivi.ng/the-archivist/stories/issue-4/independence-day-speeches-nigeria/1996-independence-day-speech"
+    }
   ],
   [
     "normal",
@@ -12344,7 +12392,11 @@ const rows = [
     [
       "It was created on 27 August 1991.",
       "It shares its origin in Gongola State with Adamawa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://teras.tetfund.gov.ng/api/asset/document/5a794cca-706b-46b6-88ee-823d2e5dbc24#page=85"
+    }
   ],
   [
     "normal",
@@ -12359,7 +12411,11 @@ const rows = [
     [
       "It features mounted horsemen and royal processions.",
       "It is associated with Eid celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895?RL=01895"
+    }
   ],
   [
     "normal",
@@ -12373,7 +12429,11 @@ const rows = [
     [
       "The inscription recognises community knowledge and practices.",
       "It is part of Nigeria’s intangible cultural heritage list."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
@@ -12387,7 +12447,11 @@ const rows = [
     [
       "It is associated with Yoruba communities.",
       "It includes masked performances and songs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oral-tradition-of-the-gelede-00002"
+    }
   ],
   [
     "normal",
@@ -12401,7 +12465,11 @@ const rows = [
     [
       "It is associated with Yoruba cosmology.",
       "It uses an extensive corpus of oral verses."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/baul-traditions-00146"
+    }
   ],
   [
     "normal",
