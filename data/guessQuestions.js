@@ -14137,7 +14137,11 @@ const rows = [
     [
       "The club is based in Kano.",
       "Its home ground is Sani Abacha Stadium."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanopillars.com.ng/news/sai-masu-gida-players-earn-n1-4m-reward-for-remo-stars-victory/"
+    }
   ],
   [
     "normal",
