@@ -125,7 +125,7 @@ export default {
             const parsed = parseBirthdayDate(dateInput);
             if (!parsed) return sock.sendMessage(chatId, { text: 'Invalid date. Use DD/MM, for example *.birthday @member 24/09*.', ...context.channelInfo }, { quoted: message });
             const targetJid = mentioned[0];
-            const targetKey = normalizeBirthdayUserId(targetJid);
+            const targetKey = await findBirthdayRecordKey(sock, registry, targetJid);
             const record = registry.users[targetKey] || { userId: targetKey, name: cleanName('', targetKey), groups: {}, deliveries: {} };
             record.birthday = parsed;
             record.jid = targetJid;
