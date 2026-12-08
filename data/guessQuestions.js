@@ -12,7 +12,11 @@ const rows = [
     [
       "The date is marked annually as Independence Day.",
       "It was the start of the 1960s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "easy",
@@ -26,7 +30,11 @@ const rows = [
     [
       "It happened three years after independence.",
       "The first president was Nnamdi Azikiwe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "easy",
@@ -40,7 +48,11 @@ const rows = [
     [
       "It remains a major commercial centre.",
       "The federal capital moved in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -55,7 +67,11 @@ const rows = [
     [
       "He later became the first Governor-General of amalgamated Nigeria.",
       "His wife was Flora Shaw."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hanotech.co.za/nhc/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -69,7 +85,11 @@ const rows = [
     [
       "It occurred during British colonial rule.",
       "It preceded independence by 46 years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -84,7 +104,11 @@ const rows = [
     [
       "It flows through West Africa.",
       "Its delta is in southern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://foreignaffairs.gov.ng/nigeria/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -99,7 +123,11 @@ const rows = [
     [
       "Lokoja is in Kogi State.",
       "The confluence is a well-known Nigerian landmark."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "easy",
@@ -113,7 +141,11 @@ const rows = [
     [
       "It is part of the Atlantic Ocean.",
       "Nigeria’s coastline faces this gulf."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -127,7 +159,11 @@ const rows = [
     [
       "It shares a land border with Nigeria.",
       "Its capital is Porto-Novo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -141,7 +177,11 @@ const rows = [
     [
       "It shares a long land border with Nigeria.",
       "The border includes the area around the Mandara Mountains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -156,7 +196,11 @@ const rows = [
     [
       "It takes place in north-western Nigeria.",
       "Its UNESCO intangible heritage inscription dates to 2016."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "easy",
@@ -170,7 +214,11 @@ const rows = [
     [
       "It is associated with Igbo communities.",
       "UNESCO inscribed it in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -185,7 +233,11 @@ const rows = [
     [
       "It is associated with Yoruba knowledge traditions.",
       "UNESCO inscribed it in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -200,7 +252,11 @@ const rows = [
     [
       "It combines puppetry, masquerade and storytelling.",
       "UNESCO inscribed it in 2019."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -215,7 +271,11 @@ const rows = [
     [
       "It is associated with major Muslim festivals.",
       "UNESCO inscribed it in 2024."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "easy",
@@ -229,7 +289,11 @@ const rows = [
     [
       "It was published in 1958.",
       "The story centres on Okonkwo and an Igbo community."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/"
+    }
   ],
   [
     "easy",
@@ -243,7 +307,11 @@ const rows = [
     [
       "The town is central to his best-known novel.",
       "The novel was first published in 1958."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/"
+    }
   ],
   [
     "easy",
@@ -258,7 +326,11 @@ const rows = [
     [
       "It was her debut novel.",
       "It won the Commonwealth Writers’ Prize for Best First Book in 2005."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hachettebookgroup.com/titles/chimamanda-ngozi-adichie/purple-hibiscus/9781616202415/"
+    }
   ],
   [
     "easy",
@@ -272,7 +344,11 @@ const rows = [
     [
       "It was published in 1964.",
       "It is part of Achebe’s African Trilogy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/node/244935"
+    }
   ],
   [
     "easy",
@@ -286,7 +362,11 @@ const rows = [
     [
       "She was a Senegalese writer, not Nigerian.",
       "The novel is a major work of African feminist literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/so-long-letter-4"
+    }
   ],
   [
     "easy",
@@ -300,7 +380,11 @@ const rows = [
     [
       "She became Nigeria’s first individual Olympic gold medallist.",
       "Her winning jump was 7.12 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/9030784"
+    }
   ],
   [
     "easy",
@@ -314,7 +398,11 @@ const rows = [
     [
       "It was Nigeria’s first Olympic medal.",
       "He competed in the light-middleweight division."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/4785"
+    }
   ],
   [
     "easy",
@@ -328,7 +416,11 @@ const rows = [
     [
       "He later coached Nigeria to the 2013 AFCON title.",
       "He was nicknamed the Big Boss."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-africa-cup-of-nations/news/el-gohary-and-keshi-a-feat-for-two"
+    }
   ],
   [
     "easy",
@@ -342,7 +434,11 @@ const rows = [
     [
       "It is responsible for Nigeria’s space science and technology programme.",
       "Its full name contains the words Space Research and Development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nasrda.gov.ng/faqs/"
+    }
   ],
   [
     "easy",
@@ -357,7 +453,11 @@ const rows = [
     [
       "The agency is commonly called NiMet.",
       "It provides weather and climate services."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nimet.gov.ng/contact"
+    }
   ],
   [
     "easy",
@@ -371,7 +471,11 @@ const rows = [
     [
       "It began as University College Ibadan in 1948.",
       "It became a full university in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ui.edu.ng/content/history"
+    }
   ],
   [
     "easy",
@@ -385,7 +489,11 @@ const rows = [
     [
       "It is in Kaduna State.",
       "It was established in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "easy",
@@ -399,7 +507,11 @@ const rows = [
     [
       "It was formerly known as the University of Ife.",
       "It is in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/about-us/"
+    }
   ],
   [
     "easy",
@@ -414,7 +526,11 @@ const rows = [
     [
       "The beans are soaked and blended.",
       "The mixture is steamed in leaves or containers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigerianembassythehague.nl/wp-content/uploads/2023/11/Netherlands-Food-Cuisine-Final-print-version_compressed.pdf#page=27"
+    }
   ],
   [
     "easy",
@@ -428,7 +544,11 @@ const rows = [
     [
       "It is boiled before pounding.",
       "The finished food is often served with soup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/t0207e/t0207e06.htm"
+    }
   ],
   [
     "easy",
@@ -442,7 +562,11 @@ const rows = [
     [
       "It is commonly eaten with soups such as egusi or okra.",
       "Its main ingredient is processed cassava granules."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://agriculture.gov.ng/wp-content/uploads/2024/06/HarvestPlus-Recipe-Book.pdf#page=26"
+    }
   ],
   [
     "easy",
@@ -456,7 +580,11 @@ const rows = [
     [
       "The soup is associated with the Efik and Ibibio people.",
       "Ugu is another important vegetable in the dish."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/edikang-ikong/"
+    }
   ],
   [
     "easy",
@@ -470,7 +598,11 @@ const rows = [
     [
       "It uses afang leaves and waterleaf.",
       "It is popular in Akwa Ibom and Cross River States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/peoples/ibibio/"
+    }
   ],
   [
     "easy",
@@ -484,7 +616,11 @@ const rows = [
     [
       "The phrase means the house of the ruler.",
       "Hausa is widely spoken in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/b96a1699-b41b-48b8-840d-65a4f29d776b/content#page=56"
+    }
   ],
   [
     "easy",
@@ -499,7 +635,11 @@ const rows = [
     [
       "It is a common expression of gratitude.",
       "The language is widely spoken in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://en.wiktionary.org/wiki/%E1%BA%B9_%E1%B9%A3e"
+    }
   ],
   [
     "easy",
@@ -515,7 +655,11 @@ const rows = [
     [
       "It asks whether the person has woken up.",
       "A common regional alternative is Ị saala chi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://igboapp.com/index.php/lesson-5-greetings-in-igbo-ekele-nigbo/"
+    }
   ],
   [
     "easy",
@@ -529,7 +673,11 @@ const rows = [
     [
       "The plateau is in the south-eastern part of the state.",
       "It is known for its high elevation and cool climate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -543,7 +691,11 @@ const rows = [
     [
       "The reserve is known for wildlife and warm springs.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "normal",
@@ -558,7 +710,11 @@ const rows = [
     [
       "He took office at independence in 1960.",
       "He remained prime minister until the 1966 coup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/balewa.html"
+    }
   ],
   [
     "normal",
@@ -573,7 +729,11 @@ const rows = [
     [
       "He had served as Governor-General before the republic.",
       "He was popularly called Zik of Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "normal",
@@ -588,7 +748,11 @@ const rows = [
     [
       "The party was Nigeria’s first political party.",
       "He is often described as a father of Nigerian nationalism."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "normal",
@@ -602,7 +766,11 @@ const rows = [
     [
       "It was named after Governor Arthur Richards.",
       "It followed the Clifford Constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=160"
+    }
   ],
   [
     "normal",
@@ -616,7 +784,11 @@ const rows = [
     [
       "It followed consultations across Nigeria.",
       "It was named after Governor John Macpherson."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "normal",
@@ -630,7 +802,11 @@ const rows = [
     [
       "It followed the Macpherson Constitution.",
       "It was named after Oliver Lyttelton."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=160"
+    }
   ],
   [
     "normal",
@@ -644,7 +820,11 @@ const rows = [
     [
       "He was also Nigeria’s first indigenous Governor-General.",
       "The university opened at Nsukka in 1960."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/wp-content/uploads/2023/12/2016-2018-Calendar-Full-Document.pdf"
+    }
   ],
   [
     "normal",
@@ -658,7 +838,11 @@ const rows = [
     [
       "He took office in 1960.",
       "He succeeded the British Governor-General James Robertson."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "normal",
@@ -673,7 +857,11 @@ const rows = [
     [
       "The declaration was made on 30 May 1967.",
       "It led to the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/copr/Nigeria.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -687,7 +875,11 @@ const rows = [
     [
       "The conflict began in 1967.",
       "Biafra surrendered in January of that year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/copr/Nigeria.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -701,7 +893,11 @@ const rows = [
     [
       "The confluence is at Lokoja.",
       "Lokoja is the state capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "normal",
@@ -715,7 +911,11 @@ const rows = [
     [
       "It is in the Mambilla region.",
       "Its elevation is about 2,419 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/tourism"
+    }
   ],
   [
     "normal",
@@ -730,7 +930,11 @@ const rows = [
     [
       "It flows through the Lake Chad basin.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "normal",
@@ -744,7 +948,11 @@ const rows = [
     [
       "It is shared by several countries.",
       "Its shoreline has changed significantly over time."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "normal",
@@ -758,7 +966,11 @@ const rows = [
     [
       "It is in the highlands near the Cameroon border.",
       "The resort is associated with the Obudu Plateau."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pppportal.ipb.cr.gov.ng/projectDetail.php?pppID=1"
+    }
   ],
   [
     "normal",
@@ -773,7 +985,11 @@ const rows = [
     [
       "It is Nigeria’s largest national park.",
       "The park spans two north-eastern states."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "normal",
@@ -787,7 +1003,11 @@ const rows = [
     [
       "It protects lowland rainforest.",
       "It is near Benin City."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "normal",
@@ -801,7 +1021,11 @@ const rows = [
     [
       "It is celebrated in Oyo.",
       "UNESCO inscribed it in 2023."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
@@ -815,7 +1039,11 @@ const rows = [
     [
       "It honours the spiritual power of women.",
       "UNESCO inscribed the tradition in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
@@ -830,7 +1058,11 @@ const rows = [
     [
       "The celebrations fall in the ninth and twelfth months of the Muslim calendar.",
       "The Kano procession centres on the Emir and his retinue."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "normal",
@@ -844,7 +1076,11 @@ const rows = [
     [
       "It is held in Cross River State.",
       "It is often promoted as Africa’s biggest street party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://carnival.crossriverstate.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -858,7 +1094,11 @@ const rows = [
     [
       "The celebration is associated with the Osun River.",
       "The sacred grove nearby is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunosogbo.ng/about"
+    }
   ],
   [
     "normal",
@@ -872,7 +1112,11 @@ const rows = [
     [
       "Ezeulu is a chief priest.",
       "The story is set during colonial rule."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/chinua-achebe/religion-and-power-in-africa-arrow-of-god/403261F8A985C214DDC60156C5E50151"
+    }
   ],
   [
     "normal",
@@ -886,7 +1130,11 @@ const rows = [
     [
       "It is a prison memoir.",
       "It recounts his detention during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.statehouse.gov.ng/cgi-bin/koha/opac-detail.pl?biblionumber=8216"
+    }
   ],
   [
     "normal",
@@ -900,7 +1148,11 @@ const rows = [
     [
       "It features the spirit-child Azaro.",
       "It won the Booker Prize in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "normal",
@@ -914,7 +1166,11 @@ const rows = [
     [
       "It was published in 2017.",
       "The novel explores marriage, family and grief."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ayobamiadebayo.com/about-ayobami/"
+    }
   ],
   [
     "normal",
@@ -928,7 +1184,11 @@ const rows = [
     [
       "It was published in 2010.",
       "The story is set in a polygamous household."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://serpentstail.com/work/the-secret-lives-of-baba-segis-wives/"
+    }
   ],
   [
     "normal",
@@ -942,7 +1202,11 @@ const rows = [
     [
       "The final was played in Tunis.",
       "Emmanuel Amunike scored both Nigerian goals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/media/05ebfeih/ultimate-media-guide-afcon25.pdf#page=68"
+    }
   ],
   [
     "normal",
@@ -956,7 +1220,11 @@ const rows = [
     [
       "The final was played in Johannesburg.",
       "Sunday Mba scored the only goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=lak02786kNU"
+    }
   ],
   [
     "normal",
@@ -970,7 +1238,11 @@ const rows = [
     [
       "He scored against Bulgaria in 1994.",
       "His goal celebration became an iconic image."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/news/yekini-unforgettable-celebration-1628761"
+    }
   ],
   [
     "normal",
@@ -984,7 +1256,11 @@ const rows = [
     [
       "He was a member of the 1996 Olympic gold-winning team.",
       "He played for Ajax and Arsenal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -998,7 +1274,11 @@ const rows = [
     [
       "She finished behind Gail Devers.",
       "She later competed for Spain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/88320"
+    }
   ],
   [
     "normal",
@@ -1012,7 +1292,11 @@ const rows = [
     [
       "She also won silver in the 4 × 400 metres relay.",
       "Her individual event is one lap of the track."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/65065"
+    }
   ],
   [
     "normal",
@@ -1028,7 +1312,11 @@ const rows = [
     [
       "She reached the final of the women’s freestyle event.",
       "She lost the final to Tamyra Mensah-Stock of the United States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cms.uww.org/article/wrestletokyo-olympic-games-preview-130kg?page=19"
+    }
   ],
   [
     "normal",
@@ -1043,7 +1331,11 @@ const rows = [
     [
       "They defeated Angola in the final.",
       "It was Nigeria’s first title in the competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fiba.basketball/en/news/team-profile-what-has-happened-to-nigeria-since-their-historic-2015-title"
+    }
   ],
   [
     "normal",
@@ -1058,7 +1350,11 @@ const rows = [
     [
       "It is commonly abbreviated NNPC Ltd.",
       "It became a limited liability company in 2022."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nnpcgroup.com/who-we-are/"
+    }
   ],
   [
     "normal",
@@ -1072,7 +1368,11 @@ const rows = [
     [
       "It was established in 1958.",
       "It began operations in 1959."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "normal",
@@ -1086,7 +1386,11 @@ const rows = [
     [
       "The African Development Bank is headquartered in Abidjan.",
       "Its Nigeria Country Department is based in the capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.afdb.org/en/about-us/organisational-structure/complexes/country-regional-programs-policy/country-office-contacts"
+    }
   ],
   [
     "hard",
@@ -1100,7 +1404,11 @@ const rows = [
     [
       "It became an influential nationalist newspaper.",
       "Macaulay was a founder of the NNDP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid:ece31052-81b7-45e7-be91-0cad322334a5/files/m5fea6294fac7f18da88a78b73cac105b"
+    }
   ],
   [
     "hard",
@@ -1114,7 +1422,11 @@ const rows = [
     [
       "It emerged in Lagos.",
       "It preceded the major regional parties of the 1950s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=16"
+    }
   ],
   [
     "hard",
@@ -1130,7 +1442,11 @@ const rows = [
     [
       "It protested taxation and warrant chiefs.",
       "The protests spread across parts of present-day Abia and Imo States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781405198073.wbierp1604"
+    }
   ],
   [
     "hard",
@@ -1144,7 +1460,11 @@ const rows = [
     [
       "He was a journalist and politician.",
       "The motion was debated in the House of Representatives."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.cambridge.org/97810093/37182/frontmatter/9781009337182_frontmatter.pdf#page=17"
+    }
   ],
   [
     "hard",
@@ -1158,7 +1478,11 @@ const rows = [
     [
       "He was Premier of Northern Nigeria.",
       "He founded Ahmadu Bello University."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/FeaturesCoins.html"
+    }
   ],
   [
     "hard",
@@ -1173,7 +1497,11 @@ const rows = [
     [
       "He came to power in January 1966.",
       "He was assassinated later that year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/005d18cc-9cf0-48c7-908e-43bcf9679557"
+    }
   ],
   [
     "hard",
@@ -1187,7 +1515,11 @@ const rows = [
     [
       "Shehu Shagari became president.",
       "The 1979 Constitution introduced a presidential system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archive.ipu.org/parline-e/reports/arc/NIGERIA_1979_E.PDF#page=2"
+    }
   ],
   [
     "hard",
@@ -1201,7 +1533,11 @@ const rows = [
     [
       "He was re-elected in 1983.",
       "His government was overthrown in December 1983."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1979-october-1-alhaji-shehu-shagari-was-sworn-in-as-president/"
+    }
   ],
   [
     "hard",
@@ -1215,7 +1551,11 @@ const rows = [
     [
       "He became Head of State in 1998.",
       "The Fourth Republic began on 29 May 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/global/human_rights/1998_hrp_report/nigeria.html"
+    }
   ],
   [
     "hard",
@@ -1229,7 +1569,11 @@ const rows = [
     [
       "It is in Plateau State.",
       "Tin mining historically shaped the region’s economy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/hill-refuges-of-the-jos-plateau-a-historiographical-examination/807BFC2C95251469CA06352502EC3EFF"
+    }
   ],
   [
     "hard",
@@ -1244,7 +1588,11 @@ const rows = [
     [
       "The range lies in the highlands near the Nigeria–Cameroon border.",
       "Gangirwal is another prominent peak in the same mountain area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "hard",
@@ -1258,7 +1606,11 @@ const rows = [
     [
       "It joins the Niger at Lokoja.",
       "It is one of the country’s two principal rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "hard",
@@ -1272,7 +1624,11 @@ const rows = [
     [
       "The falls are on the Gurara River.",
       "They lie near Suleja and Abuja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "hard",
@@ -1286,7 +1642,11 @@ const rows = [
     [
       "Its terracotta figures date back more than two millennia.",
       "The culture is named after a village in Kaduna State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "hard",
@@ -1301,7 +1661,11 @@ const rows = [
     [
       "Many works were made by specialist guilds.",
       "The plaques are commonly called the Benin Bronzes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "hard",
@@ -1315,7 +1679,11 @@ const rows = [
     [
       "The museum is on Onikan.",
       "It is operated by the National Commission for Museums and Monuments."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "hard",
@@ -1329,7 +1697,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "It became a UNESCO World Heritage Site in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "hard",
@@ -1343,7 +1715,11 @@ const rows = [
     [
       "It is in Kwara State.",
       "The figures are carved soapstone sculptures."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/soapstone-sculptures-esie"
+    }
   ],
   [
     "hard",
@@ -1357,7 +1733,11 @@ const rows = [
     [
       "It was published in 1965.",
       "The novel explores a group of young Nigerian intellectuals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/interpreters-4"
+    }
   ],
   [
     "hard",
@@ -1371,7 +1751,11 @@ const rows = [
     [
       "It was published in 1984.",
       "She is a prominent Nigerian woman novelist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_stillborn.html?id=dasOAQAAMAAJ"
+    }
   ],
   [
     "hard",
@@ -1385,7 +1769,11 @@ const rows = [
     [
       "It was published in 1976.",
       "The story follows Aku-nna."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Bride_Price.html?id=upxaAAAAMAAJ"
+    }
   ],
   [
     "hard",
@@ -1399,7 +1787,11 @@ const rows = [
     [
       "It won the 2003 Commonwealth Writers’ Prize for Best First Book, Africa.",
       "The novel is set during military rule."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://wwnorton.co.uk/books/9780393325119-waiting-for-an-angel"
+    }
   ],
   [
     "hard",
@@ -1413,7 +1805,11 @@ const rows = [
     [
       "It was his debut novel.",
       "The story is set in 1990s Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hachettebookgroup.com/contributor/chigozie-obioma/"
+    }
   ],
   [
     "hard",
@@ -1427,7 +1823,11 @@ const rows = [
     [
       "It was shortlisted for the 2019 Booker Prize.",
       "The narrator is a chi, or guardian spirit."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/an-orchestra-of-minorities"
+    }
   ],
   [
     "hard",
@@ -1441,7 +1841,11 @@ const rows = [
     [
       "The goal came against Burkina Faso.",
       "The match finished 1–0."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=lak02786kNU"
+    }
   ],
   [
     "hard",
@@ -1456,7 +1860,11 @@ const rows = [
     [
       "Nigeria finished third in the Olympic final in Barcelona.",
       "She was part of the Nigerian relay quartet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73968"
+    }
   ],
   [
     "hard",
@@ -1471,7 +1879,11 @@ const rows = [
     [
       "The team included Olapade Adeniken and Davidson Ezinwa.",
       "The final was held at the 1992 Olympics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/64093"
+    }
   ],
   [
     "hard",
@@ -1485,7 +1897,11 @@ const rows = [
     [
       "The club is based in Aba.",
       "It became the first Nigerian club to win the competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/"
+    }
   ],
   [
     "hard",
@@ -1499,7 +1915,11 @@ const rows = [
     [
       "It retained the title after winning in 2003.",
       "The club is based in Aba, Abia State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/"
+    }
   ],
   [
     "extreme",
@@ -1513,7 +1933,11 @@ const rows = [
     [
       "It was named after Governor Hugh Clifford.",
       "It allowed elected representatives mainly from Lagos and Calabar."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -1527,7 +1951,11 @@ const rows = [
     [
       "It formed a coalition with the NCNC.",
       "Abubakar Tafawa Balewa became Prime Minister."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=87"
+    }
   ],
   [
     "extreme",
@@ -1542,7 +1970,11 @@ const rows = [
     [
       "It was a major nationalist party.",
       "Azikiwe was its most prominent leader."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "extreme",
@@ -1556,7 +1988,11 @@ const rows = [
     [
       "He ruled for about six months.",
       "He was killed in the July 1966 counter-coup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/005d18cc-9cf0-48c7-908e-43bcf9679557"
+    }
   ],
   [
     "extreme",
@@ -1570,7 +2006,11 @@ const rows = [
     [
       "The announcement preceded the declaration of Biafra.",
       "The new states replaced the four regions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d194"
+    }
   ],
   [
     "extreme",
@@ -1584,7 +2024,11 @@ const rows = [
     [
       "It followed the 1953 constitutional crisis.",
       "The constitution established a clearer federal structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "extreme",
@@ -1599,7 +2043,11 @@ const rows = [
     [
       "He was Governor of Nigeria from 1943 to 1948.",
       "The constitution took effect in 1946."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -1614,7 +2062,11 @@ const rows = [
     [
       "He ruled from 1985 to 1993.",
       "He was known by the initials IBB."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.cambridge.org/97805218/62943/frontmatter/9780521862943_frontmatter.pdf#page=17"
+    }
   ],
   [
     "extreme",
@@ -1629,7 +2081,11 @@ const rows = [
     [
       "The election was widely considered to have been won by Moshood Abiola.",
       "The annulment triggered a major political crisis."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/background_notes/nigeria_0008_bgn.html"
+    }
   ],
   [
     "extreme",
@@ -1643,7 +2099,11 @@ const rows = [
     [
       "Shonekan led the Interim National Government.",
       "The handover took place in August 1993."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hrw.org/reports/1996/Nigeria.htm"
+    }
   ],
   [
     "extreme",
@@ -1655,7 +2115,11 @@ const rows = [
     [
       "It is in the Gotel Mountains near the Nigeria–Cameroon border.",
       "It is the highest point in the Gotel mountain area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -1669,7 +2133,11 @@ const rows = [
     [
       "The rivers drain north-eastern Nigeria.",
       "The basin extends across several countries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "extreme",
@@ -1683,7 +2151,11 @@ const rows = [
     [
       "It lies in Taraba and Adamawa States.",
       "It protects montane and savanna habitats."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "extreme",
@@ -1697,7 +2169,11 @@ const rows = [
     [
       "The river is a tributary of the Niger.",
       "The plateau is in central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://acresal.gov.ng/states/plateau/"
+    }
   ],
   [
     "extreme",
@@ -1711,7 +2187,11 @@ const rows = [
     [
       "The port is in Agaie Local Government Area.",
       "It is an inland port on the River Niger."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/baro-water-port/"
+    }
   ],
   [
     "extreme",
@@ -1725,7 +2205,11 @@ const rows = [
     [
       "Archaeologists excavated thirteen iron-smelting furnaces at the site.",
       "The site is associated with the Nok culture in central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.antiquity.ac.uk/projgall/kahlheber316/"
+    }
   ],
   [
     "extreme",
@@ -1740,7 +2224,11 @@ const rows = [
     [
       "The guild is based in Benin City.",
       "Its craft is associated with the Oba’s palace."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.horniman.ac.uk/object/4393/"
+    }
   ],
   [
     "extreme",
@@ -1754,7 +2242,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "It includes a palace, terraced fields and iron-smelting remains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -1769,7 +2261,11 @@ const rows = [
     [
       "It is in Osogbo, Osun State.",
       "It is associated with the Osun River and Yoruba religion."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng/"
+    }
   ],
   [
     "extreme",
@@ -1783,7 +2279,11 @@ const rows = [
     [
       "It is associated with communities in Anambra State.",
       "UNESCO inscribed Ijele in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ijele-masquerade-00194"
+    }
   ],
   [
     "extreme",
@@ -1797,7 +2297,11 @@ const rows = [
     [
       "He received the prize in 1986.",
       "The award recognised his dramatic and literary work."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chu.cam.ac.uk/fellows/professor-wole-soyinka/"
+    }
   ],
   [
     "extreme",
@@ -1811,7 +2315,11 @@ const rows = [
     [
       "It is a memoir about the Nigerian Civil War.",
       "Achebe died in 2013."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguin.co.uk/books/183886/there-was-a-country-by-achebe-chinua/9780141973678"
+    }
   ],
   [
     "extreme",
@@ -1825,7 +2333,11 @@ const rows = [
     [
       "It was published in 1952.",
       "The novel draws on Yoruba folktales and oral storytelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://groveatlantic.com/book/the-palm-wine-drinkard/"
+    }
   ],
   [
     "extreme",
@@ -1839,7 +2351,11 @@ const rows = [
     [
       "It is known for its experimental language.",
       "Okara was also a poet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/voice-6"
+    }
   ],
   [
     "extreme",
@@ -1853,7 +2369,11 @@ const rows = [
     [
       "It was published in 1966.",
       "The story is set in an Igbo village community."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://libcat.kyu.ac.ug/cgi-bin/koha/opac-detail.pl?biblionumber=38931"
+    }
   ],
   [
     "extreme",
@@ -1867,7 +2387,11 @@ const rows = [
     [
       "It was published in 1976.",
       "The novel is set during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ttl.run.edu.ng/bib/26849"
+    }
   ],
   [
     "extreme",
@@ -1881,7 +2405,11 @@ const rows = [
     [
       "It was published in 1993.",
       "It continues the story of Azaro."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/124276/songs-of-enchantment-by-ben-okri/"
+    }
   ],
   [
     "extreme",
@@ -1895,7 +2423,11 @@ const rows = [
     [
       "He won the final in 20.47 seconds in Sydney.",
       "He completed a sprint double by also winning the 100 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/the-dawn-of-portuguese-sprinting"
+    }
   ],
   [
     "extreme",
@@ -1909,7 +2441,11 @@ const rows = [
     [
       "The championships were held in Seville.",
       "She later represented Spain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6939522?eventId=10229522"
+    }
   ],
   [
     "extreme",
@@ -1923,7 +2459,11 @@ const rows = [
     [
       "The championships were held in Moscow.",
       "She also won bronze in the 200 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7003368?eventId=10229528"
+    }
   ],
   [
     "extreme",
@@ -1937,7 +2477,11 @@ const rows = [
     [
       "The championships were held in Rome.",
       "He also held the African record for the event for many years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6986221?eventId=10229631"
+    }
   ],
   [
     "extreme",
@@ -1951,7 +2495,11 @@ const rows = [
     [
       "The club was established in November 1976.",
       "Its home city is Aba, in Abia State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/history/"
+    }
   ],
   [
     "extreme",
@@ -1965,7 +2513,11 @@ const rows = [
     [
       "It was established by the Central Bank of Nigeria Act 1958.",
       "The first Governor was Roy Pentelow Fenton."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/AboutCBN/History.html"
+    }
   ],
   [
     "easy",
@@ -1979,7 +2531,11 @@ const rows = [
     [
       "It is a party favourite.",
       "It is often served with fried plantain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigerianembassythehague.nl/wp-content/uploads/2023/11/Netherlands-Food-Cuisine-Culture-Final-print-version_compressed.pdf#page=15"
+    }
   ],
   [
     "easy",
@@ -1993,7 +2549,11 @@ const rows = [
     [
       "It is popular across Nigeria.",
       "Its key ingredient is melon seed."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/egusi/"
+    }
   ],
   [
     "easy",
@@ -2007,7 +2567,11 @@ const rows = [
     [
       "It is deep-fried.",
       "Its main ingredient is blended beans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/akara/"
+    }
   ],
   [
     "easy",
@@ -2022,7 +2586,11 @@ const rows = [
     [
       "It is used in pepper soup and stew.",
       "It is a hot pepper."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/ata-rodo/"
+    }
   ],
   [
     "easy",
@@ -2036,7 +2604,11 @@ const rows = [
     [
       "He is an Afrobeats artist from Benin City.",
       "His stage name has four letters."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mavinrecords.com/artists/rema/"
+    }
   ],
   [
     "easy",
@@ -2051,7 +2623,11 @@ const rows = [
     [
       "He released the album African Giant.",
       "His real name is Damini Ogulu."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/african-giant/1471446047"
+    }
   ],
   [
     "easy",
@@ -2066,7 +2642,11 @@ const rows = [
     [
       "He is also known as Starboy.",
       "His real name is Ayodeji Balogun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.grammy.com/songs/essence-3/"
+    }
   ],
   [
     "easy",
@@ -2080,7 +2660,11 @@ const rows = [
     [
       "Its capital is Ilorin.",
       "The nickname refers to harmony."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/discover-kwara/history-society/"
+    }
   ],
   [
     "easy",
@@ -2094,7 +2678,11 @@ const rows = [
     [
       "It is Nigeria’s largest commercial centre.",
       "The airport is named after a former head of state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://faan.gov.ng/contact/"
+    }
   ],
   [
     "easy",
@@ -2108,7 +2696,11 @@ const rows = [
     [
       "It is common on Nigerian roads.",
       "Think Corolla."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://global.toyota/en/mobility/toyota-brand/gallery/"
+    }
   ],
   [
     "easy",
@@ -2122,7 +2714,11 @@ const rows = [
     [
       "Its capital is Paris.",
       "The landmark stands in Paris."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.toureiffel.paris/en"
+    }
   ],
   [
     "easy",
@@ -2136,7 +2732,11 @@ const rows = [
     [
       "It is an island country in East Asia.",
       "Its capital is Tokyo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
   ],
   [
     "normal",
@@ -2150,7 +2750,11 @@ const rows = [
     [
       "It is associated with the Efik and Ibibio people.",
       "It is a rich vegetable soup from Cross River and Akwa Ibom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/edikang-ikong/"
+    }
   ],
   [
     "normal",
@@ -2164,7 +2768,11 @@ const rows = [
     [
       "It has a strong aroma.",
       "It is made by fermenting locust beans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564609/"
+    }
   ],
   [
     "normal",
@@ -2179,7 +2787,11 @@ const rows = [
     [
       "It produces a characteristic draw.",
       "It comes from the African bush mango tree."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://naerls.gov.ng/wp-content/uploads/2022/11/Production-and-utilization-of-ogbono-Irvingia-Gabonensis.pdf#page=14"
+    }
   ],
   [
     "normal",
@@ -2193,7 +2805,11 @@ const rows = [
     [
       "It is a major economic hub.",
       "Its capital is Ikeja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lasbca.lagosstate.gov.ng/sanwo-olu-launches-rebranded-certificate-of-fitness-for-habitation/"
+    }
   ],
   [
     "normal",
@@ -2207,7 +2823,11 @@ const rows = [
     [
       "Its capital shares the state’s name.",
       "Coal mining shaped its history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nipc.gov.ng/nigeria/enugu"
+    }
   ],
   [
     "normal",
@@ -2221,7 +2841,11 @@ const rows = [
     [
       "It is an important northern Nigerian centre.",
       "The city shares its name with its state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kdsg.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -2235,7 +2859,11 @@ const rows = [
     [
       "She is married to Adekunle Gold.",
       "Her full first name is Simisola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=-L8hLkg21MQ"
+    }
   ],
   [
     "normal",
@@ -2249,7 +2877,11 @@ const rows = [
     [
       "She is a Nigerian film director.",
       "Both films are Nollywood productions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://theweddingpartymovies.com/kemi-adetiba-director/"
+    }
   ],
   [
     "normal",
@@ -2263,7 +2895,11 @@ const rows = [
     [
       "It is in the Middle East.",
       "Petra is famous for rock-cut architecture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/326"
+    }
   ],
   [
     "normal",
@@ -2277,7 +2913,11 @@ const rows = [
     [
       "Its logo is circular and blue-white.",
       "Its initials stand for Bayerische Motoren Werke."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bmwusa.com/all-bmws.html"
+    }
   ],
   [
     "hard",
@@ -2292,7 +2932,11 @@ const rows = [
     [
       "He was a member of the Ogoni people.",
       "He founded MOSOP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.goldmanprize.org/recipient/ken-saro-wiwa/"
+    }
   ],
   [
     "hard",
@@ -2307,7 +2951,11 @@ const rows = [
     [
       "It happened under Lord Lugard.",
       "It created the colonial entity called Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://2023census.gov.ng/pages/history-of-census"
+    }
   ],
   [
     "hard",
@@ -2321,7 +2969,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "Its capital is Yola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://adamawastate.gov.ng/history/"
+    }
   ],
   [
     "hard",
@@ -2336,7 +2988,11 @@ const rows = [
     [
       "He is a pioneer of modern juju music.",
       "His surname is Adé."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://copyright.gov.ng/king-sunny-ade/"
+    }
   ],
   [
     "hard",
@@ -2351,7 +3007,11 @@ const rows = [
     [
       "It is near Osogbo.",
       "It is a sacred Yoruba landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1118/"
+    }
   ],
   [
     "hard",
@@ -2365,7 +3025,11 @@ const rows = [
     [
       "The novel is partly set during the Nigerian Civil War.",
       "She also wrote Americanah."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "hard",
@@ -2379,7 +3043,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "Its name contains the state name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kebbistate.gov.ng/about-kebbi-state"
+    }
   ],
   [
     "hard",
@@ -2393,7 +3061,11 @@ const rows = [
     [
       "The novel was first published by Heinemann.",
       "It became one of the most widely read works of African literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/things-fall-apart-14"
+    }
   ],
   [
     "hard",
@@ -2407,7 +3079,11 @@ const rows = [
     [
       "It is an island nation south of India.",
       "Its former name began with C."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archives.gov.lk/English/online-exhibits/path-to-freedom/republic"
+    }
   ],
   [
     "hard",
@@ -2421,7 +3097,11 @@ const rows = [
     [
       "He was a central figure in the anti-apartheid movement.",
       "He became South Africa’s first Black president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nelsonmandela.org/news/entry/nelson-mandelas-release-from-prison-33-years-on"
+    }
   ],
   [
     "extreme",
@@ -2435,7 +3115,11 @@ const rows = [
     [
       "Its finds include elaborate cast-bronze objects.",
       "The site shares its name with a town in Anambra."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "extreme",
@@ -2450,7 +3134,11 @@ const rows = [
     [
       "It is associated with the Niger Delta.",
       "Izon is another name used for it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/peoples/nigeria/ijaw/"
+    }
   ],
   [
     "extreme",
@@ -2465,7 +3153,11 @@ const rows = [
     [
       "She was a mathematician.",
       "She led the University of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uniben.edu/about-uniben.html"
+    }
   ],
   [
     "extreme",
@@ -2480,7 +3172,11 @@ const rows = [
     [
       "It began around Oloko.",
       "It is also called the Women’s War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://uilspace.unilorin.edu.ng/items/5d02632f-f0cd-43a7-92ef-f5a5fc506e8b"
+    }
   ],
   [
     "extreme",
@@ -2494,7 +3190,11 @@ const rows = [
     [
       "It spans Taraba and Adamawa States.",
       "Its name is hyphenated."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "extreme",
@@ -2509,7 +3209,11 @@ const rows = [
     [
       "He pioneered Afrobeat.",
       "He founded the Kalakuta Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/expensive-shit/739004054"
+    }
   ],
   [
     "extreme",
@@ -2523,7 +3227,11 @@ const rows = [
     [
       "It changed its official name in 1975.",
       "It borders Nigeria to the west."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/benin"
+    }
   ],
   [
     "extreme",
@@ -2537,7 +3245,11 @@ const rows = [
     [
       "It is near Siem Reap.",
       "It is a vast temple complex."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ctb.gov.kh/travel-tips/2"
+    }
   ],
   [
     "easy",
@@ -2551,7 +3263,11 @@ const rows = [
     [
       "It is commonly sold by roadside vendors.",
       "It is roasted over heat."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nationalgeographic.com/travel/article/nigerian-cuisine-author-lerato-umah-shaylor"
+    }
   ],
   [
     "easy",
@@ -2565,7 +3281,11 @@ const rows = [
     [
       "It is a Yoruba dish.",
       "It combines two common staple crops."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/adalu/"
+    }
   ],
   [
     "normal",
@@ -2579,7 +3299,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is the state capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://awkasouth.an.gov.ng/about"
+    }
   ],
   [
     "normal",
@@ -2593,7 +3317,11 @@ const rows = [
     [
       "It shares a border with Lagos State.",
       "Its capital is Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ogunstate.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -2609,7 +3337,11 @@ const rows = [
     [
       "It is made from blended beans.",
       "It is often eaten with jollof rice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/moin-moin/"
+    }
   ],
   [
     "normal",
@@ -2624,7 +3356,11 @@ const rows = [
     [
       "It is also called Erin-Ijesha Waterfalls.",
       "It is in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/tourist-centres/"
+    }
   ],
   [
     "normal",
@@ -2638,7 +3374,11 @@ const rows = [
     [
       "He won the Booker Prize for the novel.",
       "His surname is Okri."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "hard",
@@ -2652,7 +3392,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "Its capital begins with D."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "hard",
@@ -2667,7 +3411,11 @@ const rows = [
     [
       "He ruled the Benin Kingdom.",
       "His exile followed the British punitive expedition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba"
+    }
   ],
   [
     "hard",
@@ -2682,7 +3430,11 @@ const rows = [
     [
       "He later served as Nigeria’s Governor-General and President.",
       "The office was in the federal legislature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -2696,7 +3448,11 @@ const rows = [
     [
       "It is in Plateau State.",
       "Its name is shared with a major city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://neiti.gov.ng/cms/wp-content/uploads/2021/08/NEITI-OPS6-A-Survey-Solid-Minerals-Landscape-Endowments-in-Nigeria-310120.pdf#page=143"
+    }
   ],
   [
     "hard",
@@ -2710,7 +3466,11 @@ const rows = [
     [
       "The novel was published in 1952.",
       "He was a Nigerian writer from Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://groveatlantic.com/book/the-palm-wine-drinkard/"
+    }
   ],
   [
     "extreme",
@@ -2724,7 +3484,11 @@ const rows = [
     [
       "It was named after Governor Arthur Richards.",
       "It strengthened regionalism in colonial Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2020/bcp-pco/Z1-1963-1-1/Z1-1963-1-1-8-eng.pdf#page=130"
+    }
   ],
   [
     "extreme",
@@ -2739,7 +3503,11 @@ const rows = [
     [
       "He was a pioneering historian.",
       "He later became vice-chancellor at Ibadan."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.kcl.ac.uk/people/dr-kenneth-dike"
+    }
   ],
   [
     "extreme",
@@ -2754,7 +3522,11 @@ const rows = [
     [
       "The culture is named after a village in Kaduna State.",
       "Its terracotta sculptures are internationally known."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "extreme",
@@ -2768,7 +3540,11 @@ const rows = [
     [
       "She was a women’s rights activist.",
       "She helped lead the 1940s Abeokuta women’s protests."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=148"
+    }
   ],
   [
     "extreme",
@@ -2783,7 +3559,11 @@ const rows = [
     [
       "It is one of the world’s largest language families.",
       "It includes many languages south of the Sahara."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=29"
+    }
   ],
   [
     "extreme",
@@ -2797,7 +3577,11 @@ const rows = [
     [
       "It was renamed in 1984.",
       "Its capital is Ouagadougou."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/burkina-faso"
+    }
   ],
   [
     "extreme",
@@ -2812,7 +3596,11 @@ const rows = [
     [
       "She pioneered research on radioactivity.",
       "She was born in Warsaw."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/multiple-laureates/marie-curie/"
+    }
   ],
   [
     "normal",
@@ -2826,7 +3614,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is the seat of Abia State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2840,7 +3632,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is on the Benue River basin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2854,7 +3650,11 @@ const rows = [
     [
       "It is in the South-South region.",
       "It is known for its stadium and urban development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2868,7 +3668,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is also known for metalworking traditions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2882,7 +3686,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2896,7 +3704,11 @@ const rows = [
     [
       "It is in the Niger Delta.",
       "It became a state capital when Bayelsa was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2910,7 +3722,11 @@ const rows = [
     [
       "It lies along the Benue River.",
       "It is a major agricultural centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2924,7 +3740,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is also known as the Borno State capital city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2938,7 +3758,11 @@ const rows = [
     [
       "It is a historic coastal city.",
       "It hosts the annual Calabar Carnival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2952,7 +3776,11 @@ const rows = [
     [
       "It is on the western bank of the Niger River.",
       "It became the state capital after Delta State was created."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2966,7 +3794,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "The area is known for rice production."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2980,7 +3812,11 @@ const rows = [
     [
       "It is the historic centre of the Benin Kingdom.",
       "It is in southern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2995,7 +3831,11 @@ const rows = [
     [
       "It is in southwestern Nigeria.",
       "The city gives the state capital its name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3009,7 +3849,11 @@ const rows = [
     [
       "It is associated with Nigeria’s coal-mining history.",
       "It is in the southeast."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3023,7 +3867,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3037,7 +3885,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is known for its hospitality and food culture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3051,7 +3903,11 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "It became the capital when Jigawa State was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3065,7 +3921,11 @@ const rows = [
     [
       "It is an important northern Nigerian centre.",
       "The city shares its name with the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3079,7 +3939,11 @@ const rows = [
     [
       "It is a historic commercial centre.",
       "It is one of northern Nigeria’s largest cities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3093,7 +3957,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is known for its historic emirate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3107,7 +3975,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "It is the seat of the Kebbi State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3121,7 +3993,11 @@ const rows = [
     [
       "It is near the confluence of the Niger and Benue rivers.",
       "It has an important place in Nigerian colonial history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3135,7 +4011,11 @@ const rows = [
     [
       "It is a major city in north-central Nigeria.",
       "It is the centre of the Ilorin Emirate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3149,7 +4029,11 @@ const rows = [
     [
       "It is in the Lagos metropolitan area.",
       "The state government is headquartered there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3163,7 +4047,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It is the seat of the state government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3177,7 +4065,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It is a major railway town."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3191,7 +4083,11 @@ const rows = [
     [
       "Its name is often translated as 'under the rock'.",
       "Olumo Rock is a major landmark there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3205,7 +4101,11 @@ const rows = [
     [
       "It is in southwestern Nigeria.",
       "It is the seat of the Ondo State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3219,7 +4119,11 @@ const rows = [
     [
       "It is associated with the Osun-Osogbo Sacred Grove.",
       "It is in southwestern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3233,7 +4137,11 @@ const rows = [
     [
       "It is one of West Africa’s largest historic cities.",
       "The University of Ibadan is located there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3247,7 +4155,11 @@ const rows = [
     [
       "It is known for its cooler climate and plateau setting.",
       "It has a history linked to tin mining."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3262,7 +4174,11 @@ const rows = [
     [
       "It is a major Niger Delta port city.",
       "It is an important centre for Nigeria’s oil industry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3276,7 +4192,11 @@ const rows = [
     [
       "It is a historic centre of the Sokoto Caliphate.",
       "It is in northwestern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3290,7 +4210,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is the seat of the Taraba State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3304,7 +4228,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It became the state capital when Yobe was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3318,7 +4246,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "It is the seat of the state government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "easy",
@@ -3333,7 +4265,11 @@ const rows = [
     [
       "It can be soaked and eaten with groundnuts or sugar.",
       "It is the granulated cassava product used to prepare eba."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/garri/"
+    }
   ],
   [
     "easy",
@@ -3347,7 +4283,11 @@ const rows = [
     [
       "It is often coated with yaji spice.",
       "It is commonly made with beef."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/suya/"
+    }
   ],
   [
     "easy",
@@ -3362,7 +4302,11 @@ const rows = [
     [
       "It is a smooth maize porridge.",
       "It is often served with bean cakes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mdpi.com/2311-5637/11/2/103"
+    }
   ],
   [
     "easy",
@@ -3376,7 +4320,11 @@ const rows = [
     [
       "It is often eaten with a swallow.",
       "Its key vegetable is green and seeded."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/miyan-kubewa/"
+    }
   ],
   [
     "easy",
@@ -3391,7 +4339,11 @@ const rows = [
     [
       "It is often served as a side dish.",
       "The plantain is sliced before frying."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/dodo/"
+    }
   ],
   [
     "easy",
@@ -3406,7 +4358,11 @@ const rows = [
     [
       "It is used to season soups and stews.",
       "It has a distinctive fermented aroma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/iru/"
+    }
   ],
   [
     "easy",
@@ -3420,7 +4376,11 @@ const rows = [
     [
       "It can imitate the tones of speech.",
       "It is played with a curved stick."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://encyclopedia.ac/culture/culture-others/talking-drum/"
+    }
   ],
   [
     "easy",
@@ -3434,7 +4394,11 @@ const rows = [
     [
       "It takes place in Cross River State.",
       "It is often called Africa’s biggest street party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://carnival.crossriverstate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -3448,7 +4412,11 @@ const rows = [
     [
       "It is in Ogun State.",
       "Its name is associated with refuge and shelter."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -3462,7 +4430,11 @@ const rows = [
     [
       "It overlooks Nigeria’s capital city.",
       "Several government buildings are nearby."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.visitabuja.org/district/asokoro/"
+    }
   ],
   [
     "easy",
@@ -3476,7 +4448,11 @@ const rows = [
     [
       "They wear Nigeria’s national colours.",
       "They are governed by the Nigeria Football Federation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-africa-cup-of-nations/news/nigeria-super-eagles-looking-high/"
+    }
   ],
   [
     "easy",
@@ -3490,7 +4466,11 @@ const rows = [
     [
       "They have won multiple continental titles.",
       "They represent Nigeria in women’s international football."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://app-caf-subscriber-prod-002.azurewebsites.net/caf-womens-africa-cup-of-nations/news/totalenergies-caf-womens-afcon-2026-nigeria-ready-to-defend-their-continental-crown/"
+    }
   ],
   [
     "easy",
@@ -3506,7 +4486,11 @@ const rows = [
     [
       "His birth name is Innocent Idibia.",
       "The song became a major hit in the 2000s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/1638736953"
+    }
   ],
   [
     "easy",
@@ -3520,7 +4504,11 @@ const rows = [
     [
       "She is known for energetic Afropop performances.",
       "The song became popular across Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=C_XkTKoDI18"
+    }
   ],
   [
     "easy",
@@ -3535,7 +4523,11 @@ const rows = [
     [
       "He is associated with YBNL Nation.",
       "He is known for Yoruba and English rap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://old.afropop.org/articles/olamide-seizes-the-day"
+    }
   ],
   [
     "easy",
@@ -3549,7 +4541,11 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "The festival features horsemen and royal processions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "easy",
@@ -3564,7 +4560,11 @@ const rows = [
     [
       "Its symbol is ₦.",
       "It is divided into 100 kobo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "easy",
@@ -3579,7 +4579,11 @@ const rows = [
     [
       "It flows through West Africa.",
       "It meets the Benue at Lokoja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://foreignaffairs.gov.ng/nigeria/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -3594,7 +4598,11 @@ const rows = [
     [
       "They are spoken across different regions of the country.",
       "English is Nigeria’s official language."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6672f27c7d0f95cd08d0db58/Nigeria_Toponymic_Factfile.pdf#page=1"
+    }
   ],
   [
     "normal",
@@ -3609,7 +4617,11 @@ const rows = [
     [
       "It is associated with the ancient Benin Kingdom.",
       "It is an extensive earthwork system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city/"
+    }
   ],
   [
     "normal",
@@ -3623,7 +4635,11 @@ const rows = [
     [
       "It is a cultural landscape in northeastern Nigeria.",
       "Its traditional settlement layout and stone structures are part of its heritage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "normal",
@@ -3637,7 +4653,11 @@ const rows = [
     [
       "The caliphate was established in the early nineteenth century.",
       "Usman dan Fodio was its founding leader."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=61"
+    }
   ],
   [
     "normal",
@@ -3652,7 +4672,11 @@ const rows = [
     [
       "He was a Fulani Islamic scholar and reformer.",
       "The caliphate became a major West African state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sokotostate.gov.ng/history-of-sokoto/religion/"
+    }
   ],
   [
     "normal",
@@ -3666,7 +4690,11 @@ const rows = [
     [
       "It was her debut novel.",
       "It explores family, religion and political change."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/purple-hibiscus/"
+    }
   ],
   [
     "normal",
@@ -3680,7 +4708,11 @@ const rows = [
     [
       "He won the Nobel Prize in Literature.",
       "The play is set in a Yoruba village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.britishcouncil.org/bib/10718"
+    }
   ],
   [
     "normal",
@@ -3695,7 +4727,11 @@ const rows = [
     [
       "Independence Day is marked on 1 October.",
       "Nigeria became a republic three years later."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "normal",
@@ -3710,7 +4746,11 @@ const rows = [
     [
       "It commemorates independence in 1960.",
       "It is a national public holiday."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "normal",
@@ -3724,7 +4764,11 @@ const rows = [
     [
       "It is in the Mambilla Plateau area.",
       "It lies within Taraba State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEBE5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -3738,7 +4782,11 @@ const rows = [
     [
       "The tradition is prominent in Cross River and Akwa Ibom.",
       "Ekpe is also associated with Ibibio and related communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ojs.unm.ac.id/sosialisasi/article/view/14492"
+    }
   ],
   [
     "normal",
@@ -3752,7 +4800,11 @@ const rows = [
     [
       "The festival honours the river goddess Osun.",
       "It is held in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/list/1118/"
+    }
   ],
   [
     "normal",
@@ -3767,7 +4819,11 @@ const rows = [
     [
       "He was a major figure in the development of Fuji.",
       "He was widely known as the father of Fuji music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/17411912.2023.2260405"
+    }
   ],
   [
     "normal",
@@ -3782,7 +4838,11 @@ const rows = [
     [
       "He was associated with Oriental Brothers International Band.",
       "He was a major Igbo highlife musician."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.allmusic.com/artist/oriental-brothers-international-mn0000483604"
+    }
   ],
   [
     "normal",
@@ -3796,7 +4856,11 @@ const rows = [
     [
       "She earned the medal at the 1997 championships in Paris.",
       "She later became Nigeria’s first individual Olympic gold medallist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -3810,7 +4874,11 @@ const rows = [
     [
       "He was 18 years old when Ajax defeated AC Milan in the final.",
       "He later played for Arsenal in the English Premier League."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/news/0250-0e99a1320258-062bdd128088-1000--snap-shot-ajax-s-1995-champions-league-winners/"
+    }
   ],
   [
     "normal",
@@ -3824,7 +4892,11 @@ const rows = [
     [
       "The walls once enclosed the old city.",
       "They are a major part of Kano’s heritage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -3839,7 +4911,11 @@ const rows = [
     [
       "It is commonly eaten in northern Nigeria.",
       "Different versions use rice, maize or millet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/peoples/hausa/"
+    }
   ],
   [
     "normal",
@@ -3854,7 +4930,11 @@ const rows = [
     [
       "It may include assorted fish and seafood.",
       "It is distinct from tomato-based party jollof."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eating-ng.tech/r/native-rice"
+    }
   ],
   [
     "hard",
@@ -3868,7 +4948,11 @@ const rows = [
     [
       "It followed the 1953 constitutional crisis.",
       "It formalised Nigeria’s federal system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "hard",
@@ -3882,7 +4966,11 @@ const rows = [
     [
       "Azikiwe founded the newspaper in 1937.",
       "He later served as Nigeria’s Governor-General and President."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -3896,7 +4984,11 @@ const rows = [
     [
       "The war ended on 15 January 1970.",
       "Gowon announced a policy of reconciliation described as “No victor, no vanquished”."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/40577/chapter-abstract/348084255"
+    }
   ],
   [
     "hard",
@@ -3910,7 +5002,11 @@ const rows = [
     [
       "He was a pioneer of modern Nigerian historiography.",
       "He served as University of Ibadan vice-chancellor."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.cbn.gov.ng/cgi-bin/koha/opac-detail.pl?biblionumber=7026"
+    }
   ],
   [
     "hard",
@@ -3925,7 +5021,11 @@ const rows = [
     [
       "It contributed to political instability before the 1966 coup.",
       "It is also associated with the term 'Operation Wetie'."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://placng.org/i/wp-content/uploads/2020/02/PEV.pdf#page=21"
+    }
   ],
   [
     "hard",
@@ -3939,7 +5039,11 @@ const rows = [
     [
       "The declaration preceded the Nigerian Civil War.",
       "It was led by Chukwuemeka Odumegwu Ojukwu."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.uk/government/publications/nigeria-country-policy-and-information-notes/country-policy-and-information-note-separatist-groups-in-the-south-east-nigeria-april-2026-accessible"
+    }
   ],
   [
     "hard",
@@ -3955,7 +5059,11 @@ const rows = [
     [
       "He was a military officer and politician.",
       "He declared Biafra’s independence in 1967."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.uk/government/publications/nigeria-country-policy-and-information-notes/country-policy-and-information-note-separatist-groups-in-the-south-east-nigeria-april-2026-accessible"
+    }
   ],
   [
     "hard",
@@ -3969,7 +5077,11 @@ const rows = [
     [
       "It is in present-day Kaduna State.",
       "The culture is known for early terracotta sculpture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "hard",
@@ -3983,7 +5095,11 @@ const rows = [
     [
       "The story follows a feud between two rival villages over a fertile pond.",
       "The novel was first published in 1969."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/us/great-ponds-9781035930555/"
+    }
   ],
   [
     "hard",
@@ -3997,7 +5113,11 @@ const rows = [
     [
       "It was written in 1971.",
       "The play examines abuse and political repression in post-Civil War Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://us.macmillan.com/books/9780809012268/madmenandspecialists/"
+    }
   ],
   [
     "hard",
@@ -4011,7 +5131,11 @@ const rows = [
     [
       "It honours ancestral spirits.",
       "It is observed in Yoruba communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://old.oyostate.gov.ng/wp-content/uploads/2020/10/OYO-STATE-AT-A-GLANCE-NEW.pdf#page=23"
+    }
   ],
   [
     "hard",
@@ -4025,7 +5149,11 @@ const rows = [
     [
       "It is a prestigious traditional institution.",
       "Its customs vary among Igbo communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://igbostudies.unn.edu.ng/wp-content/uploads/sites/56/2025/09/12-Taking-the-Ozo-Title-in-Igbo-Cultural-Area-Anthonia-Odinakachukwu-Odezulu.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -4039,7 +5167,11 @@ const rows = [
     [
       "It is associated with Kainji Dam.",
       "It is in Niger State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/media/kainji-lake-en-377816"
+    }
   ],
   [
     "hard",
@@ -4053,7 +5185,11 @@ const rows = [
     [
       "It is in Edo State.",
       "It protects lowland rainforest habitat."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2014/08/12/okomu-national-park/"
+    }
   ],
   [
     "hard",
@@ -4067,7 +5203,11 @@ const rows = [
     [
       "The theatre is in Iganmu.",
       "The city is Nigeria’s largest commercial centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nationaltheatre.gov.ng/ourstory"
+    }
   ],
   [
     "hard",
@@ -4082,7 +5222,11 @@ const rows = [
     [
       "The Lagos Youth Movement later became the Nigerian Youth Movement.",
       "Ikoli was a journalist and an early editor of the Daily Times."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nou.edu.ng/coursewarecontent/POL%20124%20Nov%202020.pdf#page=144"
+    }
   ],
   [
     "hard",
@@ -4096,7 +5240,11 @@ const rows = [
     [
       "He named the genre Afrobeat.",
       "The album title also matches a Chinua Achebe novel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/gb/about"
+    }
   ],
   [
     "hard",
@@ -4108,7 +5256,11 @@ const rows = [
     [
       "It is associated with Benue State.",
       "It is the general Tiv term for a starchy food eaten with soups."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tivheritage.com/collections/foods"
+    }
   ],
   [
     "hard",
@@ -4122,7 +5274,11 @@ const rows = [
     [
       "She campaigned for women’s rights and political representation.",
       "She was also active in Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=148"
+    }
   ],
   [
     "extreme",
@@ -4136,7 +5292,11 @@ const rows = [
     [
       "It was named after Governor Hugh Clifford.",
       "It introduced a limited franchise."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -4150,7 +5310,11 @@ const rows = [
     [
       "It contested elections under the Clifford Constitution.",
       "It was one of Nigeria’s earliest political parties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=14"
+    }
   ],
   [
     "extreme",
@@ -4164,7 +5328,11 @@ const rows = [
     [
       "He was an engineer and political activist.",
       "He helped establish the NNDP in 1923."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "extreme",
@@ -4179,7 +5347,11 @@ const rows = [
     [
       "It involved consultations across Nigeria.",
       "The constitution came into effect in 1951."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=85"
+    }
   ],
   [
     "extreme",
@@ -4193,7 +5365,11 @@ const rows = [
     [
       "It was named after Governor John Macpherson.",
       "It followed extensive consultations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=85"
+    }
   ],
   [
     "extreme",
@@ -4208,7 +5384,11 @@ const rows = [
     [
       "He was a leading constitutional lawyer.",
       "The committee prepared proposals for the 1979 constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=270"
+    }
   ],
   [
     "extreme",
@@ -4223,7 +5403,11 @@ const rows = [
     [
       "Nigeria adopted a republican constitution in 1963.",
       "Nnamdi Azikiwe became its first president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "extreme",
@@ -4237,7 +5421,11 @@ const rows = [
     [
       "He handed power to the Second Republic.",
       "He was a military head of state before becoming an elected president later."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1979-october-1-alhaji-shehu-shagari-was-sworn-in-as-president/"
+    }
   ],
   [
     "extreme",
@@ -4252,7 +5440,11 @@ const rows = [
     [
       "It overthrew the Second Republic.",
       "Buhari became head of state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/background_notes/nigeria_0008_bgn.html"
+    }
   ],
   [
     "extreme",
@@ -4266,7 +5458,11 @@ const rows = [
     [
       "He held the office from 1990 to 2000.",
       "He is from Obosi in Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ng.tzembassy.go.tz/resources/view/h-e-dr-benson-alfred-bana-tanzania-high-commissioner-visits-chief-emeka-anyaoku-gcvo-cfr-con-former-commonwealth-secretary-general"
+    }
   ],
   [
     "extreme",
@@ -4280,7 +5476,11 @@ const rows = [
     [
       "Owo is in Ondo State.",
       "The tradition is known for intricate relief carving."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ajol.info/index.php/mjas/article/download/129685/119884#page=17"
+    }
   ],
   [
     "extreme",
@@ -4294,7 +5494,11 @@ const rows = [
     [
       "It rises in the Adamawa Plateau region of Cameroon.",
       "Its confluence with the Niger is at Lokoja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://niwrmc.gov.ng/wp-content/uploads/2026/01/FINAL-Report-of-National_IWRM-and-Water_Efficiency_Plan-Nige-2.pdf#page=5"
+    }
   ],
   [
     "extreme",
@@ -4308,7 +5512,11 @@ const rows = [
     [
       "It is in the Mandara Mountains area.",
       "It was inscribed on the UNESCO World Heritage List in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -4323,7 +5531,11 @@ const rows = [
     [
       "It was the historic capital of the Oyo Empire.",
       "Its ruins are within Old Oyo National Park."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/oyo-empire%3Asiris_sil_552036"
+    }
   ],
   [
     "extreme",
@@ -4337,7 +5549,11 @@ const rows = [
     [
       "The book was published posthumously in 1921.",
       "He was an Anglican clergyman of Yoruba origin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fagg.therai.org.uk/catalogue.php?action=downloadpublication&mimetype=application%2Fpdf&publication_id=1688#page=1"
+    }
   ],
   [
     "extreme",
@@ -4351,7 +5567,11 @@ const rows = [
     [
       "It developed within the Hausa city-state tradition.",
       "Its historic commercial networks linked North Africa and West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/calico-caravans-the-tripolikano-trade-after-1880/10CE033478981AB0A5B0DB3723E4AA04"
+    }
   ],
   [
     "extreme",
@@ -4366,7 +5586,11 @@ const rows = [
     [
       "Skills such as horse preparation, riding and drumming are passed on this way.",
       "The knowledge is transmitted within groups associated with the element."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "extreme",
@@ -4381,7 +5605,11 @@ const rows = [
     [
       "The song was released in 1976.",
       "He was known for blending highlife and Congolese rumba influences."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thesongarkive.org/song/sweet-mother"
+    }
   ],
   [
     "easy",
@@ -4395,7 +5623,11 @@ const rows = [
     [
       "It is commonly served with egusi or vegetable soup.",
       "It is a popular swallow in many parts of Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/iyan/"
+    }
   ],
   [
     "easy",
@@ -4409,7 +5641,11 @@ const rows = [
     [
       "It can be soaked in cold water.",
       "It is made from cassava."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5458e/x5458e05.htm"
+    }
   ],
   [
     "easy",
@@ -4423,7 +5659,11 @@ const rows = [
     [
       "It is a hot, brothy dish.",
       "It is often flavoured with local spices."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/goat-pepper-soup/"
+    }
   ],
   [
     "easy",
@@ -4437,7 +5677,11 @@ const rows = [
     [
       "It is commonly served with a pepper sauce.",
       "It is associated with Lagos street food."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/places/lagos/"
+    }
   ],
   [
     "easy",
@@ -4452,7 +5696,11 @@ const rows = [
     [
       "It is fermented before cooking in many preparations.",
       "It is a swallow food."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5415E/x5415e05.htm"
+    }
   ],
   [
     "easy",
@@ -4467,7 +5715,11 @@ const rows = [
     [
       "It is used in soups and vegetable dishes.",
       "It is especially common in southeastern and southern Nigerian cooking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nihort.gov.ng/wp-content/uploads/2020/12/Telfairia.pdf#page=2"
+    }
   ],
   [
     "easy",
@@ -4481,7 +5733,11 @@ const rows = [
     [
       "It is peeled, dried and processed into flour for some preparations.",
       "It is a staple crop in West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/t0207e/t0207e06.htm"
+    }
   ],
   [
     "easy",
@@ -4495,7 +5751,11 @@ const rows = [
     [
       "It is the capital of Rivers State.",
       "It is a major city in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://visitnigeria.io/destinations/rivers"
+    }
   ],
   [
     "easy",
@@ -4509,7 +5769,11 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "It is a historic Hausa commercial centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.archnet.org/sites/20542"
+    }
   ],
   [
     "easy",
@@ -4523,7 +5787,11 @@ const rows = [
     [
       "It is near Abuja along the Kaduna road.",
       "It is a prominent inselberg."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -4537,7 +5805,11 @@ const rows = [
     [
       "He was also a sculptor and professor.",
       "He was a prominent highlife musician."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/176614598"
+    }
   ],
   [
     "easy",
@@ -4551,7 +5823,11 @@ const rows = [
     [
       "He is also a songwriter and producer.",
       "His stage name has five letters."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/buga-lo-lo-lo-single/1621384030"
+    }
   ],
   [
     "easy",
@@ -4566,7 +5842,11 @@ const rows = [
     [
       "He released the song Oliver Twist.",
       "His stage name includes an apostrophe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wipo.int/export/sites/www/wipo_magazine/pt/pdf/2008/wipo_pub_121_2008_05.pdf#page=24"
+    }
   ],
   [
     "easy",
@@ -4581,7 +5861,11 @@ const rows = [
     [
       "The club is based in Aba.",
       "It has won the CAF Champions League."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/club/"
+    }
   ],
   [
     "easy",
@@ -4595,7 +5879,11 @@ const rows = [
     [
       "It is a soft or structured cap.",
       "It is part of traditional Yoruba male attire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fashioningafrica.brightonmuseums.org/explore-accessories-and-object-collections/r6047-6/"
+    }
   ],
   [
     "easy",
@@ -4610,7 +5898,11 @@ const rows = [
     [
       "The spring is one of the best-known attractions inside Yankari.",
       "Bauchi State’s tourism authority identifies Wikki as a natural warm spring."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "easy",
@@ -4624,7 +5916,11 @@ const rows = [
     [
       "It is in East Asia.",
       "The structure was built and expanded over centuries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/438/"
+    }
   ],
   [
     "easy",
@@ -4638,7 +5934,11 @@ const rows = [
     [
       "Its capital is Rome.",
       "It is shaped like a boot on maps."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.italia.it/en"
+    }
   ],
   [
     "easy",
@@ -4652,7 +5952,11 @@ const rows = [
     [
       "The name is commonly used for the tower’s great bell.",
       "It stands beside the River Thames."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/"
+    }
   ],
   [
     "easy",
@@ -4666,7 +5970,11 @@ const rows = [
     [
       "It is played with a racket and ball.",
       "The tournament is held in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wtatennis.com/tournaments/wimbledon/"
+    }
   ],
   [
     "normal",
@@ -4682,7 +5990,11 @@ const rows = [
     [
       "She led the Abeokuta Women’s Union.",
       "She campaigned against colonial taxation of women."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=142"
+    }
   ],
   [
     "normal",
@@ -4696,7 +6008,11 @@ const rows = [
     [
       "It was influential in the Western Region.",
       "Its founder later became a prominent national statesman."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=82"
+    }
   ],
   [
     "normal",
@@ -4710,7 +6026,11 @@ const rows = [
     [
       "He introduced free primary education in the region.",
       "He was a major leader of the Action Group."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "normal",
@@ -4724,7 +6044,11 @@ const rows = [
     [
       "The Eastern House of Assembly records his appointment on 1 October 1954.",
       "He later became Nigeria’s first President when the country became a republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/711/EHA%201st%20meeting%201954.pdf?isAllowed=y&sequence=1#page=12"
+    }
   ],
   [
     "normal",
@@ -4739,7 +6063,11 @@ const rows = [
     [
       "He was known as the Sardauna of Sokoto.",
       "He founded the Northern People’s Congress."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/FeaturesCoins.html"
+    }
   ],
   [
     "normal",
@@ -4753,7 +6081,11 @@ const rows = [
     [
       "The novel explores motherhood and women’s roles.",
       "She was born in Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/joys-motherhood-4"
+    }
   ],
   [
     "normal",
@@ -4767,7 +6099,11 @@ const rows = [
     [
       "He is a Nobel laureate.",
       "The novel was published in 1973."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Season_of_Anomy.html?id=tUIrAQAAIAAJ"
+    }
   ],
   [
     "normal",
@@ -4781,7 +6117,11 @@ const rows = [
     [
       "The novel is set in the Niger Delta.",
       "It explores oil conflict and environmental damage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.therealhelonhabila.com/books.php?type=novel"
+    }
   ],
   [
     "normal",
@@ -4795,7 +6135,11 @@ const rows = [
     [
       "The mosque was built in 1984.",
       "The firm is listed as the architect/planner in the Archnet record."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.archnet.org/sites/703"
+    }
   ],
   [
     "normal",
@@ -4809,7 +6153,11 @@ const rows = [
     [
       "Its abbreviation is NASRDA.",
       "It was established in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nasrda.gov.ng/faqs/"
+    }
   ],
   [
     "normal",
@@ -4823,7 +6171,11 @@ const rows = [
     [
       "The falls are in Akamkpa Local Government Area.",
       "They are a rainforest waterfall in the southern part of the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://crs-motac.org/tourists.php"
+    }
   ],
   [
     "normal",
@@ -4837,7 +6189,11 @@ const rows = [
     [
       "The caves are near Ogbunike town.",
       "They are a protected natural and cultural site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -4851,7 +6207,11 @@ const rows = [
     [
       "The hill is listed among Agaie’s tourist sites.",
       "Baro is in Agaie Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/wp-content/uploads/2024/08/TOURIST-SITES-ACROSS-ALL-LOCAL-GOVERNMENT.pdf"
+    }
   ],
   [
     "normal",
@@ -4865,7 +6225,11 @@ const rows = [
     [
       "Warm and cold springs meet at the site.",
       "It is a well-known tourist attraction."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ekitistate.gov.ng/tourism/"
+    }
   ],
   [
     "normal",
@@ -4877,7 +6241,11 @@ const rows = [
     [
       "The festival is held in Argungu, in north-western Nigeria.",
       "UNESCO inscribed it on the Intangible Cultural Heritage list in 2016."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kipa.kebbistate.gov.ng/wp-content/uploads/2023/12/KEBBI-STATE-INVESTMENT-PROMOTION-STRATEGY-Final-.pdf#page=44"
+    }
   ],
   [
     "normal",
@@ -4891,7 +6259,11 @@ const rows = [
     [
       "It involves masked performers.",
       "The tradition varies across Igbo communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.sfomuseum.org/exhibitions/art-transformation-igbo-masks-ugbozo-ozooha-aga"
+    }
   ],
   [
     "normal",
@@ -4906,7 +6278,11 @@ const rows = [
     [
       "It is a handwoven textile.",
       "It is often used for weddings and important celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.soas.ac.uk/33975/1/11015719.pdf#page=3"
+    }
   ],
   [
     "normal",
@@ -4920,7 +6296,11 @@ const rows = [
     [
       "It is his 2019 fourth studio album.",
       "It earned a Grammy nomination in the Best World Music Album category."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.grammy.com/albums/african-giant/"
+    }
   ],
   [
     "normal",
@@ -4934,7 +6314,11 @@ const rows = [
     [
       "He co-founded Mo' Hits Records.",
       "He founded Mavin Records."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mavinrecords.com/artists/don-jazzy/"
+    }
   ],
   [
     "normal",
@@ -4948,7 +6332,11 @@ const rows = [
     [
       "He collaborated with Don Jazzy.",
       "He released the hit Oliver Twist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wipo.int/export/sites/www/wipo_magazine/pt/pdf/2008/wipo_pub_121_2008_05.pdf#page=24"
+    }
   ],
   [
     "normal",
@@ -4962,7 +6350,11 @@ const rows = [
     [
       "He won the final in 10.21 seconds in Sydney.",
       "He also won the 200 metres title at the same championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-u20-championships/6th-iaaf-world-junior-championships-6952065/results/men/100-metres/final/result"
+    }
   ],
   [
     "normal",
@@ -4977,7 +6369,11 @@ const rows = [
     [
       "He played for Bolton Wanderers and Paris Saint-Germain.",
       "He was famous for his dribbling skills."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/news/articles/jay-jay-okocha-usa-1994-nigeria-italy"
+    }
   ],
   [
     "normal",
@@ -4991,7 +6387,11 @@ const rows = [
     [
       "Nigeria defeated Zambia in the final.",
       "He later played for Barcelona."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/mensolympic/rio2016/news/amuneke-nigeria-can-repeat-1996-heroics-2769007"
+    }
   ],
   [
     "normal",
@@ -5006,7 +6406,11 @@ const rows = [
     [
       "It is associated with Igbo cuisine.",
       "The leaf is washed to reduce bitterness."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/ofe-onugbu/"
+    }
   ],
   [
     "normal",
@@ -5020,7 +6424,11 @@ const rows = [
     [
       "It is commonly served with banga soup.",
       "It is a stretchy swallow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/usi-starch/"
+    }
   ],
   [
     "normal",
@@ -5034,7 +6442,11 @@ const rows = [
     [
       "It is made from palm fruit extract.",
       "It is popular in the Niger Delta and southeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/banga-soup/"
+    }
   ],
   [
     "normal",
@@ -5048,7 +6460,11 @@ const rows = [
     [
       "It is prepared in several Nigerian regions.",
       "Its thickener is a familiar legume."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriabase.com/nigerian-food/groundnut-soup"
+    }
   ],
   [
     "normal",
@@ -5062,7 +6478,11 @@ const rows = [
     [
       "The vehicle is popular for utility use.",
       "It is a pickup model."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://global.toyota/en/mobility/toyota-brand/gallery/hilux.html"
+    }
   ],
   [
     "normal",
@@ -5076,7 +6496,11 @@ const rows = [
     [
       "The brand is known for safety engineering.",
       "Its headquarters are in Gothenburg."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.volvocars.com/en-qa/cars/family-cars/"
+    }
   ],
   [
     "hard",
@@ -5088,7 +6512,11 @@ const rows = [
     [
       "It followed Sir Arthur Richards’s constitutional proposals.",
       "It came into force after the 1945 proposals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2020/bcp-pco/Z1-1963-1-1/Z1-1963-1-1-8-eng.pdf#page=130"
+    }
   ],
   [
     "hard",
@@ -5102,7 +6530,11 @@ const rows = [
     [
       "The newspaper began publication in 1937.",
       "It became influential in nationalist politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -5117,7 +6549,11 @@ const rows = [
     [
       "It became a major nationalist party.",
       "Its initials were NCNC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=18"
+    }
   ],
   [
     "hard",
@@ -5132,7 +6568,11 @@ const rows = [
     [
       "The institution opened in 1962 as the University of Northern Nigeria.",
       "It is located in Zaria, Kaduna State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "hard",
@@ -5146,7 +6586,11 @@ const rows = [
     [
       "He handed power to an elected civilian government.",
       "He later served as a civilian president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://2009-2017.state.gov/outofdate/bgn/nigeria/101189.htm"
+    }
   ],
   [
     "hard",
@@ -5161,7 +6605,11 @@ const rows = [
     [
       "He was head of state from 1985 to 1993.",
       "The policy was known as SAP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/702411468292475832/pdf/multi0page.pdf#page=22"
+    }
   ],
   [
     "hard",
@@ -5177,7 +6625,11 @@ const rows = [
     [
       "He was a businessman and philanthropist.",
       "He ran on the Social Democratic Party platform."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.refworld.org/reference/annualreport/usdos/1994/en/95744"
+    }
   ],
   [
     "hard",
@@ -5189,7 +6641,11 @@ const rows = [
     [
       "He served as Chief Justice from 1958 to 1972.",
       "He was the son of the Alake of Egbaland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nials-nigeria.org/Editedbookcovers/The%20Supreme%20Court%20Of%20Nigeria%201990-2012.pdf#page=7"
+    }
   ],
   [
     "hard",
@@ -5201,7 +6657,11 @@ const rows = [
     [
       "He was born in the Volta Region of Ghana.",
       "The poem appears in his 1964 collection Rediscovery and Other Poems."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitalcollections.lib.washington.edu/digital/collection/p16786coll8/id/146/"
+    }
   ],
   [
     "hard",
@@ -5215,7 +6675,11 @@ const rows = [
     [
       "The poem contrasts genuine warmth with insincere social behaviour.",
       "It appears among Okara’s early lyrics in his Collected Poems."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blog.cambridgeinternational.org/celebrating-world-poetry-day-2023-an-introduction-to-gabriel-okara/"
+    }
   ],
   [
     "hard",
@@ -5230,7 +6694,11 @@ const rows = [
     [
       "He was an American academic and lawyer.",
       "He served from 1960 to 1964."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/vice-chancellors-and-deputies/"
+    }
   ],
   [
     "hard",
@@ -5244,7 +6712,11 @@ const rows = [
     [
       "The hills contain historic settlements and shrines.",
       "They are near Akure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -5258,7 +6730,11 @@ const rows = [
     [
       "It is near Awhum town.",
       "The site is associated with a monastery."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://investment.enugustate.gov.ng/docs/guides/ENUGU-STATE-INVESTMENT-GUIDE.pdf#page=14"
+    }
   ],
   [
     "hard",
@@ -5270,7 +6746,11 @@ const rows = [
     [
       "The waterfall is in Ifelodun Local Government Area.",
       "It lies between the sister villages of Owa-Onire and Owa-Kajola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/wp-content/uploads/Invest-in-Kwara.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -5285,7 +6765,11 @@ const rows = [
     [
       "The Emir is accompanied by palace courtiers, officials and bodyguards.",
       "The procession takes place around Eid al-Fitr and Eid al-Kabir."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "hard",
@@ -5299,7 +6783,11 @@ const rows = [
     [
       "It is linked to Efik cultural heritage.",
       "The society is also found in neighbouring communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://calabar.municipal.crossriverstate.gov.ng/festivals"
+    }
   ],
   [
     "hard",
@@ -5314,7 +6802,11 @@ const rows = [
     [
       "He was formerly known as 2Face.",
       "He is from Jos, Plateau State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/1638736953"
+    }
   ],
   [
     "hard",
@@ -5328,7 +6820,11 @@ const rows = [
     [
       "He was once signed to Mo' Hits Records.",
       "The album was released in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/mushin-2-mo-hits/1650509235"
+    }
   ],
   [
     "hard",
@@ -5342,7 +6838,11 @@ const rows = [
     [
       "He founded YBNL Nation.",
       "He is known for Yoruba-language rap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/ybnl/1368234343"
+    }
   ],
   [
     "hard",
@@ -5356,7 +6856,11 @@ const rows = [
     [
       "He was a prolific striker.",
       "He scored Nigeria’s first World Cup goal in 1994."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "hard",
@@ -5370,7 +6874,11 @@ const rows = [
     [
       "It is often paired with nono.",
       "The millet dough is shaped into balls before cooking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1081/JFP-200048095"
+    }
   ],
   [
     "hard",
@@ -5385,7 +6893,11 @@ const rows = [
     [
       "It can be prepared with goat meat, chicken or fish.",
       "Its flavour comes from a blend of local spices."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/goat-pepper-soup/"
+    }
   ],
   [
     "hard",
@@ -5399,7 +6911,11 @@ const rows = [
     [
       "It is often served in bars and restaurants.",
       "It is associated with southeastern Nigerian cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/nkwobi/"
+    }
   ],
   [
     "hard",
@@ -5413,7 +6929,11 @@ const rows = [
     [
       "Its headquarters are in Stuttgart, Germany.",
       "The 911 is one of its best-known models."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.porsche.com/international/models/"
+    }
   ],
   [
     "hard",
@@ -5427,7 +6947,11 @@ const rows = [
     [
       "It is in western Asia.",
       "The official international use of the name Iran was adopted in 1935."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6968c9343f43dfed1544b093/Iran_Toponymic_Factfile.pdf#page=1"
+    }
   ],
   [
     "extreme",
@@ -5441,7 +6965,11 @@ const rows = [
     [
       "He was Governor of Nigeria.",
       "The constitution was named after him."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.co.za/doi/10.18820/24150509/SJCH47.v1.3"
+    }
   ],
   [
     "extreme",
@@ -5455,7 +6983,11 @@ const rows = [
     [
       "It was led by Ahmadu Bello and Tafawa Balewa.",
       "Its initials were NPC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digital.library.unt.edu/ark%3A/67531/metadc662998/m2/1/high_res_d/1002773522-Abegunrin.pdf#page=97"
+    }
   ],
   [
     "extreme",
@@ -5469,7 +7001,11 @@ const rows = [
     [
       "It was led by Obafemi Awolowo.",
       "The NPC and NCNC formed the governing coalition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nou.edu.ng/coursewarecontent/POL221.pdf#page=93"
+    }
   ],
   [
     "extreme",
@@ -5483,7 +7019,11 @@ const rows = [
     [
       "It was strongest in the Western Region.",
       "Its leader was a prominent nationalist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "extreme",
@@ -5497,7 +7037,11 @@ const rows = [
     [
       "The committee’s work informed the 1979 Constitution.",
       "He was a leading Nigerian lawyer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/650/The%20Issues%20of%20Political%20Instability%20in%20Nigeria-Matankari%20T.%20Ibrahim.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "extreme",
@@ -5512,7 +7056,11 @@ const rows = [
     [
       "She took office in 2021.",
       "She previously served as Nigeria’s finance minister."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wto.org/english/thewto_e/dg_e/dg_e.htm"
+    }
   ],
   [
     "extreme",
@@ -5526,7 +7074,11 @@ const rows = [
     [
       "He served until 2000.",
       "He was born in Obosi, Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thecommonwealth.org/history"
+    }
   ],
   [
     "extreme",
@@ -5540,7 +7092,11 @@ const rows = [
     [
       "The 1979 Constitution established an executive presidency.",
       "The transition was overseen by the military government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/650/The%20Issues%20of%20Political%20Instability%20in%20Nigeria-Matankari%20T.%20Ibrahim.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "extreme",
@@ -5554,7 +7110,11 @@ const rows = [
     [
       "It was published in 1984.",
       "She is a Nigerian writer and academic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/stillborn-4"
+    }
   ],
   [
     "extreme",
@@ -5568,7 +7128,11 @@ const rows = [
     [
       "It was published in 1976.",
       "He was also a scholar of oral literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/last-duty-4"
+    }
   ],
   [
     "extreme",
@@ -5582,7 +7146,11 @@ const rows = [
     [
       "The book was published in 1976.",
       "It examines African literature and cultural thought."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/myth-literature-and-the-african-world/5D9D4D2F7E7A4C7A8E7A8B5E9C2F6D9A"
+    }
   ],
   [
     "extreme",
@@ -5597,7 +7165,11 @@ const rows = [
     [
       "The wetlands span parts of Jigawa and Yobe States.",
       "They are important for migratory birds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rsis.ramsar.org/RISapp/files/RISrep/NG1752RIS.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -5611,7 +7183,11 @@ const rows = [
     [
       "Awhum Waterfall is in Udi Local Government Area.",
       "Enugu State Government lists Awhum among its tourism development sites."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://works.enugustate.gov.ng/news/27"
+    }
   ],
   [
     "extreme",
@@ -5625,7 +7201,11 @@ const rows = [
     [
       "It flourished in central Nigeria in the first millennium BCE and CE.",
       "Its terracotta sculptures are among Africa’s earliest known figurative sculptures."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "extreme",
@@ -5640,7 +7220,11 @@ const rows = [
     [
       "Its artistic tradition flourished in present-day Edo State.",
       "The works include cast brass and bronze objects."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "extreme",
@@ -5654,7 +7238,11 @@ const rows = [
     [
       "He was an early pioneer of Yoruba popular music.",
       "His work helped shape modern juju."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1988v4n1%2Fasrv004001008.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -5668,7 +7256,11 @@ const rows = [
     [
       "He was also a sculptor and professor.",
       "He was known for the song Joromi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/369198297"
+    }
   ],
   [
     "extreme",
@@ -5682,7 +7274,11 @@ const rows = [
     [
       "She represented Nigeria at five Olympic Games.",
       "She won an Olympic bronze medal in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
+    }
   ],
   [
     "extreme",
@@ -5696,7 +7292,11 @@ const rows = [
     [
       "It is also known as palm nut soup.",
       "It is commonly eaten with starch."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/banga-soup/"
+    }
   ],
   [
     "extreme",
@@ -5710,7 +7310,11 @@ const rows = [
     [
       "It is often mixed with palm oil, ugba and spices.",
       "It is commonly served as a cold or room-temperature dish."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/abacha/"
+    }
   ],
   [
     "extreme",
@@ -5724,7 +7328,11 @@ const rows = [
     [
       "Its Spirit of Ecstasy is a famous hood ornament.",
       "The company is headquartered in Goodwood, England."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rolls-roycemotorcars.com/en_US/home.html"
+    }
   ],
   [
     "extreme",
@@ -5738,7 +7346,11 @@ const rows = [
     [
       "It adopted its current name in 1984.",
       "It is a landlocked country in West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/burkina-faso"
+    }
   ],
   [
     "easy",
@@ -5752,7 +7364,11 @@ const rows = [
     [
       "It became Nigeria’s capital in 1991.",
       "It is located in the Federal Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcta.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -5766,7 +7382,11 @@ const rows = [
     [
       "Section 3 of the Constitution lists all 36 states.",
       "The Federal Capital Territory is separate from the 36 states."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=24"
+    }
   ],
   [
     "easy",
@@ -5780,7 +7400,11 @@ const rows = [
     [
       "It is widely used in government and formal education.",
       "It was inherited from the colonial period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nerdc.gov.ng/content_manager/pdf_files/national_language_policy.pdf#page=43"
+    }
   ],
   [
     "easy",
@@ -5795,7 +7419,11 @@ const rows = [
     [
       "Its symbol is ₦.",
       "One naira is subdivided into 100 kobo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "easy",
@@ -5810,7 +7438,11 @@ const rows = [
     [
       "The Constitution lists 768 local government areas.",
       "The FCT has six area councils, which are commonly counted with them to give 774."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=24"
+    }
   ],
   [
     "normal",
@@ -5824,7 +7456,11 @@ const rows = [
     [
       "The host city was Helsinki.",
       "It was the Games held in Finland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -5839,7 +7475,11 @@ const rows = [
     [
       "He won the bronze medal in the men’s boxing event.",
       "He became the first Nigerian athlete to win an Olympic medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/4785"
+    }
   ],
   [
     "normal",
@@ -5853,7 +7493,11 @@ const rows = [
     [
       "The relay medal came at the Auckland Games.",
       "She later won Olympic long-jump gold at Atlanta in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -5868,7 +7512,11 @@ const rows = [
     [
       "It is in Osogbo, Osun State.",
       "It is associated with the river goddess Osun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng"
+    }
   ],
   [
     "normal",
@@ -5882,7 +7530,11 @@ const rows = [
     [
       "It was formed before Nigeria’s first Olympic appearance.",
       "The organisation is Nigeria’s National Olympic Committee."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaolympic.org/history-role-and-objectives/"
+    }
   ],
   [
     "hard",
@@ -5896,7 +7548,11 @@ const rows = [
     [
       "The semi-final was played on 31 July 1996.",
       "Nwankwo Kanu scored Nigeria’s golden goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rsssf.org/tablesa/atlanta96.html"
+    }
   ],
   [
     "hard",
@@ -5911,7 +7567,11 @@ const rows = [
     [
       "The Games were held in Canada.",
       "The boycott was part of a wider African-led protest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/news/diplomatic-controversies"
+    }
   ],
   [
     "hard",
@@ -5925,7 +7585,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "The site lies in the Mandara Mountains near the Cameroon border."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5939,7 +7603,11 @@ const rows = [
     [
       "It was Nigeria’s first property on the World Heritage List.",
       "The inscription recognises its cultural landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5955,7 +7623,11 @@ const rows = [
     [
       "The criteria concern cultural tradition, land use and spiritual significance.",
       "The Roman numerals are three, five and six."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5970,7 +7642,11 @@ const rows = [
     [
       "The site contains remains of furnaces.",
       "The activity supported trade and the settlement’s economy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5984,7 +7660,11 @@ const rows = [
     [
       "The person’s palace stands on the hill above the villages.",
       "The title is identified in UNESCO’s description of the site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5999,7 +7679,11 @@ const rows = [
     [
       "UNESCO lists the property’s core zone separately from its buffer zone.",
       "The figure is just over 760 hectares."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "easy",
@@ -6013,7 +7697,11 @@ const rows = [
     [
       "It stands along the Kaduna–Abuja highway.",
       "It is a prominent inselberg near the Federal Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -6027,7 +7715,11 @@ const rows = [
     [
       "The community is known for ancient bronze artefacts.",
       "A major archaeological discovery there was made in 1958."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/anambra-assembly-seeks-designation-of-national-yam-house-igboukwu-as-tourism-centre/"
+    }
   ],
   [
     "easy",
@@ -6041,7 +7733,11 @@ const rows = [
     [
       "The walls surround a historic northern Nigerian city.",
       "The city is also known for its old emir’s palace."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "easy",
@@ -6055,7 +7751,11 @@ const rows = [
     [
       "The museum preserves artefacts from the old Owo Kingdom.",
       "It is located in Owo Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "easy",
@@ -6069,7 +7769,11 @@ const rows = [
     [
       "Arochukwu is a historic town in southeastern Nigeria.",
       "The site is associated with the Aro Confederacy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5170/"
+    }
   ],
   [
     "easy",
@@ -6083,7 +7787,11 @@ const rows = [
     [
       "It is associated with the Benin Kingdom.",
       "The name refers to a large defensive earthwork."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "easy",
@@ -6098,7 +7806,11 @@ const rows = [
     [
       "They are found in Ikom area.",
       "The monuments are carved stone monoliths."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5173/"
+    }
   ],
   [
     "easy",
@@ -6112,7 +7824,11 @@ const rows = [
     [
       "It is in Abeokuta.",
       "The rock was used as a refuge during inter-tribal wars."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -6126,7 +7842,11 @@ const rows = [
     [
       "The falls are also called Olumirin Waterfalls.",
       "They are near the town of Erin-Ijesha."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/tourist-centres/"
+    }
   ],
   [
     "normal",
@@ -6141,7 +7861,11 @@ const rows = [
     [
       "It is on Nigeria’s UNESCO tentative list.",
       "It is associated with the historic Benin Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "normal",
@@ -6156,7 +7880,11 @@ const rows = [
     [
       "It is in present-day Ogun State.",
       "It is one of Nigeria’s UNESCO tentative-list properties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "normal",
@@ -6171,7 +7899,11 @@ const rows = [
     [
       "The walls surround historic Kano.",
       "The tentative-list entry includes associated sites."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -6185,7 +7917,11 @@ const rows = [
     [
       "The caves are near Ogbunike town.",
       "They are recognised as a national monument."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5174"
+    }
   ],
   [
     "normal",
@@ -6200,7 +7936,11 @@ const rows = [
     [
       "The date is recorded by UNESCO.",
       "Nigeria ratified the convention in the 1970s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng"
+    }
   ],
   [
     "normal",
@@ -6214,7 +7954,11 @@ const rows = [
     [
       "The Games took place in 1952.",
       "The city is the capital of Finland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -6228,7 +7972,11 @@ const rows = [
     [
       "The medal was won in Tokyo.",
       "Nojim Maiyegun was the Nigerian athlete."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -6242,7 +7990,11 @@ const rows = [
     [
       "She won the gold medal on the final day of the athletics competition.",
       "Her victory was part of Nigeria’s sprint gold-medal haul."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/nigerian-harvest-of-gold-medals-in-the-sprint"
+    }
   ],
   [
     "normal",
@@ -6257,7 +8009,11 @@ const rows = [
     [
       "She won in 11.05 seconds.",
       "The championships were held in Dakar."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
+    }
   ],
   [
     "normal",
@@ -6271,7 +8027,11 @@ const rows = [
     [
       "She competed in women’s freestyle wrestling.",
       "It was Nigeria’s first Olympic wrestling medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/121524"
+    }
   ],
   [
     "hard",
@@ -6285,7 +8045,11 @@ const rows = [
     [
       "She reached the podium in athletics.",
       "The event took place at the 2020 Games held in 2021."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://olympics.com/en/athletes/ese-brume"
+    }
   ],
   [
     "hard",
@@ -6299,7 +8063,11 @@ const rows = [
     [
       "She clocked 12.89 seconds in the final in Accra.",
       "The 2024 victory completed her third consecutive African Games title in the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7207013?eventId=10229522"
+    }
   ],
   [
     "hard",
@@ -6313,7 +8081,11 @@ const rows = [
     [
       "The championship was held in Helsinki.",
       "His event is contested in three consecutive phases of a jump."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/results/world-athletics-championships/1983/1st-iaaf-world-championships-in-athletics-6988504/men/triple-jump/final/result"
+    }
   ],
   [
     "hard",
@@ -6327,7 +8099,11 @@ const rows = [
     [
       "He set the mark on 19 August 1987.",
       "He also won silver in the 400 metres at the 1987 World Championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/athletes/nigeria/innocent-egbunike-14357836"
+    }
   ],
   [
     "hard",
@@ -6342,7 +8118,11 @@ const rows = [
     [
       "Falilat Ogunkoya was part of the team.",
       "The race is contested by four runners each covering one lap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6961749?eventId=204596"
+    }
   ],
   [
     "hard",
@@ -6356,7 +8136,11 @@ const rows = [
     [
       "It won the men’s tournament in Atlanta.",
       "It defeated Argentina in the final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/paris2024/articles/nigeria-triumph-atlanta-1996"
+    }
   ],
   [
     "extreme",
@@ -6371,7 +8155,11 @@ const rows = [
     [
       "Antonio Pettigrew admitted using performance-enhancing drugs.",
       "The IOC later reallocated the gold medal to Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/news/ioc-decision-in-the-case-of-mr-antonio-pettigrew"
+    }
   ],
   [
     "extreme",
@@ -6385,7 +8173,11 @@ const rows = [
     [
       "He competed in cross-country skiing.",
       "His Winter Olympic appearance was at Beijing 2022."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/148682"
+    }
   ],
   [
     "extreme",
@@ -6399,7 +8191,11 @@ const rows = [
     [
       "She competed at the PyeongChang 2018 Winter Olympics.",
       "She was the pilot of the two-woman bobsleigh."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/121996"
+    }
   ],
   [
     "extreme",
@@ -6413,7 +8209,11 @@ const rows = [
     [
       "The first two came at Atlanta 1996.",
       "The third was awarded to the men’s 4 × 400 metres relay after a later disqualification."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "easy",
@@ -6427,7 +8227,11 @@ const rows = [
     [
       "The novel was published in 1966.",
       "She was an influential Nigerian woman writer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/uk/author/flora-nwapa/"
+    }
   ],
   [
     "easy",
@@ -6441,7 +8245,11 @@ const rows = [
     [
       "The novel follows Adah’s life between Nigeria and London.",
       "It was first published in 1974."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Second_class_Citizen.html?id=OqOpPwAACAAJ"
+    }
   ],
   [
     "easy",
@@ -6455,7 +8263,11 @@ const rows = [
     [
       "The play adapts a famous Greek tragedy to an African setting.",
       "He was a Nigerian playwright and theatre director."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4678"
+    }
   ],
   [
     "easy",
@@ -6469,7 +8281,11 @@ const rows = [
     [
       "The play was published in 1975.",
       "It is one of Soyinka’s major dramatic works."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/wole-soyinka/bibliography/C59E4BC3B72735CF9421BD77C7A59074"
+    }
   ],
   [
     "easy",
@@ -6483,7 +8299,11 @@ const rows = [
     [
       "It is the capital of Rivers State.",
       "The designation recognises its literary and reading activities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/world-book-capital/port-harcourt"
+    }
   ],
   [
     "normal",
@@ -6497,7 +8317,11 @@ const rows = [
     [
       "The novel blends realism with mythic elements.",
       "He was 32 when he won the prize."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "normal",
@@ -6511,7 +8335,11 @@ const rows = [
     [
       "He won for the story Love Poems.",
       "The prize recognises African writing in English."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.caineprize.com/the-prize"
+    }
   ],
   [
     "normal",
@@ -6525,7 +8353,11 @@ const rows = [
     [
       "The story is set during the Nigerian Civil War.",
       "It is her second novel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "normal",
@@ -6539,7 +8371,11 @@ const rows = [
     [
       "The club became an important Lagos music venue.",
       "He was a pioneer of Nigerian highlife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/journal-and-stories/story/the-music-that-taught-the-world-to-listen/"
+    }
   ],
   [
     "normal",
@@ -6555,7 +8391,11 @@ const rows = [
     [
       "He led the Blue Spots band.",
       "He was awarded an MBE in 1963."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/"
+    }
   ],
   [
     "hard",
@@ -6569,7 +8409,11 @@ const rows = [
     [
       "He was an early Lagos palm-wine guitarist.",
       "His recordings helped shape Yoruba popular music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.co.za/doi/10.62250/nsuk.2022.30.1.1-20"
+    }
   ],
   [
     "hard",
@@ -6584,7 +8428,11 @@ const rows = [
     [
       "He led the Rivers Men band.",
       "He was a major highlife singer from the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/"
+    }
   ],
   [
     "hard",
@@ -6598,7 +8446,11 @@ const rows = [
     [
       "The novel is set in an Igbo village community.",
       "He was also a poet and playwright."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.waveland.com/browse.php?r=a%7C945&t=719"
+    }
   ],
   [
     "hard",
@@ -6612,7 +8464,11 @@ const rows = [
     [
       "The poetry collection was published in 1978.",
       "It includes The Call of the River Nun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Fisherman_s_Invocation.html?id=BcQIAQAAIAAJ"
+    }
   ],
   [
     "hard",
@@ -6626,7 +8482,11 @@ const rows = [
     [
       "The novel is set in a pre-colonial West African context.",
       "He also wrote Jagua Nana."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4737"
+    }
   ],
   [
     "extreme",
@@ -6640,7 +8500,11 @@ const rows = [
     [
       "He was the first African laureate in the category.",
       "The award recognised his literary work."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/literature/1986/summary/"
+    }
   ],
   [
     "extreme",
@@ -6654,7 +8518,11 @@ const rows = [
     [
       "He was 32 years old at the time.",
       "The novel was published in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "extreme",
@@ -6668,7 +8536,11 @@ const rows = [
     [
       "The award was for fiction.",
       "The novel concerns the Biafran War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "extreme",
@@ -6682,7 +8554,11 @@ const rows = [
     [
       "He won for Love Poems.",
       "The Caine Prize is associated with African writing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.caineprize.com/the-prize"
+    }
   ],
   [
     "extreme",
@@ -6696,7 +8572,11 @@ const rows = [
     [
       "It became the 14th city to receive the designation.",
       "The programme promotes books, reading and literacy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/world-book-capital/port-harcourt"
+    }
   ],
   [
     "normal",
@@ -6711,7 +8591,11 @@ const rows = [
     [
       "She entered as a nominated senator from Ibadan West.",
       "She represented the Western Region in the First Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "normal",
@@ -6726,7 +8610,11 @@ const rows = [
     [
       "She earned her doctorate in education at the University of Chicago.",
       "She later became the first female vice-chancellor of a Nigerian university."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Alele-Williams/"
+    }
   ],
   [
     "normal",
@@ -6740,7 +8628,11 @@ const rows = [
     [
       "She served as Vice-Chancellor from 1985 to 1991.",
       "The University of Benin confirms she was Nigeria’s first female vice-chancellor."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uniben.edu/about-uniben.html"
+    }
   ],
   [
     "normal",
@@ -6755,7 +8647,11 @@ const rows = [
     [
       "She assumed office in 2012.",
       "She was also the first woman appointed to the Supreme Court of Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.africanwil.org/chief-justices/aloma-mariam-mukhtar"
+    }
   ],
   [
     "normal",
@@ -6767,7 +8663,11 @@ const rows = [
     [
       "He served from 1972 to 1975.",
       "He succeeded Adetokunbo Ademola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://website.supremecourt.gov.ng/past-chief-justices"
+    }
   ],
   [
     "normal",
@@ -6782,7 +8682,11 @@ const rows = [
     [
       "He served from 1979 to 1983.",
       "He was a journalist before entering politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lagospanorama.com/inaugural-address-of-governor-jakande-to-the-people-of-lagos-state-1st-october-1979/"
+    }
   ],
   [
     "normal",
@@ -6796,7 +8700,11 @@ const rows = [
     [
       "He served during the Second Republic.",
       "He was a member of the People’s Redemption Party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanostate.gov.ng/History/"
+    }
   ],
   [
     "normal",
@@ -6811,7 +8719,11 @@ const rows = [
     [
       "She led the Abeokuta Women’s Union’s campaign against women’s taxation.",
       "Thousands of women demonstrated at the Alake’s palace in November 1947."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98176415-752c-4506-9dc8-82df2536a90c/content#page=108"
+    }
   ],
   [
     "normal",
@@ -6825,7 +8737,11 @@ const rows = [
     [
       "She organised market women in Aba to advocate for their political and economic rights.",
       "She later served in the Eastern Regional House of Assembly."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553412235"
+    }
   ],
   [
     "normal",
@@ -6839,7 +8755,11 @@ const rows = [
     [
       "She was a pioneering female politician.",
       "She advocated for women’s participation in public life."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "normal",
@@ -6851,7 +8771,11 @@ const rows = [
     [
       "It is a large, elaborate masquerade.",
       "It is inscribed on UNESCO’s intangible heritage list."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ijele-masquerade-00194"
+    }
   ],
   [
     "normal",
@@ -6866,7 +8790,11 @@ const rows = [
     [
       "It takes place in Osogbo.",
       "It is associated with the Osun Sacred Grove."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunosogbo.ng/about"
+    }
   ],
   [
     "normal",
@@ -6881,7 +8809,11 @@ const rows = [
     [
       "Each procession has its own purpose, timing and costumes.",
       "The Emir’s procession is one of the four."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "normal",
@@ -6895,7 +8827,11 @@ const rows = [
     [
       "It combines visual art, music and performance.",
       "UNESCO inscribed it in 2019."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00983"
+    }
   ],
   [
     "normal",
@@ -6909,7 +8845,11 @@ const rows = [
     [
       "It features a large-scale fishing competition.",
       "It was inscribed by UNESCO in 2016."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "normal",
@@ -6923,7 +8863,11 @@ const rows = [
     [
       "The festival begins on the Yoruba New Year’s Eve.",
       "It is celebrated in Oyo and commemorates the deity Sango."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/sango-festival-oyo-01974"
+    }
   ],
   [
     "normal",
@@ -6937,7 +8881,11 @@ const rows = [
     [
       "It is in Anambra State.",
       "The festival marks the new yam season."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nnewi.info/nnewi-afiaolu-festival/"
+    }
   ],
   [
     "normal",
@@ -6952,7 +8900,11 @@ const rows = [
     [
       "It is celebrated in many Igbo communities.",
       "It marks the beginning of the yam harvest season."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/new-yam-festival-anambra-communities-celebrate-harvest-preserve-igbo-cultural-heritage/"
+    }
   ],
   [
     "normal",
@@ -6966,7 +8918,11 @@ const rows = [
     [
       "It uses masks, music and dance.",
       "UNESCO inscribed its oral heritage in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00103"
+    }
   ],
   [
     "normal",
@@ -6980,7 +8936,11 @@ const rows = [
     [
       "The novel was published in 1982.",
       "Its story is set against the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books?id=O51aAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -6994,7 +8954,11 @@ const rows = [
     [
       "The play is based on nineteenth-century Yoruba history.",
       "It explores the Ijaye war."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4725"
+    }
   ],
   [
     "normal",
@@ -7008,7 +8972,11 @@ const rows = [
     [
       "He is a Ghanaian writer, not Nigerian.",
       "The novel was published in 1968."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.waveland.com/browse.php?r=a%7C1045&t=398"
+    }
   ],
   [
     "normal",
@@ -7022,7 +8990,11 @@ const rows = [
     [
       "He was also a teacher and librarian.",
       "He died during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/labyrinths-4"
+    }
   ],
   [
     "normal",
@@ -7036,7 +9008,11 @@ const rows = [
     [
       "It was published in 1984.",
       "The story focuses on Li."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/stillborn-4"
+    }
   ],
   [
     "normal",
@@ -7050,7 +9026,11 @@ const rows = [
     [
       "She was a Ghanaian writer, not Nigerian.",
       "The play was first performed in 1964."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/dilemma-ghost-4"
+    }
   ],
   [
     "normal",
@@ -7064,7 +9044,11 @@ const rows = [
     [
       "She jumped 6.91 metres in the final in Doha.",
       "Malaika Mihambo won the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-championships/iaafworld-athletics-championships-doha-2019-7125365/results/women/long-jump/final/result"
+    }
   ],
   [
     "normal",
@@ -7078,7 +9062,11 @@ const rows = [
     [
       "She won the final in Gold Coast in 12.68 seconds.",
       "She defeated Jamaica’s Danielle Williams in the final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7117445?eventId=10229522"
+    }
   ],
   [
     "normal",
@@ -7092,7 +9080,11 @@ const rows = [
     [
       "He played for Arsenal and Ajax.",
       "He won the award after a successful year with Arsenal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -7106,7 +9098,11 @@ const rows = [
     [
       "He played for AS Monaco.",
       "He was nicknamed the Prince of Monaco."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "normal",
@@ -7120,7 +9116,11 @@ const rows = [
     [
       "They defeated Mexico in the final.",
       "The tournament was held in the United Arab Emirates."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -7134,7 +9134,11 @@ const rows = [
     [
       "They defeated Mali in the final.",
       "The tournament was held in Chile."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -7148,7 +9152,11 @@ const rows = [
     [
       "They defeated Spain in the final on penalties.",
       "The tournament was held in South Korea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/u17worldcup/articles/every-u17-world-cup-winner"
+    }
   ],
   [
     "normal",
@@ -7162,7 +9170,11 @@ const rows = [
     [
       "It was part of the Disaster Monitoring Constellation.",
       "It was launched from Russia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasrda.gov.ng/nigersat-1/"
+    }
   ],
   [
     "normal",
@@ -7176,7 +9188,11 @@ const rows = [
     [
       "It was launched in 2007.",
       "It was designed to provide communications services."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://central.nasrda.gov.ng/space-missions/nigcomsat-1/"
+    }
   ],
   [
     "normal",
@@ -7190,7 +9206,11 @@ const rows = [
     [
       "Its remit includes medicines and food products.",
       "The acronym begins with the word National."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -7204,7 +9224,11 @@ const rows = [
     [
       "It develops and enforces standards.",
       "Its acronym is SON."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://son.gov.ng/son-mandate/"
+    }
   ],
   [
     "hard",
@@ -7218,7 +9242,11 @@ const rows = [
     [
       "She represented Bendel State.",
       "She was elected during the Second Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "hard",
@@ -7230,7 +9258,11 @@ const rows = [
     [
       "She served as deputy governor of Lagos State from 1992 to 1993.",
       "She was elected alongside Governor Michael Otedola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://factcheck.thecable.ng/fact-check-is-senator-kashim-shettima-correct-that-tinubu-was-the-first-governor-in-nigeria-to-appoint-woman-deputy-governor-in-nigeria/"
+    }
   ],
   [
     "hard",
@@ -7244,7 +9276,11 @@ const rows = [
     [
       "It advocated for the interests of the talakawa.",
       "It was active in Northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanostate.gov.ng/History/"
+    }
   ],
   [
     "hard",
@@ -7258,7 +9294,11 @@ const rows = [
     [
       "He founded the Action Group in 1951.",
       "He later became a leading national opposition figure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "hard",
@@ -7272,7 +9312,11 @@ const rows = [
     [
       "He later declared the Republic of Biafra.",
       "He was a lieutenant-colonel in the Nigerian Army."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/biography/Chukwuemeka-Odumegwu-Ojukwu"
+    }
   ],
   [
     "hard",
@@ -7286,7 +9330,11 @@ const rows = [
     [
       "It is a tributary of the Niger.",
       "The city takes its name from the river."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Kaduna-Nigeria"
+    }
   ],
   [
     "hard",
@@ -7300,7 +9348,11 @@ const rows = [
     [
       "It is sacred to the Yoruba deity Osun.",
       "The grove is located along its banks."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1118/"
+    }
   ],
   [
     "hard",
@@ -7314,7 +9366,11 @@ const rows = [
     [
       "It is part of the drainage system around Ibadan.",
       "The city is in Oyo State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/099550008022264037/pdf/P130840008becc05081c50cd3138701975.pdf#page=31"
+    }
   ],
   [
     "hard",
@@ -7329,7 +9385,11 @@ const rows = [
     [
       "Aso Rock is listed among the FCT’s tourist attractions by the Federal Capital Territory Administration.",
       "The territory’s capital city is Abuja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcta.gov.ng/faq/"
+    }
   ],
   [
     "hard",
@@ -7343,7 +9403,11 @@ const rows = [
     [
       "The falls are in Ifelodun Local Government Area.",
       "They are located near Owa Kajola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/wp-content/uploads/Invest-in-Kwara.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -7357,7 +9421,11 @@ const rows = [
     [
       "The park surrounds the Kainji Lake area.",
       "It includes the Borgu and Zugurma sectors."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -7371,7 +9439,11 @@ const rows = [
     [
       "It protects savanna woodland.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -7385,7 +9457,11 @@ const rows = [
     [
       "The park protects rainforest ecosystems.",
       "It has the Oban and Okwangwo divisions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -7399,7 +9475,11 @@ const rows = [
     [
       "The canoe was discovered in Yobe State.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://d-nb.info/1106136411/34#page=1"
+    }
   ],
   [
     "hard",
@@ -7413,7 +9493,11 @@ const rows = [
     [
       "The finds date to around the ninth century.",
       "They demonstrate advanced metalworking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "hard",
@@ -7427,7 +9511,11 @@ const rows = [
     [
       "Owo is in Ondo State.",
       "The town is also known for archaeological discoveries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ajol.info/index.php/mjas/article/download/129685/119884#page=17"
+    }
   ],
   [
     "hard",
@@ -7441,7 +9529,11 @@ const rows = [
     [
       "They are on Nigeria’s UNESCO Tentative List.",
       "The walls historically enclosed the old city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "hard",
@@ -7453,7 +9545,11 @@ const rows = [
     [
       "It is celebrated yearly by the Itsekiri Nation.",
       "It marks the coronation anniversary of the reigning Olu of Warri."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://warrikingdom.org/cultural-events-and-ceremonies-in-warri-kingdom/"
+    }
   ],
   [
     "hard",
@@ -7467,7 +9563,11 @@ const rows = [
     [
       "It won the 2012 Nigeria Prize for Literature in children’s literature.",
       "The story is set in a Nigerian secondary school."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.paaopaa.com/product-category/the-last-days-at-forcados-high-school/"
+    }
   ],
   [
     "hard",
@@ -7481,7 +9581,11 @@ const rows = [
     [
       "It won the 2021 Nigeria Prize for Literature.",
       "It explores class, gender and family history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "hard",
@@ -7495,7 +9599,11 @@ const rows = [
     [
       "It was published in 2020.",
       "The story is narrated by a young Nigerian girl."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguin.co.uk/books/314189/the-girl-with-the-louding-voice-by-dare-abi/9781529110843"
+    }
   ],
   [
     "hard",
@@ -7510,7 +9618,11 @@ const rows = [
     [
       "He was also a playwright.",
       "He was associated with the Mbari literary movement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/songs-cowrie-shell-4"
+    }
   ],
   [
     "hard",
@@ -7524,7 +9636,11 @@ const rows = [
     [
       "He ran the anchor leg in the relay final.",
       "Nigeria finished third behind the United States and Australia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/66180"
+    }
   ],
   [
     "hard",
@@ -7538,7 +9654,11 @@ const rows = [
     [
       "She had also won bronze in 1992.",
       "She was a member of the women’s 4 × 100 metres relay team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/88317"
+    }
   ],
   [
     "hard",
@@ -7552,7 +9672,11 @@ const rows = [
     [
       "He scored twice in the 4–3 extra-time victory.",
       "His second goal sent Nigeria into the Olympic final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/atlanta1996/articles/nigeria-brazil-olympic-football-semi-final-kanu"
+    }
   ],
   [
     "hard",
@@ -7566,7 +9690,11 @@ const rows = [
     [
       "He represented Nigeria at Glasgow 2014.",
       "He finished fifth in the final behind the medalists."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://results.glasgow2014.com/event/ATH/athletics_mens_100m.html"
+    }
   ],
   [
     "hard",
@@ -7581,7 +9709,11 @@ const rows = [
     [
       "She clocked 56.39 seconds in the final.",
       "Jamaica’s Janieve Russell won the race."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://resources.cwg-qbr.pulselive.com/qbr-commonwealth-games/document/2022/11/24/d64c5087-f083-46f8-a3d3-f395c2928973/GC2018_ATH_ResultsBook.pdf#page=193"
+    }
   ],
   [
     "hard",
@@ -7595,7 +9727,11 @@ const rows = [
     [
       "The exchange was founded in 1961.",
       "Its trading floor is in the financial district of Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ngxgroup.com/about/contact/"
+    }
   ],
   [
     "extreme",
@@ -7609,7 +9745,11 @@ const rows = [
     [
       "It established Nigeria’s parliamentary system.",
       "The Governor-General represented the British monarch."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1960/1652/pdfs/uksi_19601652_en.pdf"
+    }
   ],
   [
     "extreme",
@@ -7623,7 +9763,11 @@ const rows = [
     [
       "He served from 1959 to 1960.",
       "He later became Nigeria’s first Minister of Foreign Affairs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blerf.org/index.php/biography/wachukwu-dr-jaja-anucha/"
+    }
   ],
   [
     "extreme",
@@ -7637,7 +9781,11 @@ const rows = [
     [
       "He was elected in 1999.",
       "He represented Imo State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ndnb.ng/biography/evan-enwerem"
+    }
   ],
   [
     "extreme",
@@ -7649,7 +9797,11 @@ const rows = [
     [
       "A Senate committee investigated contract awards and public spending.",
       "He was succeeded by Pius Anyim."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.lmu.edu.ng/3235/1/2019_Book_TheNigerianNationalAssembly.pdf#page=129"
+    }
   ],
   [
     "extreme",
@@ -7663,7 +9815,11 @@ const rows = [
     [
       "The FCT was created by Decree No. 6 of 1976.",
       "Abuja was selected to replace Lagos as the capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://statehouse.gov.ng/presidential-villa/the-villa/"
+    }
   ],
   [
     "extreme",
@@ -7677,7 +9833,11 @@ const rows = [
     [
       "The scheme was created after the Civil War.",
       "It aimed to promote national unity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nysc.gov.ng/downloads/report.pdf#page=16"
+    }
   ],
   [
     "extreme",
@@ -7691,7 +9851,11 @@ const rows = [
     [
       "The campaign promoted public order and discipline.",
       "He was Head of State from 1983 to 1985."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/biography/Muhammadu-Buhari"
+    }
   ],
   [
     "extreme",
@@ -7705,7 +9869,11 @@ const rows = [
     [
       "The directorate was created by an Act dated 6 February 1986.",
       "Its work focused on rural infrastructure and development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lawsofnigeria.placng.org/print.php?sn=121"
+    }
   ],
   [
     "extreme",
@@ -7719,7 +9887,11 @@ const rows = [
     [
       "The Sokoto and Rima rivers are tributaries of the Niger.",
       "The system drains parts of north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/406021468292894907/pdf/E44540V30ESIA000Box382151B00PUBLIC0.pdf#page=101"
+    }
   ],
   [
     "extreme",
@@ -7733,7 +9905,11 @@ const rows = [
     [
       "The project is planned in the Mambilla Plateau region.",
       "The Donga is a tributary of the Benue."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.au-pida.org/view-project/113/"
+    }
   ],
   [
     "extreme",
@@ -7747,7 +9923,11 @@ const rows = [
     [
       "It flows eastward toward Lake Chad.",
       "It drains parts of northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "extreme",
@@ -7761,7 +9941,11 @@ const rows = [
     [
       "It protects a remnant of lowland rainforest.",
       "Okomu National Park lies within the wider forest landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2014/08/12/okomu-national-park/"
+    }
   ],
   [
     "extreme",
@@ -7775,7 +9959,11 @@ const rows = [
     [
       "It protects endangered primates and forest habitat.",
       "It is near the Cameroon border."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeria.wcs.org/Wild-Places/Afi-Mountain-Wildlife-Sanctuary.aspx"
+    }
   ],
   [
     "extreme",
@@ -7787,7 +9975,11 @@ const rows = [
     [
       "The site is in present-day Anambra State.",
       "Its metalwork includes elaborate ritual vessels and regalia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/es/essays/igbo-ukwu-ca-9th-century"
+    }
   ],
   [
     "extreme",
@@ -7801,7 +9993,11 @@ const rows = [
     [
       "It is associated with Yoruba religious knowledge.",
       "Gelede oral heritage was inscribed in the same year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ifa-divination-system-00146"
+    }
   ],
   [
     "extreme",
@@ -7815,7 +10011,11 @@ const rows = [
     [
       "It takes place in Kebbi State.",
       "It is known for a large traditional fishing contest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "extreme",
@@ -7829,7 +10029,11 @@ const rows = [
     [
       "It is a Tiv theatrical tradition.",
       "It blends puppetry, masks and storytelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00683"
+    }
   ],
   [
     "extreme",
@@ -7843,7 +10047,11 @@ const rows = [
     [
       "The novel was published in 2019.",
       "It explores the lives of two women across different social backgrounds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "extreme",
@@ -7857,7 +10065,11 @@ const rows = [
     [
       "The story is set in a Nigerian secondary school.",
       "Its author is also known by the name A.H. Mohammed."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.paaopaa.com/product-category/the-last-days-at-forcados-high-school/"
+    }
   ],
   [
     "extreme",
@@ -7871,7 +10083,11 @@ const rows = [
     [
       "He based plays on indigenous history, culture and folktales.",
       "He won the 2014 Nigeria Prize with Iredi War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/new-theatre-quarterly/article/abs/folkism-towards-a-national-aesthetic-principle-for-nigerian-dramaturgy/14734F36BF4A9E60132F1DC7157046F5"
+    }
   ],
   [
     "extreme",
@@ -7886,7 +10102,11 @@ const rows = [
     [
       "The final was held on 8 August 1992.",
       "Nigeria finished behind the United States and Unified Team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://media.aws.iaaf.org/competitioninfo/aa0fa9f1-a7d9-4230-a456-d345c39b59d9.pdf#page=75"
+    }
   ],
   [
     "extreme",
@@ -7900,7 +10120,11 @@ const rows = [
     [
       "He won the final in Gothenburg in 9.99 seconds.",
       "He also won the 200 metres title at the same championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6957868?day=2"
+    }
   ],
   [
     "extreme",
@@ -7914,7 +10138,11 @@ const rows = [
     [
       "She won in Eugene, Oregon.",
       "Her winning time was 12.06 seconds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7137279?eventId=10229522"
+    }
   ],
   [
     "extreme",
@@ -7928,7 +10156,11 @@ const rows = [
     [
       "It was launched from Xichang in China.",
       "It was Nigeria’s first communications satellite."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://central.nasrda.gov.ng/space-missions/nigcomsat-1/"
+    }
   ],
   [
     "extreme",
@@ -7942,7 +10174,11 @@ const rows = [
     [
       "The satellites support Earth observation and disaster monitoring.",
       "NigeriaSat-2 and NigeriaSat-X were launched together in 2011."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasrda.gov.ng/earth-observation-satellites/"
+    }
   ],
   [
     "extreme",
@@ -7956,7 +10192,11 @@ const rows = [
     [
       "It was established in 2000.",
       "Its responsibilities include public debt management."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dmo.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -7970,7 +10210,11 @@ const rows = [
     [
       "It is the present-day capital of Sokoto State.",
       "The caliphate was established in the early nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=61"
+    }
   ],
   [
     "easy",
@@ -7984,7 +10228,11 @@ const rows = [
     [
       "The state was created in 1991.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -7998,7 +10246,11 @@ const rows = [
     [
       "The state was created in 1996.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8012,7 +10264,11 @@ const rows = [
     [
       "The state is known for the Argungu fishing festival.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8026,7 +10282,11 @@ const rows = [
     [
       "It is in the Niger Delta.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8040,7 +10300,11 @@ const rows = [
     [
       "It is in south-eastern Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8054,7 +10318,11 @@ const rows = [
     [
       "It is in south-western Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8068,7 +10336,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8082,7 +10354,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "It was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8096,7 +10372,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8110,7 +10390,11 @@ const rows = [
     [
       "It is the largest state by land area.",
       "It is in north-central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8124,7 +10408,11 @@ const rows = [
     [
       "The Benue River flows through its capital.",
       "It is a major agricultural state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8138,7 +10426,11 @@ const rows = [
     [
       "It borders Cameroon.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8152,7 +10444,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "The city is a major centre around the Lake Chad basin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8166,7 +10462,11 @@ const rows = [
     [
       "It is in south-western Nigeria.",
       "The state is a major cocoa-producing area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8180,7 +10480,11 @@ const rows = [
     [
       "The city is on the western bank of the Niger.",
       "The state is in the Niger Delta region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8194,7 +10498,11 @@ const rows = [
     [
       "It is often worn for ceremonies.",
       "Its name refers to cloth from the hinterland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/cloth-of-a-continent-africa-fashion"
+    }
   ],
   [
     "easy",
@@ -8208,7 +10516,11 @@ const rows = [
     [
       "The cloth is traditionally made by resist-dyeing.",
       "Abeokuta is a major centre of the craft."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles"
+    }
   ],
   [
     "easy",
@@ -8222,7 +10534,11 @@ const rows = [
     [
       "It is in Abia State.",
       "The cloth is traditionally woven by women."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.akwete.co/story"
+    }
   ],
   [
     "easy",
@@ -8236,7 +10552,11 @@ const rows = [
     [
       "The festival takes place in Onitsha.",
       "It is a major Igbo royal celebration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ofala.org/the-ofala/"
+    }
   ],
   [
     "easy",
@@ -8250,7 +10570,11 @@ const rows = [
     [
       "It can imitate the tones of speech.",
       "It is also known as dùndún."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/acm_2003.0032.0362"
+    }
   ],
   [
     "easy",
@@ -8264,7 +10588,11 @@ const rows = [
     [
       "It is associated with Igbo communities.",
       "Its tones can carry signals across a village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collections.maa.cam.ac.uk/objects/529612/"
+    }
   ],
   [
     "easy",
@@ -8278,7 +10606,11 @@ const rows = [
     [
       "It can be soaked in cold water.",
       "It is also used to prepare eba."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5458e/x5458e05.htm"
+    }
   ],
   [
     "easy",
@@ -8292,7 +10624,11 @@ const rows = [
     [
       "It is commonly sold as street food.",
       "The dough is usually yeast-raised."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/puff-puff/"
+    }
   ],
   [
     "easy",
@@ -8306,7 +10642,11 @@ const rows = [
     [
       "It is made from flour, sugar and fat.",
       "It is commonly served at celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/chin-chin/"
+    }
   ],
   [
     "easy",
@@ -8320,7 +10660,11 @@ const rows = [
     [
       "Its main ingredient is shredded dried cassava.",
       "It is especially associated with Igbo cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/abacha/"
+    }
   ],
   [
     "normal",
@@ -8334,7 +10678,11 @@ const rows = [
     [
       "It was formally opened in 1960.",
       "It is in Enugu State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/mission-vision-statement/"
+    }
   ],
   [
     "normal",
@@ -8348,7 +10696,11 @@ const rows = [
     [
       "It became a full university in 1962.",
       "It is Nigeria’s oldest university."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ui.edu.ng/content/history"
+    }
   ],
   [
     "normal",
@@ -8363,7 +10715,11 @@ const rows = [
     [
       "The university is located in Ile-Ife, Osun State.",
       "It adopted the name Obafemi Awolowo University in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/the-foundation/"
+    }
   ],
   [
     "normal",
@@ -8377,7 +10733,11 @@ const rows = [
     [
       "It was established in 1962.",
       "It is one of Nigeria’s largest universities by land area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "normal",
@@ -8391,7 +10751,11 @@ const rows = [
     [
       "It opened in 1960.",
       "Its motto is To Restore the Dignity of Man."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/mission-vision-statement/"
+    }
   ],
   [
     "normal",
@@ -8405,7 +10769,11 @@ const rows = [
     [
       "Her dispute with a warrant chief helped trigger the protests.",
       "The event is remembered as the Women’s War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=87"
+    }
   ],
   [
     "normal",
@@ -8421,7 +10789,11 @@ const rows = [
     [
       "He was a Lagos medical practitioner and one of the movement’s founders.",
       "The organisation later adopted the Nigerian Youth Movement name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.soas.ac.uk/33816/1/11010606.pdf#page=89"
+    }
   ],
   [
     "normal",
@@ -8435,7 +10807,11 @@ const rows = [
     [
       "He helped found the NNDP.",
       "He was a civil engineer and political activist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "normal",
@@ -8449,7 +10825,11 @@ const rows = [
     [
       "He was a journalist and Pan-Africanist.",
       "The newspaper was published in Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edinburgh-scholarship-online/book/60401/chapter-abstract/520859015"
+    }
   ],
   [
     "normal",
@@ -8463,7 +10843,11 @@ const rows = [
     [
       "It was established in Ibadan.",
       "It remains one of Nigeria’s oldest surviving newspapers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tribuneonlineng.com/tribune-at-75-celebrating-75-years-of-courage-audacity-impact/amp/"
+    }
   ],
   [
     "normal",
@@ -8477,7 +10861,11 @@ const rows = [
     [
       "The society has a long history in the Cross River region.",
       "It is also known in some communities as Mgbe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://escholarship.org/uc/item/06j8f6r4"
+    }
   ],
   [
     "normal",
@@ -8491,7 +10879,11 @@ const rows = [
     [
       "It is a traditional performance from Rivers State.",
       "The name also refers to a facial mask in Ekpeye."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/44676437E04F3AFAAD526A07E2D8ED6A/S0002020622000877a.pdf/african_studies_keyword_oka.pdf#page=21"
+    }
   ],
   [
     "normal",
@@ -8505,7 +10897,11 @@ const rows = [
     [
       "The guilds worked for the royal court.",
       "The craft is associated with the Benin Bronzes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/fr/perspectives/bronze-casters-igun-street"
+    }
   ],
   [
     "normal",
@@ -8519,7 +10915,11 @@ const rows = [
     [
       "It was established in Ibadan in 1961.",
       "It brought together writers, artists and intellectuals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.africanstudies.ox.ac.uk/event/african-studies-research-seminar-the-town-and-gown-in-ibadan-re-exploring-the-legends-of-mbari"
+    }
   ],
   [
     "normal",
@@ -8533,7 +10933,11 @@ const rows = [
     [
       "It won the 2008 Nigeria Prize for Literature.",
       "The novel explores oil exploitation in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Yellow_yellow.html?id=x9xlAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -8547,7 +10951,11 @@ const rows = [
     [
       "It won the 2016 Nigeria Prize for Literature.",
       "The story is set in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -8561,7 +10969,11 @@ const rows = [
     [
       "It won the 2017 Nigeria Prize for Literature.",
       "The work is an epic poem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -8575,7 +10987,11 @@ const rows = [
     [
       "It won the 2006 Nigeria Prize for Literature.",
       "The play deals with the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -8589,7 +11005,11 @@ const rows = [
     [
       "The play was the winning work in the drama category.",
       "It explores conflict and violence."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/pl-categs/prize-winner-for-literature"
+    }
   ],
   [
     "normal",
@@ -8603,7 +11023,11 @@ const rows = [
     [
       "The club was founded in 1970.",
       "It is one of Nigeria’s historic football clubs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rangersintl.com/"
+    }
   ],
   [
     "normal",
@@ -8617,7 +11041,11 @@ const rows = [
     [
       "The club has won the Nigerian league.",
       "Its home ground is Sani Abacha Stadium."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanopillars.com.ng/news/sai-masu-gida-players-earn-n1-4m-reward-for-remo-stars-victory/"
+    }
   ],
   [
     "normal",
@@ -8631,7 +11059,11 @@ const rows = [
     [
       "The club’s home city is in Abia State.",
       "The club was founded in 1976 as a state-owned team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://npfl.com.ng/club/enyimbafc/"
+    }
   ],
   [
     "normal",
@@ -8645,7 +11077,11 @@ const rows = [
     [
       "She also won the 200 metres at the same Games.",
       "The event was held in Glasgow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-indoor-tour/news/commonwealth-games-okagbare-bailey-cole-richa"
+    }
   ],
   [
     "normal",
@@ -8659,7 +11095,11 @@ const rows = [
     [
       "He played for AS Monaco.",
       "He won African Footballer of the Year in 1997."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.asmonaco.com/en/news/victor-ikpeba-certain-beat-my-record"
+    }
   ],
   [
     "normal",
@@ -8673,7 +11113,11 @@ const rows = [
     [
       "He is Nigeria’s all-time leading men’s international scorer.",
       "He scored Nigeria’s first World Cup goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.independent.co.uk/sport/racing-maradona-meets-the-bull-of-kaduna-group-d-rashidi-yekini-leads-the-super-eagles-into-tonight-s-match-with-argentina-in-foxboro-phil-shaw-reports-1424951.html"
+    }
   ],
   [
     "normal",
@@ -8687,7 +11131,11 @@ const rows = [
     [
       "He established the technology company in 2001.",
       "The company is associated with Nigerian-branded computers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://zinoxtechnologies.com/our-team/"
+    }
   ],
   [
     "normal",
@@ -8701,7 +11149,11 @@ const rows = [
     [
       "It regulates the telecommunications industry.",
       "It was established in 1992."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ncc.gov.ng/about-ncc/our-mandate"
+    }
   ],
   [
     "normal",
@@ -8715,7 +11167,11 @@ const rows = [
     [
       "It regulates radio and television broadcasting.",
       "It was established in 1992."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nbc.gov.ng/faqs.html"
+    }
   ],
   [
     "hard",
@@ -8729,7 +11185,11 @@ const rows = [
     [
       "She was a pioneering parliamentarian and women's-rights activist.",
       "She later won election to the Eastern Regional House of Assembly in 1961."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553412235"
+    }
   ],
   [
     "hard",
@@ -8743,7 +11203,11 @@ const rows = [
     [
       "He was a prominent labour leader.",
       "He was nicknamed Labour Leader No. 1."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/jsh/article/53/2/378/5644363"
+    }
   ],
   [
     "hard",
@@ -8757,7 +11221,11 @@ const rows = [
     [
       "He assumed the post in 1964.",
       "He was the first Nigerian to head the police force."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.npf.gov.ng/ourpastigpsfr"
+    }
   ],
   [
     "hard",
@@ -8771,7 +11239,11 @@ const rows = [
     [
       "He served from 1963 to 1966.",
       "He was also a poet and journalist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/937/Parliamentary%20Debates%20Senate%20Vol.%2013.pdf?isAllowed=y&sequence=1#page=34"
+    }
   ],
   [
     "hard",
@@ -8785,7 +11257,11 @@ const rows = [
     [
       "He was elected in 1979.",
       "The Second Republic used a presidential system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/85fd725f-a91e-4c51-b1cf-76fc35065eca"
+    }
   ],
   [
     "hard",
@@ -8799,7 +11275,11 @@ const rows = [
     [
       "The reform followed the 1975 coup.",
       "The states replaced the previous 12-state structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=185"
+    }
   ],
   [
     "hard",
@@ -8813,7 +11293,11 @@ const rows = [
     [
       "The policy was known as NEEDS.",
       "It was a national economic reform programme."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/600661468290438307/pdf/324120rev0c%20orr.pdf#page=26"
+    }
   ],
   [
     "hard",
@@ -8827,7 +11311,11 @@ const rows = [
     [
       "The lake is located in Anaocha Local Government Area.",
       "It is one of the natural landmarks listed by Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://smart.anambrastate.gov.ng/explore"
+    }
   ],
   [
     "hard",
@@ -8841,7 +11329,11 @@ const rows = [
     [
       "The falls are in Etung Local Government Area.",
       "They are formed by seven streams cascading over cliffs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://crs-motac.org/tourists.php"
+    }
   ],
   [
     "hard",
@@ -8855,7 +11347,11 @@ const rows = [
     [
       "Onitsha is an important river port.",
       "The Niger is one of West Africa’s longest rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.zhiyanbao.cn/index/partFile/5/unhabitat/2022-03/5_18838.pdf#page=6"
+    }
   ],
   [
     "hard",
@@ -8869,7 +11365,11 @@ const rows = [
     [
       "The street is home to the Igun Street Bronze Casters Guild.",
       "The craft uses the traditional lost-wax casting technique."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tourism.edostate.gov.ng/attractions/4"
+    }
   ],
   [
     "hard",
@@ -8883,7 +11383,11 @@ const rows = [
     [
       "It is near Enugu city.",
       "The site includes a cave and waterfall."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://works.enugustate.gov.ng/news/27"
+    }
   ],
   [
     "hard",
@@ -8897,7 +11401,11 @@ const rows = [
     [
       "It is dated to about 8,000 years before present.",
       "The discovery site is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -8911,7 +11419,11 @@ const rows = [
     [
       "The works are associated with the ancient Yoruba city.",
       "Some sculptures are noted for naturalistic modelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/ife-terracottas-1000-1400-a-d"
+    }
   ],
   [
     "hard",
@@ -8925,7 +11437,11 @@ const rows = [
     [
       "The festival is linked to the creation tradition of the Yoruba.",
       "It is celebrated in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nico.gov.ng/olojo-festival-honoring-the-dawn-of-creation-in-ile-ife/"
+    }
   ],
   [
     "hard",
@@ -8939,7 +11455,11 @@ const rows = [
     [
       "The Sultan is a leading traditional and religious figure.",
       "The caliphate was founded in the early nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sokotostate.gov.ng/history-of-sokoto/religion/"
+    }
   ],
   [
     "hard",
@@ -8953,7 +11473,11 @@ const rows = [
     [
       "It was published in 1977.",
       "The novel follows the life of Ojebeta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Slave_Girl.html?id=rjq1QgAACAAJ"
+    }
   ],
   [
     "hard",
@@ -8967,7 +11491,11 @@ const rows = [
     [
       "It contrasts African and European cultural experience.",
       "Okara was also a novelist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blog.cambridgeinternational.org/celebrating-world-poetry-day-2023-an-introduction-to-gabriel-okara/"
+    }
   ],
   [
     "hard",
@@ -8981,7 +11509,11 @@ const rows = [
     [
       "She was a leading Nigerian quarter-miler.",
       "She won Olympic medals in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
+    }
   ],
   [
     "hard",
@@ -8995,7 +11527,11 @@ const rows = [
     [
       "He scored twice in the final.",
       "Nigeria won the match 2–1."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rsssf.org/tables/94a-det.html"
+    }
   ],
   [
     "hard",
@@ -9010,7 +11546,11 @@ const rows = [
     [
       "The final was played on 3 August 1996.",
       "Emmanuel Amunike scored Nigeria’s late winning goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://datencenter.dfb.de/en/competitions/olympic-games/seasons/1996-in-atlanta/matchday/final"
+    }
   ],
   [
     "hard",
@@ -9024,7 +11564,11 @@ const rows = [
     [
       "The Games were held in Birmingham.",
       "She set a Games record."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7147633?eventId=10229522"
+    }
   ],
   [
     "hard",
@@ -9039,7 +11583,11 @@ const rows = [
     [
       "He won the final in 9.94 seconds in Dakar.",
       "He finished ahead of Frank Fredericks of Namibia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/ogunkoya-does-it-again-in-dakar-100m-1"
+    }
   ],
   [
     "extreme",
@@ -9053,7 +11601,11 @@ const rows = [
     [
       "The principle was designed to promote national inclusion.",
       "It later appeared explicitly in the 1999 Constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fcc.gov.ng/aboutfcc/hlf/"
+    }
   ],
   [
     "extreme",
@@ -9068,7 +11620,11 @@ const rows = [
     [
       "The agency was created to address unemployment.",
       "It was part of a wider economic adjustment period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nde.gov.ng/about-duplicate/"
+    }
   ],
   [
     "extreme",
@@ -9082,7 +11638,11 @@ const rows = [
     [
       "MAMSER was created in 1987.",
       "It promoted mass mobilisation and social values."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mamser_In_A_Nutshell_Ogun_State_%281987%29.pdf#page=5"
+    }
   ],
   [
     "extreme",
@@ -9096,7 +11656,11 @@ const rows = [
     [
       "The constitution commenced on 29 May 1999.",
       "He was the last military Head of State before the Fourth Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://punchng.com/its-false-to-say-military-wrote-1999-constitution-abdulsalami/"
+    }
   ],
   [
     "extreme",
@@ -9110,7 +11674,11 @@ const rows = [
     [
       "He served from 1999 to 2007.",
       "He was re-elected in 2003."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.i.ac/about-us/members/members/olusegun-obasanjo.html"
+    }
   ],
   [
     "extreme",
@@ -9124,7 +11692,11 @@ const rows = [
     [
       "It flows through Adamawa and Gombe regions.",
       "It joins the Benue near Numan."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "extreme",
@@ -9139,7 +11711,11 @@ const rows = [
     [
       "They lie in the floodplain of the Komadugu-Yobe river basin.",
       "The wetlands form where the Hadejia and Jama’are waters meet ancient sand dunes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/w4347E/w4347e11.htm"
+    }
   ],
   [
     "extreme",
@@ -9153,7 +11729,11 @@ const rows = [
     [
       "The range is in Taraba State.",
       "It includes Nigeria’s highest peak, Chappal Waddi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigerianheritage.ng/tour-detail.php?id=801"
+    }
   ],
   [
     "extreme",
@@ -9168,7 +11748,11 @@ const rows = [
     [
       "The springs are a major visitor attraction.",
       "The park is in Bauchi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "extreme",
@@ -9182,7 +11766,11 @@ const rows = [
     [
       "It spans Niger and Kwara States.",
       "The park was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -9196,7 +11784,11 @@ const rows = [
     [
       "The objects date to around the ninth century.",
       "They demonstrate advanced copper-alloy casting."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/pt/essays/igbo-ukwu-ca-9th-century"
+    }
   ],
   [
     "extreme",
@@ -9210,7 +11802,11 @@ const rows = [
     [
       "It was practised by specialist guilds.",
       "The works were commissioned by the Oba of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/recovering-benin-bronze"
+    }
   ],
   [
     "extreme",
@@ -9224,7 +11820,11 @@ const rows = [
     [
       "The city is on UNESCO’s Tentative List.",
       "Its historic urban fabric includes walls, palaces and markets."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "extreme",
@@ -9238,7 +11838,11 @@ const rows = [
     [
       "It was published in 1980.",
       "His next novel, The Landscapes Within, appeared in 1982."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://benokri.co.uk/about-ben-okri/"
+    }
   ],
   [
     "extreme",
@@ -9252,7 +11856,11 @@ const rows = [
     [
       "The poem won an award at the Nigerian Festival of Arts in 1953.",
       "It appears in The Fisherman's Invocation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridgeinternational.org/Images/636097-2024-2026-syllabus.pdf"
+    }
   ],
   [
     "extreme",
@@ -9266,7 +11874,11 @@ const rows = [
     [
       "The novel is set in the Niger Delta.",
       "It explores oil pollution and identity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=kaine-agary"
+    }
   ],
   [
     "extreme",
@@ -9280,7 +11892,11 @@ const rows = [
     [
       "The championships were held in Moscow.",
       "She also won long jump silver at the same event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7003368?eventId=10229510"
+    }
   ],
   [
     "extreme",
@@ -9295,7 +11911,11 @@ const rows = [
     [
       "The final took place on 3 August 1996.",
       "Nigeria finished second behind the United States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6961749?eventId=204596"
+    }
   ],
   [
     "extreme",
@@ -9309,7 +11929,11 @@ const rows = [
     [
       "The team included Innocent Egbunike and Sunday Uti.",
       "It was Nigeria’s first Olympic relay medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/download?filename=c177c17b-bd27-4a1f-aac5-ee07e53a4137.pdf&urlSlug=tokyo-2020-olympic-games-statistics-handbook1#page=344"
+    }
   ],
   [
     "extreme",
@@ -9323,7 +11947,11 @@ const rows = [
     [
       "He won in a championship-record 20.06 seconds.",
       "He was one of three Nigerian sprinters who won gold on the final day."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/nigerian-harvest-of-gold-medals-in-the-sprint"
+    }
   ],
   [
     "extreme",
@@ -9337,7 +11965,11 @@ const rows = [
     [
       "His award-winning work involved oil-reservoir simulation.",
       "The prize recognised his use of massively parallel computing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://escholarship.org/uc/item/9hw756vd"
+    }
   ],
   [
     "easy",
@@ -9352,7 +11984,11 @@ const rows = [
     [
       "He won a national flag-design competition in 1959.",
       "He was a student at the time."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9366,7 +12002,11 @@ const rows = [
     [
       "The flag has three vertical bands.",
       "The outer bands share one colour."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9381,7 +12021,11 @@ const rows = [
     [
       "The official national-symbols guide describes the white band as representing both peace and unity.",
       "The green bands represent Nigeria’s natural wealth."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9395,7 +12039,11 @@ const rows = [
     [
       "It appears beneath the coat of arms.",
       "It was adopted in 1978."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9409,7 +12057,11 @@ const rows = [
     [
       "It is a yellow trumpet-shaped flower.",
       "It appears at the base of the national coat of arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9423,7 +12075,11 @@ const rows = [
     [
       "It symbolises the strength of the nation.",
       "It is positioned above the shield."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9437,7 +12093,11 @@ const rows = [
     [
       "There is one on each side of the shield.",
       "They are called chargers in heraldry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9452,7 +12112,11 @@ const rows = [
     [
       "The rivers meet at Lokoja.",
       "The symbol appears on the black shield."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9466,7 +12130,11 @@ const rows = [
     [
       "It was first raised on Independence Day.",
       "The date was 1 October."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9480,7 +12148,11 @@ const rows = [
     [
       "It was created under a military government.",
       "Abuja later replaced Lagos as the national capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcda.gov.ng/federal-capital-development-authority-fcda/"
+    }
   ],
   [
     "easy",
@@ -9494,7 +12166,11 @@ const rows = [
     [
       "The move took place during the Babangida administration.",
       "Lagos had been the capital before then."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/nanna/record/114431/files/ST_CS_SER-F_342-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=58"
+    }
   ],
   [
     "easy",
@@ -9508,7 +12184,11 @@ const rows = [
     [
       "The capital moved to Abuja in 1991.",
       "It remains Nigeria’s leading commercial city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -9522,7 +12202,11 @@ const rows = [
     [
       "Its capital is Uyo.",
       "The state was created in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://akwaibomstate.gov.ng/about-akwa-ibom/"
+    }
   ],
   [
     "easy",
@@ -9536,7 +12220,11 @@ const rows = [
     [
       "Its capital is Akure.",
       "It is in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -9550,7 +12238,11 @@ const rows = [
     [
       "Its capital is Abakaliki.",
       "The state is known for rice and salt production."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ebonyistate.gov.ng/about-ebonyi"
+    }
   ],
   [
     "easy",
@@ -9564,7 +12256,11 @@ const rows = [
     [
       "It is Nigeria’s major commercial hub.",
       "Its capital is Ikeja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lasbca.lagosstate.gov.ng/sanwo-olu-launches-rebranded-certificate-of-fitness-for-habitation/"
+    }
   ],
   [
     "easy",
@@ -9578,7 +12274,11 @@ const rows = [
     [
       "The state’s own government describes Plateau as “Home of Peace and Tourism”.",
       "Its capital is Jos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.plateaustate.gov.ng/uploads/Plateau_State_Labour_Information.pdf#page=13"
+    }
   ],
   [
     "easy",
@@ -9592,7 +12292,11 @@ const rows = [
     [
       "Its capital is Makurdi.",
       "It is a major producer of yams and other crops."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://benuestate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -9606,7 +12310,11 @@ const rows = [
     [
       "Its capital is Port Harcourt.",
       "It is a major oil-producing state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://riversstate.gov.ng/project-detail?id=44"
+    }
   ],
   [
     "easy",
@@ -9621,7 +12329,11 @@ const rows = [
     [
       "It is the black part of the national coat of arms.",
       "The white Y-shaped pall above it represents the Niger and Benue rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],  [
     "normal",
     "history",
@@ -9634,7 +12346,11 @@ const rows = [
     [
       "It was the country’s original anthem at independence.",
       "It replaced Arise, O Compatriots."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -9648,7 +12364,11 @@ const rows = [
     [
       "She was a British expatriate living in Nigeria.",
       "The anthem was first adopted in 1960."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -9662,7 +12382,11 @@ const rows = [
     [
       "The anthem was called Nigeria, We Hail Thee.",
       "It was adopted at independence."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -9677,7 +12401,11 @@ const rows = [
     [
       "The change took place on 1 October 1978.",
       "The anthem remained in use until 2024."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.radionigeriakaduna.gov.ng/2024/05/30/some-key-facts-about-nigerias-first-national-anthem/"
+    }
   ],
   [
     "normal",
@@ -9691,7 +12419,11 @@ const rows = [
     [
       "The motto is Unity and Faith, Peace and Progress.",
       "It appears beneath the coat of arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "normal",
@@ -9723,7 +12455,11 @@ const rows = [
     [
       "The exercise brought the country to 36 states.",
       "It took place on 1 October 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archivi.ng/the-archivist/stories/issue-4/independence-day-speeches-nigeria/1996-independence-day-speech"
+    }
   ],
   [
     "normal",
@@ -9738,7 +12474,11 @@ const rows = [
     [
       "The exercise increased the federation to 36 states.",
       "It was the last major state-creation exercise."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archivi.ng/the-archivist/stories/issue-4/independence-day-speeches-nigeria/1996-independence-day-speech"
+    }
   ],
   [
     "normal",
@@ -9752,7 +12492,11 @@ const rows = [
     [
       "It was created on 27 August 1991.",
       "It shares its origin in Gongola State with Adamawa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://teras.tetfund.gov.ng/api/asset/document/5a794cca-706b-46b6-88ee-823d2e5dbc24#page=85"
+    }
   ],
   [
     "normal",
@@ -9767,7 +12511,11 @@ const rows = [
     [
       "It features mounted horsemen and royal processions.",
       "It is associated with Eid celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895?RL=01895"
+    }
   ],
   [
     "normal",
@@ -9781,7 +12529,11 @@ const rows = [
     [
       "The inscription recognises community knowledge and practices.",
       "It is part of Nigeria’s intangible cultural heritage list."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
@@ -9795,7 +12547,11 @@ const rows = [
     [
       "It is associated with Yoruba communities.",
       "It includes masked performances and songs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oral-tradition-of-the-gelede-00002"
+    }
   ],
   [
     "normal",
@@ -9809,7 +12565,11 @@ const rows = [
     [
       "It is associated with Yoruba cosmology.",
       "It uses an extensive corpus of oral verses."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/baul-traditions-00146"
+    }
   ],
   [
     "normal",
@@ -9823,7 +12583,11 @@ const rows = [
     [
       "She played for Nigeria at the 1991 Women’s World Cup in China.",
       "She later won the women’s long jump at Atlanta 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -9837,7 +12601,11 @@ const rows = [
     [
       "It defeated Argentina in the final.",
       "The team was popularly called the Dream Team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/paris2024/articles/nigeria-triumph-atlanta-1996"
+    }
   ],
   [
     "normal",
@@ -9852,7 +12620,11 @@ const rows = [
     [
       "The club defeated Primeiro de Maio of Angola in the two-legged final.",
       "The second leg ended 3–0 in Benin City."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bendelinsurancefootball.com/history/trophies"
+    }
   ],
   [
     "normal",
@@ -9867,7 +12639,11 @@ const rows = [
     [
       "The club defeated Uganda’s Nakivubo Villa in the final.",
       "It was the first edition of the CAF Cup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://shootingstarssportsclub.com/club-honors/"
+    }
   ],
   [
     "hard",
@@ -9881,7 +12657,11 @@ const rows = [
     [
       "He was Head of State during the transition.",
       "The constitution came into force on 1 October 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://peacemaker.un.org/sites/default/files/document/files/2022/07/ngchimathedawnofconstitutionalisminnigeria2013.pdf#page=10"
+    }
   ],
   [
     "hard",
@@ -9895,7 +12675,11 @@ const rows = [
     [
       "It was chaired by Chief Michael Ani.",
       "It preceded the later FEDECO and INEC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about"
+    }
   ],
   [
     "hard",
@@ -9909,7 +12693,11 @@ const rows = [
     [
       "It was chaired by Humphrey Nwosu.",
       "The election was annulled by the Babangida government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about"
+    }
   ],
   [
     "hard",
@@ -9923,7 +12711,11 @@ const rows = [
     [
       "The system was used in the 1993 election.",
       "It involved voters queuing behind candidates’ photographs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://wp1.inecnigeria.org/the-commission/"
+    }
   ],
   [
     "hard",
@@ -9937,7 +12729,11 @@ const rows = [
     [
       "The organisation is abbreviated MOSOP.",
       "It campaigned for environmental justice in Ogoniland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kswfoundation.org/history/"
+    }
   ],
   [
     "hard",
@@ -9951,7 +12747,11 @@ const rows = [
     [
       "The execution drew international condemnation.",
       "He was a writer and environmental campaigner."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.amnesty.org/en/documents/afr44/032/1995/en/"
+    }
   ],
   [
     "hard",
@@ -9965,7 +12765,11 @@ const rows = [
     [
       "The discovery was made in 1956.",
       "Oloibiri is in present-day Ogbia Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://report.bayelsacommission.org/chapters/setting-the-scene-oil-in-nigeria-and-bayelsa-state"
+    }
   ],
   [
     "hard",
@@ -9979,7 +12783,11 @@ const rows = [
     [
       "The discovery was made in 1956.",
       "It is in present-day Bayelsa State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://petroleumresources.gov.ng/our-history/"
+    }
   ],
   [
     "hard",
@@ -9993,7 +12801,11 @@ const rows = [
     [
       "The site is in Jebba.",
       "It commemorates the Scottish explorer’s journeys."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/tourism/"
+    }
   ],
   [
     "hard",
@@ -10007,7 +12819,11 @@ const rows = [
     [
       "It was an important port during the transatlantic slave trade.",
       "It is near the border with Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://badagry.lg.gov.ng/history/"
+    }
   ],
   [
     "hard",
@@ -10021,7 +12837,11 @@ const rows = [
     [
       "The wildlife park is located in Owo.",
       "Ondo State’s official tourism directory lists Olowo Wildlife Park among its attractions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -10036,7 +12856,11 @@ const rows = [
     [
       "The heads are noted for naturalistic features.",
       "They are associated with the Yoruba city of Ile-Ife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/ife-bronze-head/"
+    }
   ],
   [
     "hard",
@@ -10050,7 +12874,11 @@ const rows = [
     [
       "The craft produces distinctive handwoven textiles.",
       "The cloth is traditionally woven on upright looms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/318457"
+    }
   ],
   [
     "hard",
@@ -10064,7 +12892,11 @@ const rows = [
     [
       "It is celebrated by the Obi of Onitsha.",
       "It includes ceremonial appearances and cultural performances."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/ofala-2026-onitsha-kingdom-sets-october-16-17-for-celebration-of-heritage-and-progress/"
+    }
   ],
   [
     "hard",
@@ -10078,7 +12910,11 @@ const rows = [
     [
       "The winning genre was drama.",
       "The prize is sponsored by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/obari-gomba-2"
+    }
   ],
   [
     "hard",
@@ -10092,7 +12928,11 @@ const rows = [
     [
       "The winning genre was poetry.",
       "He is a Nigerian poet and academic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/romeo_oriogun"
+    }
   ],
   [
     "hard",
@@ -10106,7 +12946,11 @@ const rows = [
     [
       "The work won in the prose-fiction category.",
       "The award is administered by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/news/sanya-by-oyin-olugbile-wins-the-nigeria-prize-for-literature-2025"
+    }
   ],
   [
     "hard",
@@ -10120,7 +12964,11 @@ const rows = [
     [
       "He won the final in Gothenburg in 20.01 seconds.",
       "He completed a 100 metres and 200 metres sprint double at the championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6957868?day=4"
+    }
   ],
   [
     "hard",
@@ -10134,7 +12982,11 @@ const rows = [
     [
       "Nigeria won the final 3–2.",
       "He came on as a substitute and scored the decisive goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/mensolympic/rio2016/news/amuneke-nigeria-can-repeat-1996-heroics-2769007"
+    }
   ],
   [
     "hard",
@@ -10148,7 +13000,11 @@ const rows = [
     [
       "He was a biochemist at Ahmadu Bello University.",
       "His work focused on malaria parasite biology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-andrew-jonathan-nok"
+    }
   ],
   [
     "hard",
@@ -10162,7 +13018,11 @@ const rows = [
     [
       "It is the federal ministry responsible for science and technology policy.",
       "NASRDA is one of the agencies under its supervision."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://scienceandtech.gov.ng/agencies/"
+    }
   ],
   [
     "extreme",
@@ -10176,7 +13036,11 @@ const rows = [
     [
       "It replaced the Governor-General with a President.",
       "Nnamdi Azikiwe became the first President."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "extreme",
@@ -10191,7 +13055,11 @@ const rows = [
     [
       "It involved a split in the Action Group.",
       "The emergency was declared by the federal government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/39f2a32a-c71e-40e8-9db8-72300bf4152b/content#page=196"
+    }
   ],
   [
     "extreme",
@@ -10205,7 +13073,11 @@ const rows = [
     [
       "NAFDAC was formally established by Decree 15 of 1993.",
       "The agency regulates food and drug products."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/about-nafdac/"
+    }
   ],
   [
     "extreme",
@@ -10219,7 +13091,11 @@ const rows = [
     [
       "The confluence is near the town of Muregi.",
       "The Kaduna is a tributary of the Niger."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/T1230E/T1230E06.htm"
+    }
   ],
   [
     "extreme",
@@ -10233,7 +13109,11 @@ const rows = [
     [
       "The river flows south-west toward Osogbo and beyond.",
       "It is associated with Yoruba sacred geography."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/wp-content/uploads/2021/06/Water-and-Sanitation-MTSS-2020-2022.pdf#page=20"
+    }
   ],
   [
     "extreme",
@@ -10247,7 +13127,11 @@ const rows = [
     [
       "The Nri Kingdom is located in present-day Anambra State.",
       "Nri is an important centre of Igbo ritual and political history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://repositorio.ulisboa.pt/bitstream/10400.5/20783/1/TD-UVPA-2020.pdf#page=58"
+    }
   ],
   [
     "extreme",
@@ -10261,7 +13145,11 @@ const rows = [
     [
       "It recognises community-based knowledge.",
       "The inscription was made in 2023."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG?cp=NG&topic=es-estado"
+    }
   ],
   [
     "extreme",
@@ -10275,7 +13163,11 @@ const rows = [
     [
       "Its corpus is organised into 256 principal literary divisions.",
       "It is associated with Yoruba religious practice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/baul-traditions-00146"
+    }
   ],
   [
     "extreme",
@@ -10289,7 +13181,11 @@ const rows = [
     [
       "The prize category was drama.",
       "The play draws on Urhobo history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-sam-ukala"
+    }
   ],
   [
     "extreme",
@@ -10303,7 +13199,11 @@ const rows = [
     [
       "The work is a long-form poetry collection.",
       "The award category was poetry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/tade-ipadeola"
+    }
   ],
   [
     "extreme",
@@ -10318,7 +13218,11 @@ const rows = [
     [
       "She ran the anchor leg in the final.",
       "Her closing leg helped Nigeria secure the silver medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hailstate.com/sports/olympic-games/roster/falilat-ogunkoya/11099"
+    }
   ],
   [
     "extreme",
@@ -10332,7 +13236,11 @@ const rows = [
     [
       "He finished in 9.86 seconds, behind Justin Gatlin.",
       "He represented Portugal in the Olympic final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6913163?eventId=10229630"
+    }
   ],
   [
     "extreme",
@@ -10347,7 +13255,11 @@ const rows = [
     [
       "It replaced the first NigComSat satellite after that spacecraft failed in orbit in 2008.",
       "It was launched from Xichang, China, in December 2011."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigcomsat.gov.ng/index.php/fleet/nigcomsat"
+    }
   ],
   [
     "easy",
@@ -10361,7 +13273,11 @@ const rows = [
     [
       "Jalingo is the state capital.",
       "The state includes the Mambilla Plateau."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10376,7 +13292,11 @@ const rows = [
     [
       "The Ramsar listing places the site across Kebbi and Niger State.",
       "The Foge Islands are part of the Niger River floodplain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10390,7 +13310,11 @@ const rows = [
     [
       "The reserve is in the Kuyambana area of Zamfara State.",
       "It is a wildlife reserve associated with the Dajin Rugu forest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -10405,7 +13329,11 @@ const rows = [
     [
       "The Ramsar site listing identifies both Jigawa and Yobe.",
       "The site includes Nguru Lake and the Marma Channel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10419,7 +13347,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is a historic Hausa city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10433,7 +13365,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Yankari Game Reserve is in this state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10447,7 +13383,11 @@ const rows = [
     [
       "Maladumba Lake is listed among Nigeria’s Ramsar wetlands.",
       "The site is located in Bauchi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10461,7 +13401,11 @@ const rows = [
     [
       "Dagona Sanctuary Lake is a Ramsar site in northeastern Nigeria.",
       "The official Ramsar listing places it in Yobe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10475,7 +13419,11 @@ const rows = [
     [
       "The salt deposits inspired the state’s “Salt of the Nation” identity.",
       "Okposi and Uburu are communities in Ebonyi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ebonyistate.gov.ng/page/ebonyi-state-profile"
+    }
   ],
   [
     "easy",
@@ -10489,7 +13437,11 @@ const rows = [
     [
       "The falls are in Ipole-Iloro, Ekiti West LGA.",
       "They are listed among Ekiti State’s tourist attractions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ekitistate.gov.ng/archives/2622"
+    }
   ],
   [
     "easy",
@@ -10503,7 +13455,11 @@ const rows = [
     [
       "The Ramsar listing records Pandam and Wase Lakes in Nasarawa.",
       "The site is a wetland of international importance."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10517,7 +13473,11 @@ const rows = [
     [
       "The power station is located in Shiroro on the Kaduna River.",
       "The station began operating in 1990."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nerc.gov.ng/need-help/services/licencees/"
+    }
   ],
   [
     "easy",
@@ -10531,7 +13491,11 @@ const rows = [
     [
       "The resort is located in Gwer East Local Government Area.",
       "Benue’s tourism department lists Ikwe among its leisure attractions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://bact.benuestate.gov.ng/departments/department-of-tourism/"
+    }
   ],
   [
     "easy",
@@ -10545,7 +13509,11 @@ const rows = [
     [
       "The cultural landscape is in Madagali Local Government Area.",
       "UNESCO inscribed Sukur on the World Heritage List in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938/"
+    }
   ],
   [
     "easy",
@@ -10559,7 +13527,11 @@ const rows = [
     [
       "The Ramsar site is listed in Borno State.",
       "It forms part of Nigeria’s Lake Chad wetland system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10573,7 +13545,11 @@ const rows = [
     [
       "The historic house is in Asaba, Delta State.",
       "Delta State’s investment agency lists it among the state’s historical sites."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://dida.deltastate.gov.ng/wp-content/uploads/2025/08/DELTA-STATE-INVESTMENTS-DEVELOPMENT-AGENCY-REDESIGNED.pdf#page=20"
+    }
   ],
   [
     "easy",
@@ -10587,7 +13563,11 @@ const rows = [
     [
       "Apoi Creek Forests is listed as a Ramsar site in Bayelsa.",
       "The site includes extensive freshwater swamp forest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
+    }
   ],
   [
     "easy",
@@ -10601,7 +13581,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10615,7 +13599,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state is in south-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10629,7 +13617,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Aba is another major city in the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10643,7 +13635,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Onitsha is a major commercial centre in the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10657,7 +13653,11 @@ const rows = [
     [
       "The festival is held in Owo, Ondo State.",
       "It honours Queen Oronsen and preserves Owo’s cultural heritage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "easy",
@@ -10671,7 +13671,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It hosts the annual Osun-Osogbo festival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10685,7 +13689,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is in north-central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10699,7 +13707,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is near the confluence of the Niger and Benue rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10713,7 +13725,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is known for its highland climate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10727,7 +13743,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Olumo Rock is a major landmark there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10741,7 +13761,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It hosts the annual Calabar Carnival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10755,7 +13779,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is an important port and energy centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10769,7 +13797,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It was the centre of the historic Benin Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10783,7 +13815,11 @@ const rows = [
     [
       "It is often worn by titled men.",
       "It can signify status and achievement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ozikoro.com/the-history-and-significance-of-the-igbo-red-cap-okpu-mme-okpu-ododo/pdf#page=3"
+    }
   ],
   [
     "easy",
@@ -10797,7 +13833,11 @@ const rows = [
     [
       "It is a traditional Yoruba head covering.",
       "It comes in several shapes and styles."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/315064"
+    }
   ],
   [
     "easy",
@@ -10811,7 +13851,11 @@ const rows = [
     [
       "It is often worn for ceremonies and formal occasions.",
       "It is associated with Hausa and Fulani dress traditions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collections.bowers.org/objects/146441/robe-babban-riga"
+    }
   ],
   [
     "easy",
@@ -10825,7 +13869,11 @@ const rows = [
     [
       "It is often worn with a blouse and head tie.",
       "It is popular for weddings and ceremonies."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.unijos.edu.ng/index.php/ujfaaj/article/download/136/ujfaaj/434#page=5"
+    }
   ],
   [
     "easy",
@@ -10839,7 +13887,11 @@ const rows = [
     [
       "It is wrapped and styled around the head.",
       "It is often worn for weddings and special events."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cooperhewitt.org/2015/06/25/yoruba-complete/"
+    }
   ],
   [
     "easy",
@@ -10853,7 +13905,11 @@ const rows = [
     [
       "It is a harvest celebration.",
       "Yam is an important traditional crop."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/new-yam-festival-anambra-communities-celebrate-harvest-preserve-igbo-cultural-heritage/"
+    }
   ],
   [
     "easy",
@@ -10867,7 +13923,11 @@ const rows = [
     [
       "It is used as a seasoning in soups and stews.",
       "It has a strong, distinctive aroma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564609/"
+    }
   ],
   [
     "easy",
@@ -10881,7 +13941,11 @@ const rows = [
     [
       "It can be prepared with seafood or meat.",
       "It is eaten with many Nigerian swallows."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/virtual-science-museum/food-and-heritage/nigeria"
+    }
   ],
   [
     "easy",
@@ -10895,7 +13959,11 @@ const rows = [
     [
       "It is commonly sold as street food.",
       "It is often served with groundnuts or pepper sauce."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.horniman.ac.uk/object/ARC/HMG/RS/STANFIELD/544/003/"
+    }
   ],
   [
     "easy",
@@ -10909,7 +13977,11 @@ const rows = [
     [
       "It is a traditional yam-based dish.",
       "The name is associated with Igbo cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/ji-mmiri-oji/"
+    }
   ],
   [
     "easy",
@@ -10923,7 +13995,11 @@ const rows = [
     [
       "Its surface contains iron oxide.",
       "It is the fourth planet from the Sun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/mars/facts/"
+    }
   ],
   [
     "easy",
@@ -10937,7 +14013,11 @@ const rows = [
     [
       "Plants use it to build sugars.",
       "The process also releases oxygen."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.open.edu/openlearn/science-maths-technology/science/chemistry/carbon-process-photosynthesis"
+    }
   ],
   [
     "easy",
@@ -10951,7 +14031,11 @@ const rows = [
     [
       "It covers more area than all Earth's land combined.",
       "It lies between Asia, Australia and the Americas."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oceanservice.noaa.gov/facts/biggestocean.html"
+    }
   ],
   [
     "easy",
@@ -10965,7 +14049,11 @@ const rows = [
     [
       "It is the world’s largest hot desert.",
       "It stretches across northern Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://media.nationalgeographic.org/assets/reference/assets/africa-physical-geography-4.pdf#page=1"
+    }
   ],
   [
     "easy",
@@ -10979,7 +14067,11 @@ const rows = [
     [
       "The symbol comes from the Latin word aurum.",
       "It is a precious metal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/79/Gold"
+    }
   ],
   [
     "easy",
@@ -10993,7 +14085,11 @@ const rows = [
     [
       "It is a muscular organ.",
       "It circulates blood through arteries and veins."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK279249/"
+    }
   ],
   [
     "easy",
@@ -11008,7 +14104,11 @@ const rows = [
     [
       "It is the same temperature as 32 degrees Fahrenheit.",
       "It is the point at which water becomes ice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nist.gov/pml/owm/si-units-temperature"
+    }
   ],
   [
     "easy",
@@ -11022,7 +14122,11 @@ const rows = [
     [
       "It lives in the ocean.",
       "It can grow longer than 25 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fisheries.noaa.gov/species/blue-whale"
+    }
   ],
   [
     "easy",
@@ -11036,7 +14140,11 @@ const rows = [
     [
       "It may contain a digital sensor or liquid column.",
       "The word comes from Greek roots meaning heat and measure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.nationalgeographic.org/resource/thermometer/"
+    }
   ],
   [
     "easy",
@@ -11050,7 +14158,11 @@ const rows = [
     [
       "Its rings are made mainly of ice and rock.",
       "It is the sixth planet from the Sun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/saturn/facts/"
+    }
   ],
   [
     "easy",
@@ -11064,7 +14176,11 @@ const rows = [
     [
       "It ranks 10 on the Mohs hardness scale.",
       "It is made of carbon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ga.gov.au/education/minerals-energy/australian-mineral-facts/diamond"
+    }
   ],
   [
     "easy",
@@ -11078,7 +14194,11 @@ const rows = [
     [
       "The pyramid was built for Pharaoh Khufu.",
       "It is part of the Giza pyramid complex."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://egymonuments.gov.eg/monuments/the-great-pyramid/"
+    }
   ],
   [
     "easy",
@@ -11092,7 +14212,11 @@ const rows = [
     [
       "It is one of the world’s largest metropolitan areas.",
       "It became the imperial capital in the nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
   ],
   [
     "easy",
@@ -11106,7 +14230,11 @@ const rows = [
     [
       "It is in the province of Ontario.",
       "It lies on the Ottawa River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html"
+    }
   ],
   [
     "easy",
@@ -11120,7 +14248,11 @@ const rows = [
     [
       "It was selected as a compromise between Sydney and Melbourne.",
       "It is located in the Australian Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dfat.gov.au/about-australia"
+    }
   ],
   [
     "easy",
@@ -11134,7 +14266,11 @@ const rows = [
     [
       "It was inaugurated in 1960.",
       "It was planned by architect Oscar Niemeyer and urban planner Lúcio Costa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.br/g20/en/about-the-g20/host-cities/brasilia-df"
+    }
   ],
   [
     "easy",
@@ -11148,7 +14284,11 @@ const rows = [
     [
       "It is spoken mainly in China.",
       "It belongs to the Sino-Tibetan language family."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://observatoriodelespanol.cervantes.org/wp-content/uploads/2025/10/Spanish_a_language_to_the_world_2025.pdf#page=48"
+    }
   ],
   [
     "easy",
@@ -11162,7 +14302,11 @@ const rows = [
     [
       "He published them in Principia in 1687.",
       "They describe the relationship between force and motion."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/"
+    }
   ],
   [
     "easy",
@@ -11176,7 +14320,11 @@ const rows = [
     [
       "It is essential for aerobic respiration.",
       "It makes up about one-fifth of Earth’s atmosphere."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/8/Oxygen"
+    }
   ],
   [
     "easy",
@@ -11190,7 +14338,11 @@ const rows = [
     [
       "It is also a country.",
       "It lies between the Indian and Pacific oceans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dcceew.gov.au/sites/default/files/env/pages/5822457a-1744-4aaa-a5e0-74dc485f825d/files/flora-australia-01-introduction-second-edition-2.pdf#page=236"
+    }
   ],
   [
     "easy",
@@ -11204,7 +14356,11 @@ const rows = [
     [
       "It is a barred spiral galaxy.",
       "Our Solar System lies in one of its spiral arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/solar-system-facts/"
+    }
   ],
   [
     "easy",
@@ -11218,7 +14374,11 @@ const rows = [
     [
       "Its chemical symbol is Hg.",
       "It was historically used in thermometers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/80/mercury"
+    }
   ],
   [
     "easy",
@@ -11232,7 +14392,11 @@ const rows = [
     [
       "He published the special theory in 1905.",
       "He received the Nobel Prize in Physics in 1921."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.ethz.ch/en/collections-and-archives/short-portraits/einstein-albert-1879-1955.html"
+    }
   ],
   [
     "normal",
@@ -11246,7 +14410,11 @@ const rows = [
     [
       "The programme began in the Western Region.",
       "It was known as Universal Primary Education (UPE)."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/nanna/record/840619/files/A_4085_Add.4-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0"
+    }
   ],
   [
     "normal",
@@ -11260,7 +14428,11 @@ const rows = [
     [
       "He was the Sardauna of Sokoto.",
       "He was assassinated in 1966."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579581987"
+    }
   ],
   [
     "normal",
@@ -11275,7 +14447,11 @@ const rows = [
     [
       "It was founded as the University of Ife in 1962.",
       "It was renamed in 1987 in honour of Obafemi Awolowo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/the-foundation/"
+    }
   ],
   [
     "normal",
@@ -11289,7 +14465,11 @@ const rows = [
     [
       "It advocated for ordinary people in Northern Nigeria.",
       "It was active during the late colonial period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://repository.uniben.edu/sites/default/files/2026-04/NDIDIAMAKA%20RAKIYA%20DIAGBONYA_0.pdf#page=24"
+    }
   ],
   [
     "normal",
@@ -11303,7 +14483,11 @@ const rows = [
     [
       "He was Premier of Northern Nigeria.",
       "He founded Ahmadu Bello University."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579581987"
+    }
   ],
   [
     "normal",
@@ -11317,7 +14501,11 @@ const rows = [
     [
       "He founded the Action Group.",
       "He served as Premier of the Western Region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/siris_sil_176617"
+    }
   ],
   [
     "normal",
@@ -11331,7 +14519,11 @@ const rows = [
     [
       "It is woven on traditional looms.",
       "The craft is associated with women weavers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/318457"
+    }
   ],
   [
     "normal",
@@ -11345,7 +14537,11 @@ const rows = [
     [
       "Indigo is a traditional dye colour.",
       "Abeokuta is a historic centre of the craft."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles/"
+    }
   ],
   [
     "normal",
@@ -11359,7 +14555,11 @@ const rows = [
     [
       "The festival honours the Obi of Onitsha.",
       "It features royal appearances and cultural displays."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nico.gov.ng/ofala-festival/"
+    }
   ],
   [
     "normal",
@@ -11373,7 +14573,11 @@ const rows = [
     [
       "It is celebrated in Ile-Ife.",
       "It is associated with Yoruba cosmology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.oonirisa.org/visit-ile-ife"
+    }
   ],
   [
     "normal",
@@ -11387,7 +14591,11 @@ const rows = [
     [
       "King Sunny Adé is a major performer in the genre.",
       "It developed from palm-wine music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.allmusic.com/style/juju-ma0000002646"
+    }
   ],
   [
     "normal",
@@ -11401,7 +14609,11 @@ const rows = [
     [
       "It blends West African rhythms with jazz and funk.",
       "It is distinct from the later Afrobeats genre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/about"
+    }
   ],
   [
     "normal",
@@ -11415,7 +14627,11 @@ const rows = [
     [
       "It developed from Yoruba Muslim were music.",
       "It became popular in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.degruyterbrill.com/document/doi/10.1515/lass-2021-070406/pdf?licenseType=free#page=5"
+    }
   ],
   [
     "normal",
@@ -11429,7 +14645,11 @@ const rows = [
     [
       "It uses guitar, percussion and talking drums.",
       "He helped popularise it internationally."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://copyright.gov.ng/king-sunny-ade/"
+    }
   ],
   [
     "normal",
@@ -11444,7 +14664,11 @@ const rows = [
     [
       "He was a saxophonist and bandleader.",
       "His music often carried political messages."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/about"
+    }
   ],
   [
     "normal",
@@ -11459,7 +14683,11 @@ const rows = [
     [
       "He led the Green Spots and later African Beats.",
       "His music helped bring juju to international audiences."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.washingtonpost.com/archive/lifestyle/1983/07/27/new-king-of-the-beats/4f614ef9-2511-4c74-9ebe-25368605b614/"
+    }
   ],
   [
     "normal",
@@ -11473,7 +14701,11 @@ const rows = [
     [
       "It won the 2008 Nigeria Prize for Literature.",
       "The novel is set in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Yellow_yellow.html?id=x9xlAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -11487,7 +14719,11 @@ const rows = [
     [
       "It won the 2014 Nigeria Prize for Literature.",
       "The play draws on Urhobo history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://africanbookscollective.com/books/iredi-war/"
+    }
   ],
   [
     "normal",
@@ -11501,7 +14737,11 @@ const rows = [
     [
       "It won the 2013 Nigeria Prize for Literature.",
       "He is also a lawyer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/tade-ipadeola"
+    }
   ],
   [
     "normal",
@@ -11515,7 +14755,11 @@ const rows = [
     [
       "It won the 2016 Nigeria Prize for Literature.",
       "The story is set in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cassavarepublic.biz/product/season-of-crimson-blossoms-paperback/"
+    }
   ],
   [
     "normal",
@@ -11529,7 +14773,11 @@ const rows = [
     [
       "It won the 2017 Nigeria Prize for Literature.",
       "It is an epic poem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://newbooksnigeria.wordpress.com/2019/11/11/the-heresiad-by-ikeogu-oke/"
+    }
   ],
   [
     "normal",
@@ -11543,7 +14791,11 @@ const rows = [
     [
       "The club is based in Enugu.",
       "It was founded in 1970."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rangersintl.com/"
+    }
   ],
   [
     "normal",
@@ -11557,7 +14809,11 @@ const rows = [
     [
       "The club is based in Kano.",
       "Its home ground is Sani Abacha Stadium."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanopillars.com.ng/news/sai-masu-gida-players-earn-n1-4m-reward-for-remo-stars-victory/"
+    }
   ],
   [
     "normal",
@@ -11571,7 +14827,11 @@ const rows = [
     [
       "She jumped 7.02 metres in the final in Eugene.",
       "Malaika Mihambo won the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7137279?eventId=10229528"
+    }
   ],
   [
     "normal",
@@ -11585,7 +14845,11 @@ const rows = [
     [
       "The theorem relates the sides of a right triangle.",
       "His name is used for the theorem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.monash.edu/student-academic-success/mathematics/shape-and-measurement/pythagoras-theorem"
+    }
   ],
   [
     "normal",
@@ -11599,7 +14863,11 @@ const rows = [
     [
       "He was born in Royal Prussia.",
       "His model placed the Sun near the centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/"
+    }
   ],
   [
     "normal",
@@ -11613,7 +14881,11 @@ const rows = [
     [
       "It is a foundational concept in quantum mechanics.",
       "It concerns limits on simultaneous knowledge of certain pairs of properties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2008/02/1927-heisenberg-uncertainty-principle"
+    }
   ],
   [
     "normal",
@@ -11627,7 +14899,11 @@ const rows = [
     [
       "He was a Scottish bacteriologist.",
       "The discovery came from observing a mould contaminating a culture plate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.path.ox.ac.uk/centenary/the-discovery-of-penicillin/"
+    }
   ],
   [
     "normal",
@@ -11641,7 +14917,11 @@ const rows = [
     [
       "His inactivated vaccine was licensed in 1955.",
       "He was an American medical researcher."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.salk.edu/about/history-of-salk/jonas-salk/"
+    }
   ],
   [
     "normal",
@@ -11655,7 +14935,11 @@ const rows = [
     [
       "His vaccine used weakened live virus.",
       "It was introduced in the late 1950s and early 1960s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-polio-vaccination"
+    }
   ],
   [
     "normal",
@@ -11669,7 +14953,11 @@ const rows = [
     [
       "It is the lightest chemical element.",
       "It is the most abundant element in the universe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/1/hydrogen"
+    }
   ],
   [
     "normal",
@@ -11683,7 +14971,11 @@ const rows = [
     [
       "It is the basis of organic chemistry.",
       "It has several allotropes including diamond and graphite."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/6/Carbon"
+    }
   ],
   [
     "normal",
@@ -11697,7 +14989,11 @@ const rows = [
     [
       "It is a gas giant.",
       "It has a famous Great Red Spot."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+    }
   ],
   [
     "normal",
@@ -11711,7 +15007,11 @@ const rows = [
     [
       "Its axial tilt is about 98 degrees.",
       "It is an ice giant."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/uranus/facts/"
+    }
   ],
   [
     "normal",
@@ -11725,7 +15025,11 @@ const rows = [
     [
       "It was Japan’s imperial capital for more than a thousand years.",
       "It is known for historic temples and gardens."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/688/"
+    }
   ],
   [
     "normal",
@@ -11739,7 +15043,11 @@ const rows = [
     [
       "It was a major centre of Islamic scholarship.",
       "It lies near the Niger River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/119"
+    }
   ],
   [
     "normal",
@@ -11753,7 +15061,11 @@ const rows = [
     [
       "It was developed by the Nabataeans.",
       "Its buildings are carved into sandstone cliffs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/"
+    }
   ],
   [
     "normal",
@@ -11767,7 +15079,11 @@ const rows = [
     [
       "The site includes Angkor Wat.",
       "It was the centre of the Khmer Empire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/668/"
+    }
   ],
   [
     "normal",
@@ -11781,7 +15097,11 @@ const rows = [
     [
       "It was built by the Inca.",
       "It lies high in the Andes Mountains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/274"
+    }
   ],
   [
     "normal",
@@ -11795,7 +15115,11 @@ const rows = [
     [
       "It was an important oasis city on trade routes.",
       "Its ruins include monumental Roman-era architecture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/23"
+    }
   ],
   [
     "normal",
@@ -11809,7 +15133,11 @@ const rows = [
     [
       "It is the continent’s largest country by area.",
       "Portuguese is its official language."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZJ&most_recent_value_desc=true"
+    }
   ],
   [
     "normal",
@@ -11823,7 +15151,11 @@ const rows = [
     [
       "It lies off Queensland’s coast.",
       "It is visible from space only in broad patterns, not as a single structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/154/"
+    }
   ],
   [
     "normal",
@@ -11837,7 +15169,11 @@ const rows = [
     [
       "It connects to the Atlantic through the Strait of Gibraltar.",
       "It is bordered by three continents."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://msi.nga.mil/api/publications/download?key=16694492%2FSFH00000%2FPub140bk.pdf#page=443"
+    }
   ],
   [
     "normal",
@@ -11851,7 +15187,11 @@ const rows = [
     [
       "It lies between Spain and Morocco.",
       "It is a key maritime passage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-strait-of-gibraltar"
+    }
   ],
   [
     "normal",
@@ -11865,7 +15205,11 @@ const rows = [
     [
       "It passes landmarks such as the Louvre and Notre-Dame.",
       "It flows into the English Channel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://water.jrc.ec.europa.eu/pdf/seine-fs.pdf"
+    }
   ],
   [
     "normal",
@@ -11879,7 +15223,11 @@ const rows = [
     [
       "It passes the Houses of Parliament.",
       "It flows into the North Sea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.riverthamessociety.org.uk/about-river-thames"
+    }
   ],
   [
     "normal",
@@ -11893,7 +15241,11 @@ const rows = [
     [
       "It is associated with the founding legends of Rome.",
       "It flows into the Tyrrhenian Sea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://apnews.com/article/d42fbed89b54530bd5c381aa53a1884b"
+    }
   ],
   [
     "normal",
@@ -11907,7 +15259,11 @@ const rows = [
     [
       "It is the third-largest ocean.",
       "It includes the Arabian Sea and Bay of Bengal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Indian_Ocean"
+    }
   ],
   [
     "normal",
@@ -11921,7 +15277,11 @@ const rows = [
     [
       "It is in Tanzania.",
       "Its highest point is Uhuru Peak."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/403/"
+    }
   ],
   [
     "normal",
@@ -11935,7 +15295,11 @@ const rows = [
     [
       "It forms a natural border between the countries.",
       "It extends from the Bay of Biscay to the Mediterranean."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unvis.it/www.britannica.com/place/Pyrenees"
+    }
   ],
   [
     "normal",
@@ -11949,7 +15313,11 @@ const rows = [
     [
       "It is a large semi-arid sandy savanna.",
       "It is home to diverse wildlife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://botswanatourism.co.bw/explore/kalahari-desert"
+    }
   ],
   [
     "normal",
@@ -11963,7 +15331,11 @@ const rows = [
     [
       "He used observations made by Tycho Brahe.",
       "The laws describe elliptical planetary orbits."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/"
+    }
   ],
   [
     "normal",
@@ -11977,7 +15349,11 @@ const rows = [
     [
       "The moons include Io, Europa, Ganymede and Callisto.",
       "They are known as the Galilean moons."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons/"
+    }
   ],
   [
     "normal",
@@ -11992,7 +15368,11 @@ const rows = [
     [
       "He used cathode ray experiments.",
       "He received the 1906 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/physics/1906/thomson/facts/"
+    }
   ],
   [
     "normal",
@@ -12006,7 +15386,11 @@ const rows = [
     [
       "The domains are Bacteria, Archaea and Eukarya.",
       "He used ribosomal RNA comparisons."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/2112744/"
+    }
   ],
   [
     "normal",
@@ -12020,7 +15404,11 @@ const rows = [
     [
       "It produces much of the cell’s ATP.",
       "It has its own DNA."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nih.gov/news-events/nih-research-matters/mitochondria-health"
+    }
   ],
   [
     "normal",
@@ -12035,7 +15423,11 @@ const rows = [
     [
       "It lacks A, B and RhD antigens.",
       "Compatibility still depends on clinical testing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.redcrossblood.org/donate-blood/blood-types.html"
+    }
   ],
   [
     "normal",
@@ -12049,7 +15441,11 @@ const rows = [
     [
       "It helps regulate calcium and phosphate.",
       "Diet and supplements can also provide it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK56061/"
+    }
   ],
   [
     "normal",
@@ -12063,7 +15459,11 @@ const rows = [
     [
       "Its structure is a double helix.",
       "It is made from nucleotide units."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+    }
   ],
   [
     "normal",
@@ -12077,7 +15477,11 @@ const rows = [
     [
       "Their 1953 paper described the model.",
       "Rosalind Franklin’s data were crucial to the discovery."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix"
+    }
   ],
   [
     "normal",
@@ -12091,7 +15495,11 @@ const rows = [
     [
       "It expresses mass-energy equivalence.",
       "It appeared in his 1905 work on special relativity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "normal",
@@ -12105,7 +15513,11 @@ const rows = [
     [
       "The Games were held in Athens.",
       "They revived the ancient Olympic tradition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/history"
+    }
   ],
   [
     "normal",
@@ -12119,7 +15531,11 @@ const rows = [
     [
       "The tournament was hosted by Uruguay.",
       "The host country won the inaugural competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.estadiocentenario.uy/en/institutional/history/"
+    }
   ],
   [
     "normal",
@@ -12133,7 +15549,11 @@ const rows = [
     [
       "The final was played in Montevideo.",
       "They defeated Argentina."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/worldcup/uruguay-1930"
+    }
   ],
   [
     "normal",
@@ -12147,7 +15567,11 @@ const rows = [
     [
       "The tournament was co-hosted by New Zealand and Australia.",
       "The final was played in Auckland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nzhistory.govt.nz/all-blacks-win-the-first-world-cup"
+    }
   ],
   [
     "normal",
@@ -12161,7 +15585,11 @@ const rows = [
     [
       "It is one of the four Grand Slam tournaments.",
       "It is held in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wimbledon.com/en_GB/about/grass_courts.html"
+    }
   ],
   [
     "normal",
@@ -12175,7 +15603,11 @@ const rows = [
     [
       "It is the only piece that can jump over others.",
       "Its movement is two squares in one direction and one perpendicular."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://chess.org/rules"
+    }
   ],
   [
     "normal",
@@ -12189,7 +15621,11 @@ const rows = [
     [
       "He painted it in 1889.",
       "The work depicts a view from an asylum in Saint-Rémy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.moma.org/collection/works/79802"
+    }
   ],
   [
     "normal",
@@ -12203,7 +15639,11 @@ const rows = [
     [
       "The painting was completed in 1937.",
       "It responds to the bombing of the Basque town during the Spanish Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.museoreinasofia.es/en/collections/artwork/guernica-0/"
+    }
   ],
   [
     "normal",
@@ -12217,7 +15657,11 @@ const rows = [
     [
       "The tragedy is set in Denmark.",
       "It includes the line about being or not being."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.folger.edu/explore/shakespeares-works/hamlet/"
+    }
   ],
   [
     "normal",
@@ -12231,7 +15675,11 @@ const rows = [
     [
       "It is a landmark of magical realism.",
       "The story centres on the Buendía family."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.history.com/this-day-in-history/may-30/one-hundred-years-of-solitude-is-published"
+    }
   ],
   [
     "normal",
@@ -12245,7 +15693,11 @@ const rows = [
     [
       "The character first appeared in A Study in Scarlet.",
       "Holmes lives at 221B Baker Street in the stories."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.arthurconandoyle.com/"
+    }
   ],
   [
     "normal",
@@ -12259,7 +15711,11 @@ const rows = [
     [
       "It premiered in Vienna in 1791.",
       "It includes the Queen of the Night aria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rbo.org.uk/opera-essentials-the-magic-flute"
+    }
   ],
   [
     "normal",
@@ -12273,7 +15729,11 @@ const rows = [
     [
       "It premiered in 1824.",
       "The final movement includes a chorus."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.loc.gov/item/2021668114/"
+    }
   ],
   [
     "normal",
@@ -12287,7 +15747,11 @@ const rows = [
     [
       "The network stretched across the Andes.",
       "It connected administrative and ceremonial centres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1459"
+    }
   ],
   [
     "normal",
@@ -12301,7 +15765,11 @@ const rows = [
     [
       "Their cities included Uruk and Ur.",
       "The writing system began as accounting marks."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Mesopotamia_KS2b.pdf#page=5"
+    }
   ],
   [
     "normal",
@@ -12315,7 +15783,11 @@ const rows = [
     [
       "The city is in present-day Pakistan.",
       "It had planned streets and drainage systems."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/138"
+    }
   ],
   [
     "normal",
@@ -12329,7 +15801,11 @@ const rows = [
     [
       "It lies northeast of present-day Mexico City.",
       "Its builders’ precise ethnic identity remains uncertain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/414/"
+    }
   ],
   [
     "normal",
@@ -12343,7 +15819,11 @@ const rows = [
     [
       "It was a ceremonial capital of the Achaemenid Empire.",
       "Alexander the Great captured it in 330 BCE."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/114"
+    }
   ],
   [
     "hard",
@@ -12357,7 +15837,11 @@ const rows = [
     [
       "The scheme was introduced after the Civil War.",
       "It was designed to promote national unity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nysc.gov.ng/about.html"
+    }
   ],
   [
     "hard",
@@ -12371,7 +15855,11 @@ const rows = [
     [
       "The Nigeria Police Force lists Louis Edet’s tenure as 1964–1966.",
       "He succeeded the last British Inspector-General, J. E. Hodge."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.npf.gov.ng/ourpastigpsfr"
+    }
   ],
   [
     "hard",
@@ -12385,7 +15873,11 @@ const rows = [
     [
       "She won election in 1983.",
       "The former state was later divided into Edo and Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://placng.org/Legist/nigerias-first-elected-woman-senator-speaks-out/"
+    }
   ],
   [
     "hard",
@@ -12399,7 +15891,11 @@ const rows = [
     [
       "She later became Vice-Chancellor of the University of Benin.",
       "She was a pioneer in mathematics education."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Alele-Williams/"
+    }
   ],
   [
     "hard",
@@ -12413,7 +15909,11 @@ const rows = [
     [
       "He served from 1979 to 1983.",
       "He was a journalist before entering politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://dawncommission.org/alhaji-lateef-kayode-jakande/"
+    }
   ],
   [
     "hard",
@@ -12427,7 +15927,11 @@ const rows = [
     [
       "The revolt began after Nwanyeruwa’s confrontation with a colonial enumerator there.",
       "Oloko was in the Bende Division of colonial Eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=87"
+    }
   ],
   [
     "hard",
@@ -12441,7 +15945,11 @@ const rows = [
     [
       "He was a pioneering trade unionist.",
       "He was active in the colonial-era labour movement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nlcng.org/wp-content/uploads/2022/11/NLC-AT-40-BOOK.pdf#page=122"
+    }
   ],
   [
     "hard",
@@ -12455,7 +15963,11 @@ const rows = [
     [
       "It flows through the north-east.",
       "It drains parts of Adamawa and Gombe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -12469,7 +15981,11 @@ const rows = [
     [
       "The canoe was found near Fune.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -12484,7 +16000,11 @@ const rows = [
     [
       "The forest is located in Oke-Igbo.",
       "Its Yoruba name is often translated as “Forest of the Almighty”."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -12498,7 +16018,11 @@ const rows = [
     [
       "The park has Borgu and Zugurma sectors.",
       "It was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -12512,7 +16036,11 @@ const rows = [
     [
       "The village lies in southern Kaduna State.",
       "Tin miners found a terracotta head near the village in 1943."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ccaf.africa/atlas/nok-nigeria-terracotta-sculpture-and-early-iron/?lang=en"
+    }
   ],
   [
     "hard",
@@ -12526,7 +16054,11 @@ const rows = [
     [
       "He made the discovery in his compound at Igbo-Ukwu.",
       "The finds later prompted major archaeological excavations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "hard",
@@ -12541,7 +16073,11 @@ const rows = [
     [
       "Specialist guilds produced the works.",
       "They are associated with the historic Kingdom of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/benin-chronology"
+    }
   ],
   [
     "hard",
@@ -12555,7 +16091,11 @@ const rows = [
     [
       "It was Emecheta’s debut novel, published in 1972.",
       "It follows Adah’s struggle to raise her children in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553382678"
+    }
   ],
   [
     "hard",
@@ -12569,7 +16109,11 @@ const rows = [
     [
       "It was published in 1966.",
       "The story is set in an Igbo village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/uk/concubine-9781035906079/"
+    }
   ],
   [
     "hard",
@@ -12583,7 +16127,11 @@ const rows = [
     [
       "He remains Nigeria’s all-time leading scorer in the FIFA profile.",
       "He also scored Nigeria’s first goal at a FIFA World Cup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/worldcup/1994usa/news/rashidi-yekini-remembering-nigerias-goalsfather"
+    }
   ],
   [
     "hard",
@@ -12597,7 +16145,11 @@ const rows = [
     [
       "The club is based in Aba, Abia State.",
       "CAF’s roll of honour lists it as champion in both years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-super-cup/news/totalenergies-caf-super-cup-previous-champions-x0023/"
+    }
   ],
   [
     "hard",
@@ -12611,7 +16163,11 @@ const rows = [
     [
       "The theorems concern limits of formal mathematical systems.",
       "He published them in 1931."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.stanford.edu/entries/goedel/index.html"
+    }
   ],
   [
     "hard",
@@ -12625,7 +16181,11 @@ const rows = [
     [
       "The model is foundational to theoretical computer science.",
       "He described it in 1936."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.sydney.edu.au/entries/computing-history/"
+    }
   ],
   [
     "hard",
@@ -12639,7 +16199,11 @@ const rows = [
     [
       "He conducted experiments with garden peas.",
       "His work became foundational to genetics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/genetics-glossary/Gregor-Johann-Mendel"
+    }
   ],
   [
     "hard",
@@ -12653,7 +16217,11 @@ const rows = [
     [
       "He was a British physicist.",
       "The discovery helped explain atomic nuclei."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2007/05/may-1932-chadwick-discovery-neutron"
+    }
   ],
   [
     "hard",
@@ -12667,7 +16235,11 @@ const rows = [
     [
       "He was a German meteorologist.",
       "He published the idea in 1912."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubs.usgs.gov/gip/dynamic/historical.html"
+    }
   ],
   [
     "hard",
@@ -12681,7 +16253,11 @@ const rows = [
     [
       "He was an American geologist.",
       "His work helped support plate tectonics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubs.usgs.gov/gip/dynamic/HHH.html"
+    }
   ],
   [
     "hard",
@@ -12695,7 +16271,11 @@ const rows = [
     [
       "He was a German chemist.",
       "He proposed the ring structure in the nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.efmc-asmc.org/v2/page/kekule/f1.html"
+    }
   ],
   [
     "hard",
@@ -12709,7 +16289,11 @@ const rows = [
     [
       "He received the 1921 Nobel Prize in Physics.",
       "His explanation treated light as quantised energy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "hard",
@@ -12723,7 +16307,11 @@ const rows = [
     [
       "He was a German-born British astronomer.",
       "He originally thought it might be a comet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/uranus/exploration/"
+    }
   ],
   [
     "hard",
@@ -12737,7 +16325,11 @@ const rows = [
     [
       "His calculations guided the 1846 discovery.",
       "Johann Galle observed the planet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ssd.jpl.nasa.gov/planets/discovery.html"
+    }
   ],
   [
     "hard",
@@ -12751,7 +16343,11 @@ const rows = [
     [
       "The site dates to the Pre-Pottery Neolithic.",
       "It contains monumental stone pillars."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1572/"
+    }
   ],
   [
     "hard",
@@ -12765,7 +16361,11 @@ const rows = [
     [
       "It was a major Phoenician and Punic city.",
       "Rome destroyed it in 146 BCE."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/37/"
+    }
   ],
   [
     "hard",
@@ -12780,7 +16380,11 @@ const rows = [
     [
       "The city was founded by Darius I.",
       "It was a ceremonial capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/114"
+    }
   ],
   [
     "hard",
@@ -12794,7 +16398,11 @@ const rows = [
     [
       "The site is in present-day Guatemala.",
       "It was a major Classic-period Maya city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/64/"
+    }
   ],
   [
     "hard",
@@ -12808,7 +16416,11 @@ const rows = [
     [
       "The site is in the Yucatán Peninsula.",
       "It includes the pyramid known as El Castillo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/483/"
+    }
   ],
   [
     "hard",
@@ -12822,7 +16434,11 @@ const rows = [
     [
       "It is in modern Turkey.",
       "The site contains monumental gates and temples."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/377/"
+    }
   ],
   [
     "hard",
@@ -12837,7 +16453,11 @@ const rows = [
     [
       "It flourished in the Horn of Africa.",
       "It developed a distinctive monumental stelae tradition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/15"
+    }
   ],
   [
     "hard",
@@ -12851,7 +16471,11 @@ const rows = [
     [
       "His pilgrimage to Mecca became famous for its wealth.",
       "Timbuktu was an important centre in the empire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/"
+    }
   ],
   [
     "hard",
@@ -12883,7 +16507,11 @@ const rows = [
     [
       "It developed sophisticated court arts.",
       "Its rulers were known as Obas."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://prm.web.ox.ac.uk/kingdom-benin"
+    }
   ],
   [
     "hard",
@@ -12897,7 +16525,11 @@ const rows = [
     [
       "The strait lies between Spain and Morocco.",
       "It is bordered by Europe, Africa and Asia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-strait-of-gibraltar"
+    }
   ],
   [
     "hard",
@@ -12911,7 +16543,11 @@ const rows = [
     [
       "It is known as Río Bravo in Mexico.",
       "It flows into the Gulf of Mexico."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fws.gov/rivers/carp/sites/rivers/files/2023-02/rio-grande-tx-eis.pdf#page=18"
+    }
   ],
   [
     "hard",
@@ -12925,7 +16561,11 @@ const rows = [
     [
       "It is one of the two major rivers of Mesopotamia.",
       "The Euphrates is the other."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Tigris-River"
+    }
   ],
   [
     "hard",
@@ -12939,7 +16579,11 @@ const rows = [
     [
       "It divides Buda and Pest historically.",
       "It flows through several European capitals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.icpdr.org/danube-basin/countries/hungary"
+    }
   ],
   [
     "hard",
@@ -12953,7 +16597,11 @@ const rows = [
     [
       "The range lies between the Black and Caspian seas.",
       "Mount Elbrus is in Russia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/mt-elbrus-caucasus-range-2941/"
+    }
   ],
   [
     "hard",
@@ -12967,7 +16615,11 @@ const rows = [
     [
       "The desert stretches along the Pacific coast of northern Chile.",
       "It is one of the driest non-polar deserts."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/place/Atacama-Desert"
+    }
   ],
   [
     "hard",
@@ -12981,7 +16633,11 @@ const rows = [
     [
       "The delta is an inland wetland.",
       "It is fed by the Okavango River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1432"
+    }
   ],
   [
     "hard",
@@ -12995,7 +16651,11 @@ const rows = [
     [
       "It lies in the Afar Region.",
       "The area is known for colourful salt and geothermal formations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/"
+    }
   ],
   [
     "hard",
@@ -13009,7 +16669,11 @@ const rows = [
     [
       "It was a major Silk Road city.",
       "It is known for Registan Square."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/603"
+    }
   ],
   [
     "hard",
@@ -13023,7 +16687,11 @@ const rows = [
     [
       "It was an important centre of Islamic learning.",
       "Its historic centre is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/602"
+    }
   ],
   [
     "hard",
@@ -13037,7 +16705,11 @@ const rows = [
     [
       "It was the royal capital of Laos.",
       "Its historic centre is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/479"
+    }
   ],
   [
     "hard",
@@ -13051,7 +16723,11 @@ const rows = [
     [
       "It was a major trading port.",
       "Its old town is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/948"
+    }
   ],
   [
     "hard",
@@ -13065,7 +16741,11 @@ const rows = [
     [
       "It is known for thousands of Buddhist temples and stupas.",
       "It was the capital of the Pagan Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1588"
+    }
   ],
   [
     "hard",
@@ -13079,7 +16759,11 @@ const rows = [
     [
       "It is famous for rock-hewn churches.",
       "The churches were carved from volcanic rock."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/18"
+    }
   ],
   [
     "hard",
@@ -13093,7 +16777,11 @@ const rows = [
     [
       "It was a major oasis city on the Silk Road.",
       "Its ruins are a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/886"
+    }
   ],
   [
     "hard",
@@ -13107,7 +16795,11 @@ const rows = [
     [
       "It was a medieval Armenian city.",
       "The ruins lie near the border with Armenia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1518"
+    }
   ],
   [
     "hard",
@@ -13121,7 +16813,11 @@ const rows = [
     [
       "It was an important oasis on caravan routes.",
       "Its monumental ruins date largely to the Roman period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/23"
+    }
   ],
   [
     "extreme",
@@ -13136,7 +16832,11 @@ const rows = [
     [
       "The scheme was created after the Civil War.",
       "It was introduced under Yakubu Gowon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nysc.gov.ng/about.html"
+    }
   ],
   [
     "extreme",
@@ -13150,7 +16850,11 @@ const rows = [
     [
       "The Corps was created in 1988.",
       "It is responsible for road safety administration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.frsc.gov.ng/about-us/who-we-are/"
+    }
   ],
   [
     "extreme",
@@ -13164,7 +16868,11 @@ const rows = [
     [
       "The agency regulates food, drugs and related products.",
       "It was established during the Babangida administration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/about-nafdac/"
+    }
   ],
   [
     "extreme",
@@ -13178,7 +16886,11 @@ const rows = [
     [
       "The bank commenced operations in 1959.",
       "It is Nigeria’s monetary authority."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/AboutCBN/History.html"
+    }
   ],
   [
     "extreme",
@@ -13192,7 +16904,11 @@ const rows = [
     [
       "The commission coordinates university education.",
       "It succeeded an advisory body created in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.gov.ng/wp-content/uploads/2022/04/Compendium-Of-Education-Sector-Laws-In-Nigeria-Third-Edition-Vol.1.pdf#page=274"
+    }
   ],
   [
     "extreme",
@@ -13206,7 +16922,11 @@ const rows = [
     [
       "The NUC began as an advisory body in 1962.",
       "The decree gave it statutory status."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nuc.edu.ng/about-us/"
+    }
   ],
   [
     "extreme",
@@ -13220,7 +16940,11 @@ const rows = [
     [
       "The FCT was created by Decree No. 6.",
       "Abuja was selected as the new capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://statehouse.gov.ng/presidential-villa/the-villa/"
+    }
   ],
   [
     "extreme",
@@ -13234,7 +16958,11 @@ const rows = [
     [
       "It drains parts of north-eastern Nigeria.",
       "It flows through Adamawa and Gombe regions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "extreme",
@@ -13248,7 +16976,11 @@ const rows = [
     [
       "It is part of the Lake Chad basin.",
       "It flows along the Nigeria-Niger border region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://waterandnature.org/wp-content/uploads/2024/05/komadugu_yobe_water_audit_2006.pdf#page=189"
+    }
   ],
   [
     "extreme",
@@ -13263,7 +16995,11 @@ const rows = [
     [
       "The springs are a major visitor attraction.",
       "The park is in Bauchi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "extreme",
@@ -13277,7 +17013,11 @@ const rows = [
     [
       "It spans Niger and Kwara States.",
       "It was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -13291,7 +17031,11 @@ const rows = [
     [
       "It protects rainforest ecosystems.",
       "It lies in Cross River State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -13305,7 +17049,11 @@ const rows = [
     [
       "It rises to about 2,419 metres.",
       "It is in the Shebshi Mountains of Taraba State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thefactbook.org/nigeria/elevation"
+    }
   ],
   [
     "extreme",
@@ -13319,7 +17067,11 @@ const rows = [
     [
       "The canoe was discovered in Yobe State.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "extreme",
@@ -13333,7 +17085,11 @@ const rows = [
     [
       "He was invited by Nigeria’s Department of Antiquities in 1958.",
       "His excavations covered Igbo Isaiah and neighbouring compounds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "extreme",
@@ -13348,7 +17104,11 @@ const rows = [
     [
       "A babalawo is the Ifa priest or diviner.",
       "The signs are interpreted through the system’s sacred corpus."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ifa-divination-system-00146?RL=00146"
+    }
   ],
   [
     "extreme",
@@ -13362,7 +17122,11 @@ const rows = [
     [
       "It combines puppetry, masks and storytelling.",
       "It is a form of theatrical performance."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00683"
+    }
   ],
   [
     "extreme",
@@ -13376,7 +17140,11 @@ const rows = [
     [
       "The prize category was drama.",
       "The play explores conflict in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-ahmed-yerima"
+    }
   ],
   [
     "extreme",
@@ -13390,7 +17158,11 @@ const rows = [
     [
       "The award was in the poetry category.",
       "The work explores migration and displacement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=romeo_oriogun"
+    }
   ],
   [
     "extreme",
@@ -13404,7 +17176,11 @@ const rows = [
     [
       "The award was in the drama category.",
       "The prize is sponsored by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=obari-gomba-2"
+    }
   ],
   [
     "extreme",
@@ -13418,7 +17194,11 @@ const rows = [
     [
       "She won the Birmingham final with a 7.00-metre jump.",
       "She had earlier earned Olympic bronze at Tokyo 2020."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7147633?eventId=10229528"
+    }
   ],
   [
     "extreme",
@@ -13432,7 +17212,11 @@ const rows = [
     [
       "The championships were held in Asaba, Nigeria.",
       "She won the African senior title in 2018."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/report/obiri-ta-lou-samaai-african-champs-day-2"
+    }
   ],
   [
     "extreme",
@@ -13446,7 +17230,11 @@ const rows = [
     [
       "The club is based in Aba, Abia State.",
       "The 2013 victory is listed among its official Nigeria FA Cup titles."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/honours/"
+    }
   ],
   [
     "extreme",
@@ -13460,7 +17248,11 @@ const rows = [
     [
       "He developed the method of forcing.",
       "He received the Fields Medal in 1966."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.stanford.edu/archives/spr2014/entries/set-theory/"
+    }
   ],
   [
     "extreme",
@@ -13474,7 +17266,11 @@ const rows = [
     [
       "The concept generalises Euclidean space.",
       "It is fundamental in functional analysis and quantum mechanics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/"
+    }
   ],
   [
     "extreme",
@@ -13488,7 +17284,11 @@ const rows = [
     [
       "The theorem describes the asymptotic distribution of primes.",
       "The proof appeared in 1896."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Vallee_Poussin/"
+    }
   ],
   [
     "extreme",
@@ -13502,7 +17302,11 @@ const rows = [
     [
       "He developed calculus independently of Newton.",
       "The elongated S represents the Latin summa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://dynref.engr.illinois.edu/rvc_Child_1920.pdf#page=172"
+    }
   ],
   [
     "extreme",
@@ -13516,7 +17320,11 @@ const rows = [
     [
       "It combines quantum mechanics and special relativity.",
       "It predicted the existence of antimatter."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ias.edu/scholars/dirac"
+    }
   ],
   [
     "extreme",
@@ -13530,7 +17338,11 @@ const rows = [
     [
       "It explains the structure of electron shells.",
       "He received the 1945 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.ethz.ch/en/collections-and-archives/short-portraits/pauli-wolfgang.html"
+    }
   ],
   [
     "extreme",
@@ -13544,7 +17356,11 @@ const rows = [
     [
       "The discovery was made in 1964.",
       "They shared the 1978 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nature.com/articles/d41586-024-00555-1"
+    }
   ],
   [
     "extreme",
@@ -13558,7 +17374,11 @@ const rows = [
     [
       "He measured the parallax of 61 Cygni in 1838.",
       "The measurement provided direct evidence of stellar distances."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars"
+    }
   ],
   [
     "extreme",
@@ -13572,7 +17392,11 @@ const rows = [
     [
       "He worked at Lowell Observatory.",
       "Pluto was reclassified as a dwarf planet in 2006."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930"
+    }
   ],
   [
     "extreme",
@@ -13586,7 +17410,11 @@ const rows = [
     [
       "He founded the observatory where Pluto was discovered.",
       "His calculations motivated the search."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/planet-x/"
+    }
   ],
   [
     "extreme",
@@ -13600,7 +17428,11 @@ const rows = [
     [
       "He published an early periodic table in 1869.",
       "He left gaps for elements not yet identified."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/history/about"
+    }
   ],
   [
     "extreme",
@@ -13615,7 +17447,11 @@ const rows = [
     [
       "She won Nobel Prizes in two scientific fields.",
       "Her work helped establish the science of radioactivity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mariecurie.org.uk/about-us/our-history/marie-curie-the-scientist"
+    }
   ],
   [
     "extreme",
@@ -13629,7 +17465,11 @@ const rows = [
     [
       "He proposed the ring structure of benzene.",
       "His work shaped structural organic chemistry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/chicago-scholarship-online/book/22525/chapter-abstract/182839860"
+    }
   ],
   [
     "extreme",
@@ -13643,7 +17483,11 @@ const rows = [
     [
       "The work took place at the University of Toronto.",
       "He shared the 1923 Nobel Prize in Physiology or Medicine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=89169&id=15392"
+    }
   ],
   [
     "extreme",
@@ -13657,7 +17501,11 @@ const rows = [
     [
       "He announced the discovery in 1882.",
       "The bacterium is now called Mycobacterium tuberculosis."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/medicine/1905/koch/facts/"
+    }
   ],
   [
     "extreme",
@@ -13671,7 +17519,11 @@ const rows = [
     [
       "He identified the organism in 1854.",
       "Robert Koch later independently described it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.asm.org/doi/full/10.1128/microbiolspec.poh-0012-2015"
+    }
   ],
   [
     "extreme",
@@ -13685,7 +17537,11 @@ const rows = [
     [
       "The first human treatment was given in 1885.",
       "His work helped establish microbiology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.pasteur.fr/en/institut-pasteur/history"
+    }
   ],
   [
     "extreme",
@@ -13699,7 +17555,11 @@ const rows = [
     [
       "He used material from cowpox lesions.",
       "His vaccination work began in 1796."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.historyofvaccines.org/content/jenner-and-smallpox"
+    }
   ],
   [
     "extreme",
@@ -13713,7 +17573,11 @@ const rows = [
     [
       "The theory explains the origin of mitochondria and chloroplasts.",
       "She published a major formulation in 1967."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins"
+    }
   ],
   [
     "extreme",
@@ -13727,7 +17591,11 @@ const rows = [
     [
       "She shared the 2009 Nobel Prize in Chemistry.",
       "Her work helped reveal how antibiotics interact with ribosomes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.iucr.org/what-we-do/awards-and-prizes/nobel-prize/yonath"
+    }
   ],
   [
     "extreme",
@@ -13741,7 +17609,11 @@ const rows = [
     [
       "It was published in its final form in 1915.",
       "It describes gravity as the curvature of spacetime."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "extreme",
@@ -13773,7 +17645,11 @@ const rows = [
     [
       "It concerns the wave and particle descriptions of quantum objects.",
       "He developed the Copenhagen interpretation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nbi.ku.dk/english/www/institute/History/The_Copenhagen_Interpretation/"
+    }
   ],
   [
     "extreme",
@@ -13787,7 +17663,11 @@ const rows = [
     [
       "The discovery was made in 1831.",
       "It is the basis of electric generators and transformers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rigb.org/about-us/our-history"
+    }
   ],
   [
     "extreme",
@@ -13801,7 +17681,11 @@ const rows = [
     [
       "Her notes described a sequence of operations for Charles Babbage’s proposed machine.",
       "She is often described as an early computer programmer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/virtual-science-museum/women-science/ada-lovelace"
+    }
   ],
   [
     "extreme",
@@ -13815,7 +17699,11 @@ const rows = [
     [
       "The concept was described in 1936.",
       "It formalised the idea of general computation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.computinghistory.org.uk/det/6028/In%201936"
+    }
   ],
   [
     "extreme",
@@ -13829,7 +17717,11 @@ const rows = [
     [
       "The conference addressed the software crisis.",
       "He was a German computer scientist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://xplorestaging.ieee.org/document/8474489"
+    }
   ],
   [
     "extreme",
@@ -13843,7 +17735,11 @@ const rows = [
     [
       "It was designed as a teaching language.",
       "The mathematician was Blaise Pascal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://standardpascal.org/pascalfaq.html"
+    }
   ],
   [
     "extreme",
@@ -13857,7 +17753,11 @@ const rows = [
     [
       "The historical name was used widely in European sources.",
       "It is one of the world’s oldest continuously existing states."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/history-of-modern-ethiopia-18551991/introduction/18DABB24F47C37758F8BBEEEE6A68672"
+    }
   ],
   [
     "extreme",
@@ -13871,7 +17771,11 @@ const rows = [
     [
       "The official English name changed in 1989.",
       "Its largest city is Yangon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/myanmar"
+    }
   ],
   [
     "extreme",
@@ -13885,7 +17789,11 @@ const rows = [
     [
       "The name changed in 1939, with a later return and change.",
       "Its capital is Bangkok."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://london.thaiembassy.org/en/content/82024-about-thailand?cate=5f2061a6821d3d0be144d02e"
+    }
   ],
   [
     "extreme",
@@ -13899,7 +17807,11 @@ const rows = [
     [
       "It became independent after the Second World War.",
       "Its capital region is Jakarta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.anri.go.id/en/profile/history"
+    }
   ],
   [
     "extreme",
@@ -13913,7 +17825,11 @@ const rows = [
     [
       "The name changed in 1975.",
       "Its capital is Porto-Novo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/benin"
+    }
   ],
   [
     "extreme",
@@ -13981,7 +17897,11 @@ const rows = [
     [
       "It became independent in 1980.",
       "Its capital is Harare."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1980/394/made"
+    }
   ],
   [
     "extreme",
@@ -13995,7 +17915,11 @@ const rows = [
     [
       "The union took place in 1964.",
       "Its capital is Dodoma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/node/122916"
+    }
   ],
   [
     "extreme",
@@ -14009,7 +17933,11 @@ const rows = [
     [
       "It became independent in 1957.",
       "Its capital is Accra."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cdn.nationalarchives.gov.uk/documents/migratedarchives-2.guidance.pdf#page=41"
+    }
   ],
   [
     "extreme",
@@ -14023,7 +17951,11 @@ const rows = [
     [
       "It became independent in 1977.",
       "Its capital shares the country’s name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/record/44495/files/1977-78%2520E.pdf#page=212"
+    }
   ],
   [
     "extreme",
@@ -14038,7 +17970,11 @@ const rows = [
     [
       "It became independent in 1960.",
       "Its capital is Kinshasa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/reference/62328/reference-article-abstract/553804365"
+    }
   ],
   [
     "extreme",
@@ -14052,7 +17988,11 @@ const rows = [
     [
       "The name changed in 1929.",
       "The state later broke apart in the 1990s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/kingdom-of-yugoslavia"
+    }
   ],
   [
     "extreme",
@@ -14066,7 +18006,11 @@ const rows = [
     [
       "It was signed in 1919.",
       "It imposed territorial and military terms on Germany."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://guides.loc.gov/treaty-of-versailles"
+    }
   ],
   [
     "extreme",
@@ -14080,7 +18024,11 @@ const rows = [
     [
       "It was signed by six founding states.",
       "It created a common market framework."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/treaty-of-rome"
+    }
   ],
   [
     "extreme",
@@ -14094,7 +18042,11 @@ const rows = [
     [
       "It was signed in 1992.",
       "It entered into force in 1993."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/maastricht-treaty"
+    }
   ],
   [
     "extreme",
@@ -14108,7 +18060,11 @@ const rows = [
     [
       "It was signed in 1994.",
       "It concluded the Uruguay Round of trade negotiations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wto.org/English/docs_e/legal_e/legal_e.htm"
+    }
   ],
   [
     "extreme",
@@ -14122,7 +18078,11 @@ const rows = [
     [
       "It was adopted in 1998.",
       "The Court began operating in 2002."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.icc-cpi.int/publications/core-legal-texts/rome-statute-international-criminal-court"
+    }
   ],
   [
     "extreme",
@@ -14136,7 +18096,11 @@ const rows = [
     [
       "It was opened for signature at the 1992 Rio Earth Summit.",
       "It entered into force in 1993."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/node/70833"
+    }
   ],
   [
     "extreme",
@@ -14150,7 +18114,11 @@ const rows = [
     [
       "It was adopted in 2015.",
       "It is part of the UN climate framework."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+    }
   ],
   [
     "extreme",
@@ -14165,7 +18133,11 @@ const rows = [
     [
       "It was adopted in 1982.",
       "It entered into force in 1994."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf"
+    }
   ],
   [
     "extreme",
@@ -14179,7 +18151,11 @@ const rows = [
     [
       "The report includes the Human Development Index.",
       "The first report appeared in 1990."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hdr.undp.org/"
+    }
   ],
   [
     "extreme",
@@ -14193,7 +18169,11 @@ const rows = [
     [
       "Its headquarters are in Sèvres, France.",
       "The acronym comes from its French name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bipm.org/en/measurement-units"
+    }
   ],
   [
     "extreme",
@@ -14207,7 +18187,11 @@ const rows = [
     [
       "It standardises chemical naming and terminology.",
       "Its name includes Pure and Applied Chemistry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://iupac.org/who-we-are/"
+    }
   ],
   [
     "extreme",
@@ -14221,7 +18205,11 @@ const rows = [
     [
       "The prize was established in 2002.",
       "It is named after mathematician Niels Henrik Abel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.regjeringen.no/en/topics/research/artikler/science-prizes/the-abel-prize/id2412117/"
+    }
   ],
   [
     "extreme",
@@ -14235,7 +18223,11 @@ const rows = [
     [
       "The medals are awarded every four years.",
       "They recognise outstanding mathematical achievement by younger mathematicians."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+    }
   ],
   [
     "easy",
@@ -14247,7 +18239,11 @@ const rows = [
     [
       "It stretches across eastern Europe and northern Asia.",
       "Its capital city is Moscow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thefactbook.org/russia"
+    }
   ],
   [
     "easy",
@@ -14259,7 +18255,11 @@ const rows = [
     [
       "It is in South Asia.",
       "Its capital is New Delhi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/development/desa/pd/content/india-overtakes-china-world%E2%80%99s-most-populous-country"
+    }
   ],
   [
     "easy",
