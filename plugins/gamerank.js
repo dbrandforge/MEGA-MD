@@ -6,7 +6,8 @@ const BOARDS = Object.freeze({
   trivia: { key: 'triviaRecords', label: 'TRIVIA', metric: record => Number(record?.points) || 0, unit: 'points' },
   math: { key: 'mathRecords', label: 'MATHS', metric: record => Number(record?.points) || 0, unit: 'points' },
   maths: { key: 'mathRecords', label: 'MATHS', metric: record => Number(record?.points) || 0, unit: 'points' },
-  hangman: { key: 'hangmanHighScores', label: 'HANGMAN', metric: record => typeof record === 'number' ? record : Number(record?.totalSolved ?? record?.highestScore) || 0, unit: 'words solved' }
+  hangman: { key: 'hangmanHighScores', label: 'HANGMAN', metric: record => typeof record === 'number' ? record : Number(record?.totalSolved ?? record?.highestScore) || 0, unit: 'words solved' },
+  identify: { key: 'identifyHighScores', label: 'GUESS', metric: record => Number(record?.points) || 0, unit: 'points' }
 });
 const MEDALS = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
 
@@ -25,8 +26,8 @@ export default {
   command: 'gamerank',
   aliases: ['grank', 'gameranking', 'gameleaderboard'],
   category: 'games',
-  description: 'Show an all-time top ten leaderboard for Trivia, Maths or Hangman.',
-  usage: '.gamerank trivia|math|hangman',
+  description: 'Show an all-time top ten leaderboard for Trivia, Maths, Hangman or GUESS.',
+  usage: '.gamerank trivia|math|hangman|identify',
   groupOnly: true,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
@@ -41,7 +42,7 @@ export default {
     const board = BOARDS[selected];
     if (!board) {
       return sock.sendMessage(chatId, {
-        text: '🏆 *FORGE GUARD — GAME RANKINGS*\n\nChoose an all-time leaderboard:\n• *.gamerank trivia*\n• *.gamerank math*\n• *.gamerank hangman*\n\nEach board shows the group’s top 10 cumulative performers. There are no weekly rankings.',
+        text: '🏆 *FORGE GUARD — GAME RANKINGS*\n\nChoose an all-time leaderboard:\n• *.gamerank trivia*\n• *.gamerank math*\n• *.gamerank hangman*\n• *.gamerank identify*\n\nEach board shows the group’s top 10 cumulative performers. There are no weekly rankings.',
         ...channelInfo
       }, { quoted: message });
     }

@@ -21,7 +21,7 @@ import mafia from '../../plugins/mafia.js';
 import codenames from '../../plugins/codenames.js';
 import impostor from '../../plugins/impostor.js';
 import pictionary from '../../plugins/pictionary.js';
-import { runPartyGame, restorePartyGameTimers } from '../../lib/partyGames.js';
+import { runPartyGame, restorePartyGameTimers, matchFamilyFeudAnswer } from '../../lib/partyGames.js';
 import familyFeudSurveys from '../../data/familyFeudSurveys.js';
 
 const GROUP='120363000000000001@g.us';
@@ -363,6 +363,18 @@ describe('multiplayer party-game registration', () => {
     const finished=state.values.get(GROUP+':partyGame_codenames');
     expect(finished.status).toBe('finished');
     expect(finished.result).toBe('red');
+  });
+
+  it('accepts Family Feud spelling variants, aliases and minor typos without ambiguous guesses', () => {
+    const question = { a: [['Jewelry', 35], ['Watch', 25], ['Bag', 18], ['Shoes', 12], ['Belt', 10]] };
+    expect(matchFamilyFeudAnswer(question, 'jewellry')).toMatchObject({ answer: 'Jewelry', points: 35, ranked: true });
+    expect(matchFamilyFeudAnswer(question, 'JEWELRY!')).toMatchObject({ answer: 'Jewelry', points: 35, ranked: true });
+    const aliasQuestion = { a: [['Mobile phone', 35], ['Radio', 25], ['Television', 18], ['Laptop', 12], ['Tablet', 10]] };
+    expect(matchFamilyFeudAnswer(aliasQuestion, 'phone')).toMatchObject({ answer: 'Mobile phone', points: 35, ranked: true });
+    const tvQuestion = { a: [['Television', 35], ['Radio', 25], ['Laptop', 18], ['Phone', 12], ['Tablet', 10]] };
+    expect(matchFamilyFeudAnswer(tvQuestion, 'TV')).toMatchObject({ answer: 'Television', points: 35, ranked: true });
+    const ambiguous = { a: [['Cat', 35], ['Car', 25], ['Bat', 18], ['Bag', 12], ['Hat', 10]] };
+    expect(matchFamilyFeudAnswer(ambiguous, 'cap')).toBeNull();
   });
 
 

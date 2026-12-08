@@ -34,6 +34,7 @@ describe('gameplay-aware AI protection', () => {
             trivia: { active: false },
             hangman: { status: 'ended', expiresAt: now + 60_000 }
         }, now)).toBe(false);
+        expect(hasActiveGameplayState({ identify: { status: 'active', updatedAt: now - 13 * 60 * 60 * 1000 } }, now)).toBe(false);
     });
 
     it('recognizes active social-game sessions and active TicTacToe', () => {
@@ -87,7 +88,7 @@ describe('gameplay-aware AI protection', () => {
             const pending = isGroupGameplayActive('120363000000000001@g.us');
             await vi.runAllTimersAsync();
             await expect(pending).resolves.toBe(false);
-            expect(store.getSettingOrThrow).toHaveBeenCalledTimes(14);
+            expect(store.getSettingOrThrow).toHaveBeenCalledTimes(15);
             expect(maximumInFlight).toBeLessThanOrEqual(3);
         } finally {
             vi.useRealTimers();
@@ -111,6 +112,10 @@ describe('gameplay-aware AI protection', () => {
     it('still recognizes an active in-memory Tic Tac Toe match without database reads', async () => {
         expect(await isGroupGameplayActive('120363000000000001@g.us', true)).toBe(true);
         expect(store.getSettingOrThrow).not.toHaveBeenCalled();
+    });
+
+    it('recognizes an active GUESS session', () => {
+        expect(hasActiveGameplayState({ identify: { status: 'active' } })).toBe(true);
     });
 
     it('recognizes active PICK YOUR SIN and Scrabble sessions', () => {

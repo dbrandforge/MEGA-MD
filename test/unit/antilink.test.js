@@ -9,6 +9,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
 }));
 
 import antilink from '../../plugins/antilink.js';
+import { detectLinkType } from '../../lib/linkDetection.js';
 
 const GROUP = '120363000000000001@g.us';
 
@@ -81,5 +82,27 @@ describe('antilink persistence feedback', () => {
             { enabled: false, action: null, type: null }
         );
         expect(sent.at(-1).content.text).toContain('Antilink disabled');
+    });
+});
+
+
+describe('public-suffix-aware anti-link detection', () => {
+    it.each([
+        ['ordinary word', 'link', null],
+        ['relationship phrase', 'I have a sneaky link wey dey remit', null],
+        ['recovered message false positive', 'Ok the guy on the ss wants relationship and me no dey do relationship. And I get sneaky link wey dey remit on a normal like better fundz oh. All.of us dey same WhatsApp gc.', null],
+        ['dotted phrase with invalid suffix', 'friend.enemy', null],
+        ['spoken dot phrase', 'friend dot enemy', null],
+        ['email address', 'Contact me at person@gmail.com', null],
+        ['bare public domain', 'Visit example.com for details', 'Link'],
+        ['Nigerian domain', 'Visit example.com.ng for details', 'Link'],
+        ['UK multi-label domain', 'Visit example.co.uk for details', 'Link'],
+        ['www URL', 'Visit www.example.com/page', 'Link'],
+        ['explicit HTTPS URL', 'Visit https://example.com/path?q=1', 'Link'],
+        ['WhatsApp group invite', 'Join https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv', 'WhatsApp Group'],
+        ['WhatsApp channel invite', 'Follow https://whatsapp.com/channel/0029AbCdEfGhIjKlMnOp', 'WhatsApp Channel'],
+        ['Telegram invite', 'Join https://t.me/example_group', 'Telegram']
+    ])('classifies %s', (_label, message, expected) => {
+        expect(detectLinkType(message)).toBe(expected);
     });
 });

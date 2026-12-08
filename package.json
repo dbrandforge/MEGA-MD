@@ -28,6 +28,8 @@
     "trivia:audit": "node scripts/audit-trivia-bank.js",
     "trivia:candidates:audit": "node scripts/audit-trivia-candidates.js",
     "trivia:audit:release": "npm run trivia:audit:stage",
+    "guess:audit": "node scripts/audit-guess-bank.js",
+    "guess:audit:release": "node scripts/audit-guess-bank.js --release",
     "trivia:audit:stage": "node scripts/audit-trivia-bank.js --require=forge,music,football,movies,lifestyle,geography,history,food,nigeria,culture,technology,business,science,gaming,literature,current-affairs",
     "chatdual:audit": "node scripts/audit-chatdual-specialty-banks.js",
     "migrate:message-identity": "node scripts/migrate-message-identity-index.js",
@@ -84,6 +86,7 @@
     "simple-git": "^4.0.2",
     "stickers-formatter": "^1.0.0",
     "syntax-error": "^1.4.0",
+    "tldts": "^6.1.86",
     "yt-search": "^2.12.1"
   },
   "devDependencies": {

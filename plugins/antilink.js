@@ -1,6 +1,7 @@
 import store from '../lib/lightweight_store.js';
 import isOwnerOrSudo from '../lib/isOwner.js';
 import isAdmin from '../lib/isAdmin.js';
+import { detectLinkType } from '../lib/linkDetection.js';
 async function setAntilink(chatId, type, action) {
     try {
         if (!await store.saveSettingVerified(chatId, 'antilink', {
@@ -53,31 +54,8 @@ export async function handleLinkDetection(sock, chatId, message, userMessage, se
         if (!adminStatus?.metadataVerified) throw new Error('Group roles could not be verified; antilink moderation skipped.');
         if (adminStatus.isSenderAdmin) return;
         const action = config.action || 'delete';
-        let shouldAct = false;
-        let linkType = '';
-        const linkPatterns = {
-            whatsappGroup: /chat\.whatsapp\.com\/[A-Za-z0-9]{20,}/i,
-            whatsappChannel: /wa\.me\/channel\/[A-Za-z0-9]{20,}/i,
-            telegram: /t\.me\/[A-Za-z0-9_]+/i,
-            allLinks: /https?:\/\/\S+|www\.\S+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/i,
-        };
-        if (linkPatterns.whatsappGroup.test(userMessage)) {
-            shouldAct = true;
-            linkType = 'WhatsApp Group';
-        }
-        else if (linkPatterns.whatsappChannel.test(userMessage)) {
-            shouldAct = true;
-            linkType = 'WhatsApp Channel';
-        }
-        else if (linkPatterns.telegram.test(userMessage)) {
-            shouldAct = true;
-            linkType = 'Telegram';
-        }
-        else if (linkPatterns.allLinks.test(userMessage)) {
-            shouldAct = true;
-            linkType = 'Link';
-        }
-        if (!shouldAct)
+        const linkType = detectLinkType(userMessage);
+        if (!linkType)
             return;
         const messageId = message.key.id;
         const participant = message.key.participant || senderId;

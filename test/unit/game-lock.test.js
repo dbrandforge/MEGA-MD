@@ -37,12 +37,20 @@ describe('group-wide game lock', () => {
     for (const game of [
       'hangman', 'math', 'trivia', 'wyr', 'tictactoe', 'basket', 'wcw',
       'hotseat', 'anonymous', 'tod', 'pickyoursin', 'sudoku', 'chess',
-      'checkers', 'scrabble'
+      'checkers', 'scrabble', 'identify'
     ]) {
       const result = await isGameAllowed('120363000000000000@g.us', game);
       expect(result.ok).toBe(false);
       expect(result.globalLock).toBe(true);
     }
+  });
+
+  it('allows admins to lock GUESS independently', async () => {
+    const chatId = '120363000000000000@g.us';
+    await setManualGameLock(chatId, 'identify', true);
+    const result = await isGameAllowed(chatId, 'identify');
+    expect(result.ok).toBe(false);
+    expect(result.locked).toBe(true);
   });
 
   it('fails closed when the global game-lock record cannot be read', async () => {

@@ -76,6 +76,7 @@ const MANUAL_GAMES = {
   chess: 'Chess',
   checkers: 'Checkers',
   scrabble: 'Scrabble',
+  identify: 'GUESS',
 };
 
 export function getManualLockableGames() {
