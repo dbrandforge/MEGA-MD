@@ -10513,6 +10513,889 @@ const rows = [
       "Both satellites were launched together from Russia.",
       "They supported Earth observation and disaster monitoring."
     ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Jalingo?",
+    "Taraba State",
+    [
+      "taraba"
+    ],
+    [
+      "Jalingo is the state capital.",
+      "The state includes the Mambilla Plateau."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Birnin Kebbi?",
+    "Kebbi State",
+    [
+      "kebbi"
+    ],
+    [
+      "The city is the state capital.",
+      "The state hosts the Argungu fishing festival."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Gusau?",
+    "Zamfara State",
+    [
+      "zamfara"
+    ],
+    [
+      "Gusau is its capital.",
+      "The state was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Dutse?",
+    "Jigawa State",
+    [
+      "jigawa"
+    ],
+    [
+      "Dutse is its capital.",
+      "The state was created in 1991."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Katsina?",
+    "Katsina State",
+    [
+      "katsina"
+    ],
+    [
+      "The city is the state capital.",
+      "It is a historic Hausa city."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Bauchi?",
+    "Bauchi State",
+    [
+      "bauchi"
+    ],
+    [
+      "The city is the state capital.",
+      "Yankari Game Reserve is in this state."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Gombe?",
+    "Gombe State",
+    [
+      "gombe"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Damaturu?",
+    "Yobe State",
+    [
+      "yobe"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1991."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Abakaliki?",
+    "Ebonyi State",
+    [
+      "ebonyi"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Ado-Ekiti?",
+    "Ekiti State",
+    [
+      "ekiti"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Lafia?",
+    "Nasarawa State",
+    [
+      "nasarawa"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Minna?",
+    "Niger State",
+    [
+      "niger"
+    ],
+    [
+      "The city is the state capital.",
+      "It is the largest state in Nigeria by land area."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Makurdi?",
+    "Benue State",
+    [
+      "benue"
+    ],
+    [
+      "The city is the state capital.",
+      "The Benue River flows through it."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Yola?",
+    "Adamawa State",
+    [
+      "adamawa"
+    ],
+    [
+      "The city is the state capital.",
+      "The state borders Cameroon."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Maiduguri?",
+    "Borno State",
+    [
+      "borno"
+    ],
+    [
+      "The city is the state capital.",
+      "It is a major centre in north-eastern Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Asaba?",
+    "Delta State",
+    [
+      "delta"
+    ],
+    [
+      "The city is the state capital.",
+      "It lies on the western bank of the River Niger."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Yenagoa?",
+    "Bayelsa State",
+    [
+      "bayelsa"
+    ],
+    [
+      "The city is the state capital.",
+      "The state is in the Niger Delta."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Uyo?",
+    "Akwa Ibom State",
+    [
+      "akwa ibom"
+    ],
+    [
+      "The city is the state capital.",
+      "The state was created in 1987."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Owerri?",
+    "Imo State",
+    [
+      "imo"
+    ],
+    [
+      "The city is the state capital.",
+      "The state is in south-eastern Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Umuahia?",
+    "Abia State",
+    [
+      "abia"
+    ],
+    [
+      "The city is the state capital.",
+      "Aba is another major city in the state."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Awka?",
+    "Anambra State",
+    [
+      "anambra"
+    ],
+    [
+      "The city is the state capital.",
+      "Onitsha is a major commercial centre in the state."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Akure?",
+    "Ondo State",
+    [
+      "ondo"
+    ],
+    [
+      "The city is the state capital.",
+      "It is in south-western Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Osogbo?",
+    "Osun State",
+    [
+      "osun"
+    ],
+    [
+      "The city is the state capital.",
+      "It hosts the annual Osun-Osogbo festival."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Ilorin?",
+    "Kwara State",
+    [
+      "kwara"
+    ],
+    [
+      "The city is the state capital.",
+      "It is in north-central Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Lokoja?",
+    "Kogi State",
+    [
+      "kogi"
+    ],
+    [
+      "The city is the state capital.",
+      "It is near the confluence of the Niger and Benue rivers."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Jos?",
+    "Plateau State",
+    [
+      "plateau"
+    ],
+    [
+      "The city is the state capital.",
+      "It is known for its highland climate."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Abeokuta?",
+    "Ogun State",
+    [
+      "ogun"
+    ],
+    [
+      "The city is the state capital.",
+      "Olumo Rock is a major landmark there."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Calabar?",
+    "Cross River State",
+    [
+      "cross river"
+    ],
+    [
+      "The city is the state capital.",
+      "It hosts the annual Calabar Carnival."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Port Harcourt?",
+    "Rivers State",
+    [
+      "rivers"
+    ],
+    [
+      "The city is the state capital.",
+      "It is an important port and energy centre."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the city of Benin City?",
+    "Edo State",
+    [
+      "edo"
+    ],
+    [
+      "The city is the state capital.",
+      "It was the centre of the historic Benin Kingdom."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional cap is commonly associated with Igbo men?",
+    "Red cap",
+    [
+      "igbo red cap"
+    ],
+    [
+      "It is often worn by titled men.",
+      "It can signify status and achievement."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional cap is commonly associated with Yoruba men?",
+    "Fila",
+    [
+      "yoruba fila"
+    ],
+    [
+      "It is a traditional Yoruba head covering.",
+      "It comes in several shapes and styles."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian garment is a flowing robe commonly worn by men in northern Nigeria?",
+    "Babban riga",
+    [
+      "agbada"
+    ],
+    [
+      "It is often worn for ceremonies and formal occasions.",
+      "It is associated with Hausa and Fulani dress traditions."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian garment is a wrapper commonly worn by women in the south-east and south-south?",
+    "George wrapper",
+    [
+      "george fabric"
+    ],
+    [
+      "It is often worn with a blouse and head tie.",
+      "It is popular for weddings and ceremonies."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian head tie is commonly worn by Yoruba women?",
+    "Gele",
+    [
+      "gele head tie"
+    ],
+    [
+      "It is wrapped and styled around the head.",
+      "It is often worn for weddings and special events."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian festival is associated with the new yam harvest among many Igbo communities?",
+    "Iri Ji",
+    [
+      "new yam festival"
+    ],
+    [
+      "It is a harvest celebration.",
+      "Yam is an important traditional crop."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian food is made from fermented locust beans?",
+    "Iru",
+    [
+      "ogiri"
+    ],
+    [
+      "It is used as a seasoning in soups and stews.",
+      "It has a strong, distinctive aroma."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian soup is commonly prepared with okra as its main vegetable?",
+    "Okra soup",
+    [
+      "okra"
+    ],
+    [
+      "It can be prepared with seafood or meat.",
+      "It is eaten with many Nigerian swallows."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian snack is made from roasted plantain?",
+    "Boli",
+    [
+      "roasted plantain"
+    ],
+    [
+      "It is commonly sold as street food.",
+      "It is often served with groundnuts or pepper sauce."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian dish combines yam with palm oil and vegetables in some regional recipes?",
+    "Ji mmiri oku",
+    [
+      "yam porridge"
+    ],
+    [
+      "It is a traditional yam-based dish.",
+      "The name is associated with Igbo cuisine."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which planet is known as the Red Planet?",
+    "Mars",
+    [
+      "the planet mars"
+    ],
+    [
+      "Its surface contains iron oxide.",
+      "It is the fourth planet from the Sun."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which gas do plants absorb from the atmosphere during photosynthesis?",
+    "Carbon dioxide",
+    [
+      "co2"
+    ],
+    [
+      "Plants use it to build sugars.",
+      "The process also releases oxygen."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the largest ocean on Earth?",
+    "Pacific Ocean",
+    [
+      "the pacific"
+    ],
+    [
+      "It covers more area than all Earth's land combined.",
+      "It lies between Asia, Australia and the Americas."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which continent contains the Sahara Desert?",
+    "Africa",
+    [
+      "african continent"
+    ],
+    [
+      "It is the world’s largest hot desert.",
+      "It stretches across northern Africa."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the chemical symbol for gold?",
+    "Au",
+    [
+      "aurum"
+    ],
+    [
+      "The symbol comes from the Latin word aurum.",
+      "It is a precious metal."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which organ pumps blood around the human body?",
+    "Heart",
+    [
+      "the heart"
+    ],
+    [
+      "It is a muscular organ.",
+      "It circulates blood through arteries and veins."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the freezing point of pure water at standard atmospheric pressure in Celsius?",
+    "0 degrees Celsius",
+    [
+      "0 c",
+      "zero"
+    ],
+    [
+      "It is the same temperature as 32 degrees Fahrenheit.",
+      "It is the point at which water becomes ice."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which is the largest mammal on Earth?",
+    "Blue whale",
+    [
+      "blue whale"
+    ],
+    [
+      "It lives in the ocean.",
+      "It can grow longer than 25 metres."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which instrument is used to measure temperature?",
+    "Thermometer",
+    [
+      "thermometer"
+    ],
+    [
+      "It may contain a digital sensor or liquid column.",
+      "The word comes from Greek roots meaning heat and measure."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which planet has the most prominent ring system?",
+    "Saturn",
+    [
+      "saturn"
+    ],
+    [
+      "Its rings are made mainly of ice and rock.",
+      "It is the sixth planet from the Sun."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the hardest naturally occurring mineral?",
+    "Diamond",
+    [
+      "diamond"
+    ],
+    [
+      "It ranks 10 on the Mohs hardness scale.",
+      "It is made of carbon."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which country is home to the Great Pyramid of Giza?",
+    "Egypt",
+    [
+      "arab republic of egypt"
+    ],
+    [
+      "The pyramid was built for Pharaoh Khufu.",
+      "It is part of the Giza pyramid complex."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the capital city of Japan?",
+    "Tokyo",
+    [
+      "tokyo"
+    ],
+    [
+      "It is one of the world’s largest metropolitan areas.",
+      "It became the imperial capital in the nineteenth century."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the capital city of Canada?",
+    "Ottawa",
+    [
+      "ottawa"
+    ],
+    [
+      "It is in the province of Ontario.",
+      "It lies on the Ottawa River."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the capital city of Australia?",
+    "Canberra",
+    [
+      "canberra"
+    ],
+    [
+      "It was selected as a compromise between Sydney and Melbourne.",
+      "It is located in the Australian Capital Territory."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the capital city of Brazil?",
+    "Brasilia",
+    [
+      "brasília"
+    ],
+    [
+      "It was inaugurated in 1960.",
+      "It was planned by architect Oscar Niemeyer and urban planner Lúcio Costa."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which language has the most native speakers worldwide?",
+    "Mandarin Chinese",
+    [
+      "mandarin"
+    ],
+    [
+      "It is spoken mainly in China.",
+      "It belongs to the Sino-Tibetan language family."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which scientist formulated the three laws of motion?",
+    "Isaac Newton",
+    [
+      "newton"
+    ],
+    [
+      "He published them in Principia in 1687.",
+      "They describe the relationship between force and motion."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which element has the chemical symbol O?",
+    "Oxygen",
+    [
+      "o"
+    ],
+    [
+      "It is essential for aerobic respiration.",
+      "It makes up about one-fifth of Earth’s atmosphere."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which is the smallest continent by land area?",
+    "Australia",
+    [
+      "australia"
+    ],
+    [
+      "It is also a country.",
+      "It lies between the Indian and Pacific oceans."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "What is the name of the galaxy that contains our Solar System?",
+    "Milky Way",
+    [
+      "the milky way"
+    ],
+    [
+      "It is a barred spiral galaxy.",
+      "Our Solar System lies in one of its spiral arms."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which metal is liquid at ordinary room temperature?",
+    "Mercury",
+    [
+      "hg"
+    ],
+    [
+      "Its chemical symbol is Hg.",
+      "It was historically used in thermometers."
+    ]
+  ],
+  [
+    "easy",
+    "international",
+    "international",
+    "Which scientist is associated with the theory of relativity?",
+    "Albert Einstein",
+    [
+      "einstein"
+    ],
+    [
+      "He published the special theory in 1905.",
+      "He received the Nobel Prize in Physics in 1921."
+    ]
   ]
 ];
 
