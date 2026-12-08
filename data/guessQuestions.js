@@ -5246,10 +5246,16 @@ const rows = [
       "sourceUrl": "https://felakuti.com/gb/about"
     }
   ],
+  [
+    "hard",
+    "food",
+    "nigeria",
+    "Which Tiv term refers to the starchy food, pounded or stirred, that is eaten with soups?",
+    "Ruam",
     ["Ruam Kumen", "Ruam Nahan"],
     [
       "It is associated with Benue State.",
-      "It is a traditional Tiv food."
+      "It is the general Tiv term for a starchy food eaten with soups."
     ],
     {
       "reviewStatus": "editorially-reviewed",
