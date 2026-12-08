@@ -2525,7 +2525,11 @@ const rows = [
     [
       "She was a mathematician.",
       "She led the University of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uniben.edu/about-uniben.html"
+    }
   ],
   [
     "extreme",
@@ -2832,7 +2836,11 @@ const rows = [
     [
       "She was a women’s rights activist.",
       "She helped lead the 1940s Abeokuta women’s protests."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=148"
+    }
   ],
   [
     "extreme",
@@ -4216,7 +4224,11 @@ const rows = [
     [
       "She campaigned for women’s rights and political representation.",
       "She was also active in Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=148"
+    }
   ],
   [
     "extreme",
@@ -6919,36 +6931,48 @@ const rows = [
     [
       "She entered as a nominated senator from Ibadan West.",
       "She represented the Western Region in the First Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
-    "Who was Nigeria’s first female professor?",
+    "Which Nigerian mathematician became the first Nigerian woman to earn a doctorate in 1963?",
     "Grace Alele-Williams",
     [
       "grace alele williams",
       "alele williams"
     ],
     [
-      "She was a mathematician and educationist.",
-      "She later became Vice-Chancellor of the University of Benin."
-    ]
+      "She earned her doctorate in education at the University of Chicago.",
+      "She later became the first female vice-chancellor of a Nigerian university."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Alele-Williams/"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
-    "Who was the first female Vice-Chancellor of a Nigerian university?",
-    "Grace Alele-Williams",
+    "In which year did Grace Alele-Williams become the first female Vice-Chancellor of the University of Benin?",
+    "1985",
     [
-      "alele williams"
+      "nineteen eighty five"
     ],
     [
-      "She led the University of Benin.",
-      "Her appointment was in 1985."
-    ]
+      "She served as Vice-Chancellor from 1985 to 1991.",
+      "The University of Benin confirms she was Nigeria’s first female vice-chancellor."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uniben.edu/about-uniben.html"
+    }
   ],
   [
     "normal",
@@ -7012,16 +7036,20 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian woman founded the Abeokuta Women’s Union?",
+    "Which Nigerian activist led the 1947 Abeokuta Women’s Revolt against the Alake?",
     "Funmilayo Ransome-Kuti",
     [
       "funmilayo ransome kuti",
       "funmilayo"
     ],
     [
-      "She was a leading anti-colonial activist.",
-      "The organisation campaigned against unfair taxation."
-    ]
+      "She led the Abeokuta Women’s Union’s campaign against women’s taxation.",
+      "Thousands of women demonstrated at the Alake’s palace in November 1947."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98176415-752c-4506-9dc8-82df2536a90c/content#page=108"
+    }
   ],
   [
     "normal",
@@ -7035,7 +7063,11 @@ const rows = [
     [
       "She organised market women in Aba to advocate for their political and economic rights.",
       "She later served in the Eastern Regional House of Assembly."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553412235"
+    }
   ],
   [
     "normal",
@@ -7049,7 +7081,11 @@ const rows = [
     [
       "She was a pioneering female politician.",
       "She advocated for women’s participation in public life."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "normal",
@@ -7450,7 +7486,11 @@ const rows = [
     [
       "She represented Bendel State.",
       "She was elected during the Second Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/989/ENE%20VINCENT-ORUGBO.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "hard",
@@ -7863,7 +7903,11 @@ const rows = [
     [
       "He served from 1959 to 1960.",
       "He later became Nigeria’s first Minister of Foreign Affairs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blerf.org/index.php/biography/wachukwu-dr-jaja-anucha/"
+    }
   ],
   [
     "extreme",
@@ -7877,7 +7921,11 @@ const rows = [
     [
       "He was elected in 1999.",
       "He represented Imo State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ndnb.ng/biography/evan-enwerem"
+    }
   ],
   [
     "extreme",
@@ -8729,7 +8777,11 @@ const rows = [
     [
       "Her dispute with a warrant chief helped trigger the protests.",
       "The event is remembered as the Women’s War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=87"
+    }
   ],
   [
     "normal",
@@ -9089,7 +9141,11 @@ const rows = [
     [
       "He assumed the post in 1964.",
       "He was the first Nigerian to head the police force."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.npf.gov.ng/ourpastigpsfr"
+    }
   ],
   [
     "hard",
@@ -12918,15 +12974,19 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian nationalist was the first indigenous Inspector-General of Police?",
-    "Louis Edet",
+    "In which year did Louis Edet become Nigeria’s first indigenous Inspector-General of Police?",
+    "1964",
     [
-      "edet"
+      "nineteen sixty four"
     ],
     [
-      "He assumed office in 1964.",
-      "He was the first Nigerian to head the police force."
-    ]
+      "The Nigeria Police Force lists Louis Edet’s tenure as 1964–1966.",
+      "He succeeded the last British Inspector-General, J. E. Hodge."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.npf.gov.ng/ourpastigpsfr"
+    }
   ],
   [
     "hard",
@@ -12978,15 +13038,19 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian activist was a prominent leader of the Aba Women’s War of 1929?",
-    "Nwanyeruwa",
+    "In which village did the 1929 Women’s War begin?",
+    "Oloko",
     [
-      "madam nwanyeruwa"
+      "oloko village"
     ],
     [
-      "Her confrontation with a warrant chief helped spark protests.",
-      "The protests spread across several communities."
-    ]
+      "The revolt began after Nwanyeruwa’s confrontation with a colonial enumerator there.",
+      "Oloko was in the Bende Division of colonial Eastern Nigeria."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=87"
+    }
   ],
   [
     "hard",
