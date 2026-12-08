@@ -103,7 +103,7 @@ function questionText(game) {
   return '🇳🇬 *FORGE GUARD — GUESS*\n'
     + 'Question *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '* · *' + game.difficulty.toUpperCase() + '*\n\n'
     + question.prompt
-    + '\n\n_Answer with *.identify answer <your answer>* · Hint: *.identify hint* · Pass: *.identify pass*_';
+    + '\n\n_Answer with *.identify <your answer>* · Hint: *.identify hint* · Pass: *.identify pass*_';
 }
 
 function scoreLines(scores, limit = 10) {
@@ -176,7 +176,7 @@ export default {
       if (!access.ok && !controlActions.includes(action)) return send(access.msg);
 
       if (action === 'help' || action === 'rules') {
-        return send('🎯 *GUESS — FORGE GUARD*\n\nA mixed Nigerian-first guessing game. Every question can come from a different subject.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* .identify answer <answer>\n*Hint:* .identify hint\n*Pass:* .identify pass\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Anyone in the group can answer; there are no assigned turns. Answers accept known aliases and minor spelling variations.');
+        return send('🎯 *GUESS — FORGE GUARD*\n\nA mixed Nigerian-first guessing game. Every question can come from a different subject.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* .identify <answer> (or .identify answer <answer>)\n*Hint:* .identify hint\n*Pass:* .identify pass\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Anyone in the group can answer; there are no assigned turns. Answers accept known aliases and minor spelling variations.');
       }
 
       if (GUESS_DIFFICULTIES.includes(action)) {
@@ -269,8 +269,10 @@ export default {
         return send(reveal + '\n\n' + questionText(game));
       }
 
-      if (action === 'answer') {
-        const submitted = args.slice(1).join(' ').trim();
+      const answerActions = ['hint', 'pass', 'skip', 'status', 'score', 'leaderboard', 'stop', 'help', 'rules'];
+      const isAnswerSubmission = action === 'answer' || !answerActions.includes(action);
+      if (isAnswerSubmission) {
+        const submitted = (action === 'answer' ? args.slice(1) : args).join(' ').trim();
         if (!submitted) return send('Submit an answer: *.identify answer <your answer>*.');
         const question = currentQuestion(game);
         if (!question) return finishGame(sock, chatId, game, send);
