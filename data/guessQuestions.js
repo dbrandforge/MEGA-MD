@@ -11834,7 +11834,11 @@ const rows = [
     [
       "The novel is set in the Niger Delta.",
       "It explores oil pollution and identity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=kaine-agary"
+    }
   ],
   [
     "extreme",
@@ -11885,7 +11889,11 @@ const rows = [
     [
       "The team included Innocent Egbunike and Sunday Uti.",
       "It was Nigeria’s first Olympic relay medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/download?filename=c177c17b-bd27-4a1f-aac5-ee07e53a4137.pdf&urlSlug=tokyo-2020-olympic-games-statistics-handbook1#page=344"
+    }
   ],
   [
     "extreme",
@@ -12160,7 +12168,11 @@ const rows = [
     [
       "Its capital is Akure.",
       "It is in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -12192,7 +12204,11 @@ const rows = [
     [
       "It is Nigeria’s major commercial hub.",
       "Its capital is Ikeja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lasbca.lagosstate.gov.ng/sanwo-olu-launches-rebranded-certificate-of-fitness-for-habitation/"
+    }
   ],
   [
     "easy",
@@ -12317,7 +12333,7 @@ const rows = [
     "history",
     "nigeria",
     "Which Nigerian leader changed the national anthem to Arise, O Compatriots in 1978?",
-    "The military government of Olusegun Obasanjo",
+    "1978",
     [
       "olusegun obasanjo government",
       "obasanjo military government"
@@ -12335,7 +12351,7 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian military government adopted the current national motto in 1978?",
+    "In which year was Nigeria’s current national motto, Unity and Faith, Peace and Progress, adopted?",
     "The military government of Olusegun Obasanjo",
     [
       "obasanjo government"
@@ -12525,7 +12541,11 @@ const rows = [
     [
       "It defeated Argentina in the final.",
       "The team was popularly called the Dream Team."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/paris2024/articles/nigeria-triumph-atlanta-1996"
+    }
   ],
   [
     "normal",
@@ -12577,7 +12597,11 @@ const rows = [
     [
       "He was Head of State during the transition.",
       "The constitution came into force on 1 October 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://peacemaker.un.org/sites/default/files/document/files/2022/07/ngchimathedawnofconstitutionalisminnigeria2013.pdf#page=10"
+    }
   ],
   [
     "hard",
@@ -12735,7 +12759,11 @@ const rows = [
     [
       "It was an important port during the transatlantic slave trade.",
       "It is near the border with Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://badagry.lg.gov.ng/history/"
+    }
   ],
   [
     "hard",
@@ -12940,7 +12968,11 @@ const rows = [
     [
       "It replaced the Governor-General with a President.",
       "Nnamdi Azikiwe became the first President."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "extreme",
@@ -12983,8 +13015,8 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the confluence of the Kaduna and Niger rivers?",
-    "Niger State",
+    "At which town does the Kaduna River join the Niger River?",
+    "Pategi",
     [
       "niger"
     ],
@@ -12997,8 +13029,8 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the source area of the Osun River?",
-    "Ekiti State",
+    "Which river rises in the hills north of Efon Alaye near the Osun–Ondo border?",
+    "Osun River",
     [
       "ekiti"
     ],
@@ -13083,7 +13115,11 @@ const rows = [
     [
       "The work is a long-form poetry collection.",
       "The award category was poetry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/tade-ipadeola"
+    }
   ],
   [
     "extreme",
