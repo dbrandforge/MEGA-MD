@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(268);
+    expect(reviewed).toHaveLength(298);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 268);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 298);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -75,6 +75,16 @@ describe('GUESS game', () => {
     expect(biafra.answer).toBe('Eastern Region');
     const river = GUESS_QUESTIONS.find(item => item.prompt === 'Which river forms part of the boundary between Nigeria and Niger before flowing towards Lake Chad?');
     expect(river.answer).toBe('Komadugu Yobe');
+  });
+
+  it('corrects the newspaper acquisition and Chappal Waddi mountain-range clues', () => {
+    const paper = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian nationalist bought the Lagos Daily News in 1927?');
+    expect(paper.answer).toBe('Herbert Macaulay');
+    const womenWar = GUESS_QUESTIONS.find(item => item.prompt === 'Which women’s protest movement took place in southeastern Nigeria in 1929?');
+    expect(womenWar.answer).toBe('Aba Women’s War');
+    const mountains = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian mountain range includes Chappal Waddi?');
+    expect(mountains.answer).toBe('Gotel Mountains');
+    expect(mountains.reviewStatus).toBe('editorially-reviewed');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
