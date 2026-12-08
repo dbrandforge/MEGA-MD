@@ -335,7 +335,7 @@ describe('GUESS game', () => {
     );
     const symbols = GUESS_QUESTIONS.filter(question => question.category === 'national-symbols');
     expect(capitals).toHaveLength(37);
-    expect(symbols).toHaveLength(9);
+    expect(symbols).toHaveLength(10);
     expect(capitals.every(question => question.reviewStatus === 'editorially-reviewed' && question.sourceUrl === 'https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137')).toBe(true);
     expect(symbols.every(question => question.reviewStatus === 'editorially-reviewed' && question.sourceUrl === 'https://nigeriahighcommissionkenya.org/nigeria/symbols')).toBe(true);
     expect(symbols.find(question => question.prompt === 'What does the white band on Nigeria’s flag symbolise?').answer).toBe('Peace and unity');
