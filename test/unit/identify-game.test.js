@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(419);
+    expect(reviewed).toHaveLength(449);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 419);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 449);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -129,6 +129,18 @@ describe('GUESS game', () => {
     expect(peak.answer).toBe('Chappal Waddi');
     const warrior = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian highlife musician left the Oriental Brothers in 1980 to form his own ensemble?');
     expect(warrior.answer).toBe('Dr Sir Warrior');
+  });
+
+  it('checks source-reviewed constitutional, historical, heritage and Tiv-language clues', () => {
+    const tiv = GUESS_QUESTIONS.find(item => item.prompt === 'Which Tiv term refers to the starchy food, pounded or stirred, that is eaten with soups?');
+    expect(tiv.answer).toBe('Ruam');
+    expect(tiv.acceptedAnswers).toContain('Ruam Kumen');
+    const nationalTheatre = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian city is home to the National Theatre, a major performing-arts landmark?');
+    expect(nationalTheatre.answer).toBe('Lagos');
+    const river = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian river is the principal tributary that joins the Niger at Lokoja?');
+    expect(river.answer).toBe('Benue River');
+    const empire = GUESS_QUESTIONS.find(item => item.prompt === 'Which pre-colonial Yoruba city-state was a major centre of the Oyo Empire?');
+    expect(empire.answer).toBe('Oyo-Ile');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
