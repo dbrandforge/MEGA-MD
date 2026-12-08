@@ -863,7 +863,9 @@ const rows = [
       "She was born in Warsaw."
     ]
   ]
-];\n\nexport const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
+];
+
+export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
   id: 'GSS-' + String(index + 1).padStart(4, '0'),
   difficulty, category, region, prompt, answer, acceptedAnswers, hints,
   reviewStatus: 'initial-seed'
