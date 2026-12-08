@@ -1661,7 +1661,11 @@ const rows = [
     [
       "Many works were made by specialist guilds.",
       "The plaques are commonly called the Benin Bronzes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "hard",
@@ -1675,7 +1679,11 @@ const rows = [
     [
       "The museum is on Onikan.",
       "It is operated by the National Commission for Museums and Monuments."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "hard",
@@ -1689,7 +1697,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "It became a UNESCO World Heritage Site in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "hard",
@@ -1703,7 +1715,11 @@ const rows = [
     [
       "It is in Kwara State.",
       "The figures are carved soapstone sculptures."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/soapstone-sculptures-esie"
+    }
   ],
   [
     "hard",
@@ -1717,7 +1733,11 @@ const rows = [
     [
       "It was published in 1965.",
       "The novel explores a group of young Nigerian intellectuals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/interpreters-4"
+    }
   ],
   [
     "hard",
@@ -1731,7 +1751,11 @@ const rows = [
     [
       "It was published in 1984.",
       "She is a prominent Nigerian woman novelist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_stillborn.html?id=dasOAQAAMAAJ"
+    }
   ],
   [
     "hard",
@@ -1745,7 +1769,11 @@ const rows = [
     [
       "It was published in 1976.",
       "The story follows Aku-nna."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Bride_Price.html?id=upxaAAAAMAAJ"
+    }
   ],
   [
     "hard",
@@ -1759,7 +1787,11 @@ const rows = [
     [
       "It won the 2003 Commonwealth Writers’ Prize for Best First Book, Africa.",
       "The novel is set during military rule."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://wwnorton.co.uk/books/9780393325119-waiting-for-an-angel"
+    }
   ],
   [
     "hard",
@@ -1773,7 +1805,11 @@ const rows = [
     [
       "It was his debut novel.",
       "The story is set in 1990s Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hachettebookgroup.com/contributor/chigozie-obioma/"
+    }
   ],
   [
     "hard",
@@ -1787,7 +1823,11 @@ const rows = [
     [
       "It was shortlisted for the 2019 Booker Prize.",
       "The narrator is a chi, or guardian spirit."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/an-orchestra-of-minorities"
+    }
   ],
   [
     "hard",
@@ -1801,7 +1841,11 @@ const rows = [
     [
       "The goal came against Burkina Faso.",
       "The match finished 1–0."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=lak02786kNU"
+    }
   ],
   [
     "hard",
@@ -1853,7 +1897,11 @@ const rows = [
     [
       "The club is based in Aba.",
       "It became the first Nigerian club to win the competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/"
+    }
   ],
   [
     "hard",
@@ -1867,7 +1915,11 @@ const rows = [
     [
       "It retained the title after winning in 2003.",
       "The club is based in Aba, Abia State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/"
+    }
   ],
   [
     "extreme",
@@ -1881,7 +1933,11 @@ const rows = [
     [
       "It was named after Governor Hugh Clifford.",
       "It allowed elected representatives mainly from Lagos and Calabar."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -1895,7 +1951,11 @@ const rows = [
     [
       "It formed a coalition with the NCNC.",
       "Abubakar Tafawa Balewa became Prime Minister."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=87"
+    }
   ],
   [
     "extreme",
@@ -1910,7 +1970,11 @@ const rows = [
     [
       "It was a major nationalist party.",
       "Azikiwe was its most prominent leader."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "extreme",
@@ -1924,7 +1988,11 @@ const rows = [
     [
       "He ruled for about six months.",
       "He was killed in the July 1966 counter-coup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/005d18cc-9cf0-48c7-908e-43bcf9679557"
+    }
   ],
   [
     "extreme",
@@ -1938,13 +2006,17 @@ const rows = [
     [
       "The announcement preceded the declaration of Biafra.",
       "The new states replaced the four regions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d194"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian constitutional conference produced the 1954 Lyttleton Constitution?",
+    "Which 1953 conference began the process that led to Nigeria’s Lyttleton Constitution?",
     "The 1953 London Constitutional Conference",
     [
       "london constitutional conference"
@@ -1952,13 +2024,17 @@ const rows = [
     [
       "It followed the 1953 constitutional crisis.",
       "The constitution established a clearer federal structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which colonial governor convened the 1946 constitutional conference that led to the Richards Constitution?",
+    "Which colonial governor’s constitution came into effect in Nigeria in 1946?",
     "Arthur Richards",
     [
       "sir arthur richards",
@@ -1967,7 +2043,11 @@ const rows = [
     [
       "He was Governor of Nigeria from 1943 to 1948.",
       "The constitution took effect in 1946."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -1982,7 +2062,11 @@ const rows = [
     [
       "He ruled from 1985 to 1993.",
       "He was known by the initials IBB."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.cambridge.org/97805218/62943/frontmatter/9780521862943_frontmatter.pdf#page=17"
+    }
   ],
   [
     "extreme",
@@ -1997,7 +2081,11 @@ const rows = [
     [
       "The election was widely considered to have been won by Moshood Abiola.",
       "The annulment triggered a major political crisis."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/background_notes/nigeria_0008_bgn.html"
+    }
   ],
   [
     "extreme",
@@ -2011,22 +2099,21 @@ const rows = [
     [
       "Shonekan led the Interim National Government.",
       "The handover took place in August 1993."
-    ]
-  ],
-  [
-    "extreme",
-    "geography",
-    "nigeria",
-    "What is the approximate elevation of Chappal Waddi, Nigeria’s highest mountain?",
-    "2,419 metres",
-    [
-      "2419 m",
-      "2.419 km"
     ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hrw.org/reports/1996/Nigeria.htm"
+    }
+  ],
+    ["2400 metres", "2,400 m", "2400 m"],
     [
       "It is in the Shebshi Mountains.",
       "It lies in Taraba State near the Cameroon border."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -2040,13 +2127,17 @@ const rows = [
     [
       "The rivers drain north-eastern Nigeria.",
       "The basin extends across several countries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian national park is contiguous with Cameroon’s Faro National Park?",
+    "Which Nigerian national park extends along the Nigeria–Cameroon border in Taraba and Adamawa?",
     "Gashaka-Gumti National Park",
     [
       "gashaka gumti"
@@ -2054,7 +2145,11 @@ const rows = [
     [
       "It lies in Taraba and Adamawa States.",
       "It protects montane and savanna habitats."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "extreme",
@@ -2068,7 +2163,11 @@ const rows = [
     [
       "The river is a tributary of the Niger.",
       "The plateau is in central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://acresal.gov.ng/states/plateau/"
+    }
   ],
   [
     "extreme",
@@ -2119,7 +2218,11 @@ const rows = [
     [
       "The guild is based in Benin City.",
       "Its craft is associated with the Oba’s palace."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.horniman.ac.uk/object/4393/"
+    }
   ],
   [
     "extreme",
@@ -2133,7 +2236,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "It includes a palace, terraced fields and iron-smelting remains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -2148,7 +2255,11 @@ const rows = [
     [
       "It is in Osogbo, Osun State.",
       "It is associated with the Osun River and Yoruba religion."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng/"
+    }
   ],
   [
     "extreme",
