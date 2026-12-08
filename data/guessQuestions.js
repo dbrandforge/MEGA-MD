@@ -2988,7 +2988,11 @@ const rows = [
     [
       "He is a pioneer of modern juju music.",
       "His surname is Adé."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://copyright.gov.ng/king-sunny-ade/"
+    }
   ],
   [
     "hard",
@@ -3003,7 +3007,11 @@ const rows = [
     [
       "It is near Osogbo.",
       "It is a sacred Yoruba landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1118/"
+    }
   ],
   [
     "hard",
@@ -3017,7 +3025,11 @@ const rows = [
     [
       "The novel is partly set during the Nigerian Civil War.",
       "She also wrote Americanah."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "hard",
@@ -3031,7 +3043,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "Its name contains the state name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kebbistate.gov.ng/about-kebbi-state"
+    }
   ],
   [
     "hard",
@@ -3063,7 +3079,11 @@ const rows = [
     [
       "It is an island nation south of India.",
       "Its former name began with C."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://archives.gov.lk/English/online-exhibits/path-to-freedom/republic"
+    }
   ],
   [
     "hard",
@@ -3077,7 +3097,11 @@ const rows = [
     [
       "He was a central figure in the anti-apartheid movement.",
       "He became South Africa’s first Black president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nelsonmandela.org/news/entry/nelson-mandelas-release-from-prison-33-years-on"
+    }
   ],
   [
     "extreme",
@@ -3091,7 +3115,11 @@ const rows = [
     [
       "Its finds include elaborate cast-bronze objects.",
       "The site shares its name with a town in Anambra."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "extreme",
@@ -3106,7 +3134,11 @@ const rows = [
     [
       "It is associated with the Niger Delta.",
       "Izon is another name used for it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/peoples/nigeria/ijaw/"
+    }
   ],
   [
     "extreme",
@@ -3140,13 +3172,17 @@ const rows = [
     [
       "It began around Oloko.",
       "It is also called the Women’s War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://uilspace.unilorin.edu.ng/items/5d02632f-f0cd-43a7-92ef-f5a5fc506e8b"
+    }
   ],
   [
     "extreme",
     "landmark",
     "nigeria",
-    "Which Nigerian national park is known for Chappal Waddi, the country’s highest mountain?",
+    "Which Nigerian national park contains the Gotel Mountains near the Nigeria–Cameroon border?",
     "Gashaka-Gumti National Park",
     [
       "gashaka gumti"
@@ -3154,13 +3190,17 @@ const rows = [
     [
       "It spans Taraba and Adamawa States.",
       "Its name is hyphenated."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "extreme",
     "artist",
     "nigeria",
-    "Which Nigerian musician, known as the Evil Genius, released the album Expensive Shit?",
+    "Which Nigerian musician released the 1975 album Expensive Shit?",
     "Fela Kuti",
     [
       "fela anikulapo kuti",
@@ -3169,7 +3209,11 @@ const rows = [
     [
       "He pioneered Afrobeat.",
       "He founded the Kalakuta Republic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/expensive-shit/739004054"
+    }
   ],
   [
     "extreme",
@@ -3183,7 +3227,11 @@ const rows = [
     [
       "It changed its official name in 1975.",
       "It borders Nigeria to the west."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/benin"
+    }
   ],
   [
     "extreme",
@@ -3197,7 +3245,11 @@ const rows = [
     [
       "It is near Siem Reap.",
       "It is a vast temple complex."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ctb.gov.kh/travel-tips/2"
+    }
   ],
   [
     "easy",
@@ -3211,7 +3263,11 @@ const rows = [
     [
       "It is commonly sold by roadside vendors.",
       "It is roasted over heat."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nationalgeographic.com/travel/article/nigerian-cuisine-author-lerato-umah-shaylor"
+    }
   ],
   [
     "easy",
@@ -3225,7 +3281,11 @@ const rows = [
     [
       "It is a Yoruba dish.",
       "It combines two common staple crops."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/adalu/"
+    }
   ],
   [
     "normal",
@@ -3239,7 +3299,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is the state capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://awkasouth.an.gov.ng/about"
+    }
   ],
   [
     "normal",
@@ -3273,7 +3337,11 @@ const rows = [
     [
       "It is made from blended beans.",
       "It is often eaten with jollof rice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/moin-moin/"
+    }
   ],
   [
     "normal",
@@ -3288,7 +3356,11 @@ const rows = [
     [
       "It is also called Erin-Ijesha Waterfalls.",
       "It is in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/tourist-centres/"
+    }
   ],
   [
     "normal",
@@ -3302,7 +3374,11 @@ const rows = [
     [
       "He won the Booker Prize for the novel.",
       "His surname is Okri."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "hard",
@@ -3335,7 +3411,11 @@ const rows = [
     [
       "He ruled the Benin Kingdom.",
       "His exile followed the British punitive expedition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba"
+    }
   ],
   [
     "hard",
@@ -3368,7 +3448,11 @@ const rows = [
     [
       "It is in Plateau State.",
       "Its name is shared with a major city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://neiti.gov.ng/cms/wp-content/uploads/2021/08/NEITI-OPS6-A-Survey-Solid-Minerals-Landscape-Endowments-in-Nigeria-310120.pdf#page=143"
+    }
   ],
   [
     "hard",
@@ -3382,13 +3466,17 @@ const rows = [
     [
       "The novel was published in 1952.",
       "He was a Nigerian writer from Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://groveatlantic.com/book/the-palm-wine-drinkard/"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which 1946 constitutional arrangement divided Nigeria into three regions?",
+    "Which 1946 constitution established Nigeria’s three regions as fundamental political units?",
     "Richards Constitution",
     [
       "1946 richards constitution"
@@ -3396,7 +3484,11 @@ const rows = [
     [
       "It was named after Governor Arthur Richards.",
       "It strengthened regionalism in colonial Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2020/bcp-pco/Z1-1963-1-1/Z1-1963-1-1-8-eng.pdf#page=130"
+    }
   ],
   [
     "extreme",
@@ -3411,7 +3503,11 @@ const rows = [
     [
       "He was a pioneering historian.",
       "He later became vice-chancellor at Ibadan."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.kcl.ac.uk/people/dr-kenneth-dike"
+    }
   ],
   [
     "extreme",
@@ -3426,7 +3522,11 @@ const rows = [
     [
       "The culture is named after a village in Kaduna State.",
       "Its terracotta sculptures are internationally known."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "extreme",
@@ -3459,7 +3559,11 @@ const rows = [
     [
       "It is one of the world’s largest language families.",
       "It includes many languages south of the Sahara."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=29"
+    }
   ],
   [
     "extreme",
@@ -3473,7 +3577,11 @@ const rows = [
     [
       "It was renamed in 1984.",
       "Its capital is Ouagadougou."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/burkina-faso"
+    }
   ],
   [
     "extreme",
@@ -3488,7 +3596,11 @@ const rows = [
     [
       "She pioneered research on radioactivity.",
       "She was born in Warsaw."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/multiple-laureates/marie-curie/"
+    }
   ],
   [
     "normal",
@@ -4153,7 +4265,11 @@ const rows = [
     [
       "It can be soaked and eaten with groundnuts or sugar.",
       "It is the granulated cassava product used to prepare eba."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/garri/"
+    }
   ],
   [
     "easy",
@@ -4167,7 +4283,11 @@ const rows = [
     [
       "It is often coated with yaji spice.",
       "It is commonly made with beef."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/suya/"
+    }
   ],
   [
     "easy",
