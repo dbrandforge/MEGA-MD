@@ -16,7 +16,7 @@ vi.mock('../../plugins/daylock.js', () => ({
 
 import identify from '../../plugins/identify.js';
 import { matchGuessAnswer, getGuessQuestionBankStats } from '../../plugins/identify.js';
-import { GUESS_QUESTIONS } from '../../data/guessQuestions.js';
+import { GUESS_QUESTIONS, getGuessQuestionId } from '../../data/guessQuestions.js';
 
 const GROUP = '120363000000000001@g.us';
 const HOST = '2348000000001@s.whatsapp.net';
@@ -42,6 +42,7 @@ describe('GUESS game', () => {
       expect(stats.byDifficulty[difficulty]).toBeGreaterThanOrEqual(200);
     }
     expect(new Set(GUESS_QUESTIONS.map(question => question.id)).size).toBe(GUESS_QUESTIONS.length);
+    expect(GUESS_QUESTIONS.every(question => question.id === getGuessQuestionId(question.prompt))).toBe(true);
     expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.reviewStatus === 'initial-seed')).toBe(true);
   });
 
