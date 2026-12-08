@@ -119,8 +119,16 @@ function renderClue(prompt) {
   if (match) return 'The ' + match[1] + ' that ' + match[2] + ' is _____.';
   match = text.match(/^Who (.+)$/i);
   if (match) return 'The person who ' + match[1].replace(/[.]$/, '') + ' is _____.';
+  match = text.match(/^(?:On|In) what (date|day|year|month) did (.+)$/i);
+  if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
+  match = text.match(/^In which (year|month|date) did (.+)$/i);
+  if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
+  match = text.match(/^What (is|was) (.+)$/i);
+  if (match) return 'The ' + match[2].replace(/[.]$/, '') + ' ' + match[1].toLowerCase() + ' _____.';
+  match = text.match(/^What (year|date|day|month) did (.+)$/i);
+  if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
   match = text.match(/^In which (year|month|date|city|country|state) (?:did|was|is) (.+)$/i);
-  if (match) return match[2].replace(/\b(did|was|is)\b/i, '').trim() + ' in _____ (' + match[1] + ').';
+  if (match) return 'The ' + match[1].toLowerCase() + ' was _____. Clue: ' + match[2] + '.';
   return 'Complete the clue: ' + text + ' — _____.';
 }
 
@@ -143,6 +151,8 @@ function scoreLines(scores, limit = 10) {
 }
 
 async function finishGame(sock, chatId, game, send) {
+  if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
+  roundTimers.delete(chatId);
   game.status = 'finished';
   game.finishedAt = Date.now();
   await saveGame(chatId, game);
@@ -368,6 +378,8 @@ export default {
       if (action === 'stop') {
         if (!game || game.status !== 'active') return send('There is no active GUESS session.');
         if (game.host !== senderId && !context.isCreatorOrBot) return send('Only the session host or a creator can stop this game.');
+        if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
+        roundTimers.delete(chatId);
         game.status = 'stopped';
         game.finishedAt = Date.now();
         await saveGame(chatId, game);
@@ -379,8 +391,6 @@ export default {
       }
 
       return send('GUESS answers are submitted by replying directly to the current question. Use *.identify status* to check the round or *.identify stop* to end the session.');
-
-      return send('Unknown GUESS command. Use *.identify help* to see the available controls.');
     });
   }
 
