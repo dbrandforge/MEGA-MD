@@ -10,11 +10,42 @@ const mockStore = vi.hoisted(() => {
             return true;
         })
     };
+    it('keeps completed celebrants out of the pending cache when a new birthday is registered later that day', async () => {
+        const sock = {
+            groupFetchAllParticipating: vi.fn(async () => ({
+                [GROUP_A]: { participants: [
+                    { id: USER },
+                    { id: '2348222222222@s.whatsapp.net' }
+                ] }
+            })),
+            sendMessage: vi.fn(async () => ({ key: { id: 'sent-message' } }))
+        };
+        const now = new Date('2026-11-12T07:00:00.000Z');
+        await checkBirthdayGreetings(sock, now);
+
+        const registry = mockStore.values.get('global:' + BIRTHDAY_KEY);
+        registry.users['2348222222222'] = {
+            userId: '2348222222222',
+            jid: '2348222222222@s.whatsapp.net',
+            name: 'Bola',
+            birthday: { day: 12, month: 11 },
+            groups: {},
+            deliveries: {}
+        };
+        mockStore.values.set('global:' + BIRTHDAY_KEY, registry);
+
+        const cache = await refreshBirthdayCache(sock, now);
+        expect(cache.pendingUserIds).toEqual(['2348222222222']);
+        expect(cache.completedUserIds).toEqual(['2348000000000']);
+        expect(cache.users['2348000000000']).toBeUndefined();
+        expect(cache.users['2348222222222']).toBeDefined();
+    });
+
 });
 
 vi.mock('../../lib/lightweight_store.js', () => ({ default: mockStore }));
 
-import { checkBirthdayGreetings, BIRTHDAY_KEY, BIRTHDAY_DAILY_CACHE_KEY } from '../../lib/birthdayService.js';
+import { checkBirthdayGreetings, refreshBirthdayCache, BIRTHDAY_KEY, BIRTHDAY_DAILY_CACHE_KEY } from '../../lib/birthdayService.js';
 
 const USER = '2348000000000@s.whatsapp.net';
 const GROUP_A = '120363000000000001@g.us';
