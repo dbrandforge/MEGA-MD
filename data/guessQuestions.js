@@ -14214,8 +14214,44 @@ const rows = [
       "The medals are awarded every four years.",
       "They recognise outstanding mathematical achievement by younger mathematicians."
     ]
+  ],
+  [
+    "easy",
+    "geography",
+    "international",
+    "The largest country in the world by land area is _____.",
+    "Russia",
+    ["Russian Federation"],
+    [
+      "It stretches across eastern Europe and northern Asia.",
+      "Its capital city is Moscow."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "international",
+    "The most populous country in the world is _____.",
+    "India",
+    ["Republic of India"],
+    [
+      "It is in South Asia.",
+      "Its capital is New Delhi."
+    ]
+  ],
+  [
+    "easy",
+    "music",
+    "nigeria",
+    "The song Aye was sung by _____.",
+    "Davido",
+    ["David Adeleke", "OBO"],
+    [
+      "He is a Nigerian Afrobeats singer.",
+      "He also released hit songs including Fall and If."
+    ]
   ]
-];;
+];
 
 export const getGuessQuestionId = prompt => {
   const normalized = String(prompt || '').normalize('NFKD')
