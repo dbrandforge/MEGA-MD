@@ -17695,7 +17695,11 @@ const rows = [
     [
       "The official English name changed in 1989.",
       "Its largest city is Yangon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/myanmar"
+    }
   ],
   [
     "extreme",
@@ -17759,6 +17763,10 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1966/23/enacted/data.html"
+    },
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1966/23/enacted/data.html"
     }
   ],
   [
@@ -17774,6 +17782,10 @@ const rows = [
       "It became independent in 1964.",
       "Its capital is Lilongwe."
     ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/46/body/enacted"
+    },
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/46/body/enacted"
@@ -17795,6 +17807,10 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/65/england/enacted"
+    },
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/65/england/enacted"
     }
   ],
   [
@@ -17809,7 +17825,11 @@ const rows = [
     [
       "It became independent in 1980.",
       "Its capital is Harare."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1980/394/made"
+    }
   ],
   [
     "extreme",
@@ -17884,7 +17904,11 @@ const rows = [
     [
       "The name changed in 1929.",
       "The state later broke apart in the 1990s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/kingdom-of-yugoslavia"
+    }
   ],
   [
     "extreme",
@@ -17898,7 +17922,11 @@ const rows = [
     [
       "It was signed in 1919.",
       "It imposed territorial and military terms on Germany."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://guides.loc.gov/treaty-of-versailles"
+    }
   ],
   [
     "extreme",
@@ -17912,7 +17940,11 @@ const rows = [
     [
       "It was signed by six founding states.",
       "It created a common market framework."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/treaty-of-rome"
+    }
   ],
   [
     "extreme",
@@ -17926,7 +17958,11 @@ const rows = [
     [
       "It was signed in 1992.",
       "It entered into force in 1993."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/maastricht-treaty"
+    }
   ],
   [
     "extreme",
@@ -17940,7 +17976,11 @@ const rows = [
     [
       "It was signed in 1994.",
       "It concluded the Uruguay Round of trade negotiations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wto.org/English/docs_e/legal_e/legal_e.htm"
+    }
   ],
   [
     "extreme",
@@ -17954,7 +17994,11 @@ const rows = [
     [
       "It was adopted in 1998.",
       "The Court began operating in 2002."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.icc-cpi.int/publications/core-legal-texts/rome-statute-international-criminal-court"
+    }
   ],
   [
     "extreme",
@@ -17968,7 +18012,11 @@ const rows = [
     [
       "It was opened for signature at the 1992 Rio Earth Summit.",
       "It entered into force in 1993."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/node/70833"
+    }
   ],
   [
     "extreme",
@@ -17982,7 +18030,11 @@ const rows = [
     [
       "It was adopted in 2015.",
       "It is part of the UN climate framework."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+    }
   ],
   [
     "extreme",
@@ -17997,7 +18049,11 @@ const rows = [
     [
       "It was adopted in 1982.",
       "It entered into force in 1994."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf"
+    }
   ],
   [
     "extreme",
@@ -18011,7 +18067,11 @@ const rows = [
     [
       "The report includes the Human Development Index.",
       "The first report appeared in 1990."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hdr.undp.org/"
+    }
   ],
   [
     "extreme",
@@ -18025,7 +18085,11 @@ const rows = [
     [
       "Its headquarters are in Sèvres, France.",
       "The acronym comes from its French name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bipm.org/en/measurement-units"
+    }
   ],
   [
     "extreme",
@@ -18039,7 +18103,11 @@ const rows = [
     [
       "It standardises chemical naming and terminology.",
       "Its name includes Pure and Applied Chemistry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://iupac.org/who-we-are/"
+    }
   ],
   [
     "extreme",
@@ -18053,7 +18121,11 @@ const rows = [
     [
       "The prize was established in 2002.",
       "It is named after mathematician Niels Henrik Abel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.regjeringen.no/en/topics/research/artikler/science-prizes/the-abel-prize/id2412117/"
+    }
   ],
   [
     "extreme",
@@ -18067,7 +18139,11 @@ const rows = [
     [
       "The medals are awarded every four years.",
       "They recognise outstanding mathematical achievement by younger mathematicians."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+    }
   ],
   [
     "easy",
