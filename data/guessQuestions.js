@@ -9390,20 +9390,6 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian writer wrote the novel The Landscapes Within?",
-    "Chinua Achebe",
-    [
-      "achebe"
-    ],
-    [
-      "This is a false premise: the novel was written by Ayi Kwei Armah.",
-      "It was published in 1981."
-    ]
-  ],
-  [
-    "extreme",
-    "literature",
-    "nigeria",
     "Which Nigerian author wrote the novel The Voice?",
     "Gabriel Okara",
     [
