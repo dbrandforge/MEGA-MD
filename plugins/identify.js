@@ -132,8 +132,8 @@ function renderClue(prompt) {
   match = text.match(/^On what (date|day|year|month) did (.+)$/i);
   if (match) return 'The ' + match[1].toLowerCase() + ' for this event is ____: ' + match[2] + '.';
 
-  match = text.match(/^In which (?:Nigerian )?state (?:is|are) (.+?) located$/i);
-  if (match) return 'The state where ' + match[1] + ' is located is _____.';
+  match = text.match(/^In which (?:Nigerian )?state (is|are) (.+?) located$/i);
+  if (match) return 'The state where ' + match[2] + ' ' + match[1].toLowerCase() + ' located is _____.';
   match = text.match(/^In which (.+?) area is (.+?) located$/i);
   if (match) return 'The ' + match[1] + ' area where ' + match[2] + ' is located is _____.';
   match = text.match(/^In which (city|country|state) is (.+?) located$/i);
