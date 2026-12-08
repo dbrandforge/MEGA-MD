@@ -1,4 +1,4 @@
-const rows = const rows = [
+const rows = [
   [
     "easy",
     "history",
