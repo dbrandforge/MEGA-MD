@@ -6189,7 +6189,11 @@ const rows = [
     [
       "The caves are near Ogbunike town.",
       "They are a protected natural and cultural site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -6221,21 +6225,27 @@ const rows = [
     [
       "Warm and cold springs meet at the site.",
       "It is a well-known tourist attraction."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ekitistate.gov.ng/tourism/"
+    }
   ],
   [
     "normal",
     "culture",
     "nigeria",
-    "Which Nigerian people are especially associated with the annual Argungu Fishing Festival?",
-    "Kebbi people",
+    "Which Nigerian state hosts the annual Argungu International Fishing and Cultural Festival?",
+    "Kebbi State",
+    ["Kebbi"],
     [
-      "kebbi"
+      "The festival is held in Argungu, in north-western Nigeria.",
+      "UNESCO inscribed it on the Intangible Cultural Heritage list in 2016."
     ],
-    [
-      "The festival is held in Kebbi State.",
-      "It features a large traditional fishing competition."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kipa.kebbistate.gov.ng/wp-content/uploads/2023/12/KEBBI-STATE-INVESTMENT-PROMOTION-STRATEGY-Final-.pdf#page=44"
+    }
   ],
   [
     "normal",
@@ -6249,7 +6259,11 @@ const rows = [
     [
       "It involves masked performers.",
       "The tradition varies across Igbo communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.sfomuseum.org/exhibitions/art-transformation-igbo-masks-ugbozo-ozooha-aga"
+    }
   ],
   [
     "normal",
@@ -6264,7 +6278,11 @@ const rows = [
     [
       "It is a handwoven textile.",
       "It is often used for weddings and important celebrations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.soas.ac.uk/33975/1/11015719.pdf#page=3"
+    }
   ],
   [
     "normal",
@@ -6296,7 +6314,11 @@ const rows = [
     [
       "He co-founded Mo' Hits Records.",
       "He founded Mavin Records."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mavinrecords.com/artists/don-jazzy/"
+    }
   ],
   [
     "normal",
@@ -6310,7 +6332,11 @@ const rows = [
     [
       "He collaborated with Don Jazzy.",
       "He released the hit Oliver Twist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wipo.int/export/sites/www/wipo_magazine/pt/pdf/2008/wipo_pub_121_2008_05.pdf#page=24"
+    }
   ],
   [
     "normal",
@@ -6343,7 +6369,11 @@ const rows = [
     [
       "He played for Bolton Wanderers and Paris Saint-Germain.",
       "He was famous for his dribbling skills."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/news/articles/jay-jay-okocha-usa-1994-nigeria-italy"
+    }
   ],
   [
     "normal",
@@ -6357,7 +6387,11 @@ const rows = [
     [
       "Nigeria defeated Zambia in the final.",
       "He later played for Barcelona."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/mensolympic/rio2016/news/amuneke-nigeria-can-repeat-1996-heroics-2769007"
+    }
   ],
   [
     "normal",
@@ -6372,7 +6406,11 @@ const rows = [
     [
       "It is associated with Igbo cuisine.",
       "The leaf is washed to reduce bitterness."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/ofe-onugbu/"
+    }
   ],
   [
     "normal",
@@ -6386,7 +6424,11 @@ const rows = [
     [
       "It is commonly served with banga soup.",
       "It is a stretchy swallow."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/usi-starch/"
+    }
   ],
   [
     "normal",
@@ -6400,7 +6442,11 @@ const rows = [
     [
       "It is made from palm fruit extract.",
       "It is popular in the Niger Delta and southeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/banga-soup/"
+    }
   ],
   [
     "normal",
@@ -6414,7 +6460,11 @@ const rows = [
     [
       "It is prepared in several Nigerian regions.",
       "Its thickener is a familiar legume."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriabase.com/nigerian-food/groundnut-soup"
+    }
   ],
   [
     "normal",
@@ -6428,7 +6478,11 @@ const rows = [
     [
       "The vehicle is popular for utility use.",
       "It is a pickup model."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://global.toyota/en/mobility/toyota-brand/gallery/hilux.html"
+    }
   ],
   [
     "normal",
@@ -6442,21 +6496,27 @@ const rows = [
     [
       "The brand is known for safety engineering.",
       "Its headquarters are in Gothenburg."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.volvocars.com/en-qa/cars/family-cars/"
+    }
   ],
   [
     "hard",
     "history",
     "nigeria",
-    "Which 1946 constitution divided Nigeria into three regions for administrative purposes?",
-    "Richards Constitution",
+    "In what year did the Richards Constitution come into force in Nigeria?",
+    "1946",
+    ["1946"],
     [
-      "1946 richards constitution"
+      "It followed Sir Arthur Richards’s constitutional proposals.",
+      "It came into force after the 1945 proposals."
     ],
-    [
-      "It was named after Governor Arthur Richards.",
-      "It introduced regional councils."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2020/bcp-pco/Z1-1963-1-1/Z1-1963-1-1-8-eng.pdf#page=130"
+    }
   ],
   [
     "hard",
@@ -6470,7 +6530,11 @@ const rows = [
     [
       "The newspaper began publication in 1937.",
       "It became influential in nationalist politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -6485,7 +6549,11 @@ const rows = [
     [
       "It became a major nationalist party.",
       "Its initials were NCNC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=18"
+    }
   ],
   [
     "hard",
@@ -6518,7 +6586,11 @@ const rows = [
     [
       "He handed power to an elected civilian government.",
       "He later served as a civilian president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://2009-2017.state.gov/outofdate/bgn/nigeria/101189.htm"
+    }
   ],
   [
     "hard",
@@ -6533,7 +6605,11 @@ const rows = [
     [
       "He was head of state from 1985 to 1993.",
       "The policy was known as SAP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/702411468292475832/pdf/multi0page.pdf#page=22"
+    }
   ],
   [
     "hard",
@@ -6549,35 +6625,43 @@ const rows = [
     [
       "He was a businessman and philanthropist.",
       "He ran on the Social Democratic Party platform."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.refworld.org/reference/annualreport/usdos/1994/en/95744"
+    }
   ],
   [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian jurist served as the first Chief Justice of Nigeria after independence?",
+    "Which Nigerian jurist became the first indigenous Chief Justice of Nigeria?",
     "Adetokunbo Ademola",
+    ["Sir Adetokunbo Ademola"],
     [
-      "sir adetokunbo ademola"
-    ],
-    [
-      "He served from 1958 to 1972.",
+      "He served as Chief Justice from 1958 to 1972.",
       "He was the son of the Alake of Egbaland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nials-nigeria.org/Editedbookcovers/The%20Supreme%20Court%20Of%20Nigeria%201990-2012.pdf#page=7"
+    }
   ],
   [
     "hard",
     "literature",
-    "nigeria",
-    "Which Nigerian poet wrote the collection The Anvil and the Hammer?",
-    "Gabriel Okara",
+    "international",
+    "Which Ghanaian poet wrote The Anvil and the Hammer?",
+    "Kofi Awoonor",
+    ["Kofi Nyidevu Awoonor", "George Awoonor-Williams"],
     [
-      "okara"
+      "He was born in the Volta Region of Ghana.",
+      "The poem appears in his 1964 collection Rediscovery and Other Poems."
     ],
-    [
-      "He was also a novelist.",
-      "He was from Bayelsa State."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitalcollections.lib.washington.edu/digital/collection/p16786coll8/id/146/"
+    }
   ],
   [
     "hard",
@@ -6610,7 +6694,11 @@ const rows = [
     [
       "He was an American academic and lawyer.",
       "He served from 1960 to 1964."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/vice-chancellors-and-deputies/"
+    }
   ],
   [
     "hard",
@@ -6624,7 +6712,11 @@ const rows = [
     [
       "The hills contain historic settlements and shrines.",
       "They are near Akure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -6638,21 +6730,27 @@ const rows = [
     [
       "It is near Awhum town.",
       "The site is associated with a monastery."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://investment.enugustate.gov.ng/docs/guides/ENUGU-STATE-INVESTMENT-GUIDE.pdf#page=14"
+    }
   ],
   [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Owu Waterfall attraction at Ife Grand Resorts?",
-    "Osun State",
+    "Which Nigerian state is home to Owu Falls near Owa-Onire and Owa-Kajola?",
+    "Kwara State",
+    ["Kwara"],
     [
-      "osun"
+      "The waterfall is in Ifelodun Local Government Area.",
+      "It lies between the sister villages of Owa-Onire and Owa-Kajola."
     ],
-    [
-      "The resort is located in Ile-Ife.",
-      "This attraction is distinct from the natural Owu Falls in Kwara State."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/wp-content/uploads/Invest-in-Kwara.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -6685,7 +6783,11 @@ const rows = [
     [
       "It is linked to Efik cultural heritage.",
       "The society is also found in neighbouring communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://calabar.municipal.crossriverstate.gov.ng/festivals"
+    }
   ],
   [
     "hard",
@@ -6700,7 +6802,11 @@ const rows = [
     [
       "He was formerly known as 2Face.",
       "He is from Jos, Plateau State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/1638736953"
+    }
   ],
   [
     "hard",
@@ -6714,7 +6820,11 @@ const rows = [
     [
       "He was once signed to Mo' Hits Records.",
       "The album was released in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/mushin-2-mo-hits/1650509235"
+    }
   ],
   [
     "hard",
