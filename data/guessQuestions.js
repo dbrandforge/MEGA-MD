@@ -1442,14 +1442,15 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the 200 metres bronze medal at the 1992 Barcelona Olympics?",
+    "Which Nigerian athlete won bronze as part of Nigeria’s women’s 4 × 100 metres relay at the 1992 Barcelona Olympics?",
     "Mary Onyali",
     [
+      "mary onyali omagbemi",
       "onyali"
     ],
     [
-      "She repeated the bronze medal in 1996.",
-      "She competed in five Olympic Games."
+      "Nigeria finished third in the Olympic final in Barcelona.",
+      "She was part of the Nigerian relay quartet."
     ]
   ],
   [
@@ -6257,14 +6258,15 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won a bronze medal in the women’s 200 metres at the 1992 Barcelona Olympics?",
+    "Which Nigerian sprinter won the women’s 100 metres at the 1998 African Championships?",
     "Mary Onyali",
     [
-      "mary onyali omagbemi"
+      "mary onyali omagbemi",
+      "onyali"
     ],
     [
-      "She also won a bronze in the same event in 1996.",
-      "She competed in five Olympic Games."
+      "She won in 11.05 seconds.",
+      "The championships were held in Dakar."
     ]
   ],
   [
@@ -7068,14 +7070,14 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s long jump bronze at the 2023 World Athletics Championships?",
+    "Which Nigerian long jumper won bronze in the women’s long jump at the 2019 World Athletics Championships?",
     "Ese Brume",
     [
       "brume"
     ],
     [
-      "The championships were held in Budapest.",
-      "She also won silver in 2022."
+      "She jumped 6.91 metres in the final in Doha.",
+      "Malaika Mihambo won the event."
     ]
   ],
   [
@@ -11566,14 +11568,14 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s long jump bronze medal at the 2023 World Championships?",
+    "Which Nigerian long jumper won silver in the women’s long jump at the 2022 World Athletics Championships?",
     "Ese Brume",
     [
       "brume"
     ],
     [
-      "The championships were held in Budapest.",
-      "She had won silver at the 2022 championships."
+      "She jumped 7.02 metres in the final in Eugene.",
+      "Malaika Mihambo won the event."
     ]
   ],
   [
