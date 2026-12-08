@@ -1495,20 +1495,6 @@ const rows = [
     ]
   ],
   [
-    "hard",
-    "science",
-    "nigeria",
-    "Which Nigerian-born scientist won the 1987 Nobel Prize in Chemistry?",
-    "None",
-    [
-      "no nigerian-born scientist"
-    ],
-    [
-      "The Nobel Chemistry laureate that year was Jean-Marie Lehn, Donald Cram and Charles Pedersen.",
-      "The question is deliberately framed to test careful fact-checking."
-    ]
-  ],
-  [
     "extreme",
     "history",
     "nigeria",
