@@ -92,7 +92,7 @@ describe('durable daily birthday cache', () => {
         }));
         const cache = mockStore.values.get('global:' + BIRTHDAY_DAILY_CACHE_KEY);
         expect(cache.pendingUserIds).toEqual([]);
-        expect(cache.completedUserIds).toEqual(['2348000000']);
+        expect(cache.completedUserIds).toEqual(['2348000000000']);
     });
 
     it('does not resend completed greetings during the same Lagos day', async () => {
