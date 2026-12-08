@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(69);
+    expect(reviewed).toHaveLength(78);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 69);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 78);
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
@@ -254,6 +254,15 @@ describe('GUESS game', () => {
       'Which Nigerian sprinter won the men’s 200 metres at the 1999 All-Africa Games?',
       'Which Nigerian club won the CAF Cup in 1994?',
       'Which Nigerian club won the inaugural CAF Cup in 1992?',
+      'Which Nigerian athlete also represented Nigeria in football at the 1991 FIFA Women’s World Cup before winning Olympic long-jump gold?',
+      'In which weight class did Blessing Oborududu win the silver medal at Tokyo 2020?',
+      'Which Nigerian-born sprinter won the men’s 100 metres silver at the 2004 Athens Olympics while representing Portugal?',
+      'Which Nigerian sprinter won the men’s 200 metres at the 1996 World Junior Championships?',
+      'What time did Nigeria’s women’s 4 × 400 metres relay team record when winning silver at Atlanta 1996?',
+      'Which Nigerian runner anchored the silver-medal women’s 4 × 400 metres relay team at Atlanta 1996?',
+      'What time did Nigeria’s women’s 4 × 100 metres relay team run to win bronze at Barcelona 1992?',
+      'Which team did Nigeria defeat 4–3 after extra time in the 1996 Olympic men’s football semi-final?',
+      'What was the scoreline in Nigeria’s men’s football final against Argentina at Atlanta 1996?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
