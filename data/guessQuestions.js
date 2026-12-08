@@ -1927,6 +1927,916 @@ const rows = [
     ["nico mbarga","prince nico"],
     ["The song was released in 1976.","He was known for blending highlife and Congolese rumba influences."]
   ]
+,
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian dish is made by boiling yam and pounding it into a smooth dough?",
+    "Pounded yam",
+    ["iyan"],
+    ["It is commonly served with egusi or vegetable soup.","It is a popular swallow in many parts of Nigeria."]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian snack is made from grated cassava that is fermented, dried and often eaten with groundnuts?",
+    "Garri",
+    ["cassava flakes"],
+    ["It can be soaked in cold water.","It is made from cassava."]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "What is the name of the spicy Nigerian pepper soup commonly made with fish, goat meat or chicken?",
+    "Pepper soup",
+    ["nigerian pepper soup"],
+    ["It is a hot, brothy dish.","It is often flavoured with local spices."]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian dish is made from beans cooked into a soft, seasoned pudding?",
+    "Ewa agoyin",
+    ["ewa aganyin"],
+    ["It is commonly served with a pepper sauce.","It is associated with Lagos street food."]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "What is the name of the popular Nigerian snack made from cassava dough and often eaten with soup?",
+    "Fufu",
+    ["akpu","loi loi"],
+    ["It is fermented before cooking in many preparations.","It is a swallow food."]
+  ],
+  [
+    "easy",
+    "ingredient",
+    "nigeria",
+    "Which leafy vegetable is commonly called ugu in Nigerian markets?",
+    "Fluted pumpkin leaves",
+    ["ugu","pumpkin leaves"],
+    ["It is used in soups and vegetable dishes.","It is especially common in southeastern and southern Nigerian cooking."]
+  ],
+  [
+    "easy",
+    "ingredient",
+    "nigeria",
+    "What is the common name for the large, starchy tuber used to make amala?",
+    "Yam",
+    ["white yam"],
+    ["It is peeled, dried and processed into flour for some preparations.","It is a staple crop in West Africa."]
+  ],
+  [
+    "easy",
+    "city",
+    "nigeria",
+    "Which Nigerian city is known as the Garden City?",
+    "Port Harcourt",
+    ["portharcourt"],
+    ["It is the capital of Rivers State.","It is a major city in the Niger Delta."]
+  ],
+  [
+    "easy",
+    "city",
+    "nigeria",
+    "Which Nigerian city is famous for the ancient Emir’s Palace and Gidan Makama Museum?",
+    "Kano",
+    ["kano city"],
+    ["It is in northern Nigeria.","It is a historic Hausa commercial centre."]
+  ],
+  [
+    "easy",
+    "landmark",
+    "nigeria",
+    "Which famous Nigerian rock formation is located in Niger State and is sometimes called the Zuma Rock of the north?",
+    "Zuma Rock",
+    ["zuma"],
+    ["It is near Abuja along the Kaduna road.","It is a prominent inselberg."]
+  ],
+  [
+    "easy",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer is known for the song African Queen?",
+    "2Baba",
+    ["2face","2face idibia"],
+    ["His birth name is Innocent Idibia.","The song helped make him widely known across Africa."]
+  ],
+  [
+    "easy",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer released the hit song Buga with Kizz Daniel?",
+    "Tekno",
+    ["augustine miles kelechi"],
+    ["He is also a songwriter and producer.","His stage name has five letters."]
+  ],
+  [
+    "easy",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer is popularly called the Koko Master?",
+    "D'banj",
+    ["dbanj","oladapo daniel oyebanjo"],
+    ["He released the song Oliver Twist.","His stage name includes an apostrophe."]
+  ],
+  [
+    "easy",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is nicknamed the People's Elephant?",
+    "Enyimba",
+    ["enyimba fc","enyimba international"],
+    ["The club is based in Aba.","It has won the CAF Champions League."]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "What is the name of the Yoruba traditional cap often worn with agbada?",
+    "Fila",
+    ["yoruba fila"],
+    ["It is a soft or structured cap.","It is part of traditional Yoruba male attire."]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Yankari Game Reserve?",
+    "Bauchi State",
+    ["bauchi"],
+    ["The reserve is known for wildlife and warm springs.","It is in northeastern Nigeria."]
+  ],
+  [
+    "easy",
+    "country",
+    "international",
+    "Which country is home to the Great Wall?",
+    "China",
+    ["people's republic of china"],
+    ["It is in East Asia.","The structure was built and expanded over centuries."]
+  ],
+  [
+    "easy",
+    "country",
+    "international",
+    "Which country has the cities of Rome, Milan and Naples?",
+    "Italy",
+    ["italian republic"],
+    ["Its capital is Rome.","It is shaped like a boot on maps."]
+  ],
+  [
+    "easy",
+    "landmark",
+    "international",
+    "Which famous clock tower is part of the Palace of Westminster in London?",
+    "Big Ben",
+    ["elizabeth tower"],
+    ["The name is commonly used for the tower’s great bell.","It stands beside the River Thames."]
+  ],
+  [
+    "easy",
+    "sport",
+    "international",
+    "Which sport is played at Wimbledon?",
+    "Tennis",
+    ["lawn tennis"],
+    ["It is played with a racket and ball.","The tournament is held in London."]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was popularly known as the Lion of Lisabi?",
+    "Obafemi Awolowo",
+    ["chief obafemi awolowo","awolowo"],
+    ["He was a leading Yoruba politician.","He founded the Action Group."]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which political party was founded by Obafemi Awolowo in 1951?",
+    "Action Group",
+    ["ag"],
+    ["It was influential in the Western Region.","Its founder later became a prominent national statesman."]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who was the first Premier of the Western Region of Nigeria?",
+    "Obafemi Awolowo",
+    ["awolowo"],
+    ["He introduced free primary education in the region.","He was a major leader of the Action Group."]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who was the first Premier of the Eastern Region of Nigeria?",
+    "Nnamdi Azikiwe",
+    ["azikiwe"],
+    ["He was a leading nationalist and journalist.","He later became Nigeria’s first president."]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who was the first Premier of the Northern Region of Nigeria?",
+    "Ahmadu Bello",
+    ["sardauna of sokoto","sir ahmadu bello"],
+    ["He was known as the Sardauna of Sokoto.","He founded the Northern People’s Congress."]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Joys of Motherhood?",
+    "Buchi Emecheta",
+    ["florence onyebuchi emecheta"],
+    ["The novel explores motherhood and women’s roles.","She was born in Lagos."]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel Season of Anomy?",
+    "Wole Soyinka",
+    ["soyinka"],
+    ["He is a Nobel laureate.","The novel was published in 1973."]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel Oil on Water?",
+    "Helon Habila",
+    ["helon"],
+    ["The novel is set in the Niger Delta.","It explores oil conflict and environmental damage."]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel Stay with Me?",
+    "Ayobami Adebayo",
+    ["ayobami"],
+    ["It is her debut novel.","The story is set in Nigeria."]
+  ],
+  [
+    "normal",
+    "personality",
+    "nigeria",
+    "Which Nigerian architect designed the National Mosque in Abuja?",
+    "Farrukh Erkan",
+    ["farrukh erkan"],
+    ["The mosque is a major landmark in the Federal Capital Territory.","It was completed in the 1980s."]
+  ],
+  [
+    "normal",
+    "personality",
+    "nigeria",
+    "Which Nigerian scientist is known for developing the first indigenous Nigerian satellite project leadership?",
+    "Robert Ajayi Boroffice",
+    ["robert boroffice"],
+    ["He is an aerospace scientist and politician.","He was involved in Nigeria’s space programme."]
+  ],
+  [
+    "normal",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Obudu Mountain Resort?",
+    "Cross River State",
+    ["cross river"],
+    ["The resort is in the Obanliku area.","It is known for its cool climate and mountain scenery."]
+  ],
+  [
+    "normal",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Ogbunike Caves?",
+    "Anambra State",
+    ["anambra"],
+    ["The caves are near Ogbunike town.","They are a protected natural and cultural site."]
+  ],
+  [
+    "normal",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Gurara Waterfalls?",
+    "Niger State",
+    ["niger"],
+    ["The falls are near Suleja and Abuja.","They are a popular natural attraction."]
+  ],
+  [
+    "normal",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Ikogosi Warm Springs?",
+    "Ekiti State",
+    ["ekiti"],
+    ["Warm and cold springs meet at the site.","It is a well-known tourist attraction."]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian people are especially associated with the annual Argungu Fishing Festival?",
+    "Kebbi people",
+    ["kebbi"],
+    ["The festival is held in Kebbi State.","It features a large traditional fishing competition."]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian masquerade tradition is associated with the Igbo community and often appears during festivals and funerals?",
+    "Mmanwu",
+    ["igbo masquerade"],
+    ["It involves masked performers.","The tradition varies across Igbo communities."]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which traditional Yoruba fabric is commonly woven on a loom and worn for ceremonies?",
+    "Aso oke",
+    ["aso ofi","aso oke fabric"],
+    ["It is a handwoven textile.","It is often used for weddings and important celebrations."]
+  ],
+  [
+    "normal",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer released the album African Giant?",
+    "Burna Boy",
+    ["damini ogulu"],
+    ["The album was nominated for a Grammy.","He is known as the African Giant."]
+  ],
+  [
+    "normal",
+    "artist",
+    "nigeria",
+    "Which Nigerian music producer is popularly known as Don Jazzy?",
+    "Michael Collins Ajereh",
+    ["don jazzy"],
+    ["He co-founded Mo' Hits Records.","He founded Mavin Records."]
+  ],
+  [
+    "normal",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer is known as the Kokomaster and was part of the Mo' Hits era?",
+    "D'banj",
+    ["dbanj"],
+    ["He collaborated with Don Jazzy.","He released the hit Oliver Twist."]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the 1998 World Junior Championships 100 metres title and later became a world champion?",
+    "Francis Obikwelu",
+    ["obikwelu"],
+    ["He later represented Portugal.","He was born in Nigeria."]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer is nicknamed the Jay-Jay?",
+    "Austin Okocha",
+    ["jay jay okocha","okocha"],
+    ["He played for Bolton Wanderers and Paris Saint-Germain.","He was famous for his dribbling skills."]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer scored the winning goal in the 1994 Africa Cup of Nations final?",
+    "Emmanuel Amunike",
+    ["amunike"],
+    ["Nigeria defeated Zambia in the final.","He later played for Barcelona."]
+  ],
+  [
+    "normal",
+    "food",
+    "nigeria",
+    "Which Nigerian soup is traditionally prepared with bitterleaf as a key ingredient?",
+    "Ofe onugbu",
+    ["onugbu soup","bitterleaf soup"],
+    ["It is associated with Igbo cuisine.","The leaf is washed to reduce bitterness."]
+  ],
+  [
+    "normal",
+    "food",
+    "nigeria",
+    "Which Nigerian dish is made from fermented cassava dough and is often eaten with soup in the Niger Delta?",
+    "Starch",
+    ["usí"],
+    ["It is commonly served with banga soup.","It is a stretchy swallow."]
+  ],
+  [
+    "normal",
+    "food",
+    "nigeria",
+    "What is the name of the Nigerian palm-fruit soup commonly eaten with starch or eba?",
+    "Banga soup",
+    ["ofe akwu"],
+    ["It is made from palm fruit extract.","It is popular in the Niger Delta and southeastern Nigeria."]
+  ],
+  [
+    "normal",
+    "food",
+    "nigeria",
+    "Which Nigerian soup is made with ground peanuts or groundnuts?",
+    "Groundnut soup",
+    ["peanut soup"],
+    ["It is prepared in several Nigerian regions.","Its thickener is a familiar legume."]
+  ],
+  [
+    "normal",
+    "car",
+    "nigeria",
+    "Which Japanese carmaker produces the Hilux pickup truck?",
+    "Toyota",
+    ["toyota"],
+    ["The vehicle is popular for utility use.","It is a pickup model."]
+  ],
+  [
+    "normal",
+    "car",
+    "international",
+    "Which Swedish carmaker is associated with the XC90 and the S60?",
+    "Volvo",
+    ["volvo cars"],
+    ["The brand is known for safety engineering.","Its headquarters are in Gothenburg."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which 1946 constitution divided Nigeria into three regions for administrative purposes?",
+    "Richards Constitution",
+    ["1946 richards constitution"],
+    ["It was named after Governor Arthur Richards.","It introduced regional councils."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist founded the newspaper West African Pilot?",
+    "Nnamdi Azikiwe",
+    ["azikiwe"],
+    ["The newspaper began publication in 1937.","It became influential in nationalist politics."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which organisation did Herbert Macaulay and Nnamdi Azikiwe help establish in 1944?",
+    "National Council of Nigeria and the Cameroons",
+    ["ncnc","national council of nigeria and the cameroons"],
+    ["It became a major nationalist party.","Its initials were NCNC."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian political leader was popularly known as the Sardauna of Sokoto?",
+    "Ahmadu Bello",
+    ["sardauna"],
+    ["He was the Premier of Northern Nigeria.","He founded the Northern People's Congress."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian leader was head of state during the transition to the Second Republic in 1979?",
+    "Olusegun Obasanjo",
+    ["obasanjo"],
+    ["He handed power to an elected civilian government.","He later served as a civilian president."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian military ruler introduced the Structural Adjustment Programme in 1986?",
+    "Ibrahim Babangida",
+    ["ibrahim badamasi babangida","ibb"],
+    ["He was head of state from 1985 to 1993.","The policy was known as SAP."]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian head of state annulled the 12 June 1993 presidential election?",
+    "Ibrahim Babangida",
+    ["babaginda","ibb"],
+    ["The election is widely regarded as one of Nigeria’s freest.","The leading candidate was Moshood Abiola."]
+  ],
+  [
+    "hard",
+    "personality",
+    "nigeria",
+    "Who was the presumed winner of Nigeria’s annulled 12 June 1993 presidential election?",
+    "Moshood Kashimawo Abiola",
+    ["m k o abiola","mk o abiola","mko abiola"],
+    ["He was a businessman and philanthropist.","He ran on the Social Democratic Party platform."]
+  ],
+  [
+    "hard",
+    "personality",
+    "nigeria",
+    "Which Nigerian jurist served as the first Chief Justice of Nigeria after independence?",
+    "Adetokunbo Ademola",
+    ["sir adetokunbo ademola"],
+    ["He served from 1958 to 1972.","He was the son of the Alake of Egbaland."]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Palm-Wine Drinkard?",
+    "Amos Tutuola",
+    ["amos"],
+    ["It was published in 1952.","It draws on Yoruba folklore."]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote the collection The Anvil and the Hammer?",
+    "Gabriel Okara",
+    ["okara"],
+    ["He was also a novelist.","He was from Bayelsa State."]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel The Voice?",
+    "Gabriel Okara",
+    ["okara"],
+    ["The novel was published in 1964.","It is known for its experimental use of language."]
+  ],
+  [
+    "hard",
+    "personality",
+    "nigeria",
+    "Which Nigerian educationist founded the University of Nigeria, Nsukka as its first vice-chancellor?",
+    "George M. Johnson",
+    ["george johnson"],
+    ["The university opened in 1960.","It was inspired by the land-grant university model."]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Idanre Hills?",
+    "Ondo State",
+    ["ondo"],
+    ["The hills contain historic settlements and shrines.","They are near Akure."]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Awhum Waterfall and cave complex?",
+    "Enugu State",
+    ["enugu"],
+    ["It is near Awhum town.","The site is associated with a monastery."]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Owu Waterfall near Ife?",
+    "Osun State",
+    ["osun"],
+    ["It is among the notable waterfalls in southwestern Nigeria.","It is in the Ife area."]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian festival in Kano features a procession of decorated horses and riders during Eid celebrations?",
+    "Durbar",
+    ["kano durbar"],
+    ["It is associated with emirate traditions.","It takes place around major Islamic festivals."]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian cultural festival is associated with the Ekpe society and held in Calabar?",
+    "Ekpe festival",
+    ["ekpe"],
+    ["It is linked to Efik cultural heritage.","The society is also found in neighbouring communities."]
+  ],
+  [
+    "hard",
+    "artist",
+    "nigeria",
+    "Which Nigerian singer and songwriter is known for the album African Queen and the stage name 2Baba?",
+    "2Baba",
+    ["2face idibia","innocent idibia"],
+    ["He was formerly known as 2Face.","He is from Jos, Plateau State."]
+  ],
+  [
+    "hard",
+    "artist",
+    "nigeria",
+    "Which Nigerian musician released the album Mushin 2 Mo'Hits?",
+    "Wande Coal",
+    ["oluwasunkanmi david omar"],
+    ["He was once signed to Mo' Hits Records.","The album was released in 2009."]
+  ],
+  [
+    "hard",
+    "artist",
+    "nigeria",
+    "Which Nigerian rapper released the album YBNL in 2012?",
+    "Olamide",
+    ["olamide adedeji"],
+    ["He founded YBNL Nation.","He is known for Yoruba-language rap."]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 100 metres hurdles at the 1999 World Championships?",
+    "Glory Alozie",
+    ["alozie"],
+    ["She later represented Spain.","She was born in Nigeria."]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer won the African Footballer of the Year award in 1993?",
+    "Rashidi Yekini",
+    ["yekini"],
+    ["He was a prolific striker.","He scored Nigeria’s first World Cup goal in 1994."]
+  ],
+  [
+    "hard",
+    "food",
+    "nigeria",
+    "Which northern Nigerian dish is made from steamed balls of fermented millet or sorghum flour?",
+    "Fura",
+    ["fura da nono"],
+    ["It is often served with fermented milk.","It is popular in northern Nigeria."]
+  ],
+  [
+    "hard",
+    "food",
+    "nigeria",
+    "Which Nigerian dish is a spicy, peppery broth traditionally prepared with assorted meat and local spices?",
+    "Nkwobi",
+    ["ukwu"],
+    ["It is often served as a special delicacy.","It is commonly made with cow foot."]
+  ],
+  [
+    "hard",
+    "food",
+    "nigeria",
+    "Which Nigerian delicacy is made from cow foot cooked in a thick palm-oil-based sauce?",
+    "Nkwobi",
+    ["nkwobi"],
+    ["It is often served in bars and restaurants.","It is associated with southeastern Nigerian cuisine."]
+  ],
+  [
+    "hard",
+    "car",
+    "international",
+    "Which Italian automaker makes the 911 and Cayenne?",
+    "Porsche",
+    ["porsche ag"],
+    ["Its headquarters are in Stuttgart, Germany.","The 911 is one of its best-known models."]
+  ],
+  [
+    "hard",
+    "country",
+    "international",
+    "Which country was formerly known as Persia?",
+    "Iran",
+    ["islamic republic of iran"],
+    ["It is in western Asia.","The official international use of the name Iran was adopted in 1935."]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which colonial administrator chaired the 1950 constitutional conference that preceded the Macpherson Constitution?",
+    "John Macpherson",
+    ["sir john macpherson"],
+    ["He was Governor of Nigeria.","The constitution was named after him."]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian political party won the 1959 federal election and formed the first independent government?",
+    "Northern People's Congress",
+    ["npc"],
+    ["It was led by Ahmadu Bello and Tafawa Balewa.","Its initials were NPC."]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian political party formed the opposition in the first federal parliament after the 1959 election?",
+    "National Council of Nigeria and the Cameroons",
+    ["ncnc"],
+    ["It was associated with Nnamdi Azikiwe.","It later became the National Council of Nigerian Citizens."]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian political party was led by Obafemi Awolowo during the First Republic?",
+    "Action Group",
+    ["ag"],
+    ["It was strongest in the Western Region.","Its leader was a prominent nationalist."]
+  ],
+  [
+    "extreme",
+    "personality",
+    "nigeria",
+    "Which Nigerian jurist chaired the 1975 Constitution Drafting Committee?",
+    "Chief Rotimi Williams",
+    ["rotimi williams"],
+    ["The committee’s work informed the 1979 Constitution.","He was a leading Nigerian lawyer."]
+  ],
+  [
+    "extreme",
+    "personality",
+    "nigeria",
+    "Which Nigerian economist served as the first African Director-General of the World Trade Organization?",
+    "Ngozi Okonjo-Iweala",
+    ["ngozi okonjo-iweala","ngozi"],
+    ["She took office in 2021.","She previously served as Nigeria’s finance minister."]
+  ],
+  [
+    "extreme",
+    "personality",
+    "nigeria",
+    "Which Nigerian diplomat was the first African to become Secretary-General of the United Nations?",
+    "None",
+    [""],
+    ["No Nigerian has held the office.","The first African UN Secretary-General was Egypt’s Boutros Boutros-Ghali."]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian constitutional conference produced the 1979 presidential system of government?",
+    "Constitution Drafting Committee and Constituent Assembly",
+    ["1978 constituent assembly"],
+    ["The 1979 Constitution established an executive presidency.","The transition was overseen by the military government."]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian novelist wrote the novel The Stillborn?",
+    "Zaynab Alkali",
+    ["zainab alkali"],
+    ["It was published in 1984.","She is a Nigerian writer and academic."]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Last Duty?",
+    "Isidore Okpewho",
+    ["okpewho"],
+    ["It was published in 1976.","He was also a scholar of oral literature."]
+  ],
+  [
+    "extreme",
+    "personality",
+    "nigeria",
+    "Which Nigerian scholar wrote Myth, Literature and the African World?",
+    "Wole Soyinka",
+    ["soyinka"],
+    ["The book was published in 1976.","It examines African literature and cultural thought."]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian river basin contains the Hadejia-Nguru wetlands?",
+    "Komadugu-Yobe River system",
+    ["komadugu yobe","yobe river basin"],
+    ["The wetlands span parts of Jigawa and Yobe States.","They are important for migratory birds."]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Ngwo Pine Forest and caves?",
+    "Enugu State",
+    ["enugu"],
+    ["The attraction is near Enugu city.","It includes a waterfall and cave."]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which ancient Nigerian culture is associated with the terracotta heads discovered around the Jos Plateau region?",
+    "Nok culture",
+    ["nok"],
+    ["It flourished in central Nigeria in the first millennium BCE and CE.","Its terracotta sculptures are among Africa’s earliest known figurative sculptures."]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian kingdom is associated with the bronze plaques and royal heads displayed in the Benin court tradition?",
+    "Benin Kingdom",
+    ["kingdom of benin","edo kingdom"],
+    ["Its artistic tradition flourished in present-day Edo State.","The works include cast brass and bronze objects."]
+  ],
+  [
+    "extreme",
+    "artist",
+    "nigeria",
+    "Which Nigerian musician is widely credited with creating the juju music style known as jùjú?",
+    "Tunde King",
+    ["isaac olubunmi thomas"],
+    ["He was an early pioneer of Yoruba popular music.","His work helped shape modern juju."]
+  ],
+  [
+    "extreme",
+    "artist",
+    "nigeria",
+    "Which Nigerian musician released the highlife song Guitar Boy?",
+    "Sir Victor Uwaifo",
+    ["victor uwaifo"],
+    ["He was also a sculptor and professor.","He was known for the song Joromi."]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the men’s 400 metres hurdles at the 1996 Atlanta Olympics?",
+    "Samuel Matete",
+    ["samuel matete"],
+    ["He represented Zambia, not Nigeria.","He is a Zambian athlete."]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 400 metres gold at the 1996 Atlanta Olympics?",
+    "No Nigerian athlete",
+    ["none"],
+    ["Nigeria’s individual athletics gold at those Games came from Chioma Ajunwa in long jump.","The question tests the event distinction."]
+  ],
+  [
+    "extreme",
+    "food",
+    "nigeria",
+    "Which Nigerian soup is prepared with fresh or dried fish, assorted meat and palm fruit extract in the Niger Delta?",
+    "Banga soup",
+    ["delta banga"],
+    ["It is also known as palm nut soup.","It is commonly eaten with starch."]
+  ],
+  [
+    "extreme",
+    "food",
+    "nigeria",
+    "Which Nigerian food is made by fermenting and steaming grated cassava in leaves, common in parts of the southeast?",
+    "Abacha",
+    ["african salad"],
+    ["It is also called African salad.","It is often mixed with palm oil, ugba and spices."]
+  ],
+  [
+    "extreme",
+    "car",
+    "international",
+    "Which British luxury automaker produces the Phantom and Cullinan?",
+    "Rolls-Royce",
+    ["rolls royce motor cars"],
+    ["Its Spirit of Ecstasy is a famous hood ornament.","The company is headquartered in Goodwood, England."]
+  ],
+  [
+    "extreme",
+    "country",
+    "international",
+    "Which country was formerly known as Upper Volta?",
+    "Burkina Faso",
+    ["republic of burkina faso"],
+    ["It adopted its current name in 1984.","It is a landlocked country in West Africa."]
+  ]
 ];
 
 export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
