@@ -1,4 +1,4 @@
-const rows = [
+const rows = const rows = [
   [
     "easy",
     "history",
@@ -4240,20 +4240,6 @@ const rows = [
   ],
   [
     "extreme",
-    "personality",
-    "nigeria",
-    "Which Nigerian leader was elected president in 1979 under the Second Republic?",
-    "Shehu Shagari",
-    [
-      "alhaji shehu shagari"
-    ],
-    [
-      "He was the first executive president of Nigeria.",
-      "His government ended in the 1983 military coup."
-    ]
-  ],
-  [
-    "extreme",
     "history",
     "nigeria",
     "Which military coup brought Muhammadu Buhari to power in December 1983?",
@@ -5694,20 +5680,6 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the women’s 200 metres at the 1996 Atlanta Olympics?",
-    "Mary Onyali",
-    [
-      "mary onyali omagbemi"
-    ],
-    [
-      "She competed in five Olympic Games.",
-      "She was one of Nigeria’s leading sprinters."
-    ]
-  ],
-  [
-    "extreme",
-    "sport",
-    "nigeria",
     "Which Nigerian sprinter won the women’s 100 metres at the 1998 African Championships in Athletics?",
     "Mary Onyali",
     [
@@ -5922,20 +5894,6 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the women’s 400 metres at the 1996 Atlanta Olympics?",
-    "Falilat Ogunkoya",
-    [
-      "falilat"
-    ],
-    [
-      "She also won silver as part of the women’s 4 × 400 metres relay team.",
-      "Her individual event was one lap of the track."
-    ]
-  ],
-  [
-    "hard",
-    "sport",
-    "nigeria",
     "Which Nigerian team won men’s football gold at the 1996 Atlanta Olympics?",
     "Nigeria Olympic football team",
     [
@@ -5974,20 +5932,6 @@ const rows = [
     [
       "It is in Adamawa State.",
       "The site lies in the Mandara Mountains near the Cameroon border."
-    ]
-  ],
-  [
-    "hard",
-    "sport",
-    "nigeria",
-    "Which Nigerian athlete won silver in the women’s 100 metres hurdles at the 2000 Sydney Olympics?",
-    "Glory Alozie",
-    [
-      "alozie"
-    ],
-    [
-      "She represented Nigeria at the Games.",
-      "Her event involves sprinting over ten hurdles."
     ]
   ],
   [
@@ -7303,34 +7247,6 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian nationalist founded the newspaper The West African Pilot?",
-    "Nnamdi Azikiwe",
-    [
-      "azikiwe"
-    ],
-    [
-      "The newspaper began publication in 1937.",
-      "It became influential in nationalist politics."
-    ]
-  ],
-  [
-    "hard",
-    "history",
-    "nigeria",
-    "Which Nigerian political party was founded by Obafemi Awolowo in 1951?",
-    "Action Group",
-    [
-      "ag"
-    ],
-    [
-      "It emerged in the Western Region.",
-      "Awolowo served as its leader."
-    ]
-  ],
-  [
-    "hard",
-    "history",
-    "nigeria",
     "Which political party was founded by Aminu Kano in 1951?",
     "Northern Elements Progressive Union",
     [
@@ -8000,34 +7916,6 @@ const rows = [
     [
       "The championships were held in Seville.",
       "He later represented Portugal."
-    ]
-  ],
-  [
-    "extreme",
-    "sport",
-    "nigeria",
-    "Which Nigerian athlete won the women’s 100 metres hurdles silver at the 1999 World Championships?",
-    "Glory Alozie",
-    [
-      "alozie"
-    ],
-    [
-      "The championships were held in Seville.",
-      "She later represented Spain."
-    ]
-  ],
-  [
-    "extreme",
-    "sport",
-    "nigeria",
-    "Which Nigerian athlete won the men’s 400 metres silver at the 1987 World Championships?",
-    "Innocent Egbunike",
-    [
-      "egbunike"
-    ],
-    [
-      "The championships were held in Rome.",
-      "He was a prominent Nigerian quarter-miler."
     ]
   ],
   [
@@ -12700,20 +12588,6 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won silver in the men’s 400 metres at the 1987 World Championships?",
-    "Innocent Egbunike",
-    [
-      "egbunike"
-    ],
-    [
-      "The championships were held in Rome.",
-      "He was one of Nigeria’s leading quarter-milers."
-    ]
-  ],
-  [
-    "hard",
-    "sport",
-    "nigeria",
     "Which Nigerian football club became the first in the country to win the CAF Champions League?",
     "Enyimba",
     [
@@ -13502,20 +13376,6 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian writer won the 2018 Nigeria Prize for Literature with the play Embers?",
-    "Soji Cole",
-    [
-      "soji"
-    ],
-    [
-      "The award was in the drama category.",
-      "The play deals with violence and social conflict."
-    ]
-  ],
-  [
-    "extreme",
-    "literature",
-    "nigeria",
     "Which Nigerian poet won the 2022 Nigeria Prize for Literature with Nomad?",
     "Romeo Oriogun",
     [
@@ -13538,20 +13398,6 @@ const rows = [
     [
       "The award was in the drama category.",
       "The prize is sponsored by NLNG."
-    ]
-  ],
-  [
-    "extreme",
-    "sport",
-    "nigeria",
-    "Which Nigerian athlete won the 200 metres bronze at the 1999 World Championships?",
-    "Francis Obikwelu",
-    [
-      "obikwelu"
-    ],
-    [
-      "The championships were held in Seville.",
-      "He later represented Portugal."
     ]
   ],
   [
@@ -14369,7 +14215,7 @@ const rows = [
       "They recognise outstanding mathematical achievement by younger mathematicians."
     ]
   ]
-];
+];;
 
 export const getGuessQuestionId = prompt => {
   const normalized = String(prompt || '').normalize('NFKD')
