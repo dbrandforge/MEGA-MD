@@ -10043,30 +10043,39 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian football club won the African Cup Winners’ Cup in 1994?",
+    "Which Nigerian club won the CAF Cup in 1994?",
     "Bendel Insurance",
     [
-      "insurance"
+      "bendle insurance",
+      "bendell insurance"
     ],
     [
-      "The club is based in Benin City.",
-      "It defeated Al-Merrikh in the final."
-    ]
+      "The club defeated Primeiro de Maio of Angola in the two-legged final.",
+      "The second leg ended 3–0 in Benin City."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bendelinsurancefootball.com/history/trophies"
+    }
   ],
   [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian club won the CAF Cup in 1993?",
+    "Which Nigerian club won the inaugural CAF Cup in 1992?",
     "Shooting Stars",
     [
-      "3sc",
-      "shooting stars sports club"
+      "shooting stars sports club",
+      "3sc"
     ],
     [
-      "The club is based in Ibadan.",
-      "It defeated Nakivubo Villa in the final."
-    ]
+      "The club defeated Uganda’s Nakivubo Villa in the final.",
+      "It was the first edition of the CAF Cup."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://shootingstarssportsclub.com/club-honors/"
+    }
   ],
   [
     "hard",
