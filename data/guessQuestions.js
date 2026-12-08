@@ -5549,7 +5549,11 @@ const rows = [
     [
       "The book was published posthumously in 1921.",
       "He was an Anglican clergyman of Yoruba origin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fagg.therai.org.uk/catalogue.php?action=downloadpublication&mimetype=application%2Fpdf&publication_id=1688#page=1"
+    }
   ],
   [
     "extreme",
@@ -5563,7 +5567,11 @@ const rows = [
     [
       "It developed within the Hausa city-state tradition.",
       "Its historic commercial networks linked North Africa and West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/calico-caravans-the-tripolikano-trade-after-1880/10CE033478981AB0A5B0DB3723E4AA04"
+    }
   ],
   [
     "extreme",
@@ -5597,7 +5605,11 @@ const rows = [
     [
       "The song was released in 1976.",
       "He was known for blending highlife and Congolese rumba influences."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thesongarkive.org/song/sweet-mother"
+    }
   ],
   [
     "easy",
@@ -5611,7 +5623,11 @@ const rows = [
     [
       "It is commonly served with egusi or vegetable soup.",
       "It is a popular swallow in many parts of Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/iyan/"
+    }
   ],
   [
     "easy",
@@ -5625,7 +5641,11 @@ const rows = [
     [
       "It can be soaked in cold water.",
       "It is made from cassava."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5458e/x5458e05.htm"
+    }
   ],
   [
     "easy",
@@ -5639,7 +5659,11 @@ const rows = [
     [
       "It is a hot, brothy dish.",
       "It is often flavoured with local spices."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/goat-pepper-soup/"
+    }
   ],
   [
     "easy",
@@ -5653,7 +5677,11 @@ const rows = [
     [
       "It is commonly served with a pepper sauce.",
       "It is associated with Lagos street food."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/places/lagos/"
+    }
   ],
   [
     "easy",
@@ -5668,7 +5696,11 @@ const rows = [
     [
       "It is fermented before cooking in many preparations.",
       "It is a swallow food."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/x5415E/x5415e05.htm"
+    }
   ],
   [
     "easy",
@@ -5683,7 +5715,11 @@ const rows = [
     [
       "It is used in soups and vegetable dishes.",
       "It is especially common in southeastern and southern Nigerian cooking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nihort.gov.ng/wp-content/uploads/2020/12/Telfairia.pdf#page=2"
+    }
   ],
   [
     "easy",
@@ -5697,7 +5733,11 @@ const rows = [
     [
       "It is peeled, dried and processed into flour for some preparations.",
       "It is a staple crop in West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/t0207e/t0207e06.htm"
+    }
   ],
   [
     "easy",
@@ -5711,7 +5751,11 @@ const rows = [
     [
       "It is the capital of Rivers State.",
       "It is a major city in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://visitnigeria.io/destinations/rivers"
+    }
   ],
   [
     "easy",
@@ -5725,13 +5769,17 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "It is a historic Hausa commercial centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.archnet.org/sites/20542"
+    }
   ],
   [
     "easy",
     "landmark",
     "nigeria",
-    "Which famous Nigerian rock formation is located in Niger State and is sometimes called the Zuma Rock of the north?",
+    "Which famous Nigerian rock formation is located in Niger State along the Kaduna–Abuja Highway?",
     "Zuma Rock",
     [
       "zuma"
@@ -5739,7 +5787,11 @@ const rows = [
     [
       "It is near Abuja along the Kaduna road.",
       "It is a prominent inselberg."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -5753,7 +5805,11 @@ const rows = [
     [
       "He was also a sculptor and professor.",
       "He was a prominent highlife musician."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/176614598"
+    }
   ],
   [
     "easy",
@@ -5767,7 +5823,11 @@ const rows = [
     [
       "He is also a songwriter and producer.",
       "His stage name has five letters."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/buga-lo-lo-lo-single/1621384030"
+    }
   ],
   [
     "easy",
@@ -5782,7 +5842,11 @@ const rows = [
     [
       "He released the song Oliver Twist.",
       "His stage name includes an apostrophe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wipo.int/export/sites/www/wipo_magazine/pt/pdf/2008/wipo_pub_121_2008_05.pdf#page=24"
+    }
   ],
   [
     "easy",
@@ -5797,7 +5861,11 @@ const rows = [
     [
       "The club is based in Aba.",
       "It has won the CAF Champions League."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/club/"
+    }
   ],
   [
     "easy",
@@ -5811,7 +5879,11 @@ const rows = [
     [
       "It is a soft or structured cap.",
       "It is part of traditional Yoruba male attire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fashioningafrica.brightonmuseums.org/explore-accessories-and-object-collections/r6047-6/"
+    }
   ],
   [
     "easy",
@@ -5844,7 +5916,11 @@ const rows = [
     [
       "It is in East Asia.",
       "The structure was built and expanded over centuries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/438/"
+    }
   ],
   [
     "easy",
@@ -5858,7 +5934,11 @@ const rows = [
     [
       "Its capital is Rome.",
       "It is shaped like a boot on maps."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.italia.it/en"
+    }
   ],
   [
     "easy",
@@ -5872,7 +5952,11 @@ const rows = [
     [
       "The name is commonly used for the tower’s great bell.",
       "It stands beside the River Thames."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/"
+    }
   ],
   [
     "easy",
@@ -5886,7 +5970,11 @@ const rows = [
     [
       "It is played with a racket and ball.",
       "The tournament is held in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wtatennis.com/tournaments/wimbledon/"
+    }
   ],
   [
     "normal",
@@ -5902,7 +5990,11 @@ const rows = [
     [
       "She led the Abeokuta Women’s Union.",
       "She campaigned against colonial taxation of women."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/98904ce0-0f9c-440a-9e6f-1d896c9db62f/content#page=142"
+    }
   ],
   [
     "normal",
@@ -5934,7 +6026,11 @@ const rows = [
     [
       "He introduced free primary education in the region.",
       "He was a major leader of the Action Group."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "normal",
@@ -5967,7 +6063,11 @@ const rows = [
     [
       "He was known as the Sardauna of Sokoto.",
       "He founded the Northern People’s Congress."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/FeaturesCoins.html"
+    }
   ],
   [
     "normal",
@@ -5981,7 +6081,11 @@ const rows = [
     [
       "The novel explores motherhood and women’s roles.",
       "She was born in Lagos."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/joys-motherhood-4"
+    }
   ],
   [
     "normal",
@@ -5995,7 +6099,11 @@ const rows = [
     [
       "He is a Nobel laureate.",
       "The novel was published in 1973."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Season_of_Anomy.html?id=tUIrAQAAIAAJ"
+    }
   ],
   [
     "normal",
@@ -6009,7 +6117,11 @@ const rows = [
     [
       "The novel is set in the Niger Delta.",
       "It explores oil conflict and environmental damage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.therealhelonhabila.com/books.php?type=novel"
+    }
   ],
   [
     "normal",
@@ -6023,7 +6135,11 @@ const rows = [
     [
       "The mosque was built in 1984.",
       "The firm is listed as the architect/planner in the Archnet record."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.archnet.org/sites/703"
+    }
   ],
   [
     "normal",
@@ -6037,7 +6153,11 @@ const rows = [
     [
       "Its abbreviation is NASRDA.",
       "It was established in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nasrda.gov.ng/faqs/"
+    }
   ],
   [
     "normal",
