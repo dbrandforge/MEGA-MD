@@ -12391,7 +12391,7 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian woman was the first female professor of mathematics in Africa?",
+    "Which Nigerian woman was the first female professor of mathematics in Nigeria?",
     "Grace Alele-Williams",
     [
       "alele williams"
