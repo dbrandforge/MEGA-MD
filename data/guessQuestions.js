@@ -7079,14 +7079,14 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 100 metres hurdles world title in 2022?",
+    "Which Nigerian hurdler won the women’s 100 metres hurdles at the 2018 Commonwealth Games?",
     "Tobi Amusan",
     [
-      "amusan"
+      "tobi"
     ],
     [
-      "She set a world record in the semi-final.",
-      "The championship was held in Eugene, Oregon."
+      "She won the final in Gold Coast in 12.68 seconds.",
+      "She defeated Jamaica’s Danielle Williams in the final."
     ]
   ],
   [
@@ -7908,14 +7908,14 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the 200 metres bronze medal at the 1999 World Championships?",
+    "Which sprinter won the men’s 100 metres at the 2006 European Athletics Championships while representing Portugal?",
     "Francis Obikwelu",
     [
-      "obikwelu"
+      "francis obikwelu"
     ],
     [
-      "The championships were held in Seville.",
-      "He later represented Portugal."
+      "He won the final in Gothenburg in 9.99 seconds.",
+      "He also won the 200 metres title at the same championships."
     ]
   ],
   [
@@ -8848,14 +8848,14 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Afi Mountain Wildlife Sanctuary and drill monkey habitat?",
+    "Which Nigerian state is home to Agbokim Waterfalls?",
     "Cross River State",
     [
       "cross river"
     ],
     [
-      "The sanctuary protects rare primates.",
-      "It lies in the Cross River rainforest region."
+      "The falls are in Etung Local Government Area.",
+      "They are formed by seven streams cascading over cliffs."
     ]
   ],
   [
@@ -10117,14 +10117,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the men’s 200 metres at the 1999 World Championships?",
+    "Which sprinter won the men’s 200 metres at the 2006 European Athletics Championships while representing Portugal?",
     "Francis Obikwelu",
     [
-      "obikwelu"
+      "francis obikwelu"
     ],
     [
-      "The championships were held in Seville.",
-      "He later became a European champion for Portugal."
+      "He won the final in Gothenburg in 20.01 seconds.",
+      "He completed a 100 metres and 200 metres sprint double at the championships."
     ]
   ],
   [
@@ -11239,14 +11239,14 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian leader was the first Premier of the Western Region?",
+    "Which Nigerian leader’s Western Region government launched free universal primary education in January 1955?",
     "Obafemi Awolowo",
     [
       "awolowo"
     ],
     [
-      "He led the Action Group.",
-      "He served from 1954 to 1959."
+      "The programme began in the Western Region.",
+      "It was known as Universal Primary Education (UPE)."
     ]
   ],
   [
@@ -13418,14 +13418,14 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 100 metres hurdles at the 2022 World Athletics Championships?",
+    "Which Nigerian hurdler won the women’s 100 metres hurdles at the 2018 African Championships?",
     "Tobi Amusan",
     [
-      "amusan"
+      "tobi amusan"
     ],
     [
-      "The championships were held in Eugene.",
-      "She ran 12.06 seconds in the final."
+      "The championships were held in Asaba, Nigeria.",
+      "She won the African senior title in 2018."
     ]
   ],
   [
