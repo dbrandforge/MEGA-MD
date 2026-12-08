@@ -11433,7 +11433,11 @@ const rows = [
     [
       "The festival is linked to the creation tradition of the Yoruba.",
       "It is celebrated in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nico.gov.ng/olojo-festival-honoring-the-dawn-of-creation-in-ile-ife/"
+    }
   ],
   [
     "hard",
@@ -12308,8 +12312,8 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Who designed Nigeria’s coat of arms?",
-    "The design was created by a committee of experts",
+    "What do the white Y-shaped bands on Nigeria’s coat of arms represent?",
+    "The meeting point of the Niger and Benue rivers at Lokoja",
     [
       "committee of experts"
     ],
@@ -12998,7 +13002,7 @@ const rows = [
     "hard",
     "science",
     "nigeria",
-    "Which Nigerian federal ministry supervises the National Space Research and Development Agency (NASRDA)?",
+    "Which Nigerian federal ministry currently lists NASRDA among its agencies?",
     "Federal Ministry of Innovation, Science and Technology",
     [
       "federal ministry of science and technology"
@@ -13006,7 +13010,11 @@ const rows = [
     [
       "It is the federal ministry responsible for science and technology policy.",
       "NASRDA is one of the agencies under its supervision."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://scienceandtech.gov.ng/agencies/"
+    }
   ],
   [
     "extreme",
@@ -13817,7 +13825,11 @@ const rows = [
     [
       "It is a traditional Yoruba head covering.",
       "It comes in several shapes and styles."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/315064"
+    }
   ],
   [
     "easy",
@@ -13849,7 +13861,11 @@ const rows = [
     [
       "It is often worn with a blouse and head tie.",
       "It is popular for weddings and ceremonies."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.unijos.edu.ng/index.php/ujfaaj/article/download/136/ujfaaj/434#page=5"
+    }
   ],
   [
     "easy",
@@ -13931,7 +13947,11 @@ const rows = [
     [
       "It is commonly sold as street food.",
       "It is often served with groundnuts or pepper sauce."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.horniman.ac.uk/object/ARC/HMG/RS/STANFIELD/544/003/"
+    }
   ],
   [
     "easy",
@@ -13945,7 +13965,11 @@ const rows = [
     [
       "It is a traditional yam-based dish.",
       "The name is associated with Igbo cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/ji-mmiri-oji/"
+    }
   ],
   [
     "easy",
@@ -14609,7 +14633,11 @@ const rows = [
     [
       "It uses guitar, percussion and talking drums.",
       "He helped popularise it internationally."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://copyright.gov.ng/king-sunny-ade/"
+    }
   ],
   [
     "normal",
@@ -14697,7 +14725,11 @@ const rows = [
     [
       "It won the 2013 Nigeria Prize for Literature.",
       "He is also a lawyer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/tade-ipadeola"
+    }
   ],
   [
     "normal",
@@ -16347,7 +16379,11 @@ const rows = [
     [
       "His pilgrimage to Mecca became famous for its wealth.",
       "Timbuktu was an important centre in the empire."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/"
+    }
   ],
   [
     "hard",
@@ -16383,7 +16419,11 @@ const rows = [
     [
       "It developed sophisticated court arts.",
       "Its rulers were known as Obas."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://prm.web.ox.ac.uk/kingdom-benin"
+    }
   ],
   [
     "hard",
