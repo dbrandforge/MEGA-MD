@@ -112,7 +112,9 @@ function difficultyPoints(difficulty) {
 }
 
 function renderClue(prompt) {
-  const text = String(prompt || '').trim().replace(/[?؟]+$/, '');
+  const original = String(prompt || '').trim();
+  if (/_{3,}|\bdash\b/i.test(original)) return original.replace(/\bdash\b/gi, '_____');
+  const text = original.replace(/[?؟]+$/, '');
   let match;
 
   match = text.match(/^Which (.+?) (is|was|are|were) (.+)$/i);
@@ -123,6 +125,10 @@ function renderClue(prompt) {
   match = text.match(/^On what (date|day|year|month) did (.+)$/i);
   if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
 
+  match = text.match(/^In which (?:Nigerian )?state is (.+?) located$/i);
+  if (match) return 'The state where ' + match[1] + ' is located is _____.';
+  match = text.match(/^In which (.+?) area is (.+?) located$/i);
+  if (match) return 'The ' + match[1] + ' area where ' + match[2] + ' is located is _____.';
   match = text.match(/^In which (city|country|state) is (.+?) located$/i);
   if (match) return match[2] + ' is located in _____.';
   match = text.match(/^In which (city|country|state) is (.+)$/i);
@@ -132,6 +138,10 @@ function renderClue(prompt) {
   match = text.match(/^In which (year|month|date) was (.+)$/i);
   if (match) return 'The ' + match[2] + ' took place in _____.';
 
+  match = text.match(/^What is (.+?) commonly abbreviated as$/i);
+  if (match) return match[1] + ' is commonly abbreviated as _____.';
+  match = text.match(/^What is (.+?) called$/i);
+  if (match) return match[1] + ' is called _____.';
   match = text.match(/^What is (.+)$/i);
   if (match) return match[1] + ' is _____.';
   match = text.match(/^What was (.+)$/i);
@@ -148,8 +158,14 @@ function renderClue(prompt) {
   match = text.match(/^Who (.+)$/i);
   if (match) return 'The person who ' + match[1].replace(/[.]$/, '') + ' is _____.';
 
-  match = text.match(/^How many (.+?) (make up|were created in|does|did|has|have) (.+)$/i);
-  if (match) return 'The number of ' + match[1] + ' ' + match[2] + ' ' + match[3] + ' is _____.';
+  match = text.match(/^How many (.+?) make up (.+)$/i);
+  if (match) return 'The number of ' + match[1] + ' in ' + match[2] + ' is _____.';
+  match = text.match(/^How many (.+?) does (.+?) have$/i);
+  if (match) return 'The number of ' + match[1] + ' in ' + match[2] + ' is _____.';
+  match = text.match(/^How many (.+?) has (.+?) won (.+)$/i);
+  if (match) return 'The number of ' + match[1] + ' ' + match[2] + ' has won ' + match[3] + ' is _____.';
+  match = text.match(/^How many (.+?) were created in (.+)$/i);
+  if (match) return 'The number of ' + match[1] + ' created in ' + match[2] + ' is _____.';
   match = text.match(/^Why (.+)$/i);
   if (match) return 'The reason ' + match[1] + ' is _____.';
 
