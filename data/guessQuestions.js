@@ -300,7 +300,11 @@ const rows = [
     [
       "She became Nigeria’s first individual Olympic gold medallist.",
       "Her winning jump was 7.12 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/9030784"
+    }
   ],
   [
     "easy",
@@ -1018,7 +1022,11 @@ const rows = [
     [
       "She also won silver in the 4 × 400 metres relay.",
       "Her individual event is one lap of the track."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/65065"
+    }
   ],
   [
     "normal",
@@ -1484,7 +1492,11 @@ const rows = [
     [
       "The team included Olapade Adeniken and Davidson Ezinwa.",
       "The final was held at the 1992 Olympics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/results/64093"
+    }
   ],
   [
     "hard",
@@ -1937,7 +1949,11 @@ const rows = [
     [
       "The championships were held in Seville.",
       "She later represented Spain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6939522?eventId=10229522"
+    }
   ],
   [
     "extreme",
@@ -1951,7 +1967,11 @@ const rows = [
     [
       "The championships were held in Moscow.",
       "She also won bronze in the 200 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7003368?eventId=10229528"
+    }
   ],
   [
     "extreme",
@@ -1965,7 +1985,11 @@ const rows = [
     [
       "The championships were held in Rome.",
       "He also held the African record for the event for many years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6986221?eventId=10229631"
+    }
   ],
   [
     "extreme",
@@ -6448,7 +6472,11 @@ const rows = [
     [
       "The championship was held in Helsinki.",
       "His event is contested in three consecutive phases of a jump."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/results/world-athletics-championships/1983/1st-iaaf-world-championships-in-athletics-6988504/men/triple-jump/final/result"
+    }
   ],
   [
     "hard",
@@ -6552,7 +6580,11 @@ const rows = [
     [
       "The first two came at Atlanta 1996.",
       "The third was awarded to the men’s 4 × 400 metres relay after a later disqualification."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "easy",
@@ -8109,7 +8141,11 @@ const rows = [
     [
       "She won in Eugene, Oregon.",
       "Her winning time was 12.06 seconds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7137279?eventId=10229522"
+    }
   ],
   [
     "extreme",
@@ -9191,7 +9227,11 @@ const rows = [
     [
       "She was a leading Nigerian quarter-miler.",
       "She won Olympic medals in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
+    }
   ],
   [
     "hard",
@@ -9245,14 +9285,19 @@ const rows = [
     "sport",
     "nigeria",
     "Which Nigerian athlete won the men’s 100 metres at the 1998 African Championships?",
-    "Davidson Ezinwa",
+    "Seun Ogunkoya",
     [
-      "ezinwa"
+      "seun ogunkoya",
+      "ogunkoya"
     ],
     [
-      "He was a prominent Nigerian sprinter.",
-      "He competed at the 1996 Olympics."
-    ]
+      "He won the final in 9.94 seconds in Dakar.",
+      "He finished ahead of Frank Fredericks of Namibia."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/ogunkoya-does-it-again-in-dakar-100m-1"
+    }
   ],
   [
     "extreme",
@@ -9505,7 +9550,11 @@ const rows = [
     [
       "The championships were held in Moscow.",
       "She also won long jump silver at the same event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7003368?eventId=10229510"
+    }
   ],
   [
     "extreme",
