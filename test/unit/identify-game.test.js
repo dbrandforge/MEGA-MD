@@ -264,7 +264,7 @@ describe('GUESS game', () => {
       'Who scored Nigeria’s winning goal in the 1996 Olympic men’s football final against Argentina?',
       'Which Nigerian hurdler won the women’s 100 metres hurdles at the 1999 All-Africa Games?',
       'Which weight division did Nojim Maiyegun compete in when he won Olympic bronze at Tokyo 1964?',
-      'In which Nigerian state is the village of Nok, from which the Nok culture takes its name?',
+      'Which Nigerian state is home to Nok village, from which the Nok culture takes its name?',
       'Which Nok archaeological site is known for some of Nigeria’s earliest iron-smelting furnaces?',
       'Who first discovered the Igbo-Ukwu bronzes while digging a water cistern in 1938?',
       'Which archaeologist led the major excavations at Igbo-Ukwu from 1959 to 1960?',
