@@ -7963,14 +7963,14 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian playwright won the 2014 Nigeria Prize for Literature with the play Iredi War?",
+    "Which Nigerian playwright developed the dramatic theory known as folkism?",
     "Sam Ukala",
     [
       "ukala"
     ],
     [
-      "The winning work was a play.",
-      "The award cycle was for drama."
+      "He based plays on indigenous history, culture and folktales.",
+      "He won the 2014 Nigeria Prize with Iredi War."
     ]
   ],
   [
