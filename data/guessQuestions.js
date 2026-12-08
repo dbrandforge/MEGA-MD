@@ -8564,8 +8564,8 @@ const rows = [
   [
     "normal",
     "history",
-    "nigeria",
-    "Which Nigerian nationalist founded the newspaper The Comet?",
+    "international",
+    "Which Egyptian-born Pan-Africanist founded the Lagos newspaper The Comet?",
     "Duse Mohammed Ali",
     [
       "duse mohammed ali"
