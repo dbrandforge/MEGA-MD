@@ -2121,7 +2121,6 @@ const rows = [
       "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
     }
   ],
-  ],
   [
     "extreme",
     "geography",
