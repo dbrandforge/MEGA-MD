@@ -2105,15 +2105,22 @@ const rows = [
       "sourceUrl": "https://www.hrw.org/reports/1996/Nigeria.htm"
     }
   ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "What is the approximate elevation of Gangirwal, the highest point in the Gotel Mountains?",
+    "2,400 metres",
     ["2400 metres", "2,400 m", "2400 m"],
     [
-      "It is in the Shebshi Mountains.",
-      "It lies in Taraba State near the Cameroon border."
+      "It is in the Gotel Mountains near the Nigeria–Cameroon border.",
+      "It is the highest point in the Gotel mountain area."
     ],
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEB5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
     }
+  ],
   ],
   [
     "extreme",
