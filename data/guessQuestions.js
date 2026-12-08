@@ -4302,7 +4302,11 @@ const rows = [
     [
       "It is a smooth maize porridge.",
       "It is often served with bean cakes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mdpi.com/2311-5637/11/2/103"
+    }
   ],
   [
     "easy",
@@ -4316,7 +4320,11 @@ const rows = [
     [
       "It is often eaten with a swallow.",
       "Its key vegetable is green and seeded."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/miyan-kubewa/"
+    }
   ],
   [
     "easy",
@@ -4331,7 +4339,11 @@ const rows = [
     [
       "It is often served as a side dish.",
       "The plantain is sliced before frying."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/dodo/"
+    }
   ],
   [
     "easy",
@@ -4346,7 +4358,11 @@ const rows = [
     [
       "It is used to season soups and stews.",
       "It has a distinctive fermented aroma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/iru/"
+    }
   ],
   [
     "easy",
@@ -4360,7 +4376,11 @@ const rows = [
     [
       "It can imitate the tones of speech.",
       "It is played with a curved stick."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://encyclopedia.ac/culture/culture-others/talking-drum/"
+    }
   ],
   [
     "easy",
@@ -4374,7 +4394,11 @@ const rows = [
     [
       "It takes place in Cross River State.",
       "It is often called Africa’s biggest street party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://carnival.crossriverstate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -4388,7 +4412,11 @@ const rows = [
     [
       "It is in Ogun State.",
       "Its name is associated with refuge and shelter."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -4402,7 +4430,11 @@ const rows = [
     [
       "It overlooks Nigeria’s capital city.",
       "Several government buildings are nearby."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.visitabuja.org/district/asokoro/"
+    }
   ],
   [
     "easy",
@@ -4416,7 +4448,11 @@ const rows = [
     [
       "They wear Nigeria’s national colours.",
       "They are governed by the Nigeria Football Federation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-africa-cup-of-nations/news/nigeria-super-eagles-looking-high/"
+    }
   ],
   [
     "easy",
@@ -4430,7 +4466,11 @@ const rows = [
     [
       "They have won multiple continental titles.",
       "They represent Nigeria in women’s international football."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://app-caf-subscriber-prod-002.azurewebsites.net/caf-womens-africa-cup-of-nations/news/totalenergies-caf-womens-afcon-2026-nigeria-ready-to-defend-their-continental-crown/"
+    }
   ],
   [
     "easy",
@@ -4446,7 +4486,11 @@ const rows = [
     [
       "His birth name is Innocent Idibia.",
       "The song became a major hit in the 2000s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/1638736953"
+    }
   ],
   [
     "easy",
@@ -4460,7 +4504,11 @@ const rows = [
     [
       "She is known for energetic Afropop performances.",
       "The song became popular across Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=C_XkTKoDI18"
+    }
   ],
   [
     "easy",
@@ -4475,7 +4523,11 @@ const rows = [
     [
       "He is associated with YBNL Nation.",
       "He is known for Yoruba and English rap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://old.afropop.org/articles/olamide-seizes-the-day"
+    }
   ],
   [
     "easy",
@@ -4489,7 +4541,11 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "The festival features horsemen and royal processions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "easy",
@@ -4504,7 +4560,11 @@ const rows = [
     [
       "Its symbol is ₦.",
       "It is divided into 100 kobo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "easy",
@@ -4519,7 +4579,11 @@ const rows = [
     [
       "It flows through West Africa.",
       "It meets the Benue at Lokoja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://foreignaffairs.gov.ng/nigeria/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -4534,7 +4598,11 @@ const rows = [
     [
       "They are spoken across different regions of the country.",
       "English is Nigeria’s official language."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6672f27c7d0f95cd08d0db58/Nigeria_Toponymic_Factfile.pdf#page=1"
+    }
   ],
   [
     "normal",
@@ -4549,7 +4617,11 @@ const rows = [
     [
       "It is associated with the ancient Benin Kingdom.",
       "It is an extensive earthwork system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city/"
+    }
   ],
   [
     "normal",
@@ -4563,7 +4635,11 @@ const rows = [
     [
       "It is a cultural landscape in northeastern Nigeria.",
       "Its traditional settlement layout and stone structures are part of its heritage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "normal",
@@ -4577,7 +4653,11 @@ const rows = [
     [
       "The caliphate was established in the early nineteenth century.",
       "Usman dan Fodio was its founding leader."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=61"
+    }
   ],
   [
     "normal",
@@ -4592,7 +4672,11 @@ const rows = [
     [
       "He was a Fulani Islamic scholar and reformer.",
       "The caliphate became a major West African state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sokotostate.gov.ng/history-of-sokoto/religion/"
+    }
   ],
   [
     "normal",
@@ -4606,7 +4690,11 @@ const rows = [
     [
       "It was her debut novel.",
       "It explores family, religion and political change."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/purple-hibiscus/"
+    }
   ],
   [
     "normal",
@@ -4620,7 +4708,11 @@ const rows = [
     [
       "He won the Nobel Prize in Literature.",
       "The play is set in a Yoruba village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.britishcouncil.org/bib/10718"
+    }
   ],
   [
     "normal",
@@ -4635,7 +4727,11 @@ const rows = [
     [
       "Independence Day is marked on 1 October.",
       "Nigeria became a republic three years later."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "normal",
@@ -4650,13 +4746,17 @@ const rows = [
     [
       "It commemorates independence in 1960.",
       "It is a national public holiday."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "normal",
     "geography",
     "nigeria",
-    "Which Nigerian mountain is widely identified as the country’s highest peak?",
+    "Which peak is located in the Gotel Mountains in Taraba State near the Cameroon border?",
     "Chappal Waddi",
     [
       "gangirwal"
@@ -4664,7 +4764,11 @@ const rows = [
     [
       "It is in the Mambilla Plateau area.",
       "It lies within Taraba State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BEBE5BDA21DE0FF6BCA106AE05B85783/S0030605304000511a.pdf/an_assessment_of_changes_in_the_montane_forests_of_taraba_state_nigeria_over_the_past_30_years.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -4678,7 +4782,11 @@ const rows = [
     [
       "The tradition is prominent in Cross River and Akwa Ibom.",
       "Ekpe is also associated with Ibibio and related communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ojs.unm.ac.id/sosialisasi/article/view/14492"
+    }
   ],
   [
     "normal",
@@ -4692,7 +4800,11 @@ const rows = [
     [
       "The festival honours the river goddess Osun.",
       "It is held in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/list/1118/"
+    }
   ],
   [
     "normal",
@@ -4707,13 +4819,17 @@ const rows = [
     [
       "He was a major figure in the development of Fuji.",
       "He was widely known as the father of Fuji music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/17411912.2023.2260405"
+    }
   ],
   [
     "normal",
     "artist",
     "nigeria",
-    "Which Nigerian highlife musician was popularly known as the Oriental Brothers’ frontman and released many Igbo highlife recordings?",
+    "Which Nigerian highlife musician left the Oriental Brothers in 1980 to form his own ensemble?",
     "Dr Sir Warrior",
     [
       "sir warrior",
@@ -4722,7 +4838,11 @@ const rows = [
     [
       "He was associated with Oriental Brothers International Band.",
       "He was a major Igbo highlife musician."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.allmusic.com/artist/oriental-brothers-international-mn0000483604"
+    }
   ],
   [
     "normal",
