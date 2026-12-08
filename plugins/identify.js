@@ -122,10 +122,17 @@ function renderClue(prompt) {
   match = text.match(/^Which (.+?) (.+)$/i);
   if (match) return 'The ' + match[1] + ' that ' + match[2] + ' is _____.';
 
+  match = text.match(/^On what (date|day|year|month) does (.+?) ([a-z]+) (.+)$/i);
+  if (match) {
+    const verb = match[3].toLowerCase();
+    const thirdPerson = /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + 'ies'
+      : /(s|x|ch|sh|o)$/.test(verb) ? verb + 'es' : verb + 's';
+    return 'The ' + match[1].toLowerCase() + ' on which ' + match[2] + ' ' + thirdPerson + ' ' + match[4] + ' is _____.';
+  }
   match = text.match(/^On what (date|day|year|month) did (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is ____: ' + match[2] + '.';
 
-  match = text.match(/^In which (?:Nigerian )?state is (.+?) located$/i);
+  match = text.match(/^In which (?:Nigerian )?state (?:is|are) (.+?) located$/i);
   if (match) return 'The state where ' + match[1] + ' is located is _____.';
   match = text.match(/^In which (.+?) area is (.+?) located$/i);
   if (match) return 'The ' + match[1] + ' area where ' + match[2] + ' is located is _____.';
@@ -134,9 +141,9 @@ function renderClue(prompt) {
   match = text.match(/^In which (city|country|state) is (.+)$/i);
   if (match) return match[2] + ' is in _____.';
   match = text.match(/^In (?:which|what) (year|date|month) did (.+)$/i);
-  if (match) return 'The ' + match[1].toLowerCase() + ' when ' + match[2] + ' was _____.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' for this event is ____: ' + match[2] + '.';
   match = text.match(/^In which (year|month|date) was (.+)$/i);
-  if (match) return 'The ' + match[2] + ' took place in _____.';
+  if (match) return 'The ' + match[1].toLowerCase() + ' associated with this event is ____: ' + match[2] + '.';
 
   match = text.match(/^What is (.+?) commonly abbreviated as$/i);
   if (match) return match[1] + ' is commonly abbreviated as _____.';
