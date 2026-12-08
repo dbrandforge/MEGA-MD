@@ -27,7 +27,7 @@ export default {
   aliases: ['grank', 'gameranking', 'gameleaderboard'],
   category: 'games',
   description: 'Show an all-time top ten leaderboard for Trivia, Maths, Hangman or GUESS.',
-  usage: '.gamerank trivia|math|hangman',
+  usage: '.gamerank trivia|math|hangman|identify',
   groupOnly: true,
   async handler(sock, message, args, context) {
     const chatId = context.chatId || message.key.remoteJid;
