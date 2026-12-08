@@ -3378,7 +3378,7 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "Which Nigerian snack is made by frying ripe plantain slices?",
+    "Which Nigerian side dish is made by frying ripe plantain slices?",
     "Dodo",
     [
       "fried plantain",
@@ -4442,7 +4442,7 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "Which Nigerian dish is made from beans cooked into a soft, seasoned pudding?",
+    "Which Nigerian dish of soft mashed beans is served with a spicy pepper sauce?",
     "Ewa agoyin",
     [
       "ewa aganyin"
@@ -4456,7 +4456,7 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "What is the name of the popular Nigerian snack made from cassava dough and often eaten with soup?",
+    "Which Nigerian swallow is made from fermented cassava dough and served with soup?",
     "Fufu",
     [
       "akpu",
@@ -5397,13 +5397,14 @@ const rows = [
     "food",
     "nigeria",
     "Which Nigerian dish is a spicy, peppery broth traditionally prepared with assorted meat and local spices?",
-    "Nkwobi",
+    "Pepper soup",
     [
-      "ukwu"
+      "pepper soup",
+      "nigerian pepper soup"
     ],
     [
-      "It is often served as a special delicacy.",
-      "It is commonly made with cow foot."
+      "It can be prepared with goat meat, chicken or fish.",
+      "Its flavour comes from a blend of local spices."
     ]
   ],
   [
