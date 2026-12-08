@@ -53,7 +53,7 @@ describe('GUESS game', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
     expect(reviewed).toHaveLength(54);
-    expect(reviewed.every(question => /^https?:\\/\\//i.test(question.sourceUrl || ''))).toBe(true);
+    expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
     expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 54);
   });
 
