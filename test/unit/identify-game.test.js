@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(389);
+    expect(reviewed).toHaveLength(419);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 389);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 419);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -118,6 +118,17 @@ describe('GUESS game', () => {
     expect(constitution.answer).toBe('Richards Constitution');
     const snack = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian street snack is made from roasted corn?');
     expect(snack.answer).toBe('Roasted corn');
+  });
+
+  it('verifies source-reviewed Nigerian food, language, heritage and music clues', () => {
+    const pap = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian breakfast food is made from fermented maize and is often eaten with akara?');
+    expect(pap.answer).toBe('Pap');
+    const languages = GUESS_QUESTIONS.find(item => item.prompt === 'Which three languages are commonly described as Nigeria’s major indigenous languages?');
+    expect(languages.answer).toBe('Hausa, Igbo and Yoruba');
+    const peak = GUESS_QUESTIONS.find(item => item.prompt === 'Which peak is located in the Gotel Mountains in Taraba State near the Cameroon border?');
+    expect(peak.answer).toBe('Chappal Waddi');
+    const warrior = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian highlife musician left the Oriental Brothers in 1980 to form his own ensemble?');
+    expect(warrior.answer).toBe('Dr Sir Warrior');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
