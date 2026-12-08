@@ -7610,14 +7610,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the men’s 400 metres at the 2004 Athens Olympics?",
+    "Which Nigerian runner anchored the men’s 4 × 400 metres relay team to bronze at the 2004 Athens Olympics?",
     "Enefiok Udo-Obong",
     [
       "udo obong"
     ],
     [
-      "He was part of the 4 × 400 metres relay team that won bronze.",
-      "He had won relay gold in 2000."
+      "He ran the anchor leg in the relay final.",
+      "Nigeria finished third behind the United States and Australia."
     ]
   ],
   [
@@ -7666,14 +7666,15 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won gold in the women’s 400 metres hurdles at the 2018 Commonwealth Games?",
-    "Ejiroba Okoro",
+    "Which Nigerian hurdler finished sixth in the women’s 400 metres hurdles final at the 2018 Commonwealth Games?",
+    "Glory Onome Nathaniel",
     [
-      "ejiroba"
+      "glory nathaniel",
+      "glory onome"
     ],
     [
-      "The Games were held on the Gold Coast.",
-      "She represented Nigeria in athletics."
+      "She clocked 56.39 seconds in the final.",
+      "Jamaica’s Janieve Russell won the race."
     ]
   ],
   [
@@ -7973,17 +7974,7 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won silver in the men’s 4 × 400 metres relay at the 1996 Atlanta Olympics?",
-    "Nigeria men’s 4 × 400 metres relay team",
-    [
-      "nigeria 4x400 relay"
-    ],
-    [
-      "The team finished behind the United States.",
-      "The race was held at the Centennial Olympic Stadium."
-    ]
-  ],
-  [
+       [
     "extreme",
     "sport",
     "nigeria",
