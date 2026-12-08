@@ -2022,10 +2022,10 @@ const rows = [
     "easy",
     "artist",
     "nigeria",
-    "Which Nigerian singer is known for the song African Queen?",
-    "2Baba",
-    ["2face","2face idibia"],
-    ["His birth name is Innocent Idibia.","The song helped make him widely known across Africa."]
+    "Which Nigerian singer is known for the song Joromi?",
+    "Sir Victor Uwaifo",
+    ["victor uwaifo"],
+    ["He was also a sculptor and professor.","He was a prominent highlife musician."]
   ],
   [
     "easy",
@@ -2688,10 +2688,10 @@ const rows = [
     "extreme",
     "personality",
     "nigeria",
-    "Which Nigerian diplomat was the first African to become Secretary-General of the United Nations?",
-    "None",
-    [""],
-    ["No Nigerian has held the office.","The first African UN Secretary-General was Egypt’s Boutros Boutros-Ghali."]
+    "Which Nigerian diplomat served as the first African Secretary-General of the Commonwealth?",
+    "Emeka Anyaoku",
+    ["chief emeka anyaoku"],
+    ["He held the office from 1990 to 2000.","He was born in Obosi, Anambra State."]
   ],
   [
     "extreme",
@@ -2796,10 +2796,10 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 400 metres gold at the 1996 Atlanta Olympics?",
-    "No Nigerian athlete",
-    ["none"],
-    ["Nigeria’s individual athletics gold at those Games came from Chioma Ajunwa in long jump.","The question tests the event distinction."]
+    "Which Nigerian athlete won the women’s long jump gold medal at the 1996 Atlanta Olympics?",
+    "Chioma Ajunwa",
+    ["chioma"],
+    ["She became Nigeria’s first individual Olympic gold medallist.","She competed in athletics."]
   ],
   [
     "extreme",
