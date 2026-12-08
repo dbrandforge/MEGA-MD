@@ -7,6 +7,7 @@ import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { checkBirthdayGreetings } from '../lib/birthdayService.js';
 import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
+import { sendGroupAll } from '../lib/groupMentions.js';
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -225,7 +226,7 @@ async function deliverTimedMuteExpiryNotice(sock, chatId, noticeId) {
         if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'sending', attempts, lastAttemptAt:Date.now() })) {
             throw new Error('Timed-mute notice attempt could not be recorded.');
         }
-        await sock.sendMessage(chatId,{text:notice.text});
+        await sendGroupAll(sock, chatId, notice.text);
         if (!await store.saveSettingVerified(chatId, TIMED_MUTE_NOTICE_KEY, { ...notice, status:'delivered', attempts, deliveredAt:Date.now() })) {
             throw new Error('Timed-mute notice delivery could not be recorded.');
         }
