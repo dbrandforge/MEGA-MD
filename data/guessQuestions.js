@@ -16115,7 +16115,11 @@ const rows = [
     [
       "The theorems concern limits of formal mathematical systems.",
       "He published them in 1931."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.stanford.edu/entries/goedel/index.html"
+    }
   ],
   [
     "hard",
@@ -16129,7 +16133,11 @@ const rows = [
     [
       "The model is foundational to theoretical computer science.",
       "He described it in 1936."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.sydney.edu.au/entries/computing-history/"
+    }
   ],
   [
     "hard",
@@ -16157,7 +16165,11 @@ const rows = [
     [
       "He was a British physicist.",
       "The discovery helped explain atomic nuclei."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2007/05/may-1932-chadwick-discovery-neutron"
+    }
   ],
   [
     "hard",
@@ -16171,7 +16183,11 @@ const rows = [
     [
       "He was a German meteorologist.",
       "He published the idea in 1912."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubs.usgs.gov/gip/dynamic/historical.html"
+    }
   ],
   [
     "hard",
@@ -16185,7 +16201,11 @@ const rows = [
     [
       "He was an American geologist.",
       "His work helped support plate tectonics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubs.usgs.gov/gip/dynamic/HHH.html"
+    }
   ],
   [
     "hard",
@@ -16199,7 +16219,11 @@ const rows = [
     [
       "He was a German chemist.",
       "He proposed the ring structure in the nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.efmc-asmc.org/v2/page/kekule/f1.html"
+    }
   ],
   [
     "hard",
@@ -16213,7 +16237,11 @@ const rows = [
     [
       "He received the 1921 Nobel Prize in Physics.",
       "His explanation treated light as quantised energy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "hard",
@@ -16227,7 +16255,11 @@ const rows = [
     [
       "He was a German-born British astronomer.",
       "He originally thought it might be a comet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/uranus/exploration/"
+    }
   ],
   [
     "hard",
@@ -16241,7 +16273,11 @@ const rows = [
     [
       "His calculations guided the 1846 discovery.",
       "Johann Galle observed the planet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ssd.jpl.nasa.gov/planets/discovery.html"
+    }
   ],
   [
     "hard",
@@ -16483,7 +16519,11 @@ const rows = [
     [
       "It divides Buda and Pest historically.",
       "It flows through several European capitals."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.icpdr.org/danube-basin/countries/hungary"
+    }
   ],
   [
     "hard",
@@ -16497,7 +16537,11 @@ const rows = [
     [
       "The range lies between the Black and Caspian seas.",
       "Mount Elbrus is in Russia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/mt-elbrus-caucasus-range-2941/"
+    }
   ],
   [
     "hard",
@@ -17068,7 +17112,11 @@ const rows = [
     [
       "He developed the method of forcing.",
       "He received the Fields Medal in 1966."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://plato.stanford.edu/archives/spr2014/entries/set-theory/"
+    }
   ],
   [
     "extreme",
@@ -17096,7 +17144,11 @@ const rows = [
     [
       "The theorem describes the asymptotic distribution of primes.",
       "The proof appeared in 1896."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Vallee_Poussin/"
+    }
   ],
   [
     "extreme",
@@ -17110,7 +17162,11 @@ const rows = [
     [
       "He developed calculus independently of Newton.",
       "The elongated S represents the Latin summa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://dynref.engr.illinois.edu/rvc_Child_1920.pdf#page=172"
+    }
   ],
   [
     "extreme",
@@ -17138,7 +17194,11 @@ const rows = [
     [
       "It explains the structure of electron shells.",
       "He received the 1945 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.ethz.ch/en/collections-and-archives/short-portraits/pauli-wolfgang.html"
+    }
   ],
   [
     "extreme",
@@ -17152,7 +17212,11 @@ const rows = [
     [
       "The discovery was made in 1964.",
       "They shared the 1978 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nature.com/articles/d41586-024-00555-1"
+    }
   ],
   [
     "extreme",
@@ -17166,7 +17230,11 @@ const rows = [
     [
       "He measured the parallax of 61 Cygni in 1838.",
       "The measurement provided direct evidence of stellar distances."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://openstax.org/books/astronomy/pages/19-2-surveying-the-stars"
+    }
   ],
   [
     "extreme",
@@ -17180,7 +17248,11 @@ const rows = [
     [
       "He worked at Lowell Observatory.",
       "Pluto was reclassified as a dwarf planet in 2006."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2009/03/tombaugh-discovery-pluto-1930"
+    }
   ],
   [
     "extreme",
@@ -17208,7 +17280,11 @@ const rows = [
     [
       "He published an early periodic table in 1869.",
       "He left gaps for elements not yet identified."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/history/about"
+    }
   ],
   [
     "extreme",
@@ -17223,7 +17299,11 @@ const rows = [
     [
       "She won Nobel Prizes in two scientific fields.",
       "Her work helped establish the science of radioactivity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mariecurie.org.uk/about-us/our-history/marie-curie-the-scientist"
+    }
   ],
   [
     "extreme",
