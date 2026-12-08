@@ -6830,7 +6830,7 @@ const rows = [
     "hard",
     "artist",
     "nigeria",
-    "Which Nigerian rapper released the album YBNL in 2012?",
+    "Which Nigerian rapper released the album YBNL?",
     "Olamide",
     [
       "olamide adedeji"
@@ -6838,7 +6838,11 @@ const rows = [
     [
       "He founded YBNL Nation.",
       "He is known for Yoruba-language rap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/ybnl/1368234343"
+    }
   ],
   [
     "hard",
@@ -6852,7 +6856,11 @@ const rows = [
     [
       "He was a prolific striker.",
       "He scored Nigeria’s first World Cup goal in 1994."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/news/rich-history-of-the-caf-men-s-player-of-the-year-award/"
+    }
   ],
   [
     "hard",
@@ -6866,7 +6874,11 @@ const rows = [
     [
       "It is often paired with nono.",
       "The millet dough is shaped into balls before cooking."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1081/JFP-200048095"
+    }
   ],
   [
     "hard",
@@ -6881,7 +6893,11 @@ const rows = [
     [
       "It can be prepared with goat meat, chicken or fish.",
       "Its flavour comes from a blend of local spices."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/goat-pepper-soup/"
+    }
   ],
   [
     "hard",
@@ -6895,13 +6911,17 @@ const rows = [
     [
       "It is often served in bars and restaurants.",
       "It is associated with southeastern Nigerian cuisine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/nkwobi/"
+    }
   ],
   [
     "hard",
     "car",
     "international",
-    "Which Italian automaker makes the 911 and Cayenne?",
+    "Which German automaker makes the 911 and Cayenne?",
     "Porsche",
     [
       "porsche ag"
@@ -6909,7 +6929,11 @@ const rows = [
     [
       "Its headquarters are in Stuttgart, Germany.",
       "The 911 is one of its best-known models."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.porsche.com/international/models/"
+    }
   ],
   [
     "hard",
@@ -6923,13 +6947,17 @@ const rows = [
     [
       "It is in western Asia.",
       "The official international use of the name Iran was adopted in 1935."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6968c9343f43dfed1544b093/Iran_Toponymic_Factfile.pdf#page=1"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which colonial administrator chaired the 1950 constitutional conference that preceded the Macpherson Constitution?",
+    "Which Nigerian governor initiated the process that led to the 1950 Ibadan Constitutional Conference?",
     "John Macpherson",
     [
       "sir john macpherson"
@@ -6937,13 +6965,17 @@ const rows = [
     [
       "He was Governor of Nigeria.",
       "The constitution was named after him."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.co.za/doi/10.18820/24150509/SJCH47.v1.3"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian political party won the 1959 federal election and formed the first independent government?",
+    "Which Nigerian political party won the most seats in the 1959 federal election?",
     "Northern People's Congress",
     [
       "npc"
@@ -6951,7 +6983,11 @@ const rows = [
     [
       "It was led by Ahmadu Bello and Tafawa Balewa.",
       "Its initials were NPC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digital.library.unt.edu/ark%3A/67531/metadc662998/m2/1/high_res_d/1002773522-Abegunrin.pdf#page=97"
+    }
   ],
   [
     "extreme",
@@ -6965,7 +7001,11 @@ const rows = [
     [
       "It was led by Obafemi Awolowo.",
       "The NPC and NCNC formed the governing coalition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nou.edu.ng/coursewarecontent/POL221.pdf#page=93"
+    }
   ],
   [
     "extreme",
@@ -6979,7 +7019,11 @@ const rows = [
     [
       "It was strongest in the Western Region.",
       "Its leader was a prominent nationalist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Awolowo.html"
+    }
   ],
   [
     "extreme",
@@ -6993,7 +7037,11 @@ const rows = [
     [
       "The committee’s work informed the 1979 Constitution.",
       "He was a leading Nigerian lawyer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/650/The%20Issues%20of%20Political%20Instability%20in%20Nigeria-Matankari%20T.%20Ibrahim.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "extreme",
@@ -7008,7 +7056,11 @@ const rows = [
     [
       "She took office in 2021.",
       "She previously served as Nigeria’s finance minister."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wto.org/english/thewto_e/dg_e/dg_e.htm"
+    }
   ],
   [
     "extreme",
@@ -7028,7 +7080,7 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian constitutional conference produced the 1979 presidential system of government?",
+    "Which bodies prepared and debated the draft that became Nigeria’s 1979 Constitution?",
     "Constitution Drafting Committee and Constituent Assembly",
     [
       "1978 constituent assembly"
@@ -7036,7 +7088,11 @@ const rows = [
     [
       "The 1979 Constitution established an executive presidency.",
       "The transition was overseen by the military government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/650/The%20Issues%20of%20Political%20Instability%20in%20Nigeria-Matankari%20T.%20Ibrahim.pdf?isAllowed=y&sequence=1#page=26"
+    }
   ],
   [
     "extreme",
@@ -7050,7 +7106,11 @@ const rows = [
     [
       "It was published in 1984.",
       "She is a Nigerian writer and academic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/stillborn-4"
+    }
   ],
   [
     "extreme",
@@ -7064,7 +7124,11 @@ const rows = [
     [
       "It was published in 1976.",
       "He was also a scholar of oral literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/last-duty-4"
+    }
   ],
   [
     "extreme",
@@ -7078,7 +7142,11 @@ const rows = [
     [
       "The book was published in 1976.",
       "It examines African literature and cultural thought."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/myth-literature-and-the-african-world/5D9D4D2F7E7A4C7A8E7A8B5E9C2F6D9A"
+    }
   ],
   [
     "extreme",
@@ -7093,7 +7161,11 @@ const rows = [
     [
       "The wetlands span parts of Jigawa and Yobe States.",
       "They are important for migratory birds."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rsis.ramsar.org/RISapp/files/RISrep/NG1752RIS.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -7125,7 +7197,11 @@ const rows = [
     [
       "It flourished in central Nigeria in the first millennium BCE and CE.",
       "Its terracotta sculptures are among Africa’s earliest known figurative sculptures."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "extreme",
@@ -7140,13 +7216,17 @@ const rows = [
     [
       "Its artistic tradition flourished in present-day Edo State.",
       "The works include cast brass and bronze objects."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/category/benin/"
+    }
   ],
   [
     "extreme",
     "artist",
     "nigeria",
-    "Which Nigerian musician is widely credited with creating the juju music style known as jùjú?",
+    "Which Nigerian musician is often credited as an early pioneer of modern juju music?",
     "Tunde King",
     [
       "isaac olubunmi thomas"
@@ -7154,7 +7234,11 @@ const rows = [
     [
       "He was an early pioneer of Yoruba popular music.",
       "His work helped shape modern juju."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pdfproc.lib.msu.edu/?file=%2FDMC%2FAfrican+Journals%2Fpdfs%2FInstitue+of+African+Studies+Research+Review%2F1988v4n1%2Fasrv004001008.pdf#page=4"
+    }
   ],
   [
     "extreme",
@@ -7168,7 +7252,11 @@ const rows = [
     [
       "He was also a sculptor and professor.",
       "He was known for the song Joromi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/song/369198297"
+    }
   ],
   [
     "extreme",
@@ -7182,7 +7270,11 @@ const rows = [
     [
       "She represented Nigeria at five Olympic Games.",
       "She won an Olympic bronze medal in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
+    }
   ],
   [
     "extreme",
@@ -7196,7 +7288,11 @@ const rows = [
     [
       "It is also known as palm nut soup.",
       "It is commonly eaten with starch."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/banga-soup/"
+    }
   ],
   [
     "extreme",
@@ -7210,7 +7306,11 @@ const rows = [
     [
       "It is often mixed with palm oil, ugba and spices.",
       "It is commonly served as a cold or room-temperature dish."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/abacha/"
+    }
   ],
   [
     "extreme",
@@ -7224,7 +7324,11 @@ const rows = [
     [
       "Its Spirit of Ecstasy is a famous hood ornament.",
       "The company is headquartered in Goodwood, England."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rolls-roycemotorcars.com/en_US/home.html"
+    }
   ],
   [
     "extreme",
@@ -7238,7 +7342,11 @@ const rows = [
     [
       "It adopted its current name in 1984.",
       "It is a landlocked country in West Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/about-us/member-states/burkina-faso"
+    }
   ],
   [
     "easy",
@@ -7252,7 +7360,11 @@ const rows = [
     [
       "It became Nigeria’s capital in 1991.",
       "It is located in the Federal Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcta.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -7284,7 +7396,11 @@ const rows = [
     [
       "It is widely used in government and formal education.",
       "It was inherited from the colonial period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nerdc.gov.ng/content_manager/pdf_files/national_language_policy.pdf#page=43"
+    }
   ],
   [
     "easy",
