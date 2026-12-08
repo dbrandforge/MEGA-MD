@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const state = vi.hoisted(() => ({ values: new Map() }));
 vi.mock('../../lib/lightweight_store.js', () => ({
   default: {
-    getSettingOrThrow: vi.fn(async (chatId, key) => state.values.get(chatId + ':' + key) ?? null),
+    getSettingOrThrow: vi.fn(async (chatId, key) => structuredClone(state.values.get(chatId + ':' + key) ?? null)),
     saveSettingVerified: vi.fn(async (chatId, key, value) => {
       state.values.set(chatId + ':' + key, structuredClone(value));
       return true;
