@@ -1024,15 +1024,21 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian wrestler won the country’s first Olympic wrestling medal?",
-    "Blessing Oborududu",
+    "In which weight class did Blessing Oborududu win the silver medal at Tokyo 2020?",
+    "68 kg",
     [
-      "oborududu"
+      "68kg",
+      "women's freestyle 68kg",
+      "68 kilograms"
     ],
     [
-      "She won silver at Tokyo 2020.",
-      "She competed in women’s freestyle wrestling."
-    ]
+      "She reached the final of the women’s freestyle event.",
+      "She lost the final to Tamyra Mensah-Stock of the United States."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cms.uww.org/article/wrestletokyo-olympic-games-preview-130kg?page=19"
+    }
   ],
   [
     "normal",
@@ -1905,15 +1911,19 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the men’s 200 metres bronze medal at the 1999 World Championships?",
+    "Which Nigerian sprinter won the men’s 200 metres at the 1996 World Junior Championships?",
     "Francis Obikwelu",
     [
       "obikwelu"
     ],
     [
-      "The championships were held in Seville.",
-      "He later represented Portugal."
-    ]
+      "He won the final in 20.47 seconds in Sydney.",
+      "He completed a sprint double by also winning the 100 metres."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/the-dawn-of-portuguese-sprinting"
+    }
   ],
   [
     "extreme",
@@ -5989,16 +5999,19 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian team won men’s football gold at the 1996 Atlanta Olympics?",
-    "Nigeria Olympic football team",
+    "Which team did Nigeria defeat 4–3 after extra time in the 1996 Olympic men’s football semi-final?",
+    "Brazil",
     [
-      "dream team",
-      "nigeria dream team"
+      "brazilian team"
     ],
     [
-      "The team defeated Argentina in the final.",
-      "It was Nigeria’s first Olympic football gold."
-    ]
+      "The semi-final was played on 31 July 1996.",
+      "Nwankwo Kanu scored Nigeria’s golden goal."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rsssf.org/tablesa/atlanta96.html"
+    }
   ],
   [
     "hard",
@@ -8051,15 +8064,20 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the women’s 4 × 100 metres relay at the 1992 Barcelona Olympics?",
-    "Nigeria women’s 4 × 100 metres relay team",
+    "What time did Nigeria’s women’s 4 × 100 metres relay team run to win bronze at Barcelona 1992?",
+    "42.81 seconds",
     [
-      "nigeria 4x100 relay"
+      "42.81",
+      "42.81s"
     ],
     [
-      "The team included Mary Onyali and Beatrice Utondu.",
-      "It was Nigeria’s first Olympic medal in the women’s relay."
-    ]
+      "The final was held on 8 August 1992.",
+      "Nigeria finished behind the United States and Unified Team."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://media.aws.iaaf.org/competitioninfo/aa0fa9f1-a7d9-4230-a456-d345c39b59d9.pdf#page=75"
+    }
   ],
   [
     "extreme",
@@ -9193,15 +9211,20 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian footballer scored the winning goal in the 1996 Olympic final against Argentina?",
-    "Emmanuel Amunike",
+    "What was the scoreline in Nigeria’s men’s football final against Argentina at Atlanta 1996?",
+    "3–2",
     [
-      "amunike"
+      "3-2",
+      "three two"
     ],
     [
-      "The final ended 3–2.",
-      "He scored in the 90th minute."
-    ]
+      "The final was played on 3 August 1996.",
+      "Emmanuel Amunike scored Nigeria’s late winning goal."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://datencenter.dfb.de/en/competitions/olympic-games/seasons/1996-in-atlanta/matchday/final"
+    }
   ],
   [
     "hard",
@@ -9488,15 +9511,20 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 4 × 400 metres relay silver at the 1996 Olympics?",
-    "Nigeria women’s 4 × 400 metres relay team",
+    "What time did Nigeria’s women’s 4 × 400 metres relay team record when winning silver at Atlanta 1996?",
+    "3:21.04",
     [
-      "nigeria 4x400 women"
+      "3.21.04",
+      "three minutes twenty one point zero four"
     ],
     [
-      "The team included Falilat Ogunkoya and Fatima Yusuf.",
-      "The final was won by the United States."
-    ]
+      "The final took place on 3 August 1996.",
+      "Nigeria finished second behind the United States."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6961749?eventId=204596"
+    }
   ],
   [
     "extreme",
@@ -10015,15 +10043,19 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete became the first African woman to win an Olympic gold medal in athletics?",
+    "Which Nigerian athlete also represented Nigeria in football at the 1991 FIFA Women’s World Cup before winning Olympic long-jump gold?",
     "Chioma Ajunwa",
     [
       "ajunwa"
     ],
     [
-      "She won the long jump at Atlanta 1996.",
-      "Her winning jump measured 7.12 metres."
-    ]
+      "She played for Nigeria at the 1991 Women’s World Cup in China.",
+      "She later won the women’s long jump at Atlanta 1996."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -10529,29 +10561,38 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won silver in the women’s 4 × 400 metres relay at Atlanta 1996 as part of the quartet with Falilat Ogunkoya?",
-    "Nigeria women’s 4 × 400 metres relay team",
+    "Which Nigerian runner anchored the silver-medal women’s 4 × 400 metres relay team at Atlanta 1996?",
+    "Falilat Ogunkoya",
     [
-      "nigeria 4x400 relay"
+      "falilat ogunkoya-osheku",
+      "ogunkoya"
     ],
     [
-      "The team finished behind the United States.",
-      "The final was held at the 1996 Olympics."
-    ]
+      "She ran the anchor leg in the final.",
+      "Her closing leg helped Nigeria secure the silver medal."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hailstate.com/sports/olympic-games/roster/falilat-ogunkoya/11099"
+    }
   ],
   [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the 200 metres bronze at the 1999 World Championships before later representing Portugal?",
+    "Which Nigerian-born sprinter won the men’s 100 metres silver at the 2004 Athens Olympics while representing Portugal?",
     "Francis Obikwelu",
     [
       "obikwelu"
     ],
     [
-      "The championships were held in Seville.",
-      "He later won European sprint titles."
-    ]
+      "He finished in 9.86 seconds, behind Justin Gatlin.",
+      "He represented Portugal in the Olympic final."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6913163?eventId=10229630"
+    }
   ],
   [
     "extreme",
