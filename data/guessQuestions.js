@@ -14371,8 +14371,20 @@ const rows = [
   ]
 ];
 
-export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
-  id: 'GSS-' + String(index + 1).padStart(4, '0'),
+export const getGuessQuestionId = prompt => {
+  const normalized = String(prompt || '').normalize('NFKD')
+    .replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\\s+/g, ' ');
+  let hash = 0xcbf29ce484222325n;
+  for (const character of normalized) {
+    hash ^= BigInt(character.codePointAt(0));
+    hash = BigInt.asUintN(64, hash * 0x100000001b3n);
+  }
+  return 'GSS-' + hash.toString(16).padStart(16, '0');
+};
+
+export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints]) => Object.freeze({
+  id: getGuessQuestionId(prompt),
   difficulty, category, region, prompt, answer, acceptedAnswers, hints,
   reviewStatus: 'initial-seed'
 })));
