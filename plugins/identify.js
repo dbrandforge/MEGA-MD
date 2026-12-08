@@ -1,12 +1,16 @@
 import store from '../lib/lightweight_store.js';
 import { isGameAllowed } from './daylock.js';
 import { GUESS_QUESTIONS, GUESS_DIFFICULTIES } from '../data/guessQuestions.js';
+import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
+import { sendGroupAll } from '../lib/groupMentions.js';
 
 const STATE_KEY = 'partyGame_identify';
 const RECORD_KEY = 'identifyHighScores';
 const HISTORY_KEY = 'identifyQuestionHistory';
 const QUESTIONS_PER_SESSION = 15;
 const queues = new Map();
+const roundTimers = new Map();
+const ROUND_MS = { easy: 20_000, normal: 30_000, hard: 45_000, extreme: 60_000 };
 const mention = jid => '@' + String(jid || '').split('@')[0].split(':')[0];
 const normalizeAnswer = value => String(value || '')
   .normalize('NFKD')
@@ -54,7 +58,7 @@ export function matchGuessAnswer(question, submitted) {
   if (!answer || !question) return false;
   const accepted = [question.answer, ...(question.acceptedAnswers || [])]
     .map(normalizeAnswer).filter(Boolean);
-  if (accepted.includes(answer)) return true;
+  if (accepted.includes(answer) || accepted.some(candidate => answer.includes(' ' + candidate + ' ') || answer.startsWith(candidate + ' ') || answer.endsWith(' ' + candidate))) return true;
   if (answer.length < 5) return false;
 
   const maxDistance = answer.length >= 10 ? 2 : 1;
@@ -107,13 +111,28 @@ function difficultyPoints(difficulty) {
   return ({ easy: 10, normal: 15, hard: 20, extreme: 25 })[difficulty] || 10;
 }
 
+function renderClue(prompt) {
+  const text = String(prompt || '').trim().replace(/[?؟]+$/, '');
+  let match = text.match(/^Which (.+?) (is|was|are|were) (.+)$/i);
+  if (match) return 'The ' + match[1] + ' that ' + match[2].toLowerCase() + ' ' + match[3] + ' is _____.';
+  match = text.match(/^Which (.+?) (.+)$/i);
+  if (match) return 'The ' + match[1] + ' that ' + match[2] + ' is _____.';
+  match = text.match(/^Who (.+)$/i);
+  if (match) return 'The person who ' + match[1].replace(/[.]$/, '') + ' is _____.';
+  match = text.match(/^In which (year|month|date|city|country|state) (?:did|was|is) (.+)$/i);
+  if (match) return match[2].replace(/\b(did|was|is)\b/i, '').trim() + ' in _____ (' + match[1] + ').';
+  return 'Complete the clue: ' + text + ' — _____.';
+}
+
 function questionText(game) {
   const question = currentQuestion(game);
   if (!question) return 'The question bank has no question for this round.';
+  const remaining = Math.max(0, Math.ceil((Number(game.closesAt || 0) - Date.now()) / 1000));
   return '🇳🇬 *FORGE GUARD — GUESS*\n'
-    + 'Question *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '* · *' + game.difficulty.toUpperCase() + '*\n\n'
-    + question.prompt
-    + '\n\n_Answer with *.identify <your answer>* · Hint: *.identify hint* · Pass: *.identify pass*_';
+    + 'Question *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '* · *' + game.difficulty.toUpperCase() + '*\n'
+    + 'Time: *' + remaining + 's*\n\n'
+    + renderClue(question.prompt)
+    + '\n\n_Reply directly to this question with your guess. One submission per player. First correct answer wins._';
 }
 
 function scoreLines(scores, limit = 10) {
@@ -161,7 +180,7 @@ export default {
   aliases: ['identifygame'],
   category: 'games',
   description: 'Mixed Nigerian-first recognition and deduction guessing game.',
-  usage: '.identify <easy|normal|hard|extreme> | answer <answer> | hint | pass | status | score | leaderboard | stop',
+  usage: '.identify <easy|normal|hard|extreme> | status | score | leaderboard | stop',
   groupOnly: true,
   cooldown: 700,
   async handler(sock, message, args, context) {
@@ -186,7 +205,7 @@ export default {
       if (!access.ok && !controlActions.includes(action)) return send(access.msg);
 
       if (action === 'help' || action === 'rules') {
-        return send('🎯 *GUESS — FORGE GUARD*\n\nA mixed Nigerian-first guessing game. Every question can come from a different subject.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* .identify <answer> (or .identify answer <answer>)\n*Hint:* .identify hint\n*Pass:* .identify pass\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Anyone in the group can answer; there are no assigned turns. Answers accept known aliases and minor spelling variations.');
+        return send('🎯 *GUESS — FORGE GUARD*\n\nA timed, mixed Nigerian-first multiplayer guessing game. Clues are presented as fill-in-the-blank statements.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* Reply directly to the current question with your guess. No answer command, options, hints or passes.\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Easy 20s · Normal 30s · Hard 45s · Extreme 60s. One submission per player per question. The first correct answer wins and immediately advances the game. If nobody answers correctly before time expires, the answer is revealed and the next clue appears.');
       }
 
       if (GUESS_DIFFICULTIES.includes(action)) {
@@ -211,14 +230,14 @@ export default {
           difficulty: action,
           questionIds: selected.map(question => question.id),
           questionIndex: 0,
-          hintLevel: 0,
           scores: {},
           answeredBy: {},
+          submittedBy: {},
           startedAt: Date.now(),
           updatedAt: Date.now()
         };
-        await saveGame(chatId, nextGame);
-        return send('🔥 *GUESS SESSION STARTED*\nDifficulty: *' + action.toUpperCase() + '*\nQuestions: *' + QUESTIONS_PER_SESSION + '*\nParticipation: *OPEN TO EVERYONE*\n\n' + questionText(nextGame));
+        await postNextQuestion(sock, chatId, nextGame, send);
+        return;
       }
 
       if (action === 'leaderboard') {
@@ -236,6 +255,7 @@ export default {
 
       if (action === 'status') {
         if (!game || game.status !== 'active') return send('There is no active GUESS session.');
+        armRoundTimer(sock, chatId, game);
         return send('🎯 *GUESS STATUS*\nQuestion: *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '*\nDifficulty: *' + game.difficulty.toUpperCase() + '*\n\n' + scoreLines(game.scores) + '\n\n' + questionText(game));
       }
 
@@ -252,60 +272,115 @@ export default {
         return send('There is no active GUESS session. Start one with *.identify easy*, *.identify normal*, *.identify hard* or *.identify extreme*.');
       }
 
-      if (action === 'hint') {
-        const question = currentQuestion(game);
-        if (!question) return send('The current question is unavailable.');
-        const hints = question.hints || [];
-        if (game.hintLevel >= hints.length) return send('No more hints are available for this question.');
-        const hint = hints[game.hintLevel];
-        game.hintLevel += 1;
-        game.updatedAt = Date.now();
-        await saveGame(chatId, game);
-        return send('💡 *HINT ' + game.hintLevel + '*\n' + hint + '\n\n' + questionText(game));
-      }
+      return send('GUESS answers are submitted by replying directly to the current question. Use *.identify status* to check the round or *.identify stop* to end the session.');
 
-      if (action === 'pass' || action === 'skip') {
-        const question = currentQuestion(game);
-        if (!question) return finishGame(sock, chatId, game, send);
-        const reveal = '⏭️ The answer was *' + question.answer + '*.';
-        game.questionIndex += 1;
-        game.hintLevel = 0;
-        game.updatedAt = Date.now();
-        if (game.questionIndex >= QUESTIONS_PER_SESSION) {
-          await saveGame(chatId, game);
-          return finishGame(sock, chatId, game, send);
-        }
-        await saveGame(chatId, game);
-        return send(reveal + '\n\n' + questionText(game));
-      }
-
-      const answerActions = ['hint', 'pass', 'skip', 'status', 'score', 'leaderboard', 'stop', 'help', 'rules'];
-      const isAnswerSubmission = action === 'answer' || !answerActions.includes(action);
-      if (isAnswerSubmission) {
-        const submitted = (action === 'answer' ? args.slice(1) : args).join(' ').trim();
-        if (!submitted) return send('Submit an answer: *.identify answer <your answer>*.');
-        const question = currentQuestion(game);
-        if (!question) return finishGame(sock, chatId, game, send);
-        if (!matchGuessAnswer(question, submitted)) {
-          return send('❌ Not quite. Try another answer, request a hint with *.identify hint*, or pass with *.identify pass*.');
-        }
-        const basePoints = difficultyPoints(game.difficulty);
-        const points = Math.max(1, basePoints - (game.hintLevel * 3));
-        game.scores[senderId] = Number(game.scores[senderId] || 0) + points;
-        game.answeredBy[question.id] = senderId;
-        game.questionIndex += 1;
-        game.hintLevel = 0;
-        game.updatedAt = Date.now();
-        if (game.questionIndex >= QUESTIONS_PER_SESSION) {
-          await saveGame(chatId, game);
-          await send('✅ Correct, ' + mention(senderId) + '! *' + question.answer + '* — +' + points + ' points.');
-          return finishGame(sock, chatId, game, send);
-        }
-        await saveGame(chatId, game);
-        return send('✅ Correct, ' + mention(senderId) + '! *' + question.answer + '* — +' + points + ' points.\n\n' + questionText(game));
-      }
-
-      return send('Unknown GUESS action. Use *.identify help* to see the game commands.');
+      return send('Unknown GUESS command. Use *.identify help* to see the available controls.');
     });
   }
+
+function roundDuration(game) {
+  return ROUND_MS[game.difficulty] || ROUND_MS.easy;
+}
+
+async function postNextQuestion(sock, chatId, game, send = null) {
+  if (game.questionIndex >= QUESTIONS_PER_SESSION) {
+    if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
+    roundTimers.delete(chatId);
+    await saveGame(chatId, game);
+    const sendResult = send || (text => sendGroupAll(sock, chatId, text));
+    return finishGame(sock, chatId, game, sendResult);
+  }
+  game.roundToken = String(Date.now()) + '-' + String(game.questionIndex) + '-' + Math.random().toString(36).slice(2,8);
+  game.roundStartedAt = Date.now();
+  game.roundDurationMs = roundDuration(game);
+  game.closesAt = game.roundStartedAt + game.roundDurationMs;
+  game.submittedBy = {};
+  game.updatedAt = Date.now();
+  await saveGame(chatId, game);
+  const sent = await sendGroupAll(sock, chatId,
+    '🔥 *GUESS — QUESTION ' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '*\n'
+    + 'Difficulty: *' + game.difficulty.toUpperCase() + '* · Time: *' + Math.ceil(game.roundDurationMs / 1000) + ' seconds*\n\n'
+    + renderClue(currentQuestion(game)?.prompt || '') + '\n\n_Reply directly to this message with your guess. First correct answer wins._');
+  game.questionMessageId = sent?.key?.id || null;
+  await saveGame(chatId, game);
+  armRoundTimer(sock, chatId, game);
+}
+
+function armRoundTimer(sock, chatId, game) {
+  if (!game || game.status !== 'active' || !game.closesAt || !game.roundToken) return;
+  const existing = roundTimers.get(chatId);
+  if (existing) clearTimeout(existing);
+  const token = game.roundToken;
+  const timer = scheduleGameSessionCallback(sock, async () => {
+    await withQueue(chatId, async () => {
+      const latest = await readGame(chatId);
+      if (!latest || latest.status !== 'active' || latest.roundToken !== token || latest.questionIndex !== game.questionIndex) return;
+      if (Date.now() < latest.closesAt) return armRoundTimer(sock, chatId, latest);
+      const question = currentQuestion(latest);
+      if (!question) {
+        latest.questionIndex = QUESTIONS_PER_SESSION;
+        return postNextQuestion(sock, chatId, latest);
+      }
+      await sendGroupAll(sock, chatId, '⏱️ *TIME UP!*\nThe answer was: *' + question.answer + '*');
+      latest.questionIndex += 1;
+      await postNextQuestion(sock, chatId, latest);
+    });
+  }, Math.max(0, game.closesAt - Date.now()), {
+    isCurrent: async () => {
+      const latest = await readGame(chatId);
+      return Boolean(latest && latest.status === 'active' && latest.roundToken === token);
+    },
+    onFire: () => { if (roundTimers.get(chatId) === timer) roundTimers.delete(chatId); }
+  });
+  roundTimers.set(chatId, timer);
+}
+
+export async function handleIdentifyContinuity(sock, chatId, message, senderId) {
+  if (!chatId?.endsWith('@g.us') || !message || message.key?.fromMe) return false;
+  const contextInfo = message.message?.extendedTextMessage?.contextInfo || {};
+  const quotedId = contextInfo.stanzaId;
+  if (!quotedId) return false;
+  const raw = message.message?.conversation || message.message?.extendedTextMessage?.text
+    || message.message?.imageMessage?.caption || message.message?.videoMessage?.caption || '';
+  const submitted = String(raw).trim();
+  if (!submitted || submitted.startsWith('.')) return false;
+  return withQueue(chatId, async () => {
+    const game = await readGame(chatId);
+    if (!game || game.status !== 'active' || quotedId !== game.questionMessageId) return false;
+    armRoundTimer(sock, chatId, game);
+    if (Date.now() >= game.closesAt) return true;
+    const player = senderId || message.key.participant;
+    if (!player) return true;
+    game.submittedBy = game.submittedBy || {};
+    if (game.submittedBy[player]) {
+      await sock.sendMessage(chatId, { text: 'You have already submitted a guess for this question.' }, { quoted: message });
+      return true;
+    }
+    game.submittedBy[player] = { answer: submitted, submittedAt: Date.now() };
+    game.updatedAt = Date.now();
+    const question = currentQuestion(game);
+    if (question && matchGuessAnswer(question, submitted)) {
+      if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
+      roundTimers.delete(chatId);
+      const remainingSeconds = Math.max(0, Math.ceil((game.closesAt - Date.now()) / 1000));
+      const base = difficultyPoints(game.difficulty);
+      const points = base + remainingSeconds;
+      game.scores[player] = Number(game.scores[player] || 0) + points;
+      game.answeredBy[question.id] = player;
+      game.questionIndex += 1;
+      await saveGame(chatId, game);
+      const winnerText = '✅ *CORRECT!* ' + mention(player) + ' got it first — *' + question.answer + '*\n'
+        + 'Points earned: *' + points + '* (base ' + base + ' + ' + remainingSeconds + ' speed bonus).';
+      await sendGroupAll(sock, chatId, winnerText, { mentions: [player] });
+      await postNextQuestion(sock, chatId, game);
+      return true;
+    }
+    await saveGame(chatId, game);
+    await sock.sendMessage(chatId, {
+      text: '📝 Guess submitted. The round is still open; the answer will be revealed when someone gets it or time expires.'
+    }, { quoted: message });
+    return true;
+  });
+}
+
 };
