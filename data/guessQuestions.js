@@ -3987,14 +3987,14 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian novelist wrote The Man Died, a prison memoir?",
+    "Which Nigerian playwright wrote the play Madmen and Specialists?",
     "Wole Soyinka",
     [
       "soyinka"
     ],
     [
-      "The book recounts his imprisonment during the civil war.",
-      "He is also a playwright and poet."
+      "It was written in 1971.",
+      "The play examines abuse and political repression in post-Civil War Nigeria."
     ]
   ],
   [
@@ -4813,14 +4813,14 @@ const rows = [
     "normal",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the Obudu Mountain Resort?",
+    "Which Nigerian state is home to Kwa Falls?",
     "Cross River State",
     [
       "cross river"
     ],
     [
-      "The resort is in the Obanliku area.",
-      "It is known for its cool climate and mountain scenery."
+      "The falls are in Akamkpa Local Government Area.",
+      "They are a rainforest waterfall in the southern part of the state."
     ]
   ],
   [
@@ -4841,14 +4841,14 @@ const rows = [
     "normal",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Gurara Waterfalls?",
+    "Which Nigerian state is home to Baro Empire Hill?",
     "Niger State",
     [
       "niger"
     ],
     [
-      "The falls are near Suleja and Abuja.",
-      "They are a popular natural attraction."
+      "The hill is listed among Agaie’s tourist sites.",
+      "Baro is in Agaie Local Government Area."
     ]
   ],
   [
@@ -6026,14 +6026,14 @@ const rows = [
     "easy",
     "landmark",
     "nigeria",
-    "In which Nigerian state are the Ogbunike Caves located?",
+    "Which Nigerian state is home to the archaeological site of Igbo-Ukwu?",
     "Anambra State",
     [
       "anambra"
     ],
     [
-      "The caves are in southeastern Nigeria.",
-      "They are listed among Nigeria’s heritage sites."
+      "The community is known for ancient bronze artefacts.",
+      "A major archaeological discovery there was made in 1958."
     ]
   ],
   [
@@ -6054,14 +6054,14 @@ const rows = [
     "easy",
     "landmark",
     "nigeria",
-    "In which Nigerian state are the Idanre Hills located?",
+    "Which Nigerian state is home to the Owo Museum of Antiquities?",
     "Ondo State",
     [
       "ondo"
     ],
     [
-      "The hills overlook the town of Idanre.",
-      "They are known for dramatic granite formations."
+      "The museum preserves artefacts from the old Owo Kingdom.",
+      "It is located in Owo Local Government Area."
     ]
   ],
   [
@@ -6439,14 +6439,14 @@ const rows = [
     "easy",
     "literature",
     "nigeria",
-    "Which Nigerian author wrote The Joys of Motherhood?",
+    "Which Nigerian author wrote Second-Class Citizen?",
     "Buchi Emecheta",
     [
       "buchi"
     ],
     [
-      "The novel explores motherhood and women’s lives in Lagos.",
-      "She was born in Lagos in 1944."
+      "The novel follows Adah’s life between Nigeria and London.",
+      "It was first published in 1974."
     ]
   ],
   [
@@ -6467,14 +6467,14 @@ const rows = [
     "easy",
     "literature",
     "nigeria",
-    "Which Nigerian writer became the first African Nobel laureate in Literature?",
+    "Which Nigerian playwright wrote Death and the King's Horseman?",
     "Wole Soyinka",
     [
       "soyinka"
     ],
     [
-      "He received the prize in 1986.",
-      "He is also a playwright and poet."
+      "The play was published in 1975.",
+      "It is one of Soyinka’s major dramatic works."
     ]
   ],
   [
@@ -6610,14 +6610,14 @@ const rows = [
     "hard",
     "literature",
     "nigeria",
-    "Which Nigerian poet and novelist wrote The Voice, published in 1964?",
+    "Which Nigerian poet published The Fisherman's Invocation?",
     "Gabriel Okara",
     [
       "okara"
     ],
     [
-      "The novel is known for its experimental use of English.",
-      "He was also a poet."
+      "The poetry collection was published in 1978.",
+      "It includes The Call of the River Nun."
     ]
   ],
   [
@@ -6981,14 +6981,14 @@ const rows = [
     "normal",
     "literature",
     "nigeria",
-    "Who wrote the novel The Joys of Motherhood?",
+    "Which Nigerian novelist wrote Destination Biafra?",
     "Buchi Emecheta",
     [
       "emecheta"
     ],
     [
-      "It was published in 1979.",
-      "The story follows Nnu Ego."
+      "The novel was published in 1982.",
+      "Its story is set against the Nigerian Civil War."
     ]
   ],
   [
@@ -9256,14 +9256,14 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian author wrote the novel The Voice?",
+    "Which Nigerian poet wrote The Call of the River Nun?",
     "Gabriel Okara",
     [
-      "okara"
+      "gabriel okara"
     ],
     [
-      "It was published in 1964.",
-      "It is known for its experimental English syntax."
+      "The poem won an award at the Nigerian Festival of Arts in 1953.",
+      "It appears in The Fisherman's Invocation."
     ]
   ],
   [
