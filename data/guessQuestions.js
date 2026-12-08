@@ -12848,7 +12848,7 @@ const rows = [
     "hard",
     "culture",
     "nigeria",
-    "In which Nigerian state is the village of Nok, from which the Nok culture takes its name?",
+    "Which Nigerian state is home to Nok village, from which the Nok culture takes its name?",
     "Kaduna State",
     [
       "kaduna"
