@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(144);
+    expect(reviewed).toHaveLength(146);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 144);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 146);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -127,6 +127,15 @@ describe('GUESS game', () => {
     expect(states.answer).toBe('36');
     expect(aso.reviewStatus).toBe('editorially-reviewed');
     expect(states.reviewStatus).toBe('editorially-reviewed');
+  });
+
+  it('distinguishes the Nigerian Youth Movement founders and Margaret Ekpo’s 1953 appointment', () => {
+    const ikoli = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian journalist was among the founding members of the Lagos Youth Movement in 1934?');
+    const ekpo = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian woman was appointed a special member of the Eastern House of Assembly in 1953?');
+    expect(ikoli.answer).toBe('Ernest Ikoli');
+    expect(ekpo.answer).toBe('Margaret Ekpo');
+    expect(ikoli.reviewStatus).toBe('editorially-reviewed');
+    expect(ekpo.reviewStatus).toBe('editorially-reviewed');
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
