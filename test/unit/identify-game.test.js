@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(92);
+    expect(reviewed).toHaveLength(138);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 92);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 138);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -74,6 +74,23 @@ describe('GUESS game', () => {
       expect(question).toBeTruthy();
       expect(renderClue(question.prompt).endsWith('_____.')).toBe(true);
     }
+  });
+
+  it('source-checks the state-capital bank against INEC and clarifies Nigeria’s 774 total', () => {
+    const capitalQuestions = GUESS_QUESTIONS.filter(question =>
+      /^Which Nigerian state (?:has the capital city|is home to the city of)/i.test(question.prompt)
+    );
+    expect(capitalQuestions).toHaveLength(44);
+    expect(capitalQuestions.every(question =>
+      question.reviewStatus === 'editorially-reviewed' &&
+      question.sourceUrl === 'https://www.inecnigeria.org/about/state-offices'
+    )).toBe(true);
+    const lga = GUESS_QUESTIONS.find(question =>
+      question.prompt === 'How many local government areas and FCT area councils are counted together in Nigeria’s commonly cited total?'
+    );
+    expect(lga.answer).toBe('774');
+    expect(lga.hints[0]).toContain('768');
+    expect(lga.hints[1]).toContain('six area councils');
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
