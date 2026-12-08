@@ -1385,7 +1385,7 @@ const rows = [
     "Which Nigerian UNESCO World Heritage Site is located in Adamawa State and is known for its traditional architecture and monoliths?",
     "Sukur Cultural Landscape",
     ["sukur"],
-    ["It is in Adamawa State, not Cross River State."]
+    ["It is in the Mandara Mountains area of Adamawa State."]
   ],
   [
     "normal",
@@ -1520,7 +1520,7 @@ const rows = [
     "Which Nigerian state is home to the Mambilla Plateau?",
     "Taraba State",
     ["taraba"],
-    ["The plateau is in the country’s southeast of the northern region.","It is known for high elevations and cool climate."]
+    ["It is in southeastern Taraba State.","It is known for high elevations and cool climate."]
   ],
   [
     "normal",
@@ -1769,7 +1769,7 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which 1951 constitutional conference led to the Macpherson Constitution?",
+    "Which 1950 constitutional conference led to the Macpherson Constitution?",
     "Ibadan Constitutional Conference",
     ["1950 ibadan conference","ibadan conference"],
     ["It involved consultations across Nigeria.","The constitution came into effect in 1951."]
@@ -1913,10 +1913,10 @@ const rows = [
     "extreme",
     "culture",
     "nigeria",
-    "Which northern Nigerian masquerade tradition is associated with the Hausa-Fulani communities and the Durbar festival?",
-    "Horse parade",
+    "Which ceremonial parade features elaborately dressed horsemen in northern Nigerian emirates?",
+    "Durbar", 
     ["durbar horsemen","durbar"],
-    ["The festival features elaborately dressed horsemen.","It is held during major Islamic celebrations in some emirates."]
+    ["It features elaborately dressed horsemen.","It is held during major Islamic celebrations in some emirates."]
   ],
   [
     "extreme",
