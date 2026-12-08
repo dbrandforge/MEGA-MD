@@ -14212,7 +14212,11 @@ const rows = [
     [
       "It was selected as a compromise between Sydney and Melbourne.",
       "It is located in the Australian Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dfat.gov.au/about-australia"
+    }
   ],
   [
     "easy",
@@ -15425,7 +15429,11 @@ const rows = [
     [
       "The Games were held in Athens.",
       "They revived the ancient Olympic tradition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/history"
+    }
   ],
   [
     "normal",
@@ -15439,7 +15447,11 @@ const rows = [
     [
       "The tournament was hosted by Uruguay.",
       "The host country won the inaugural competition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.estadiocentenario.uy/en/institutional/history/"
+    }
   ],
   [
     "normal",
@@ -15467,7 +15479,11 @@ const rows = [
     [
       "The tournament was co-hosted by New Zealand and Australia.",
       "The final was played in Auckland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nzhistory.govt.nz/all-blacks-win-the-first-world-cup"
+    }
   ],
   [
     "normal",
@@ -15481,7 +15497,11 @@ const rows = [
     [
       "It is one of the four Grand Slam tournaments.",
       "It is held in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.wimbledon.com/en_GB/about/grass_courts.html"
+    }
   ],
   [
     "normal",
@@ -15495,7 +15515,11 @@ const rows = [
     [
       "It is the only piece that can jump over others.",
       "Its movement is two squares in one direction and one perpendicular."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://chess.org/rules"
+    }
   ],
   [
     "normal",
@@ -15607,7 +15631,11 @@ const rows = [
     [
       "The network stretched across the Andes.",
       "It connected administrative and ceremonial centres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1459"
+    }
   ],
   [
     "normal",
@@ -15621,7 +15649,11 @@ const rows = [
     [
       "Their cities included Uruk and Ur.",
       "The writing system began as accounting marks."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Mesopotamia_KS2b.pdf#page=5"
+    }
   ],
   [
     "normal",
@@ -15635,7 +15667,11 @@ const rows = [
     [
       "The city is in present-day Pakistan.",
       "It had planned streets and drainage systems."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/138"
+    }
   ],
   [
     "normal",
@@ -15663,7 +15699,11 @@ const rows = [
     [
       "It was a ceremonial capital of the Achaemenid Empire.",
       "Alexander the Great captured it in 330 BCE."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/114"
+    }
   ],
   [
     "hard",
@@ -16131,7 +16171,11 @@ const rows = [
     [
       "The site dates to the Pre-Pottery Neolithic.",
       "It contains monumental stone pillars."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1572/"
+    }
   ],
   [
     "hard",
@@ -16145,7 +16189,11 @@ const rows = [
     [
       "It was a major Phoenician and Punic city.",
       "Rome destroyed it in 146 BCE."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/37/"
+    }
   ],
   [
     "hard",
@@ -16188,7 +16236,11 @@ const rows = [
     [
       "The site is in the Yucatán Peninsula.",
       "It includes the pyramid known as El Castillo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/483/"
+    }
   ],
   [
     "hard",
@@ -16202,7 +16254,11 @@ const rows = [
     [
       "It is in modern Turkey.",
       "The site contains monumental gates and temples."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/377/"
+    }
   ],
   [
     "hard",
@@ -16217,7 +16273,11 @@ const rows = [
     [
       "It flourished in the Horn of Africa.",
       "It developed a distinctive monumental stelae tradition."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/15"
+    }
   ],
   [
     "hard",
@@ -16246,6 +16306,10 @@ const rows = [
       "The site is in present-day Zimbabwe.",
       "It flourished between the eleventh and fifteenth centuries."
     ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://zimbabweheritage.org/foundations/great-zimbabwe/"
+    },
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://zimbabweheritage.org/foundations/great-zimbabwe/"
