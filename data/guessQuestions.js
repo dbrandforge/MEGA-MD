@@ -2383,15 +2383,14 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian writer authored Things Fall Apart?",
-    "Chinua Achebe",
+    "In which year was Chinua Achebe’s Things Fall Apart first published?",
+    "1958",
     [
-      "achebe",
-      "albert chinualumogu achebe"
+      "nineteen fifty eight"
     ],
     [
-      "He was an influential Igbo novelist.",
-      "The book was published in 1958."
+      "The novel was first published by Heinemann.",
+      "It became one of the most widely read works of African literature."
     ]
   ],
   [
@@ -3887,15 +3886,14 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian head of state announced the creation of 12 states in 1967?",
-    "Yakubu Gowon",
+    "Which year marks the end of the Nigerian Civil War under Yakubu Gowon?",
+    "1970",
     [
-      "general yakubu gowon",
-      "gowon"
+      "nineteen seventy"
     ],
     [
-      "The restructuring took place during the Nigerian Civil War.",
-      "He was head of state from 1966 to 1975."
+      "The war ended on 15 January 1970.",
+      "Gowon announced a policy of reconciliation described as “No victor, no vanquished”."
     ]
   ],
   [
@@ -5127,14 +5125,15 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian political leader was popularly known as the Sardauna of Sokoto?",
-    "Ahmadu Bello",
+    "Which university in Zaria was named after Ahmadu Bello?",
+    "Ahmadu Bello University",
     [
-      "sardauna"
+      "abu",
+      "ahmadu bello university"
     ],
     [
-      "He was the Premier of Northern Nigeria.",
-      "He founded the Northern People's Congress."
+      "The institution opened in 1962 as the University of Northern Nigeria.",
+      "It is located in Zaria, Kaduna State."
     ]
   ],
   [
@@ -8839,14 +8838,14 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Ogbunike Caves and the ancient town of Nri?",
-    "Anambra State",
+    "Which Anambra town is home to Agulu Lake?",
+    "Agulu",
     [
-      "anambra"
+      "agulu town"
     ],
     [
-      "Ogbunike is a UNESCO tentative-list site.",
-      "Nri is associated with Igbo traditional history."
+      "The lake is located in Anaocha Local Government Area.",
+      "It is one of the natural landmarks listed by Anambra State."
     ]
   ],
   [
@@ -8881,14 +8880,14 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the Okomu Forest Reserve and National Park?",
-    "Edo State",
+    "Which street in Benin City is renowned for traditional bronze casters using the lost-wax technique?",
+    "Igun Street",
     [
-      "edo"
+      "igun street benin"
     ],
     [
-      "The protected area contains lowland rainforest.",
-      "It is west of Benin City."
+      "The street is home to the Igun Street Bronze Casters Guild.",
+      "The craft uses the traditional lost-wax casting technique."
     ]
   ],
   [
@@ -9148,14 +9147,15 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian river is associated with the Hadejia-Nguru wetlands and flows toward Lake Chad?",
-    "Komadugu Yobe",
+    "Which wetlands in northeastern Nigeria are formed where the Hadejia and Jama’are rivers meet?",
+    "Hadejia-Nguru Wetlands",
     [
-      "komadugu yobe"
+      "hadejia nguru wetlands",
+      "hadejia-nguru"
     ],
     [
-      "It is formed by the Hadejia and Jama’are systems.",
-      "It is part of the Lake Chad basin."
+      "They lie in the floodplain of the Komadugu-Yobe river basin.",
+      "The wetlands form where the Hadejia and Jama’are waters meet ancient sand dunes."
     ]
   ],
   [
@@ -11272,14 +11272,15 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian nationalist founded the newspaper The Nigerian Tribune?",
-    "Obafemi Awolowo",
+    "Which university was founded in 1962 as the University of Ife and later renamed in honour of Obafemi Awolowo?",
+    "Obafemi Awolowo University",
     [
-      "awolowo"
+      "oau",
+      "university of ife"
     ],
     [
-      "The newspaper was founded in 1949.",
-      "It was established in Ibadan."
+      "It was founded as the University of Ife in 1962.",
+      "It was renamed in 1987 in honour of Obafemi Awolowo."
     ]
   ],
   [
@@ -12480,14 +12481,15 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the historic town of Owo and its archaeological museum?",
-    "Ondo State",
+    "Which sacred forest in Ondo State was made famous by D.O. Fagunwa’s novels?",
+    "Igbo Olodumare",
     [
-      "ondo"
+      "igbo olodumare forest",
+      "forest of the almighty"
     ],
     [
-      "Owo is known for archaeological discoveries.",
-      "The town has a long Yoruba cultural history."
+      "The forest is located in Oke-Igbo.",
+      "Its Yoruba name is often translated as “Forest of the Almighty”."
     ]
   ],
   [
@@ -12579,14 +12581,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian footballer scored Nigeria’s first goal at the 1994 FIFA World Cup?",
+    "Which Nigerian striker scored 37 goals for the Super Eagles in 58 appearances?",
     "Rashidi Yekini",
     [
       "yekini"
     ],
     [
-      "He scored against Bulgaria.",
-      "His celebration became an iconic World Cup image."
+      "He remains Nigeria’s all-time leading scorer in the FIFA profile.",
+      "He also scored Nigeria’s first goal at a FIFA World Cup."
     ]
   ],
   [
@@ -13339,14 +13341,15 @@ const rows = [
     "extreme",
     "culture",
     "nigeria",
-    "Which Nigerian heritage tradition is associated with the oral corpus of 256 Odu?",
-    "Ifa divination system",
+    "Who interprets the signs in the Ifa divination system?",
+    "Babalawo",
     [
-      "ifa"
+      "ifa priest",
+      "ifa diviner"
     ],
     [
-      "It is part of Yoruba religious knowledge.",
-      "The corpus is transmitted by trained diviners."
+      "A babalawo is the Ifa priest or diviner.",
+      "The signs are interpreted through the system’s sacred corpus."
     ]
   ],
   [
@@ -13437,14 +13440,14 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian football club won the CAF Champions League in both 2003 and 2004?",
+    "Which Nigerian football club won the Nigeria FA Cup in 2013?",
     "Enyimba",
     [
       "enyimba international"
     ],
     [
-      "The club is based in Aba.",
-      "It became the first Nigerian club to win the competition."
+      "The club is based in Aba, Abia State.",
+      "The 2013 victory is listed among its official Nigeria FA Cup titles."
     ]
   ],
   [
