@@ -49,6 +49,14 @@ describe('GUESS game', () => {
     sock.sendMessage.mockResolvedValue({ key: { id: 'guess-question-message' } });
   });
 
+  it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
+    const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
+    const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
+    expect(reviewed).toHaveLength(54);
+    expect(reviewed.every(question => /^https?:\\/\\//i.test(question.sourceUrl || ''))).toBe(true);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 54);
+  });
+
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
     const stats = getGuessQuestionBankStats();
     expect(stats.total).toBeGreaterThan(1000);
