@@ -6775,20 +6775,6 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian woman became the first female speaker of a state House of Assembly?",
-    "Grace Bent",
-    [
-      "grace bent"
-    ],
-    [
-      "She served in Adamawa State.",
-      "She later became a senator."
-    ]
-  ],
-  [
-    "normal",
-    "history",
-    "nigeria",
     "Which Nigerian woman was the first female minister in the country?",
     "Wuraola Esan",
     [
