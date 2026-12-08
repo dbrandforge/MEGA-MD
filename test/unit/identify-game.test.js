@@ -138,6 +138,25 @@ describe('GUESS game', () => {
     expect(state.values.get(GROUP + ':partyGame_identify').questionIndex).toBe(0);
   });
 
+  it('reveals the answer and advances automatically when the round timer expires', async () => {
+    vi.useFakeTimers();
+    try {
+      await run(HOST, ['easy']);
+      const before = state.values.get(GROUP + ':partyGame_identify');
+      const firstQuestion = GUESS_QUESTIONS.find(item => item.id === before.questionIds[0]);
+      await vi.advanceTimersByTimeAsync(20_000);
+      const after = state.values.get(GROUP + ':partyGame_identify');
+      expect(after.questionIndex).toBe(1);
+      expect(sock.sendMessage).toHaveBeenCalledWith(
+        GROUP,
+        expect.objectContaining({ text: expect.stringContaining(firstQuestion.answer) }),
+        undefined
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('uses the intended timed windows for all difficulty levels', async () => {
     for (const [difficulty, duration] of Object.entries({ easy: 20_000, normal: 30_000, hard: 45_000, extreme: 60_000 })) {
       state.values.clear();
