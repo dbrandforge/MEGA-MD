@@ -12096,7 +12096,11 @@ const rows = [
     [
       "It was created under a military government.",
       "Abuja later replaced Lagos as the national capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcda.gov.ng/federal-capital-development-authority-fcda/"
+    }
   ],
   [
     "easy",
@@ -12170,7 +12174,11 @@ const rows = [
     [
       "Its capital is Abakaliki.",
       "The state is known for rice and salt production."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ebonyistate.gov.ng/about-ebonyi"
+    }
   ],
   [
     "easy",
@@ -12216,7 +12224,11 @@ const rows = [
     [
       "Its capital is Makurdi.",
       "It is a major producer of yams and other crops."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://benuestate.gov.ng/"
+    }
   ],
   [
     "easy",
@@ -12349,6 +12361,10 @@ const rows = [
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://akwaibomstate.gov.ng/wp-content/uploads/2024/07/2023-AKS-ANNUAL-FINANCIAL-STATEMENTS-AFS.pdf#page=7"
+    },
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://akwaibomstate.gov.ng/about-akwa-ibom/"
     }
   ],
   [
@@ -12647,7 +12663,11 @@ const rows = [
     [
       "The execution drew international condemnation.",
       "He was a writer and environmental campaigner."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.amnesty.org/en/documents/afr44/032/1995/en/"
+    }
   ],
   [
     "hard",
@@ -12661,7 +12681,11 @@ const rows = [
     [
       "The discovery was made in 1956.",
       "Oloibiri is in present-day Ogbia Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://report.bayelsacommission.org/chapters/setting-the-scene-oil-in-nigeria-and-bayelsa-state"
+    }
   ],
   [
     "hard",
@@ -12675,7 +12699,11 @@ const rows = [
     [
       "The discovery was made in 1956.",
       "It is in present-day Bayelsa State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://petroleumresources.gov.ng/our-history/"
+    }
   ],
   [
     "hard",
@@ -12740,7 +12768,11 @@ const rows = [
     [
       "The heads are noted for naturalistic features.",
       "They are associated with the Yoruba city of Ile-Ife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collection.museum.ng/ife-bronze-head/"
+    }
   ],
   [
     "hard",
@@ -12754,7 +12786,11 @@ const rows = [
     [
       "The craft produces distinctive handwoven textiles.",
       "The cloth is traditionally woven on upright looms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/318457"
+    }
   ],
   [
     "hard",
@@ -14239,7 +14275,11 @@ const rows = [
     [
       "He was Premier of Northern Nigeria.",
       "He founded Ahmadu Bello University."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579581987"
+    }
   ],
   [
     "normal",
@@ -14253,7 +14293,11 @@ const rows = [
     [
       "He founded the Action Group.",
       "He served as Premier of the Western Region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/siris_sil_176617"
+    }
   ],
   [
     "normal",
