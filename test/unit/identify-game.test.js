@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(67);
+    expect(reviewed).toHaveLength(69);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 67);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 69);
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
@@ -252,6 +252,8 @@ describe('GUESS game', () => {
       'In which Nigerian city is Enyimba Football Club based?',
       'Which Nigerian sprinter won the men’s 100 metres at the 1996 World Junior Championships?',
       'Which Nigerian sprinter won the men’s 200 metres at the 1999 All-Africa Games?',
+      'Which Nigerian club won the CAF Cup in 1994?',
+      'Which Nigerian club won the inaugural CAF Cup in 1992?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
