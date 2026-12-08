@@ -634,14 +634,14 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Who was the first Nigerian Governor-General after independence?",
+    "Who became the first Chancellor of the University of Nigeria?",
     "Nnamdi Azikiwe",
     [
       "azikiwe"
     ],
     [
-      "He served from 1960 to 1963.",
-      "He later became the first President of the republic."
+      "He was also Nigeria’s first indigenous Governor-General.",
+      "The university opened at Nsukka in 1960."
     ]
   ],
   [
@@ -1699,14 +1699,14 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the Gurara Waterfalls and the Gurara River gorge?",
+    "Which Nigerian state is home to Baro Port on the River Niger?",
     "Niger State",
     [
       "niger"
     ],
     [
-      "The waterfall is on the Gurara River.",
-      "The river eventually joins the Niger."
+      "The port is in Agaie Local Government Area.",
+      "It is an inland port on the River Niger."
     ]
   ],
   [
@@ -7712,14 +7712,14 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian Head of State introduced the Structural Adjustment Programme in 1986?",
+    "Which Nigerian military ruler established the Directorate of Food, Roads and Rural Infrastructures in 1986?",
     "Ibrahim Babangida",
     [
-      "ibb"
+      "babangida"
     ],
     [
-      "The programme followed an economic debate in 1985.",
-      "It involved major economic reforms."
+      "The directorate was created by an Act dated 6 February 1986.",
+      "Its work focused on rural infrastructure and development."
     ]
   ],
   [
@@ -12588,14 +12588,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian football club became the first in the country to win the CAF Champions League?",
+    "Which Nigerian club won the CAF Super Cup in both 2004 and 2005?",
     "Enyimba",
     [
-      "enyimba international"
+      "enyimba"
     ],
     [
-      "It won the title in 2003.",
-      "The club is based in Aba."
+      "The club is based in Aba, Abia State.",
+      "CAF’s roll of honour lists it as champion in both years."
     ]
   ],
   [
