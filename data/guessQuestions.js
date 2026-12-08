@@ -5916,7 +5916,11 @@ const rows = [
     [
       "It was influential in the Western Region.",
       "Its founder later became a prominent national statesman."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=82"
+    }
   ],
   [
     "normal",
