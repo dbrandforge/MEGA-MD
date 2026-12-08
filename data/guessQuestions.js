@@ -2887,6 +2887,27 @@ const rows = [
   ["extreme","sport","nigeria","Who was the first Nigerian male athlete to compete at the Winter Olympic Games?","Samuel Ikpefan",["samuel"],["He competed in cross-country skiing.","His Winter Olympic appearance was at Beijing 2022."]],
   ["extreme","sport","nigeria","Which Nigerian athlete competed in the 100 metres hurdles at London 2012 before later piloting the country’s first Olympic women’s bobsleigh team?","Seun Adigun",["seun"],["She competed at the PyeongChang 2018 Winter Olympics.","She was the pilot of the two-woman bobsleigh."]],
   ["extreme","sport","nigeria","How many Olympic gold medals has Nigeria won according to the country’s Olympic record through Paris 2024?","Three",["3"],["The first two came at Atlanta 1996.","The third was awarded to the men’s 4 × 400 metres relay after a later disqualification."]]
+,
+  ["easy","literature","nigeria","Which Nigerian novelist wrote the novel Efuru?","Flora Nwapa",["flora"],["The novel was published in 1966.","She was an influential Nigerian woman writer."]],
+  ["easy","literature","nigeria","Which Nigerian author wrote The Joys of Motherhood?","Buchi Emecheta",["buchi"],["The novel explores motherhood and women’s lives in Lagos.","She was born in Lagos in 1944."]],
+  ["easy","literature","nigeria","Who wrote the Nigerian stage play The Gods Are Not to Blame?","Ola Rotimi",["ola"],["The play adapts a famous Greek tragedy to an African setting.","He was a Nigerian playwright and theatre director."]],
+  ["easy","literature","nigeria","Which Nigerian writer became the first African Nobel laureate in Literature?","Wole Soyinka",["soyinka"],["He received the prize in 1986.","He is also a playwright and poet."]],
+  ["easy","culture","nigeria","Which Nigerian city was named UNESCO World Book Capital in 2014?","Port Harcourt",["portharcourt"],["It is the capital of Rivers State.","The designation recognises its literary and reading activities."]],
+  ["normal","literature","nigeria","Which Nigerian writer won the Booker Prize in 1991 for The Famished Road?","Ben Okri",["benjamin okri"],["The novel blends realism with mythic elements.","He was 32 when he won the prize."]],
+  ["normal","literature","nigeria","Which Nigerian author became the first Nigerian winner of the Caine Prize in 2001?","Helon Habila",["helon"],["He won for the story Love Poems.","The prize recognises African writing in English."]],
+  ["normal","literature","nigeria","Which novel by Chimamanda Ngozi Adichie won the Orange Broadband Prize for Fiction in 2007?","Half of a Yellow Sun",["half yellow sun"],["The story is set during the Nigerian Civil War.","It is her second novel."]],
+  ["normal","artist","nigeria","Which Nigerian highlife musician founded the Caban Bamboo Club in Lagos?","Bobby Benson",["benson"],["The club became an important Lagos music venue.","He was a pioneer of Nigerian highlife."]],
+  ["normal","artist","nigeria","Which Nigerian juju musician introduced the accordion into the genre’s modern band sound?","I.K. Dairo",["ik dairo","isaiah kehinde dairo","isaiah kehinde"],["He led the Blue Spots band.","He was awarded an MBE in 1963."]],
+  ["hard","artist","nigeria","Which musician is widely credited with coining the term Juju Music in the 1930s?","Tunde King",["baba tunde king"],["He was an early Lagos palm-wine guitarist.","His recordings helped shape Yoruba popular music."]],
+  ["hard","artist","nigeria","Which Nigerian highlife musician was popularly known as Cardinal Rex Lawson?","Rex Lawson",["cardinal rex lawson","rex"],["He led the Rivers Men band.","He was a major highlife singer from the Niger Delta."]],
+  ["hard","literature","nigeria","Which Nigerian novelist wrote The Concubine, published in 1966?","Elechi Amadi",["elechi"],["The novel is set in an Igbo village community.","He was also a poet and playwright."]],
+  ["hard","literature","nigeria","Which Nigerian poet and novelist wrote The Voice, published in 1964?","Gabriel Okara",["okara"],["The novel is known for its experimental use of English.","He was also a poet."]],
+  ["hard","literature","nigeria","Which Nigerian writer authored the historical novel The Passport of Mallam Ilia?","Cyprian Ekwensi",["cyprian"],["The novel is set in a pre-colonial West African context.","He also wrote Jagua Nana."]],
+  ["extreme","literature","nigeria","In which year did Wole Soyinka receive the Nobel Prize in Literature?","1986",["nineteen eighty six"],["He was the first African laureate in the category.","The award recognised his literary work."]],
+  ["extreme","literature","nigeria","In which year did Ben Okri win the Booker Prize for The Famished Road?","1991",["nineteen ninety one"],["He was 32 years old at the time.","The novel was published in 1991."]],
+  ["extreme","literature","nigeria","In which year did Chimamanda Ngozi Adichie win the Orange Prize for Half of a Yellow Sun?","2007",["two thousand and seven"],["The award was for fiction.","The novel concerns the Biafran War."]],
+  ["extreme","literature","nigeria","In which year did Helon Habila become the first Nigerian to win the Caine Prize?","2001",["two thousand and one"],["He won for Love Poems.","The Caine Prize is associated with African writing."]],
+  ["extreme","culture","nigeria","In which year was Port Harcourt designated UNESCO World Book Capital?","2014",["two thousand and fourteen"],["It became the 14th city to receive the designation.","The programme promotes books, reading and literacy."]]
 
 ];
 
