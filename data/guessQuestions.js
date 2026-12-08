@@ -14373,8 +14373,8 @@ const rows = [
 
 export const getGuessQuestionId = prompt => {
   const normalized = String(prompt || '').normalize('NFKD')
-    .replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
-    .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\\s+/g, ' ');
+    .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\s+/g, ' ');
   let hash = 0xcbf29ce484222325n;
   for (const character of normalized) {
     hash ^= BigInt(character.codePointAt(0));
