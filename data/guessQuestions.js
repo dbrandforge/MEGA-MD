@@ -866,7 +866,7 @@ const rows = [
 ];\n\nexport const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
   id: 'GSS-' + String(index + 1).padStart(4, '0'),
   difficulty, category, region, prompt, answer, acceptedAnswers, hints,
-  verified: true
+  reviewStatus: 'initial-seed'
 })));
 
 export const GUESS_DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'extreme']);
