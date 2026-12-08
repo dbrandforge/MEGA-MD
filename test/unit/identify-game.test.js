@@ -85,6 +85,7 @@ describe('GUESS game', () => {
       question.reviewStatus === 'editorially-reviewed' &&
       question.sourceUrl === 'https://www.inecnigeria.org/about/state-offices'
     )).toBe(true);
+    const replacementPrompts = [
       'Which two Nigerian states share the Foge Islands Ramsar site?',
       'Which Nigerian state is home to the Kuyambana Game Reserve?',
       'Which two Nigerian states share the Nguru Lake and Marma Channel Ramsar complex?',
@@ -98,7 +99,15 @@ describe('GUESS game', () => {
       'Which Nigerian state contains the Lake Chad Wetlands Ramsar site?',
       'Which Nigerian state is home to Mungo Park House in Asaba?',
       'Which Nigerian state contains the Apoi Creek Forests Ramsar site?',
-      'Which Nigerian state is home to the Igogo Festival, held in Owo?',
+      'Which Nigerian state is home to the Igogo Festival, held in Owo?'
+    ];
+    for (const prompt of replacementPrompts) {
+      const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
+      expect(question).toBeTruthy();
+      expect(question.reviewStatus).toBe('editorially-reviewed');
+      expect(question.sourceUrl.startsWith('https://')).toBe(true);
+      expect(renderClue(question.prompt).includes('_____')).toBe(true);
+    }
     const lga = GUESS_QUESTIONS.find(question =>
       question.prompt === 'How many local government areas and FCT area councils are counted together in Nigeria’s commonly cited total?'
     );
