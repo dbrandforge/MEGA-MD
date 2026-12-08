@@ -45,6 +45,21 @@ describe('GUESS game', () => {
     expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.reviewStatus === 'initial-seed')).toBe(true);
   });
 
+
+  it('keeps prompts unique and the bank Nigeria-first with usable clues', () => {
+    const normalize = value => value.normalize('NFKD')
+      .replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\\s+/g, ' ');
+    const prompts = GUESS_QUESTIONS.map(question => normalize(question.prompt));
+    expect(new Set(prompts).size).toBe(prompts.length);
+    const nigeriaCount = GUESS_QUESTIONS.filter(question => question.region === 'nigeria').length;
+    expect(nigeriaCount / GUESS_QUESTIONS.length).toBeGreaterThanOrEqual(0.75);
+    expect(GUESS_QUESTIONS.every(question =>
+      question.hints.length >= 2
+      && question.acceptedAnswers.every(alias => alias.trim().length > 0)
+    )).toBe(true);
+  });
+
   it('accepts canonical answers, known aliases and small spelling mistakes', () => {
     const question = {
       answer: 'Jewelry',
