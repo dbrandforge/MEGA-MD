@@ -166,6 +166,11 @@ export default {
 
     return withQueue(chatId, async () => {
       const game = await readGame(chatId);
+      if (game?.status === 'active' && Date.now() - Number(game.updatedAt || game.startedAt || 0) > 12 * 60 * 60 * 1000) {
+        game.status = 'expired';
+        game.finishedAt = Date.now();
+        await saveGame(chatId, game);
+      }
       const controlActions = ['help', 'rules', 'status', 'score', 'leaderboard', 'stop'];
       const access = await isGameAllowed(chatId, 'identify');
       if (!access.ok && !controlActions.includes(action)) return send(access.msg);
