@@ -434,14 +434,14 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "Which Nigerian swallow is traditionally made from cassava flour?",
+    "Which Nigerian swallow is made by stirring garri into hot water?",
     "Eba",
     [
-      "garri"
+      "eba swallow"
     ],
     [
-      "It is prepared by mixing the flour with hot water.",
-      "It is commonly eaten with soup."
+      "It is commonly eaten with soups such as egusi or okra.",
+      "Its main ingredient is processed cassava granules."
     ]
   ],
   [
@@ -3320,15 +3320,15 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "Which Nigerian swallow is commonly made from cassava flour?",
+    "Which Nigerian fermented cassava granule is commonly soaked or used to make eba?",
     "Garri",
     [
-      "eba",
-      "cassava flakes"
+      "cassava flakes",
+      "garri granules"
     ],
     [
-      "It is often soaked in water or prepared as a swallow.",
-      "It is made from processed cassava."
+      "It can be soaked and eaten with groundnuts or sugar.",
+      "It is the granulated cassava product used to prepare eba."
     ]
   ],
   [
@@ -5382,14 +5382,14 @@ const rows = [
     "hard",
     "food",
     "nigeria",
-    "Which northern Nigerian dish is made from steamed balls of fermented millet or sorghum flour?",
+    "Which northern Nigerian food is made from spiced millet dough balls and commonly served with fermented milk?",
     "Fura",
     [
       "fura da nono"
     ],
     [
-      "It is often served with fermented milk.",
-      "It is popular in northern Nigeria."
+      "It is often paired with nono.",
+      "The millet dough is shaped into balls before cooking."
     ]
   ],
   [
@@ -5735,14 +5735,14 @@ const rows = [
     "extreme",
     "food",
     "nigeria",
-    "Which Nigerian food is made by fermenting and steaming grated cassava in leaves, common in parts of the southeast?",
+    "Which Igbo dish, also called African salad, is prepared from shredded dried cassava?",
     "Abacha",
     [
       "african salad"
     ],
     [
-      "It is also called African salad.",
-      "It is often mixed with palm oil, ugba and spices."
+      "It is often mixed with palm oil, ugba and spices.",
+      "It is commonly served as a cold or room-temperature dish."
     ]
   ],
   [
@@ -8438,14 +8438,14 @@ const rows = [
     "easy",
     "food",
     "nigeria",
-    "Which Nigerian dish is made from grated cassava fermented and steamed in leaves?",
+    "Which Nigerian dish is also called African salad and is often mixed with palm oil, ugba and spices?",
     "Abacha",
     [
       "african salad"
     ],
     [
-      "It is popular in Igbo cuisine.",
-      "It is often mixed with palm oil and spices."
+      "Its main ingredient is shredded dried cassava.",
+      "It is especially associated with Igbo cuisine."
     ]
   ],
   [
