@@ -213,16 +213,16 @@ describe('GUESS game', () => {
       'Which Nigerian hurdler claimed her third consecutive African Games women’s 100 metres hurdles title in 2024?',
       'Which Nigerian long jumper won the women’s long jump at the 2022 Commonwealth Games?',
       'Which Nigerian state contains the Shiroro Hydroelectric Power Station?',
-      'Which federal office did Nnamdi Azikiwe hold before becoming Governor-General?',
-      'In which month does the Sango Festival of Oyo mark the beginning of the Yoruba Traditional New Year?',
-      'During which two Eid celebrations is Durbar in Kano held?',
+      'Nnamdi Azikiwe’s federal legislative office before becoming Governor-General was _____.',
+      'Which month marks the beginning of the Yoruba Traditional New Year at the Sango Festival of Oyo?',
+      'What are the two Eid celebrations marked by Durbar in Kano?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
       const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
       expect(question).toBeTruthy();
       const rendered = renderClue(question.prompt);
-      expect(rendered).toMatch(/_____\\.$/);
+      expect(rendered.endsWith('_____.')).toBe(true);
       expect(rendered).not.toContain('Complete the statement:');
     }
   });
