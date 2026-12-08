@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(298);
+    expect(reviewed).toHaveLength(328);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 298);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 328);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -85,6 +85,17 @@ describe('GUESS game', () => {
     const mountains = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian mountain range includes Chappal Waddi?');
     expect(mountains.answer).toBe('Gotel Mountains');
     expect(mountains.reviewStatus).toBe('editorially-reviewed');
+  });
+
+  it('uses precise source-reviewed heritage, constitutional and mountain geography clues', () => {
+    const benin = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian city is home to the National Museum that displays the Benin Bronzes?');
+    expect(benin.answer).toBe('Lagos');
+    const constitution = GUESS_QUESTIONS.find(item => item.prompt === 'Which colonial governor’s constitution came into effect in Nigeria in 1946?');
+    expect(constitution.answer).toBe('Arthur Richards');
+    const mountain = GUESS_QUESTIONS.find(item => item.prompt === 'What is the approximate elevation of Gangirwal, the highest point in the Gotel Mountains?');
+    expect(mountain.answer).toBe('2,400 metres');
+    const park = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian national park extends along the Nigeria–Cameroon border in Taraba and Adamawa?');
+    expect(park.answer).toBe('Gashaka-Gumti National Park');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
