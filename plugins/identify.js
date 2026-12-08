@@ -150,7 +150,7 @@ export function renderClue(prompt) {
   match = text.match(/^What does (.+?) (symbolise|symbolize|represent|mean)$/i);
   if (match) return 'The ' + match[1].replace(/^the\s+/i, '') + ' ' + (match[2].toLowerCase() === 'mean' ? 'means' : match[2].toLowerCase() + 's') + ' _____.';
   match = text.match(/^What do (.+?) (symbolise|symbolize|represent|mean)$/i);
-  if (match) return 'The ' + match[1].replace(/^the\s+/i, '') + ' ' + (match[2].toLowerCase() === 'mean' ? 'means' : match[2].toLowerCase() + 's') + ' _____.';
+  if (match) return 'The ' + match[1].replace(/^the\s+/i, '') + ' ' + match[2].toLowerCase() + ' _____.';
   match = text.match(/^What (.+?) is (.+)$/i);
   if (match) return 'The ' + match[1] + ' ' + match[2] + ' is _____.';
 
