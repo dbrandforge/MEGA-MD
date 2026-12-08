@@ -50,6 +50,8 @@ describe('timed group mute one-shot expiry', () => {
     expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP,'not_announcement');
     expect(mockStore.values.get(GROUP+':timedGroupMute')).toMatchObject({until:null,expiredUntil:until});
     expect(sock.sendMessage).toHaveBeenCalledTimes(1);
+    expect(sock.sendMessage.mock.calls[0][1]).toMatchObject({ mentionAll: true });
+    expect(sock.sendMessage.mock.calls[0][1].text).toMatch(/^@all /);
   });
 
   it('retries an expiry notice after a transient send failure', async () => {
@@ -84,5 +86,6 @@ describe('timed group mute one-shot expiry', () => {
     expect(mockStore.values.get(GROUP+':timedGroupMute')).toMatchObject({until:null});
     expect(sock.sendMessage).toHaveBeenCalledTimes(1);
     expect(sock.sendMessage.mock.calls[0][1].text).toContain('active group lock remains');
+    expect(sock.sendMessage.mock.calls[0][1]).toMatchObject({ mentionAll: true });
   });
 });

@@ -95,7 +95,7 @@ describe('.unmute group inverse behaviour', () => {
         expect(setManualGroupUnlockOverride).toHaveBeenCalledWith(GROUP);
         expect(sock.sendMessage).toHaveBeenCalledWith(
             GROUP,
-            expect.objectContaining({ text: expect.stringContaining('unlocked') }),
+            expect.objectContaining({ text: expect.stringContaining('@all'), mentionAll: true }),
             { quoted: message }
         );
     });
