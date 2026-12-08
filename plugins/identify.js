@@ -4,6 +4,7 @@ import { GUESS_QUESTIONS, GUESS_DIFFICULTIES } from '../data/guessQuestions.js';
 
 const STATE_KEY = 'partyGame_identify';
 const RECORD_KEY = 'identifyHighScores';
+const HISTORY_KEY = 'identifyQuestionHistory';
 const QUESTIONS_PER_SESSION = 15;
 const queues = new Map();
 const mention = jid => '@' + String(jid || '').split('@')[0].split(':')[0];
@@ -175,11 +176,19 @@ export default {
 
       if (GUESS_DIFFICULTIES.includes(action)) {
         if (game?.status === 'active') return send('A GUESS session is already active. Use *.identify status* or finish it first.');
-        const pool = shuffle(GUESS_QUESTIONS.filter(question => question.difficulty === action));
+        const history = await store.getSettingOrThrow(chatId, HISTORY_KEY) || {};
+        const previouslyUsed = new Set(Array.isArray(history[action]) ? history[action] : []);
+        const pool = shuffle(GUESS_QUESTIONS.filter(question =>
+          question.difficulty === action && !previouslyUsed.has(question.id)
+        ));
         if (pool.length < QUESTIONS_PER_SESSION) {
-          return send('This difficulty currently has only ' + pool.length + ' questions. A minimum of ' + QUESTIONS_PER_SESSION + ' unique questions is required. The question bank needs expansion before this grade can launch.');
+          return send('Only ' + pool.length + ' fresh questions remain at this difficulty. GUESS will not recycle recent questions. The bank needs more questions at this grade before another full session can start.');
         }
         const selected = pool.slice(0, QUESTIONS_PER_SESSION);
+        history[action] = [...previouslyUsed, ...selected.map(question => question.id)];
+        if (!await store.saveSettingVerified(chatId, HISTORY_KEY, history)) {
+          throw new Error('GUESS question history could not be saved.');
+        }
         const nextGame = {
           type: 'identify',
           status: 'active',
