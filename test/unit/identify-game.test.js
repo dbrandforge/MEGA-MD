@@ -64,11 +64,11 @@ describe('GUESS game', () => {
 
   it('converts plural, symbol-definition and activity prompts into natural fill-in clues', () => {
     expect(renderClue('What are the two colours on Nigeria’s national flag?'))
-      .toBe('The the two colours on Nigeria’s national flag are _____.');
+      .toBe('The two colours on Nigeria’s national flag are _____.');
     expect(renderClue('What does the white band on Nigeria’s flag symbolise?'))
-      .toBe('What the the white band on Nigeria’s flag symbolise is _____.');
+      .toBe('The white band on Nigeria’s flag symbolises _____.');
     expect(renderClue('What do the white horses supporting Nigeria’s coat of arms represent?'))
-      .toBe('What the the white horses supporting Nigeria’s coat of arms represent is _____.');
+      .toBe('The white horses supporting Nigeria’s coat of arms represents _____.');
     expect(renderClue('What historic industrial activity is especially documented by the remains at Sukur?'))
       .toBe('The historic industrial activity especially documented by the remains at Sukur is _____.');
     expect(renderClue('What title is used for the traditional political and spiritual head of the Sukur community?'))
