@@ -2202,10 +2202,10 @@ const rows = [
     "normal",
     "personality",
     "nigeria",
-    "Which Nigerian scientist is known for developing the first indigenous Nigerian satellite project leadership?",
-    "Robert Ajayi Boroffice",
-    ["robert boroffice"],
-    ["He is an aerospace scientist and politician.","He was involved in Nigeria’s space programme."]
+    "Which Nigerian agency is responsible for coordinating the country’s national space programme?",
+    "National Space Research and Development Agency",
+    ["nasrda"],
+    ["Its abbreviation is NASRDA.","It was established in 1999."]
   ],
   [
     "normal",
@@ -2571,7 +2571,7 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 100 metres hurdles at the 1999 World Championships?",
+    "Which Nigerian athlete won silver in the women’s 100 metres hurdles at the 1999 World Championships?",
     "Glory Alozie",
     ["alozie"],
     ["She later represented Spain.","She was born in Nigeria."]
@@ -2787,10 +2787,10 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the men’s 400 metres hurdles at the 1996 Atlanta Olympics?",
-    "Samuel Matete",
-    ["samuel matete"],
-    ["He represented Zambia, not Nigeria.","He is a Zambian athlete."]
+    "Which Nigerian athlete won bronze in the women’s 200 metres at the 1996 Atlanta Olympics?",
+    "Mary Onyali",
+    ["mary onyali omagbemi"],
+    ["She competed in five Olympic Games.","She was one of Nigeria’s leading sprinters."]
   ],
   [
     "extreme",
