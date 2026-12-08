@@ -198,4 +198,33 @@ describe('GUESS game', () => {
     await run(PLAYER, ['easy']);
     expect(state.values.get(GROUP + ':partyGame_identify').difficulty).toBe('extreme');
   });
+  it('renders the editorially revised clues as fill-in-the-blank sentences', () => {
+    const revisedPrompts = [
+      'Which Nigerian athlete earned silver in the women’s long jump at the 1997 World Indoor Championships?',
+      'Which Nigerian athlete won bronze in the women’s 4 × 100 metres relay at the 1990 Commonwealth Games?',
+      'Which year marks the founding of Enyimba Football Club?',
+      'Which year marks the founding of the West African Pilot by Nnamdi Azikiwe?',
+      'Who is the central figure in the Durbar procession in Kano?',
+      'How many processions make up the Durbar in Kano?',
+      'Which novel was Buchi Emecheta’s first, published in 1972?',
+      'Which novel was Ben Okri’s first?',
+      'Which novel by Elechi Amadi centres on a dispute between two villages over a fertile pond?',
+      'Which poem by Gabriel Okara explores the disrespect shown to Nigerian culture by European visitors?',
+      'Which Nigerian hurdler claimed her third consecutive African Games women’s 100 metres hurdles title in 2024?',
+      'Which Nigerian long jumper won the women’s long jump at the 2022 Commonwealth Games?',
+      'Which Nigerian state contains the Shiroro Hydroelectric Power Station?',
+      'Which federal office did Nnamdi Azikiwe hold before becoming Governor-General?',
+      'In which month does the Sango Festival of Oyo mark the beginning of the Yoruba Traditional New Year?',
+      'During which two Eid celebrations is Durbar in Kano held?',
+      'Which method transmits the skills related to Durbar in Kano?'
+    ];
+    for (const prompt of revisedPrompts) {
+      const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
+      expect(question).toBeTruthy();
+      const rendered = renderClue(question.prompt);
+      expect(rendered).toMatch(/_____\\.$/);
+      expect(rendered).not.toContain('Complete the statement:');
+    }
+  });
+
 });
