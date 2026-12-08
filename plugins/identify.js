@@ -59,19 +59,15 @@ export function matchGuessAnswer(question, submitted) {
 
   const maxDistance = answer.length >= 10 ? 2 : 1;
   let bestDistance = maxDistance + 1;
-  let bestCount = 0;
   for (const candidate of accepted) {
     if (candidate.length < 5 || Math.abs(candidate.length - answer.length) > maxDistance) continue;
     const rawDistance = editDistance(answer, candidate);
     const distance = rawDistance === 2 && isSingleAdjacentTransposition(answer, candidate) ? 1 : rawDistance;
-    if (distance < bestDistance) {
-      bestDistance = distance;
-      bestCount = 1;
-    } else if (distance === bestDistance && distance <= maxDistance) {
-      bestCount += 1;
-    }
+    if (distance < bestDistance) bestDistance = distance;
   }
-  return bestDistance <= maxDistance && bestCount === 1;
+  // Every candidate here is a curated alias for the same canonical answer;
+  // equal-distance matches across aliases are not competing survey answers.
+  return bestDistance <= maxDistance;
 }
 
 function shuffle(values) {
