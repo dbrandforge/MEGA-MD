@@ -220,6 +220,17 @@ describe('GUESS game', () => {
       'Which Nigerian sprinter won the women’s 100 metres at the 1998 African Championships?',
       'Which Nigerian long jumper won bronze in the women’s long jump at the 2019 World Athletics Championships?',
       'Which Nigerian long jumper won silver in the women’s long jump at the 2022 World Athletics Championships?',
+      'Which university in Zaria was named after Ahmadu Bello?',
+      'Which year marks the end of the Nigerian Civil War under Yakubu Gowon?',
+      'In which year was Chinua Achebe’s Things Fall Apart first published?',
+      'Which Nigerian football club won the Nigeria FA Cup in 2013?',
+      'Which Anambra town is home to Agulu Lake?',
+      'Which street in Benin City is renowned for traditional bronze casters using the lost-wax technique?',
+      'Which sacred forest in Ondo State was made famous by D.O. Fagunwa’s novels?',
+      'Who interprets the signs in the Ifa divination system?',
+      'Which wetlands in northeastern Nigeria are formed where the Hadejia and Jama’are rivers meet?',
+      'Which Nigerian striker scored 37 goals for the Super Eagles in 58 appearances?',
+      'Which university was founded in 1962 as the University of Ife and later renamed in honour of Obafemi Awolowo?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
