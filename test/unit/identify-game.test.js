@@ -42,7 +42,7 @@ describe('GUESS game', () => {
       expect(stats.byDifficulty[difficulty]).toBeGreaterThanOrEqual(15);
     }
     expect(new Set(GUESS_QUESTIONS.map(question => question.id)).size).toBe(GUESS_QUESTIONS.length);
-    expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.verified)).toBe(true);
+    expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.reviewStatus === 'initial-seed')).toBe(true);
   });
 
   it('accepts canonical answers, known aliases and small spelling mistakes', () => {
