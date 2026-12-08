@@ -7074,7 +7074,11 @@ const rows = [
     [
       "He served until 2000.",
       "He was born in Obosi, Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thecommonwealth.org/history"
+    }
   ],
   [
     "extreme",
@@ -7415,7 +7419,11 @@ const rows = [
     [
       "Its symbol is ₦.",
       "One naira is subdivided into 100 kobo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/"
+    }
   ],
   [
     "easy",
@@ -7448,7 +7456,11 @@ const rows = [
     [
       "The host city was Helsinki.",
       "It was the Games held in Finland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -7500,7 +7512,11 @@ const rows = [
     [
       "It is in Osogbo, Osun State.",
       "It is associated with the river goddess Osun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng"
+    }
   ],
   [
     "normal",
@@ -7514,7 +7530,11 @@ const rows = [
     [
       "It was formed before Nigeria’s first Olympic appearance.",
       "The organisation is Nigeria’s National Olympic Committee."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaolympic.org/history-role-and-objectives/"
+    }
   ],
   [
     "hard",
@@ -7547,7 +7567,11 @@ const rows = [
     [
       "The Games were held in Canada.",
       "The boycott was part of a wider African-led protest."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/news/diplomatic-controversies"
+    }
   ],
   [
     "hard",
@@ -7561,7 +7585,11 @@ const rows = [
     [
       "It is in Adamawa State.",
       "The site lies in the Mandara Mountains near the Cameroon border."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -7575,7 +7603,11 @@ const rows = [
     [
       "It was Nigeria’s first property on the World Heritage List.",
       "The inscription recognises its cultural landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -7591,7 +7623,11 @@ const rows = [
     [
       "The criteria concern cultural tradition, land use and spiritual significance.",
       "The Roman numerals are three, five and six."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -7606,7 +7642,11 @@ const rows = [
     [
       "The site contains remains of furnaces.",
       "The activity supported trade and the settlement’s economy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -7620,7 +7660,11 @@ const rows = [
     [
       "The person’s palace stands on the hill above the villages.",
       "The title is identified in UNESCO’s description of the site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -7635,7 +7679,11 @@ const rows = [
     [
       "UNESCO lists the property’s core zone separately from its buffer zone.",
       "The figure is just over 760 hectares."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "easy",
@@ -7649,7 +7697,11 @@ const rows = [
     [
       "It stands along the Kaduna–Abuja highway.",
       "It is a prominent inselberg near the Federal Capital Territory."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -7681,7 +7733,11 @@ const rows = [
     [
       "The walls surround a historic northern Nigerian city.",
       "The city is also known for its old emir’s palace."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "easy",
@@ -7713,7 +7769,11 @@ const rows = [
     [
       "Arochukwu is a historic town in southeastern Nigeria.",
       "The site is associated with the Aro Confederacy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5170/"
+    }
   ],
   [
     "easy",
@@ -7727,7 +7787,11 @@ const rows = [
     [
       "It is associated with the Benin Kingdom.",
       "The name refers to a large defensive earthwork."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "easy",
@@ -7742,7 +7806,11 @@ const rows = [
     [
       "They are found in Ikom area.",
       "The monuments are carved stone monoliths."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5173/"
+    }
   ],
   [
     "easy",
@@ -7756,7 +7824,11 @@ const rows = [
     [
       "It is in Abeokuta.",
       "The rock was used as a refuge during inter-tribal wars."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -7770,7 +7842,11 @@ const rows = [
     [
       "The falls are also called Olumirin Waterfalls.",
       "They are near the town of Erin-Ijesha."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/tourist-centres/"
+    }
   ],
   [
     "normal",
@@ -7785,7 +7861,11 @@ const rows = [
     [
       "It is on Nigeria’s UNESCO tentative list.",
       "It is associated with the historic Benin Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "normal",
@@ -7800,7 +7880,11 @@ const rows = [
     [
       "It is in present-day Ogun State.",
       "It is one of Nigeria’s UNESCO tentative-list properties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/488/"
+    }
   ],
   [
     "normal",
@@ -7815,7 +7899,11 @@ const rows = [
     [
       "The walls surround historic Kano.",
       "The tentative-list entry includes associated sites."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -7829,7 +7917,11 @@ const rows = [
     [
       "The caves are near Ogbunike town.",
       "They are recognised as a national monument."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5174"
+    }
   ],
   [
     "normal",
@@ -7844,7 +7936,11 @@ const rows = [
     [
       "The date is recorded by UNESCO.",
       "Nigeria ratified the convention in the 1970s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/statesparties/ng"
+    }
   ],
   [
     "normal",
@@ -7858,7 +7954,11 @@ const rows = [
     [
       "The Games took place in 1952.",
       "The city is the capital of Finland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -7872,7 +7972,11 @@ const rows = [
     [
       "The medal was won in Tokyo.",
       "Nojim Maiyegun was the Nigerian athlete."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/countries/NGR/"
+    }
   ],
   [
     "normal",
@@ -7923,7 +8027,11 @@ const rows = [
     [
       "She competed in women’s freestyle wrestling.",
       "It was Nigeria’s first Olympic wrestling medal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/121524"
+    }
   ],
   [
     "hard",
@@ -7937,7 +8045,11 @@ const rows = [
     [
       "She reached the podium in athletics.",
       "The event took place at the 2020 Games held in 2021."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://olympics.com/en/athletes/ese-brume"
+    }
   ],
   [
     "hard",
@@ -8006,7 +8118,11 @@ const rows = [
     [
       "Falilat Ogunkoya was part of the team.",
       "The race is contested by four runners each covering one lap."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6961749?eventId=204596"
+    }
   ],
   [
     "hard",
@@ -8020,7 +8136,11 @@ const rows = [
     [
       "It won the men’s tournament in Atlanta.",
       "It defeated Argentina in the final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/olympicgames/paris2024/articles/nigeria-triumph-atlanta-1996"
+    }
   ],
   [
     "extreme",
