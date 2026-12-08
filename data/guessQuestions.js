@@ -5325,7 +5325,7 @@ const rows = [
     "hard",
     "artist",
     "nigeria",
-    "Which Nigerian singer and songwriter is known for the album African Queen and the stage name 2Baba?",
+    "Which Nigerian singer and songwriter released the hit song African Queen and is known by the stage name 2Baba?",
     "2Baba",
     [
       "2face idibia",
