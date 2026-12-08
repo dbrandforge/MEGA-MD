@@ -2688,10 +2688,10 @@ const rows = [
     "extreme",
     "personality",
     "nigeria",
-    "Which Nigerian diplomat served as the first African Secretary-General of the Commonwealth?",
+    "Which Nigerian diplomat was elected Secretary-General of the Commonwealth in 1989 and took office in 1990?",
     "Emeka Anyaoku",
     ["chief emeka anyaoku"],
-    ["He held the office from 1990 to 2000.","He was born in Obosi, Anambra State."]
+    ["He served until 2000.","He was born in Obosi, Anambra State."]
   ],
   [
     "extreme",
@@ -2796,10 +2796,10 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s long jump gold medal at the 1996 Atlanta Olympics?",
-    "Chioma Ajunwa",
-    ["chioma"],
-    ["She became Nigeria’s first individual Olympic gold medallist.","She competed in athletics."]
+    "Which Nigerian sprinter won the women’s 100 metres at the 1998 African Championships in Athletics?",
+    "Mary Onyali",
+    ["mary onyali omagbemi"],
+    ["She represented Nigeria at five Olympic Games.","She won an Olympic bronze medal in 1996."]
   ],
   [
     "extreme",
