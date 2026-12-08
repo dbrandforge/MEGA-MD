@@ -4042,7 +4042,7 @@ const rows = [
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.bloomsbury.com/us/author/elechi-amadi/"
+      "sourceUrl": "https://www.bloomsbury.com/us/great-ponds-9781035930555/"
     }
   ],
   [
@@ -6387,7 +6387,7 @@ const rows = [
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://worldathletics.org/news/news/ogunkoya-does-it-again-in-dakar-100m-1"
+      "sourceUrl": "https://worldathletics.org/download/downloadresultinfo?filename=56eefc4f-3e70-4db7-8eae-fc9c3fcf57ad.pdf&urlSlug=daegu-2011-statistics-book-part-4-of-5#page=6"
     }
   ],
   [
