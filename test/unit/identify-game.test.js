@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(510);
+    expect(reviewed).toHaveLength(539);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 510);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 539);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -165,6 +165,17 @@ describe('GUESS game', () => {
     expect(poet.answer).toBe('Kofi Awoonor');
     const falls = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian state is home to Owu Falls near Owa-Onire and Owa-Kajola?');
     expect(falls.answer).toBe('Kwara State');
+  });
+
+  it('corrects the Macpherson, 1959 election, 1979 constitution and Persia clues', () => {
+    const macpherson = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian governor initiated the process that led to the 1950 Ibadan Constitutional Conference?');
+    expect(macpherson.answer).toBe('John Macpherson');
+    const npc = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian political party won the most seats in the 1959 federal election?');
+    expect(npc.answer).toBe("Northern People's Congress");
+    const constitution = GUESS_QUESTIONS.find(item => item.prompt === 'Which bodies prepared and debated the draft that became Nigeria’s 1979 Constitution?');
+    expect(constitution.answer).toBe('Constitution Drafting Committee and Constituent Assembly');
+    const porsche = GUESS_QUESTIONS.find(item => item.prompt === 'Which German automaker makes the 911 and Cayenne?');
+    expect(porsche.answer).toBe('Porsche');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
