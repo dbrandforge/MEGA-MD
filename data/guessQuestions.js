@@ -7638,14 +7638,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian footballer scored the winning goal in the 1996 Olympic semi-final against Brazil?",
-    "Emmanuel Amunike",
+    "Which Nigerian footballer scored the golden goal in the 1996 Olympic semi-final against Brazil?",
+    "Nwankwo Kanu",
     [
-      "amunike"
+      "kanu"
     ],
     [
-      "The goal came in extra time.",
-      "Nigeria won 4–3 after trailing by two goals."
+      "He scored twice in the 4–3 extra-time victory.",
+      "His second goal sent Nigeria into the Olympic final."
     ]
   ],
   [
