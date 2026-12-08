@@ -10268,14 +10268,14 @@ const rows = [
     "hard",
     "science",
     "nigeria",
-    "Which Nigerian agency operates the National Space Research and Development Agency?",
+    "Which Nigerian federal ministry supervises the National Space Research and Development Agency (NASRDA)?",
     "Federal Ministry of Innovation, Science and Technology",
     [
       "federal ministry of science and technology"
     ],
     [
-      "NASRDA is a federal agency.",
-      "It oversees Nigeria’s space programme."
+      "It is the federal ministry responsible for science and technology policy.",
+      "NASRDA is one of the agencies under its supervision."
     ]
   ],
   [
