@@ -3,7 +3,9 @@ import {
     saveBirthdayRegistry,
     normalizeBirthdayUserId,
     parseBirthdayDate,
-    formatBirthdayDate
+    formatBirthdayDate,
+    refreshBirthdayCache,
+    sendBirthdayGreetingsToUser
 } from '../lib/birthdayService.js';
 
 function cleanName(value, fallback) {
@@ -31,12 +33,11 @@ async function senderIsGroupAdmin(sock, chatId, senderId, message) {
 function birthdayHelp(isGroup) {
     return `🎂 *FORGE GUARD BIRTHDAYS*
 
-• *.birthday 24/09* — register your birthday
-• *.birthday* — view your saved birthday
-• *.birthday dm on/off* — opt in/out of a private birthday greeting (use in DM)
-${isGroup ? '• *.birthday join* — add your saved birthday to this group\n• *.birthday list* — birthdays shared with this group\n• *.birthday @member 24/09* — admin changes a member birthday\n• *.birthday remove @member* — admin removes a registration' : ''}
-\nYour date is stored as day/month only; no birth year is collected.
-After registration, only a group admin, the creator or the bot can change the birthday date.`;
+• *.birthday 24/09* — register your birthday once
+• *.birthday* — view your saved date
+${isGroup ? '• *.birthday @member 24/09* — admin registers or changes a member\'s date\\n• *.birthday wish @member* — send a greeting to every shared group and DM\\n• *.birthday test @member* — test the group and DM greeting\\n• *.birthday remove @member* — admin removes a registration' : '• Creators can register or change a member with *.birthday @member 24/09*'}
+
+Your date is stored as day/month only. Members cannot change their own date after registration. Forge Guard sends the greeting to every group where the member and bot are both present, and also sends a DM.`;
 }
 
 export default {
@@ -61,53 +62,6 @@ export default {
                 ? `🎂 Your saved birthday is *${formatBirthdayDate(ownRecord.birthday)}*.\n\n${birthdayHelp(isGroup)}`
                 : birthdayHelp(isGroup);
             return sock.sendMessage(chatId, { text, ...context.channelInfo }, { quoted: message });
-        }
-
-        if (action === 'dm') {
-            if (isGroup) {
-                return sock.sendMessage(chatId, { text: 'For privacy, manage your private birthday greeting in a DM with Forge Guard: *.birthday dm on* or *.birthday dm off*.', ...context.channelInfo }, { quoted: message });
-            }
-            if (!ownRecord?.birthday) {
-                return sock.sendMessage(chatId, { text: 'Register your birthday first with *.birthday 24/09*.', ...context.channelInfo }, { quoted: message });
-            }
-            const choice = String(args?.[1] || '').toLowerCase();
-            if (!['on', 'off'].includes(choice)) {
-                return sock.sendMessage(chatId, { text: 'Use *.birthday dm on* or *.birthday dm off*.', ...context.channelInfo }, { quoted: message });
-            }
-            ownRecord.dm = choice === 'on'
-                ? { enabled: true, jid: chatId }
-                : { enabled: false, jid: ownRecord.dm?.jid || chatId };
-            await saveBirthdayRegistry(registry);
-            return sock.sendMessage(chatId, { text: choice === 'on'
-                ? '✅ Your private birthday greeting is enabled. I’ll send it here at 8:00 AM on your birthday.'
-                : '✅ Private birthday greetings are now off. Your group birthday greetings are unaffected.',
-                ...context.channelInfo }, { quoted: message });
-        }
-
-        if (action === 'list') {
-            if (!isGroup) {
-                return sock.sendMessage(chatId, { text: 'Use *.birthday list* inside a group to see birthdays shared with that group.', ...context.channelInfo }, { quoted: message });
-            }
-            const entries = Object.values(registry.users)
-                .filter(record => record?.birthday && record.groups?.[chatId])
-                .sort((a, b) => a.birthday.month - b.birthday.month || a.birthday.day - b.birthday.day);
-            const body = entries.length
-                ? entries.map(record => `• *${formatBirthdayDate(record.birthday)}* — ${cleanName(record.name, 'Member')}`).join('\n')
-                : 'No birthdays have been shared with this group yet.';
-            return sock.sendMessage(chatId, { text: `🎂 *BIRTHDAYS SHARED IN THIS GROUP*\n\n${body}`, ...context.channelInfo }, { quoted: message });
-        }
-
-        if (action === 'join') {
-            if (!isGroup) {
-                return sock.sendMessage(chatId, { text: 'Use *.birthday join* inside the group you want to celebrate you in.', ...context.channelInfo }, { quoted: message });
-            }
-            if (!ownRecord?.birthday) {
-                return sock.sendMessage(chatId, { text: 'You have no saved birthday yet. Register with *.birthday 24/09* first.', ...context.channelInfo }, { quoted: message });
-            }
-            if (!ownRecord.groups) ownRecord.groups = {};
-            ownRecord.groups[chatId] = message.key?.participant || senderId;
-            await saveBirthdayRegistry(registry);
-            return sock.sendMessage(chatId, { text: `✅ Your birthday is now shared with this group: *${formatBirthdayDate(ownRecord.birthday)}*.`, ...context.channelInfo }, { quoted: message });
         }
 
         if (action === 'remove') {
@@ -141,11 +95,17 @@ export default {
             const targetKey = normalizeBirthdayUserId(targetJid);
             const record = registry.users[targetKey] || { userId: targetKey, name: cleanName('', targetKey), groups: {}, deliveries: {} };
             record.birthday = parsed;
+            record.jid = targetJid;
+            record.name = record.name || cleanName('', targetKey);
             if (!record.groups) record.groups = {};
             if (isGroup) record.groups[chatId] = targetJid;
             registry.users[targetKey] = record;
             await saveBirthdayRegistry(registry);
-            return sock.sendMessage(chatId, { text: `✅ Birthday for @${targetJid.split('@')[0]} saved as *${formatBirthdayDate(parsed)}*.`, mentions: [targetJid], ...context.channelInfo }, { quoted: message });
+            await refreshBirthdayCache(sock).catch(error => console.error('[BIRTHDAY] Cache refresh failed:', error.message));
+            await sock.sendMessage(chatId, { text: `✅ Birthday for @${targetJid.split('@')[0]} saved as *${formatBirthdayDate(parsed)}*.`, mentions: [targetJid], ...context.channelInfo }, { quoted: message });
+            try { await sock.sendMessage(targetJid, { text: `🎂 Your birthday has been registered as *${formatBirthdayDate(parsed)}*. I’ll celebrate you in every shared group and in this DM.` }); }
+            catch (error) { console.error('[BIRTHDAY] Registration DM confirmation failed:', error.message); }
+            return;
         }
 
         const parsed = parseBirthdayDate(action);
@@ -157,11 +117,19 @@ export default {
         }
         const record = ownRecord || { userId: ownKey, birthday: null, name: cleanName(message.pushName, ownKey), groups: {}, deliveries: {} };
         record.birthday = parsed;
+        record.jid = isGroup ? (message.key?.participantAlt || message.key?.participant || senderId) : chatId;
         record.name = record.name || cleanName(message.pushName, ownKey);
         if (!record.groups) record.groups = {};
         if (isGroup) record.groups[chatId] = message.key?.participant || senderId;
         registry.users[ownKey] = record;
         await saveBirthdayRegistry(registry);
-        return sock.sendMessage(chatId, { text: `🎉 Your birthday is saved as *${formatBirthdayDate(parsed)}*.${isGroup ? '\n\nYou are now included in this group’s birthday celebrations.' : '\n\nTo receive a group greeting, use *.birthday join* inside that group.'}\n\nPrivate DM greetings are optional: *.birthday dm on* in a private chat.`, ...context.channelInfo }, { quoted: message });
+        await refreshBirthdayCache(sock).catch(error => console.error('[BIRTHDAY] Cache refresh failed:', error.message));
+        const confirmation = `🎉 Your birthday is registered as *${formatBirthdayDate(parsed)}*. I’ll celebrate you in every group where you and Forge Guard are both present, and I’ll send you a DM too.`;
+        await sock.sendMessage(chatId, { text: confirmation, ...context.channelInfo }, { quoted: message });
+        if (isGroup) {
+            try { await sock.sendMessage(record.jid, { text: confirmation }); }
+            catch (error) { console.error('[BIRTHDAY] Registration DM confirmation failed:', error.message); }
+        }
+        return;
     }
 };
