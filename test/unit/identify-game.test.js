@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(449);
+    expect(reviewed).toHaveLength(480);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 449);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 480);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -141,6 +141,17 @@ describe('GUESS game', () => {
     expect(river.answer).toBe('Benue River');
     const empire = GUESS_QUESTIONS.find(item => item.prompt === 'Which pre-colonial Yoruba city-state was a major centre of the Oyo Empire?');
     expect(empire.answer).toBe('Oyo-Ile');
+  });
+
+  it('checks source-reviewed Nigerian literature, cuisine, landmark and music clues', () => {
+    const historian = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian historian wrote A History of the Yoruba?');
+    expect(historian.answer).toBe('Samuel Johnson');
+    const yam = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian dish is made by boiling yam and pounding it into a smooth dough?');
+    expect(yam.answer).toBe('Pounded yam');
+    const rock = GUESS_QUESTIONS.find(item => item.prompt === 'Which famous Nigerian rock formation is located in Niger State along the Kaduna–Abuja Highway?');
+    expect(rock.answer).toBe('Zuma Rock');
+    const mosque = GUESS_QUESTIONS.find(item => item.prompt === 'Which architectural firm designed the National Mosque in Abuja?');
+    expect(mosque.answer).toBe('AIM Consultants Limited');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
