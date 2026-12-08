@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(208);
+    expect(reviewed).toHaveLength(213);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 208);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 213);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -181,6 +181,22 @@ describe('GUESS game', () => {
     expect(capitals.every(question => question.reviewStatus === 'editorially-reviewed' && question.sourceUrl === 'https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137')).toBe(true);
     expect(symbols.every(question => question.reviewStatus === 'editorially-reviewed' && question.sourceUrl === 'https://nigeriahighcommissionkenya.org/nigeria/symbols')).toBe(true);
     expect(symbols.find(question => question.prompt === 'What does the white band on Nigeria’s flag symbolise?').answer).toBe('Peace and unity');
+  });
+
+  it('source-checks Nigerian state nicknames and Adamawa’s creation history', () => {
+    const prompts = [
+      'Which Nigerian state is popularly called the State of Harmony?',
+      'Which Nigerian state is nicknamed the Centre of Excellence?',
+      'Which Nigerian state is known as the Coal City State?',
+      'Which Nigerian state is called the Gateway State?',
+      'Which Nigerian state was created in 1991 from the old Gongola State and has Yola as its capital?'
+    ];
+    for (const prompt of prompts) {
+      const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
+      expect(question).toBeTruthy();
+      expect(question.reviewStatus).toBe('editorially-reviewed');
+      expect(question.sourceUrl.startsWith('https://')).toBe(true);
+    }
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
