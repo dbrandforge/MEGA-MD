@@ -11091,7 +11091,11 @@ const rows = [
     [
       "He played for AS Monaco.",
       "He won African Footballer of the Year in 1997."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.asmonaco.com/en/news/victor-ikpeba-certain-beat-my-record"
+    }
   ],
   [
     "normal",
@@ -11119,7 +11123,11 @@ const rows = [
     [
       "He established the technology company in 2001.",
       "The company is associated with Nigerian-branded computers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://zinoxtechnologies.com/our-team/"
+    }
   ],
   [
     "normal",
@@ -11133,7 +11141,11 @@ const rows = [
     [
       "It regulates the telecommunications industry.",
       "It was established in 1992."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ncc.gov.ng/about-ncc/our-mandate"
+    }
   ],
   [
     "normal",
@@ -11147,7 +11159,11 @@ const rows = [
     [
       "It regulates radio and television broadcasting.",
       "It was established in 1992."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nbc.gov.ng/faqs.html"
+    }
   ],
   [
     "hard",
@@ -11171,7 +11187,7 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian nationalist founded the Nigerian Labour Congress predecessor, the Nigeria Trade Union Congress?",
+    "Who was elected president of the Nigerian Trade Union Congress in 1960?",
     "Michael Imoudu",
     [
       "imoudu"
@@ -11179,7 +11195,11 @@ const rows = [
     [
       "He was a prominent labour leader.",
       "He was nicknamed Labour Leader No. 1."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/jsh/article/53/2/378/5644363"
+    }
   ],
   [
     "hard",
@@ -11211,7 +11231,11 @@ const rows = [
     [
       "He served from 1963 to 1966.",
       "He was also a poet and journalist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/937/Parliamentary%20Debates%20Senate%20Vol.%2013.pdf?isAllowed=y&sequence=1#page=34"
+    }
   ],
   [
     "hard",
@@ -11225,7 +11249,11 @@ const rows = [
     [
       "He was elected in 1979.",
       "The Second Republic used a presidential system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/items/85fd725f-a91e-4c51-b1cf-76fc35065eca"
+    }
   ],
   [
     "hard",
@@ -11239,7 +11267,11 @@ const rows = [
     [
       "The reform followed the 1975 coup.",
       "The states replaced the previous 12-state structure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=185"
+    }
   ],
   [
     "hard",
@@ -11253,7 +11285,11 @@ const rows = [
     [
       "The policy was known as NEEDS.",
       "It was a national economic reform programme."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/600661468290438307/pdf/324120rev0c%20orr.pdf#page=26"
+    }
   ],
   [
     "hard",
@@ -11349,7 +11385,11 @@ const rows = [
     [
       "It is dated to about 8,000 years before present.",
       "The discovery site is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -11363,7 +11403,11 @@ const rows = [
     [
       "The works are associated with the ancient Yoruba city.",
       "Some sculptures are noted for naturalistic modelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/ife-terracottas-1000-1400-a-d"
+    }
   ],
   [
     "hard",
@@ -11405,7 +11449,11 @@ const rows = [
     [
       "It was published in 1977.",
       "The novel follows the life of Ojebeta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Slave_Girl.html?id=rjq1QgAACAAJ"
+    }
   ],
   [
     "hard",
@@ -11419,7 +11467,11 @@ const rows = [
     [
       "It contrasts African and European cultural experience.",
       "Okara was also a novelist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blog.cambridgeinternational.org/celebrating-world-poetry-day-2023-an-introduction-to-gabriel-okara/"
+    }
   ],
   [
     "hard",
@@ -11451,7 +11503,11 @@ const rows = [
     [
       "He scored twice in the final.",
       "Nigeria won the match 2–1."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://rsssf.org/tables/94a-det.html"
+    }
   ],
   [
     "hard",
@@ -11484,7 +11540,11 @@ const rows = [
     [
       "The Games were held in Birmingham.",
       "She set a Games record."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7147633?eventId=10229522"
+    }
   ],
   [
     "hard",
@@ -11517,7 +11577,11 @@ const rows = [
     [
       "The principle was designed to promote national inclusion.",
       "It later appeared explicitly in the 1999 Constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fcc.gov.ng/aboutfcc/hlf/"
+    }
   ],
   [
     "extreme",
@@ -11546,7 +11610,11 @@ const rows = [
     [
       "MAMSER was created in 1987.",
       "It promoted mass mobilisation and social values."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mamser_In_A_Nutshell_Ogun_State_%281987%29.pdf#page=5"
+    }
   ],
   [
     "extreme",
