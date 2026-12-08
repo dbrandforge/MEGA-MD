@@ -15889,7 +15889,11 @@ const rows = [
     [
       "He served from 1979 to 1983.",
       "He was a journalist before entering politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://dawncommission.org/alhaji-lateef-kayode-jakande/"
+    }
   ],
   [
     "hard",
@@ -16356,7 +16360,11 @@ const rows = [
     [
       "The city was founded by Darius I.",
       "It was a ceremonial capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/114"
+    }
   ],
   [
     "hard",
@@ -17593,7 +17601,11 @@ const rows = [
     [
       "It concerns the wave and particle descriptions of quantum objects.",
       "He developed the Copenhagen interpretation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nbi.ku.dk/english/www/institute/History/The_Copenhagen_Interpretation/"
+    }
   ],
   [
     "extreme",
@@ -17625,7 +17637,11 @@ const rows = [
     [
       "Her notes described a sequence of operations for Charles Babbage’s proposed machine.",
       "She is often described as an early computer programmer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/virtual-science-museum/women-science/ada-lovelace"
+    }
   ],
   [
     "extreme",
@@ -17639,7 +17655,11 @@ const rows = [
     [
       "The concept was described in 1936.",
       "It formalised the idea of general computation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.computinghistory.org.uk/det/6028/In%201936"
+    }
   ],
   [
     "extreme",
@@ -17653,7 +17673,11 @@ const rows = [
     [
       "The conference addressed the software crisis.",
       "He was a German computer scientist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://xplorestaging.ieee.org/document/8474489"
+    }
   ],
   [
     "extreme",
@@ -17667,7 +17691,11 @@ const rows = [
     [
       "It was designed as a teaching language.",
       "The mathematician was Blaise Pascal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://standardpascal.org/pascalfaq.html"
+    }
   ],
   [
     "extreme",
@@ -17681,7 +17709,11 @@ const rows = [
     [
       "The historical name was used widely in European sources.",
       "It is one of the world’s oldest continuously existing states."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/history-of-modern-ethiopia-18551991/introduction/18DABB24F47C37758F8BBEEEE6A68672"
+    }
   ],
   [
     "extreme",
@@ -17713,7 +17745,11 @@ const rows = [
     [
       "The name changed in 1939, with a later return and change.",
       "Its capital is Bangkok."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://london.thaiembassy.org/en/content/82024-about-thailand?cate=5f2061a6821d3d0be144d02e"
+    }
   ],
   [
     "extreme",
@@ -17727,7 +17763,11 @@ const rows = [
     [
       "It became independent after the Second World War.",
       "Its capital region is Jakarta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.anri.go.id/en/profile/history"
+    }
   ],
   [
     "extreme",
@@ -17861,7 +17901,11 @@ const rows = [
     [
       "It became independent in 1957.",
       "Its capital is Accra."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cdn.nationalarchives.gov.uk/documents/migratedarchives-2.guidance.pdf#page=41"
+    }
   ],
   [
     "extreme",
@@ -17890,7 +17934,11 @@ const rows = [
     [
       "It became independent in 1960.",
       "Its capital is Kinshasa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/reference/62328/reference-article-abstract/553804365"
+    }
   ],
   [
     "extreme",
@@ -18167,7 +18215,11 @@ const rows = [
     [
       "It is in South Asia.",
       "Its capital is New Delhi."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/development/desa/pd/content/india-overtakes-china-world%E2%80%99s-most-populous-country"
+    }
   ],
   [
     "easy",
