@@ -12882,11 +12882,7 @@ const rows = [
     [
       "It is the federal ministry responsible for science and technology policy.",
       "NASRDA is one of the agencies under its supervision."
-    ],
-    {
-      "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://scienceandtech.gov.ng/"
-    }
+    ]
   ],
   [
     "extreme",
