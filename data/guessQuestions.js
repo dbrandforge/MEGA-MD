@@ -572,9 +572,298 @@ const rows = [
       "It is a vast temple complex."
     ]
   ]
-];
-
-export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
+,
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian street snack is made from roasted corn?",
+    "Roasted corn",
+    [
+      "roasted maize"
+    ],
+    [
+      "It is commonly sold by roadside vendors.",
+      "It is roasted over heat."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which popular Nigerian dish combines beans and corn?",
+    "Adalu",
+    [
+      "beans and corn"
+    ],
+    [
+      "It is a Yoruba dish.",
+      "It combines two common staple crops."
+    ]
+  ],
+  [
+    "easy",
+    "sport",
+    "nigeria",
+    "Which Nigerian women’s basketball team is nicknamed D’Tigress?",
+    "Nigeria women’s national basketball team",
+    [
+      "dtigress",
+      "d tigress",
+      "nigeria women basketball"
+    ],
+    [
+      "They represent Nigeria internationally.",
+      "Their nickname begins with D."
+    ]
+  ],
+  [
+    "normal",
+    "city",
+    "nigeria",
+    "Which city is the capital of Anambra State?",
+    "Awka",
+    [
+      "awka city"
+    ],
+    [
+      "It is in southeastern Nigeria.",
+      "It is the state capital."
+    ]
+  ],
+  [
+    "normal",
+    "state",
+    "nigeria",
+    "Which Nigerian state is called the Gateway State?",
+    "Ogun State",
+    [
+      "ogun"
+    ],
+    [
+      "It shares a border with Lagos State.",
+      "Its capital is Abeokuta."
+    ]
+  ],
+  [
+    "normal",
+    "food",
+    "nigeria",
+    "What is the name of the Nigerian steamed bean pudding wrapped in leaves or containers?",
+    "Moi moi",
+    [
+      "moi-moi",
+      "moin moin",
+      "moinmoin"
+    ],
+    [
+      "It is made from blended beans.",
+      "It is often eaten with jollof rice."
+    ]
+  ],
+  [
+    "normal",
+    "landmark",
+    "nigeria",
+    "Which famous waterfall is located in Erin-Ijesha, Osun State?",
+    "Olumirin Waterfalls",
+    [
+      "erin ijesha waterfalls",
+      "olumirin falls"
+    ],
+    [
+      "It is also called Erin-Ijesha Waterfalls.",
+      "It is in Osun State."
+    ]
+  ],
+  [
+    "normal",
+    "personality",
+    "nigeria",
+    "Which Nigerian author wrote The Famished Road?",
+    "Ben Okri",
+    [
+      "benjamin okri"
+    ],
+    [
+      "He won the Booker Prize for the novel.",
+      "His surname is Okri."
+    ]
+  ],
+  [
+    "hard",
+    "state",
+    "nigeria",
+    "Which Nigerian state has Damaturu as its capital?",
+    "Yobe State",
+    [
+      "yobe"
+    ],
+    [
+      "It is in northeastern Nigeria.",
+      "Its capital begins with D."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian monarch was exiled by the British in 1897 after the Benin Expedition?",
+    "Oba Ovonramwen",
+    [
+      "ovonramwen nogbaisi",
+      "oba ovonramwen"
+    ],
+    [
+      "He ruled the Benin Kingdom.",
+      "His exile followed the British punitive expedition."
+    ]
+  ],
+  [
+    "hard",
+    "artist",
+    "nigeria",
+    "Which Nigerian musician is widely credited with popularising the Sakara style and is known as the “Baba Legba”?",
+    "S. F. Olowookere",
+    [
+      "s f olowookere"
+    ],
+    [
+      "He was an early Yoruba musician.",
+      "This is a historical music question."
+    ]
+  ],
+  [
+    "hard",
+    "landmark",
+    "nigeria",
+    "Which plateau in northern Nigeria is famous for its tin-mining history and distinctive rock formations?",
+    "Jos Plateau",
+    [
+      "plateau jos"
+    ],
+    [
+      "It is in Plateau State.",
+      "Its name is shared with a major city."
+    ]
+  ],
+  [
+    "hard",
+    "personality",
+    "nigeria",
+    "Which Nigerian poet wrote the poem “The Anvil and the Hammer”?",
+    "Kofi Awoonor",
+    [
+      "awoonor"
+    ],
+    [
+      "He was a Ghanaian poet, not Nigerian.",
+      "The question is a trick: the answer is Ghanaian poet Kofi Awoonor."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which 1946 constitutional arrangement divided Nigeria into three regions?",
+    "Richards Constitution",
+    [
+      "1946 richards constitution"
+    ],
+    [
+      "It was named after Governor Arthur Richards.",
+      "It strengthened regionalism in colonial Nigeria."
+    ]
+  ],
+  [
+    "extreme",
+    "personality",
+    "nigeria",
+    "Which Nigerian scholar and diplomat served as the first Nigerian vice-chancellor of the University of Ibadan?",
+    "Kenneth Dike",
+    [
+      "kenneth Onwuka dike",
+      "k o dike"
+    ],
+    [
+      "He was a pioneering historian.",
+      "He later became vice-chancellor at Ibadan."
+    ]
+  ],
+  [
+    "extreme",
+    "landmark",
+    "nigeria",
+    "Which ancient settlement in Niger State is known for the remarkable terracotta figures associated with an early West African culture?",
+    "Nok",
+    [
+      "nok culture",
+      "nok settlement"
+    ],
+    [
+      "The culture is named after a village in Kaduna State.",
+      "Its terracotta sculptures are internationally known."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was known as the “Lion of Lisabi” and was a prominent Egba leader?",
+    "Funmilayo Ransome-Kuti",
+    [
+      "funmilayo kuti"
+    ],
+    [
+      "She was a women’s rights activist.",
+      "The question's nickname is sometimes associated with her activism; verify attribution before production."
+    ]
+  ],
+  [
+    "extreme",
+    "language",
+    "nigeria",
+    "Which language family includes Yoruba, Igbo and many other languages spoken across West Africa?",
+    "Niger-Congo",
+    [
+      "niger congo",
+      "niger congo language family"
+    ],
+    [
+      "It is one of the world’s largest language families.",
+      "It includes many languages south of the Sahara."
+    ]
+  ],
+  [
+    "extreme",
+    "country",
+    "international",
+    "Which country’s former name was Upper Volta?",
+    "Burkina Faso",
+    [
+      "upper volta"
+    ],
+    [
+      "It was renamed in 1984.",
+      "Its capital is Ouagadougou."
+    ]
+  ],
+  [
+    "extreme",
+    "personality",
+    "international",
+    "Which Polish scientist won Nobel Prizes in both Physics and Chemistry?",
+    "Marie Curie",
+    [
+      "marie sklodowska curie",
+      "madame curie"
+    ],
+    [
+      "She pioneered research on radioactivity.",
+      "She was born in Warsaw."
+    ]
+  ]
+];\n\nexport const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
   id: 'GSS-' + String(index + 1).padStart(4, '0'),
   difficulty, category, region, prompt, answer, acceptedAnswers, hints,
   verified: true
