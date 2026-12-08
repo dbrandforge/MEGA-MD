@@ -4161,15 +4161,20 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian nationalist founded the Nigerian Youth Movement in 1934 alongside other Lagos intellectuals?",
+    "Which Nigerian journalist was among the founding members of the Lagos Youth Movement in 1934?",
     "Ernest Ikoli",
     [
-      "ernest ikoli"
+      "ikoli",
+      "ernest sisei ikoli"
     ],
     [
-      "He was a journalist and political activist.",
-      "The movement became an influential nationalist organisation."
-    ]
+      "The Lagos Youth Movement later became the Nigerian Youth Movement.",
+      "Ikoli was a journalist and an early editor of the Daily Times."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nou.edu.ng/coursewarecontent/POL%20124%20Nov%202020.pdf#page=144"
+    }
   ],
   [
     "hard",
@@ -9044,15 +9049,19 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian woman was a leading organiser of the Aba Women’s War and later a member of the Eastern House of Assembly?",
+    "Which Nigerian woman was appointed a special member of the Eastern House of Assembly in 1953?",
     "Margaret Ekpo",
     [
       "ekpo"
     ],
     [
-      "She was active in the NCNC.",
-      "She campaigned for women’s political representation."
-    ]
+      "She was a pioneering parliamentarian and women's-rights activist.",
+      "She later won election to the Eastern Regional House of Assembly in 1961."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553412235"
+    }
   ],
   [
     "hard",
