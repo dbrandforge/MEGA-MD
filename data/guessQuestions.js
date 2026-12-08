@@ -6761,15 +6761,15 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian woman was the first female minister in the country?",
+    "Which Nigerian woman became the first female member of the Federal Parliament in 1960?",
     "Wuraola Esan",
     [
       "chief wuraola esan",
       "wuraola esan"
     ],
     [
-      "She was appointed in 1960.",
-      "She was a teacher and politician from the Western Region."
+      "She entered as a nominated senator from Ibadan West.",
+      "She represented the Western Region in the First Republic."
     ]
   ],
   [
@@ -7272,14 +7272,14 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian woman was the first female senator in the country?",
+    "Which Nigerian woman became the country’s first elected female senator in 1983?",
     "Franca Afegbua",
     [
       "franca"
     ],
     [
-      "She was elected in 1983.",
-      "She represented Bendel State."
+      "She represented Bendel State.",
+      "She was elected during the Second Republic."
     ]
   ],
   [
@@ -12483,14 +12483,14 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian woman became the first female senator in 1983?",
-    "Franca Afegbua",
+    "Which state did Franca Afegbua represent when she became Nigeria’s first elected female senator?",
+    "Bendel State",
     [
-      "afegbua"
+      "bendel"
     ],
     [
-      "She represented Bendel State.",
-      "She was elected during the Second Republic."
+      "She won election in 1983.",
+      "The former state was later divided into Edo and Delta."
     ]
   ],
   [
