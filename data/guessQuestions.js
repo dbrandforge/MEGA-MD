@@ -11727,7 +11727,7 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian national park is known for the Wikki Warm Springs?",
+    "Which Nigerian game reserve is known for the Wikki Warm Springs?",
     "Yankari National Park",
     [
       "yankari game reserve",
@@ -11736,7 +11736,11 @@ const rows = [
     [
       "The springs are a major visitor attraction.",
       "The park is in Bauchi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "extreme",
@@ -12294,7 +12298,11 @@ const rows = [
     [
       "Its capital is Port Harcourt.",
       "It is a major oil-producing state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://riversstate.gov.ng/project-detail?id=44"
+    }
   ],
   [
     "normal",
@@ -12872,7 +12880,11 @@ const rows = [
     [
       "It is celebrated by the Obi of Onitsha.",
       "It includes ceremonial appearances and cultural performances."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/ofala-2026-onitsha-kingdom-sets-october-16-17-for-celebration-of-heritage-and-progress/"
+    }
   ],
   [
     "hard",
@@ -13063,7 +13075,11 @@ const rows = [
     [
       "The confluence is near the town of Muregi.",
       "The Kaduna is a tributary of the Niger."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/T1230E/T1230E06.htm"
+    }
   ],
   [
     "extreme",
@@ -13077,7 +13093,11 @@ const rows = [
     [
       "The river flows south-west toward Osogbo and beyond.",
       "It is associated with Yoruba sacred geography."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunstate.gov.ng/wp-content/uploads/2021/06/Water-and-Sanitation-MTSS-2020-2022.pdf#page=20"
+    }
   ],
   [
     "extreme",
@@ -13109,7 +13129,11 @@ const rows = [
     [
       "It recognises community-based knowledge.",
       "The inscription was made in 2023."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG?cp=NG&topic=es-estado"
+    }
   ],
   [
     "extreme",
@@ -13141,7 +13165,11 @@ const rows = [
     [
       "The prize category was drama.",
       "The play draws on Urhobo history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-sam-ukala"
+    }
   ],
   [
     "extreme",
@@ -14505,7 +14533,11 @@ const rows = [
     [
       "It is celebrated in Ile-Ife.",
       "It is associated with Yoruba cosmology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.oonirisa.org/visit-ile-ife"
+    }
   ],
   [
     "normal",
@@ -14643,7 +14675,11 @@ const rows = [
     [
       "It won the 2014 Nigeria Prize for Literature.",
       "The play draws on Urhobo history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://africanbookscollective.com/books/iredi-war/"
+    }
   ],
   [
     "normal",
@@ -15673,7 +15709,11 @@ const rows = [
     [
       "She won election in 1983.",
       "The former state was later divided into Edo and Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://placng.org/Legist/nigerias-first-elected-woman-senator-speaks-out/"
+    }
   ],
   [
     "hard",
@@ -15737,7 +15777,11 @@ const rows = [
     [
       "He was a pioneering trade unionist.",
       "He was active in the colonial-era labour movement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nlcng.org/wp-content/uploads/2022/11/NLC-AT-40-BOOK.pdf#page=122"
+    }
   ],
   [
     "hard",
@@ -15765,7 +15809,11 @@ const rows = [
     [
       "The canoe was found near Fune.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -15798,7 +15846,11 @@ const rows = [
     [
       "The park has Borgu and Zugurma sectors.",
       "It was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "hard",
@@ -15849,7 +15901,11 @@ const rows = [
     [
       "Specialist guilds produced the works.",
       "They are associated with the historic Kingdom of Benin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/benin-chronology"
+    }
   ],
   [
     "hard",
@@ -15881,7 +15937,11 @@ const rows = [
     [
       "It was published in 1966.",
       "The story is set in an Igbo village."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/uk/concubine-9781035906079/"
+    }
   ],
   [
     "hard",
@@ -16185,7 +16245,11 @@ const rows = [
     [
       "The site is in present-day Zimbabwe.",
       "It flourished between the eleventh and fifteenth centuries."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://zimbabweheritage.org/foundations/great-zimbabwe/"
+    }
   ],
   [
     "hard",
