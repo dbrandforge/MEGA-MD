@@ -5888,16 +5888,19 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "How many states make up the Federal Republic of Nigeria?",
+    "How many states make up the Federal Republic of Nigeria under Section 3 of the Constitution?",
     "36",
     [
-      "thirty six",
-      "thirty-six"
+      "thirty six"
     ],
     [
-      "The Federal Capital Territory is counted separately.",
-      "The number is more than thirty and fewer than forty."
-    ]
+      "Section 3 of the Constitution lists all 36 states.",
+      "The Federal Capital Territory is separate from the 36 states."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=24"
+    }
   ],
   [
     "easy",
@@ -7537,16 +7540,20 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the Aso Rock formation?",
+    "Which Nigerian federal territory contains the Aso Rock formation?",
     "Federal Capital Territory",
     [
-      "abuja",
-      "fct"
+      "fct",
+      "federal capital territory"
     ],
     [
-      "The rock overlooks the Presidential Villa and National Assembly.",
-      "It is a prominent monolith in Abuja."
-    ]
+      "Aso Rock is listed among the FCT’s tourist attractions by the Federal Capital Territory Administration.",
+      "The territory’s capital city is Abuja."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fcta.gov.ng/faq/"
+    }
   ],
   [
     "hard",
