@@ -125,7 +125,10 @@ describe('GUESS game', () => {
     const history = state.values.get(GROUP + ':identifyQuestionHistory');
     expect(history.easy).toHaveLength(15);
     await run(HOST, ['easy']);
-    expect(state.values.get(GROUP + ':partyGame_identify').status).toBe('stopped');
+    const nextGame = state.values.get(GROUP + ':partyGame_identify');
+    expect(nextGame.status).toBe('active');
+    expect(nextGame.questionIds).toHaveLength(15);
+    expect(nextGame.questionIds.some(questionId => history.easy.includes(questionId))).toBe(false);
   });
 
   it('rejects starting a second session while one is active', async () => {
