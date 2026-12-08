@@ -642,7 +642,11 @@ const rows = [
     [
       "He was also Nigeria’s first indigenous Governor-General.",
       "The university opened at Nsukka in 1960."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unn.edu.ng/wp-content/uploads/2023/12/2016-2018-Calendar-Full-Document.pdf"
+    }
   ],
   [
     "normal",
@@ -828,7 +832,11 @@ const rows = [
     [
       "The celebrations fall in the ninth and twelfth months of the Muslim calendar.",
       "The Kano procession centres on the Emir and his retinue."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "normal",
@@ -1451,7 +1459,11 @@ const rows = [
     [
       "Nigeria finished third in the Olympic final in Barcelona.",
       "She was part of the Nigerian relay quartet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73968"
+    }
   ],
   [
     "hard",
@@ -1709,7 +1721,11 @@ const rows = [
     [
       "The port is in Agaie Local Government Area.",
       "It is an inland port on the River Niger."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/baro-water-port/"
+    }
   ],
   [
     "extreme",
@@ -1949,7 +1965,11 @@ const rows = [
     [
       "The club was established in November 1976.",
       "Its home city is Aba, in Abia State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/history/"
+    }
   ],
   [
     "extreme",
@@ -2391,7 +2411,11 @@ const rows = [
     [
       "The novel was first published by Heinemann.",
       "It became one of the most widely read works of African literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/things-fall-apart-14"
+    }
   ],
   [
     "hard",
@@ -2680,7 +2704,11 @@ const rows = [
     [
       "He later served as Nigeria’s Governor-General and President.",
       "The office was in the federal legislature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -3794,7 +3822,11 @@ const rows = [
     [
       "She earned the medal at the 1997 championships in Paris.",
       "She later became Nigeria’s first individual Olympic gold medallist."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -3880,7 +3912,11 @@ const rows = [
     [
       "Azikiwe founded the newspaper in 1937.",
       "He later served as Nigeria’s Governor-General and President."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "hard",
@@ -3894,7 +3930,11 @@ const rows = [
     [
       "The war ended on 15 January 1970.",
       "Gowon announced a policy of reconciliation described as “No victor, no vanquished”."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/40577/chapter-abstract/348084255"
+    }
   ],
   [
     "hard",
@@ -3981,7 +4021,11 @@ const rows = [
     [
       "The story follows a feud between two rival villages over a fertile pond.",
       "The novel was first published in 1969."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/us/author/elechi-amadi/"
+    }
   ],
   [
     "hard",
@@ -3995,7 +4039,11 @@ const rows = [
     [
       "It was written in 1971.",
       "The play examines abuse and political repression in post-Civil War Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://us.macmillan.com/books/9780809012268/madmenandspecialists/"
+    }
   ],
   [
     "hard",
@@ -4365,7 +4413,11 @@ const rows = [
     [
       "Skills such as horse preparation, riding and drumming are passed on this way.",
       "The knowledge is transmitted within groups associated with the element."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "extreme",
@@ -4821,7 +4873,11 @@ const rows = [
     [
       "The falls are in Akamkpa Local Government Area.",
       "They are a rainforest waterfall in the southern part of the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://crs-motac.org/tourists.php"
+    }
   ],
   [
     "normal",
@@ -4849,7 +4905,11 @@ const rows = [
     [
       "The hill is listed among Agaie’s tourist sites.",
       "Baro is in Agaie Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/wp-content/uploads/2024/08/TOURIST-SITES-ACROSS-ALL-LOCAL-GOVERNMENT.pdf"
+    }
   ],
   [
     "normal",
@@ -5134,7 +5194,11 @@ const rows = [
     [
       "The institution opened in 1962 as the University of Northern Nigeria.",
       "It is located in Zaria, Kaduna State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "hard",
@@ -5221,7 +5285,11 @@ const rows = [
     [
       "The poem contrasts genuine warmth with insincere social behaviour.",
       "It appears among Okara’s early lyrics in his Collected Poems."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://blog.cambridgeinternational.org/celebrating-world-poetry-day-2023-an-introduction-to-gabriel-okara/"
+    }
   ],
   [
     "hard",
@@ -5293,7 +5361,11 @@ const rows = [
     [
       "The Emir is accompanied by palace courtiers, officials and bodyguards.",
       "The procession takes place around Eid al-Fitr and Eid al-Kabir."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "hard",
@@ -5861,7 +5933,11 @@ const rows = [
     [
       "The relay medal came at the Auckland Games.",
       "She later won Olympic long-jump gold at Atlanta in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/73945"
+    }
   ],
   [
     "normal",
@@ -6036,7 +6112,11 @@ const rows = [
     [
       "The community is known for ancient bronze artefacts.",
       "A major archaeological discovery there was made in 1958."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/anambra-assembly-seeks-designation-of-national-yam-house-igboukwu-as-tourism-centre/"
+    }
   ],
   [
     "easy",
@@ -6064,7 +6144,11 @@ const rows = [
     [
       "The museum preserves artefacts from the old Owo Kingdom.",
       "It is located in Owo Local Government Area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "easy",
@@ -6266,7 +6350,11 @@ const rows = [
     [
       "She won in 11.05 seconds.",
       "The championships were held in Dakar."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/ogunkoya-does-it-again-in-dakar-100m-1"
+    }
   ],
   [
     "normal",
@@ -6308,7 +6396,11 @@ const rows = [
     [
       "She clocked 12.89 seconds in the final in Accra.",
       "The 2024 victory completed her third consecutive African Games title in the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7207013?eventId=10229522"
+    }
   ],
   [
     "hard",
@@ -6450,7 +6542,11 @@ const rows = [
     [
       "The novel follows Adah’s life between Nigeria and London.",
       "It was first published in 1974."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Second_class_Citizen.html?id=OqOpPwAACAAJ"
+    }
   ],
   [
     "easy",
@@ -6478,7 +6574,11 @@ const rows = [
     [
       "The play was published in 1975.",
       "It is one of Soyinka’s major dramatic works."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridge.org/core/books/abs/wole-soyinka/bibliography/C59E4BC3B72735CF9421BD77C7A59074"
+    }
   ],
   [
     "easy",
@@ -6621,7 +6721,11 @@ const rows = [
     [
       "The poetry collection was published in 1978.",
       "It includes The Call of the River Nun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/The_Fisherman_s_Invocation.html?id=BcQIAQAAIAAJ"
+    }
   ],
   [
     "hard",
@@ -6894,7 +6998,11 @@ const rows = [
     [
       "Each procession has its own purpose, timing and costumes.",
       "The Emir’s procession is one of the four."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "normal",
@@ -6936,7 +7044,11 @@ const rows = [
     [
       "The festival begins on the Yoruba New Year’s Eve.",
       "It is celebrated in Oyo and commemorates the deity Sango."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/sango-festival-oyo-01974"
+    }
   ],
   [
     "normal",
@@ -6993,7 +7105,11 @@ const rows = [
     [
       "The novel was published in 1982.",
       "Its story is set against the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books?id=O51aAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -7077,7 +7193,11 @@ const rows = [
     [
       "She jumped 6.91 metres in the final in Doha.",
       "Malaika Mihambo won the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-championships/iaafworld-athletics-championships-doha-2019-7125365/results/women/long-jump/final/result"
+    }
   ],
   [
     "normal",
@@ -7091,7 +7211,11 @@ const rows = [
     [
       "She won the final in Gold Coast in 12.68 seconds.",
       "She defeated Jamaica’s Danielle Williams in the final."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7117445?eventId=10229522"
+    }
   ],
   [
     "normal",
@@ -7724,7 +7848,11 @@ const rows = [
     [
       "The directorate was created by an Act dated 6 February 1986.",
       "Its work focused on rural infrastructure and development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lawsofnigeria.placng.org/print.php?sn=121"
+    }
   ],
   [
     "extreme",
@@ -7920,7 +8048,11 @@ const rows = [
     [
       "He won the final in Gothenburg in 9.99 seconds.",
       "He also won the 200 metres title at the same championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6957868?day=2"
+    }
   ],
   [
     "extreme",
@@ -8846,7 +8978,11 @@ const rows = [
     [
       "The lake is located in Anaocha Local Government Area.",
       "It is one of the natural landmarks listed by Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://smart.anambrastate.gov.ng/explore"
+    }
   ],
   [
     "hard",
@@ -8860,7 +8996,11 @@ const rows = [
     [
       "The falls are in Etung Local Government Area.",
       "They are formed by seven streams cascading over cliffs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://crs-motac.org/tourists.php"
+    }
   ],
   [
     "hard",
@@ -8888,7 +9028,11 @@ const rows = [
     [
       "The street is home to the Igun Street Bronze Casters Guild.",
       "The craft uses the traditional lost-wax casting technique."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tourism.edostate.gov.ng/attractions/4"
+    }
   ],
   [
     "hard",
@@ -9156,7 +9300,11 @@ const rows = [
     [
       "They lie in the floodplain of the Komadugu-Yobe river basin.",
       "The wetlands form where the Hadejia and Jama’are waters meet ancient sand dunes."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/w4347E/w4347e11.htm"
+    }
   ],
   [
     "extreme",
@@ -9255,7 +9403,11 @@ const rows = [
     [
       "It was published in 1980.",
       "His next novel, The Landscapes Within, appeared in 1982."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://benokri.co.uk/about-ben-okri/"
+    }
   ],
   [
     "extreme",
@@ -9269,7 +9421,11 @@ const rows = [
     [
       "The poem won an award at the Nigerian Festival of Arts in 1953.",
       "It appears in The Fisherman's Invocation."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cambridgeinternational.org/Images/636097-2024-2026-syllabus.pdf"
+    }
   ],
   [
     "extreme",
@@ -10003,7 +10159,11 @@ const rows = [
     [
       "The site is in Jebba.",
       "It commemorates the Scottish explorer’s journeys."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nsipa.nigerstate.gov.ng/tourism/"
+    }
   ],
   [
     "hard",
@@ -10130,7 +10290,11 @@ const rows = [
     [
       "He won the final in Gothenburg in 20.01 seconds.",
       "He completed a 100 metres and 200 metres sprint double at the championships."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/6957868?day=4"
+    }
   ],
   [
     "hard",
@@ -10523,7 +10687,11 @@ const rows = [
     [
       "The power station is located in Shiroro on the Kaduna River.",
       "The station began operating in 1990."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nerc.gov.ng/need-help/services/licencees/"
+    }
   ],
   [
     "easy",
@@ -11252,7 +11420,11 @@ const rows = [
     [
       "The programme began in the Western Region.",
       "It was known as Universal Primary Education (UPE)."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/nanna/record/840619/files/A_4085_Add.4-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0"
+    }
   ],
   [
     "normal",
@@ -11281,7 +11453,11 @@ const rows = [
     [
       "It was founded as the University of Ife in 1962.",
       "It was renamed in 1987 in honour of Obafemi Awolowo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/the-foundation/"
+    }
   ],
   [
     "normal",
@@ -11577,7 +11753,11 @@ const rows = [
     [
       "She jumped 7.02 metres in the final in Eugene.",
       "Malaika Mihambo won the event."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7137279?eventId=10229528"
+    }
   ],
   [
     "normal",
@@ -12405,7 +12585,11 @@ const rows = [
     [
       "She later became Vice-Chancellor of the University of Benin.",
       "She was a pioneer in mathematics education."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Alele-Williams/"
+    }
   ],
   [
     "hard",
@@ -12490,7 +12674,11 @@ const rows = [
     [
       "The forest is located in Oke-Igbo.",
       "Its Yoruba name is often translated as “Forest of the Almighty”."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -12561,7 +12749,11 @@ const rows = [
     [
       "It was Emecheta’s debut novel, published in 1972.",
       "It follows Adah’s struggle to raise her children in London."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553382678"
+    }
   ],
   [
     "hard",
@@ -12589,7 +12781,11 @@ const rows = [
     [
       "He remains Nigeria’s all-time leading scorer in the FIFA profile.",
       "He also scored Nigeria’s first goal at a FIFA World Cup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/worldcup/1994usa/news/rashidi-yekini-remembering-nigerias-goalsfather"
+    }
   ],
   [
     "hard",
@@ -12603,7 +12799,11 @@ const rows = [
     [
       "The club is based in Aba, Abia State.",
       "CAF’s roll of honour lists it as champion in both years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-super-cup/news/totalenergies-caf-super-cup-previous-champions-x0023/"
+    }
   ],
   [
     "hard",
@@ -13350,7 +13550,11 @@ const rows = [
     [
       "A babalawo is the Ifa priest or diviner.",
       "The signs are interpreted through the system’s sacred corpus."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ifa-divination-system-00146?RL=00146"
+    }
   ],
   [
     "extreme",
@@ -13420,7 +13624,11 @@ const rows = [
     [
       "She won the Birmingham final with a 7.00-metre jump.",
       "She had earlier earned Olympic bronze at Tokyo 2020."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7147633?eventId=10229528"
+    }
   ],
   [
     "extreme",
@@ -13434,7 +13642,11 @@ const rows = [
     [
       "The championships were held in Asaba, Nigeria.",
       "She won the African senior title in 2018."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/report/obiri-ta-lou-samaai-african-champs-day-2"
+    }
   ],
   [
     "extreme",
@@ -13448,7 +13660,11 @@ const rows = [
     [
       "The club is based in Aba, Abia State.",
       "The 2013 victory is listed among its official Nigeria FA Cup titles."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://enyimbafc.net/honours/"
+    }
   ],
   [
     "extreme",
@@ -14273,10 +14489,11 @@ export const getGuessQuestionId = prompt => {
   return 'GSS-' + hash.toString(16).padStart(16, '0');
 };
 
-export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints]) => Object.freeze({
+export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints, metadata = {}]) => Object.freeze({
   id: getGuessQuestionId(prompt),
   difficulty, category, region, prompt, answer, acceptedAnswers, hints,
-  reviewStatus: 'initial-seed'
+  reviewStatus: metadata.reviewStatus || 'initial-seed',
+  sourceUrl: metadata.sourceUrl || null
 })));
 
 export const GUESS_DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'extreme']);
