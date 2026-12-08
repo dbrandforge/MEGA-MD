@@ -10768,54 +10768,56 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Birnin Kebbi?",
-    "Kebbi State",
+    "Which two Nigerian states share the Foge Islands Ramsar site?",
+    "Kebbi State and Niger State",
     [
-      "kebbi"
+      "Kebbi and Niger",
+      "Niger State and Kebbi State"
     ],
     [
-      "The city is the state capital.",
-      "The state hosts the Argungu fishing festival."
+      "The Ramsar listing places the site across Kebbi and Niger State.",
+      "The Foge Islands are part of the Niger River floodplain."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Gusau?",
+    "Which Nigerian state is home to the Kuyambana Game Reserve?",
     "Zamfara State",
     [
       "zamfara"
     ],
     [
-      "Gusau is its capital.",
-      "The state was created in 1996."
+      "The reserve is in the Kuyambana area of Zamfara State.",
+      "It is a wildlife reserve associated with the Dajin Rugu forest."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Dutse?",
-    "Jigawa State",
+    "Which two Nigerian states share the Nguru Lake and Marma Channel Ramsar complex?",
+    "Jigawa State and Yobe State",
     [
-      "jigawa"
+      "Jigawa and Yobe",
+      "Yobe State and Jigawa State"
     ],
     [
-      "Dutse is its capital.",
-      "The state was created in 1991."
+      "The Ramsar site listing identifies both Jigawa and Yobe.",
+      "The site includes Nguru Lake and the Marma Channel."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
@@ -10858,90 +10860,90 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Gombe?",
-    "Gombe State",
+    "Which Nigerian state contains Maladumba Lake, a Ramsar wetland?",
+    "Bauchi State",
     [
-      "gombe"
+      "bauchi"
     ],
     [
-      "The city is the state capital.",
-      "The state was created in 1996."
+      "Maladumba Lake is listed among Nigeria’s Ramsar wetlands.",
+      "The site is located in Bauchi State."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Damaturu?",
+    "Which Nigerian state contains Dagona Sanctuary Lake, a Ramsar site?",
     "Yobe State",
     [
       "yobe"
     ],
     [
-      "The city is the state capital.",
-      "The state was created in 1991."
+      "Dagona Sanctuary Lake is a Ramsar site in northeastern Nigeria.",
+      "The official Ramsar listing places it in Yobe."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Abakaliki?",
+    "Which Nigerian state is known for the salt deposits at Okposi and Uburu?",
     "Ebonyi State",
     [
       "ebonyi"
     ],
     [
-      "The city is the state capital.",
-      "The state was created in 1996."
+      "The salt deposits inspired the state’s “Salt of the Nation” identity.",
+      "Okposi and Uburu are communities in Ebonyi State."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ebonyistate.gov.ng/page/ebonyi-state-profile"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Ado-Ekiti?",
+    "Which Nigerian state is home to Arinta Waterfalls at Ipole-Iloro?",
     "Ekiti State",
     [
       "ekiti"
     ],
     [
-      "The city is the state capital.",
-      "The state was created in 1996."
+      "The falls are in Ipole-Iloro, Ekiti West LGA.",
+      "They are listed among Ekiti State’s tourist attractions."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ekitistate.gov.ng/archives/2622"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Lafia?",
+    "Which Nigerian state contains the Pandam and Wase Lakes Ramsar site?",
     "Nasarawa State",
     [
       "nasarawa"
     ],
     [
-      "The city is the state capital.",
-      "The state was created in 1996."
+      "The Ramsar listing records Pandam and Wase Lakes in Nasarawa.",
+      "The site is a wetland of international importance."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
@@ -10966,90 +10968,90 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Makurdi?",
+    "Which Nigerian state is home to Ikwe Holiday Resort in Gwer East?",
     "Benue State",
     [
       "benue"
     ],
     [
-      "The city is the state capital.",
-      "The Benue River flows through it."
+      "The resort is located in Gwer East Local Government Area.",
+      "Benue’s tourism department lists Ikwe among its leisure attractions."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://bact.benuestate.gov.ng/departments/department-of-tourism/"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Yola?",
+    "Which Nigerian state contains the Sukur Cultural Landscape, a UNESCO World Heritage Site?",
     "Adamawa State",
     [
       "adamawa"
     ],
     [
-      "The city is the state capital.",
-      "The state borders Cameroon."
+      "The cultural landscape is in Madagali Local Government Area.",
+      "UNESCO inscribed Sukur on the World Heritage List in 1999."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://whc.unesco.org/en/list/938/"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Maiduguri?",
+    "Which Nigerian state contains the Lake Chad Wetlands Ramsar site?",
     "Borno State",
     [
       "borno"
     ],
     [
-      "The city is the state capital.",
-      "It is a major centre in north-eastern Nigeria."
+      "The Ramsar site is listed in Borno State.",
+      "It forms part of Nigeria’s Lake Chad wetland system."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Asaba?",
+    "Which Nigerian state is home to Mungo Park House in Asaba?",
     "Delta State",
     [
       "delta"
     ],
     [
-      "The city is the state capital.",
-      "It lies on the western bank of the River Niger."
+      "The historic house is in Asaba, Delta State.",
+      "Delta State’s investment agency lists it among the state’s historical sites."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://dida.deltastate.gov.ng/wp-content/uploads/2025/08/DELTA-STATE-INVESTMENTS-DEVELOPMENT-AGENCY-REDESIGNED.pdf#page=20"
     }
   ],
   [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Yenagoa?",
+    "Which Nigerian state contains the Apoi Creek Forests Ramsar site?",
     "Bayelsa State",
     [
       "bayelsa"
     ],
     [
-      "The city is the state capital.",
-      "The state is in the Niger Delta."
+      "Apoi Creek Forests is listed as a Ramsar site in Bayelsa.",
+      "The site includes extensive freshwater swamp forest."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf#page=39"
     }
   ],
   [
@@ -11128,18 +11130,18 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Akure?",
+    "Which Nigerian state is home to the Igogo Festival, held in Owo?",
     "Ondo State",
     [
       "ondo"
     ],
     [
-      "The city is the state capital.",
-      "It is in south-western Nigeria."
+      "The festival is held in Owo, Ondo State.",
+      "It honours Queen Oronsen and preserves Owo’s cultural heritage."
     ],
     {
       "reviewStatus": "editorially-reviewed",
-      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
     }
   ],
   [
