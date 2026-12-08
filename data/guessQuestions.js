@@ -6880,14 +6880,14 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian activist was known as the Lady of the Lake?",
+    "Which Nigerian activist founded the Aba Market Women Association?",
     "Margaret Ekpo",
     [
       "margaret"
     ],
     [
-      "She was a women’s rights activist and politician.",
-      "She was active in the Eastern Region."
+      "She organised market women in Aba to advocate for their political and economic rights.",
+      "She later served in the Eastern Regional House of Assembly."
     ]
   ],
   [
