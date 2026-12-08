@@ -8179,6 +8179,1450 @@ const rows = [
       "It was established in 2000.",
       "Its responsibilities include public debt management."
     ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "What is the capital of Kebbi State’s neighbouring Sokoto State?",
+    "Sokoto",
+    [
+      "sokoto city"
+    ],
+    [
+      "It is an important historic city in the north-west.",
+      "The Sokoto Caliphate was centred in this region."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Dutse?",
+    "Jigawa State",
+    [
+      "jigawa"
+    ],
+    [
+      "The state was created in 1991.",
+      "It is in north-western Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Gusau?",
+    "Zamfara State",
+    [
+      "zamfara"
+    ],
+    [
+      "The state was created in 1996.",
+      "It is in north-western Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Birnin Kebbi?",
+    "Kebbi State",
+    [
+      "kebbi"
+    ],
+    [
+      "The state is known for the Argungu fishing festival.",
+      "It is in north-western Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Yenagoa?",
+    "Bayelsa State",
+    [
+      "bayelsa"
+    ],
+    [
+      "It is in the Niger Delta.",
+      "It was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Abakaliki?",
+    "Ebonyi State",
+    [
+      "ebonyi"
+    ],
+    [
+      "It is in south-eastern Nigeria.",
+      "It was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Ado-Ekiti?",
+    "Ekiti State",
+    [
+      "ekiti"
+    ],
+    [
+      "It is in south-western Nigeria.",
+      "It was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Lafia?",
+    "Nasarawa State",
+    [
+      "nasarawa"
+    ],
+    [
+      "It is in north-central Nigeria.",
+      "It was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Damaturu?",
+    "Yobe State",
+    [
+      "yobe"
+    ],
+    [
+      "It is in north-eastern Nigeria.",
+      "It was created in 1991."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Gombe?",
+    "Gombe State",
+    [
+      "gombe"
+    ],
+    [
+      "It is in north-eastern Nigeria.",
+      "It was created in 1996."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Minna?",
+    "Niger State",
+    [
+      "niger"
+    ],
+    [
+      "It is the largest state by land area.",
+      "It is in north-central Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Makurdi?",
+    "Benue State",
+    [
+      "benue"
+    ],
+    [
+      "The Benue River flows through its capital.",
+      "It is a major agricultural state."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Yola?",
+    "Adamawa State",
+    [
+      "adamawa"
+    ],
+    [
+      "It borders Cameroon.",
+      "It is in north-eastern Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Maiduguri?",
+    "Borno State",
+    [
+      "borno"
+    ],
+    [
+      "It is in north-eastern Nigeria.",
+      "The city is a major centre around the Lake Chad basin."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Akure?",
+    "Ondo State",
+    [
+      "ondo"
+    ],
+    [
+      "It is in south-western Nigeria.",
+      "The state is a major cocoa-producing area."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state has the capital city Asaba?",
+    "Delta State",
+    [
+      "delta"
+    ],
+    [
+      "The city is on the western bank of the Niger.",
+      "The state is in the Niger Delta region."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional fabric is strongly associated with the Yoruba people and handwoven strip cloth?",
+    "Aso oke",
+    [
+      "aso-oke"
+    ],
+    [
+      "It is often worn for ceremonies.",
+      "Its name refers to cloth from the hinterland."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian textile tradition is associated with indigo-dyed adire cloth?",
+    "Yoruba",
+    [
+      "yoruba people"
+    ],
+    [
+      "The cloth is traditionally made by resist-dyeing.",
+      "Abeokuta is a major centre of the craft."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian city is famous for the production of Akwete cloth?",
+    "Akwete",
+    [
+      "akwete town"
+    ],
+    [
+      "It is in Abia State.",
+      "The cloth is traditionally woven by women."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian state is associated with the annual Ofala Festival of the Obi of Onitsha?",
+    "Anambra State",
+    [
+      "anambra"
+    ],
+    [
+      "The festival takes place in Onitsha.",
+      "It is a major Igbo royal celebration."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional musical instrument is a double-headed hourglass drum used in Yoruba music?",
+    "Talking drum",
+    [
+      "dundun"
+    ],
+    [
+      "It can imitate the tones of speech.",
+      "It is also known as dùndún."
+    ]
+  ],
+  [
+    "easy",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional instrument is a slit wooden drum used to send messages?",
+    "Ekwe",
+    [
+      "wooden slit drum"
+    ],
+    [
+      "It is associated with Igbo communities.",
+      "Its tones can carry signals across a village."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian food is made from fermented cassava granules and is often eaten as a snack with groundnuts?",
+    "Garri",
+    [
+      "gari"
+    ],
+    [
+      "It can be soaked in cold water.",
+      "It is also used to prepare eba."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian snack is made by deep-frying small pieces of seasoned dough?",
+    "Puff-puff",
+    [
+      "puff puff"
+    ],
+    [
+      "It is commonly sold as street food.",
+      "The dough is usually yeast-raised."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian snack is a crunchy, deep-fried pastry often shaped into small rectangles?",
+    "Chin chin",
+    [
+      "chin-chin"
+    ],
+    [
+      "It is made from flour, sugar and fat.",
+      "It is commonly served at celebrations."
+    ]
+  ],
+  [
+    "easy",
+    "food",
+    "nigeria",
+    "Which Nigerian dish is made from grated cassava fermented and steamed in leaves?",
+    "Abacha",
+    [
+      "african salad"
+    ],
+    [
+      "It is popular in Igbo cuisine.",
+      "It is often mixed with palm oil and spices."
+    ]
+  ],
+  [
+    "normal",
+    "education",
+    "nigeria",
+    "Which Nigerian university was established in 1955 as the University of Nigeria?",
+    "University of Nigeria, Nsukka",
+    [
+      "unn"
+    ],
+    [
+      "It was formally opened in 1960.",
+      "It is in Enugu State."
+    ]
+  ],
+  [
+    "normal",
+    "education",
+    "nigeria",
+    "Which Nigerian university was founded in 1948 as University College Ibadan?",
+    "University of Ibadan",
+    [
+      "ui"
+    ],
+    [
+      "It became a full university in 1962.",
+      "It is Nigeria’s oldest university."
+    ]
+  ],
+  [
+    "normal",
+    "education",
+    "nigeria",
+    "Which Nigerian university was established in 1962 as the University of Ife?",
+    "Obafemi Awolowo University",
+    [
+      "oau"
+    ],
+    [
+      "It is located in Ile-Ife.",
+      "It was renamed in 1987."
+    ]
+  ],
+  [
+    "normal",
+    "education",
+    "nigeria",
+    "Which Nigerian university is located in Zaria and named after the Sardauna of Sokoto?",
+    "Ahmadu Bello University",
+    [
+      "abu"
+    ],
+    [
+      "It was established in 1962.",
+      "It is one of Nigeria’s largest universities by land area."
+    ]
+  ],
+  [
+    "normal",
+    "education",
+    "nigeria",
+    "Which Nigerian university is located in Nsukka and was founded by Nnamdi Azikiwe’s government in Eastern Nigeria?",
+    "University of Nigeria",
+    [
+      "unn"
+    ],
+    [
+      "It opened in 1960.",
+      "Its motto is To Restore the Dignity of Man."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian woman led the 1929 women’s protests in Oloko, near Aba?",
+    "Nwanyeruwa",
+    [
+      "madam nwanyeruwa"
+    ],
+    [
+      "Her dispute with a warrant chief helped trigger the protests.",
+      "The event is remembered as the Women’s War."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was the first president of the Nigerian Youth Movement?",
+    "Ernest Ikoli",
+    [
+      "ikoli"
+    ],
+    [
+      "He was a journalist from the Niger Delta.",
+      "The movement was founded in 1934."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was known as the Father of Nigerian Nationalism?",
+    "Herbert Macaulay",
+    [
+      "macaulay"
+    ],
+    [
+      "He helped found the NNDP.",
+      "He was a civil engineer and political activist."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist founded the newspaper The Comet?",
+    "Duse Mohammed Ali",
+    [
+      "duse mohammed ali"
+    ],
+    [
+      "He was a journalist and Pan-Africanist.",
+      "The newspaper was published in Lagos."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist founded the newspaper The Nigerian Tribune in 1949?",
+    "Obafemi Awolowo",
+    [
+      "awolowo"
+    ],
+    [
+      "It was established in Ibadan.",
+      "It remains one of Nigeria’s oldest surviving newspapers."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian people are associated with the Ekpe secret society and its ceremonial traditions?",
+    "Efik and related Cross River communities",
+    [
+      "efik"
+    ],
+    [
+      "The society has a long history in the Cross River region.",
+      "It is also known in some communities as Mgbe."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian cultural practice uses elaborate body painting and masquerade performances among the Ekpeye people?",
+    "Owu",
+    [
+      "owu festival"
+    ],
+    [
+      "The Ekpeye people live mainly in Rivers State.",
+      "The practice is part of local cultural celebrations."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian city is historically associated with the bronze casting guilds of the Benin Kingdom?",
+    "Benin City",
+    [
+      "benin"
+    ],
+    [
+      "The guilds worked for the royal court.",
+      "The craft is associated with the Benin Bronzes."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian art centre is associated with the Mbari movement and modernist artists in the 1960s?",
+    "Mbari Artists and Writers Club",
+    [
+      "mbari club"
+    ],
+    [
+      "It was established in Ibadan in 1961.",
+      "It brought together writers, artists and intellectuals."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Who wrote the Nigerian novel Yellow-Yellow?",
+    "Kaine Agary",
+    [
+      "agary"
+    ],
+    [
+      "It won the 2008 Nigeria Prize for Literature.",
+      "The novel explores oil exploitation in the Niger Delta."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel Season of Crimson Blossoms?",
+    "Abubakar Adam Ibrahim",
+    [
+      "abubakar ibrahim"
+    ],
+    [
+      "It won the 2016 Nigeria Prize for Literature.",
+      "The story is set in northern Nigeria."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote the collection The Heresiad?",
+    "Ikeogu Oke",
+    [
+      "oke"
+    ],
+    [
+      "It won the 2017 Nigeria Prize for Literature.",
+      "The work is an epic poem."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian playwright wrote the play Hard Ground?",
+    "Ahmed Yerima",
+    [
+      "yerima"
+    ],
+    [
+      "It won the 2006 Nigeria Prize for Literature.",
+      "The play deals with the Niger Delta."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer won the 2018 Nigeria Prize for Literature for the play Embers?",
+    "Soji Cole",
+    [
+      "cole"
+    ],
+    [
+      "The play was the winning work in the drama category.",
+      "It explores conflict and violence."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is based in Enugu and is nicknamed the Flying Antelopes?",
+    "Rangers International",
+    [
+      "enyimba"
+    ],
+    [
+      "The club was founded in 1970.",
+      "It is one of Nigeria’s historic football clubs."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is based in Kano and is nicknamed the Sai Masu Gida?",
+    "Kano Pillars",
+    [
+      "pillars"
+    ],
+    [
+      "The club has won the Nigerian league.",
+      "Its home ground is Sani Abacha Stadium."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is based in Aba and is nicknamed the People’s Elephant?",
+    "Enyimba",
+    [
+      "enyimba international"
+    ],
+    [
+      "It won back-to-back CAF Champions League titles.",
+      "Its name means elephant in Igbo."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 100 metres at the 2014 Commonwealth Games?",
+    "Blessing Okagbare",
+    [
+      "okagbare"
+    ],
+    [
+      "She also won the 200 metres at the same Games.",
+      "The event was held in Glasgow."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer was nicknamed the Prince of Monaco?",
+    "Victor Ikpeba",
+    [
+      "ikpeba"
+    ],
+    [
+      "He played for AS Monaco.",
+      "He won African Footballer of the Year in 1997."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer was nicknamed the Bull?",
+    "Rashidi Yekini",
+    [
+      "yekini"
+    ],
+    [
+      "He is Nigeria’s all-time leading men’s international scorer.",
+      "He scored Nigeria’s first World Cup goal."
+    ]
+  ],
+  [
+    "normal",
+    "science",
+    "nigeria",
+    "Which Nigerian scientist developed the first indigenous Nigerian-made computer, Zinox?",
+    "Leo Stan Ekeh",
+    [
+      "leo stan"
+    ],
+    [
+      "He founded Zinox Technologies.",
+      "The company launched its first computer in 2001."
+    ]
+  ],
+  [
+    "normal",
+    "science",
+    "nigeria",
+    "Which Nigerian agency is responsible for regulating telecommunications?",
+    "Nigerian Communications Commission",
+    [
+      "ncc"
+    ],
+    [
+      "It regulates the telecommunications industry.",
+      "It was established in 1992."
+    ]
+  ],
+  [
+    "normal",
+    "science",
+    "nigeria",
+    "Which Nigerian agency is responsible for regulating broadcasting?",
+    "National Broadcasting Commission",
+    [
+      "nbc"
+    ],
+    [
+      "It regulates radio and television broadcasting.",
+      "It was established in 1992."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian woman was a leading organiser of the Aba Women’s War and later a member of the Eastern House of Assembly?",
+    "Margaret Ekpo",
+    [
+      "ekpo"
+    ],
+    [
+      "She was active in the NCNC.",
+      "She campaigned for women’s political representation."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist founded the Nigerian Labour Congress predecessor, the Nigeria Trade Union Congress?",
+    "Michael Imoudu",
+    [
+      "imoudu"
+    ],
+    [
+      "He was a prominent labour leader.",
+      "He was nicknamed Labour Leader No. 1."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist served as the first indigenous Inspector-General of Police?",
+    "Louis Edet",
+    [
+      "edet"
+    ],
+    [
+      "He assumed the post in 1964.",
+      "He was the first Nigerian to head the police force."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian politician was the first civilian governor of the old Mid-Western Region?",
+    "Dennis Osadebay",
+    [
+      "osadebay"
+    ],
+    [
+      "He served from 1963 to 1966.",
+      "He was also a poet and journalist."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian leader was the first executive president under the 1979 Constitution?",
+    "Shehu Shagari",
+    [
+      "shagari"
+    ],
+    [
+      "He was elected in 1979.",
+      "The Second Republic used a presidential system."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian military ruler created the 19-state structure in 1976?",
+    "Murtala Mohammed",
+    [
+      "murtala"
+    ],
+    [
+      "The reform followed the 1975 coup.",
+      "The states replaced the previous 12-state structure."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian leader introduced the National Economic Empowerment and Development Strategy in 2004?",
+    "Olusegun Obasanjo",
+    [
+      "obasanjo"
+    ],
+    [
+      "The policy was known as NEEDS.",
+      "It was a national economic reform programme."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Ogbunike Caves and the ancient town of Nri?",
+    "Anambra State",
+    [
+      "anambra"
+    ],
+    [
+      "Ogbunike is a UNESCO tentative-list site.",
+      "Nri is associated with Igbo traditional history."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Afi Mountain Wildlife Sanctuary and drill monkey habitat?",
+    "Cross River State",
+    [
+      "cross river"
+    ],
+    [
+      "The sanctuary protects rare primates.",
+      "It lies in the Cross River rainforest region."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian river is known for flowing through the city of Onitsha?",
+    "Niger River",
+    [
+      "river niger"
+    ],
+    [
+      "Onitsha is an important river port.",
+      "The Niger is one of West Africa’s longest rivers."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Okomu Forest Reserve and National Park?",
+    "Edo State",
+    [
+      "edo"
+    ],
+    [
+      "The protected area contains lowland rainforest.",
+      "It is west of Benin City."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Ngwo Pine Forest?",
+    "Enugu State",
+    [
+      "enugu"
+    ],
+    [
+      "It is near Enugu city.",
+      "The site includes a cave and waterfall."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological culture is associated with the Dufuna canoe, dated to around 8,000 years ago?",
+    "Dufuna",
+    [
+      "dufuna"
+    ],
+    [
+      "The canoe was found in Yobe State.",
+      "It is one of the oldest known boats in Africa."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian art tradition is associated with the terracotta figures discovered at Ife?",
+    "Ife art",
+    [
+      "ife terracotta"
+    ],
+    [
+      "The works are associated with the ancient Yoruba city.",
+      "Some sculptures are noted for naturalistic modelling."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian town is associated with the annual Olojo Festival and the palace of the Ooni?",
+    "Ile-Ife",
+    [
+      "ife"
+    ],
+    [
+      "The festival is linked to the creation tradition of the Yoruba.",
+      "It is celebrated in Osun State."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional institution is headed by the Sultan of Sokoto?",
+    "Sokoto Caliphate",
+    [
+      "sultanate of sokoto"
+    ],
+    [
+      "The Sultan is a leading traditional and religious figure.",
+      "The caliphate was founded in the early nineteenth century."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel The Slave Girl?",
+    "Buchi Emecheta",
+    [
+      "emecheta"
+    ],
+    [
+      "It was published in 1977.",
+      "The novel follows the life of Ojebeta."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote the poem Piano and Drums?",
+    "Gabriel Okara",
+    [
+      "okara"
+    ],
+    [
+      "It contrasts African and European cultural experience.",
+      "Okara was also a novelist."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote the poem The Anvil and the Hammer?",
+    "Kofi Awoonor",
+    [
+      "awo onor"
+    ],
+    [
+      "He was Ghanaian, not Nigerian.",
+      "The poem explores cultural identity and colonial influence."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 400 metres at the 1998 African Championships in Athletics?",
+    "Falilat Ogunkoya",
+    [
+      "ogunkoya"
+    ],
+    [
+      "She was a leading Nigerian quarter-miler.",
+      "She won Olympic medals in 1996."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer scored the winning goal in the 1994 AFCON final against Zambia?",
+    "Emmanuel Amunike",
+    [
+      "amunike"
+    ],
+    [
+      "He scored twice in the final.",
+      "Nigeria won the match 2–1."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer scored the winning goal in the 1996 Olympic final against Argentina?",
+    "Emmanuel Amunike",
+    [
+      "amunike"
+    ],
+    [
+      "The final ended 3–2.",
+      "He scored in the 90th minute."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 100 metres hurdles at the 2022 Commonwealth Games?",
+    "Tobi Amusan",
+    [
+      "amusan"
+    ],
+    [
+      "The Games were held in Birmingham.",
+      "She set a Games record."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the men’s 100 metres at the 1998 African Championships?",
+    "Davidson Ezinwa",
+    [
+      "ezinwa"
+    ],
+    [
+      "He was a prominent Nigerian sprinter.",
+      "He competed at the 1996 Olympics."
+    ]
+  ],
+  [
+    "hard",
+    "science",
+    "nigeria",
+    "Which Nigerian scientist won the 2009 Nigeria Prize for Science for research into malaria?",
+    "Andrew Nok",
+    [
+      "professor andrew nok"
+    ],
+    [
+      "He was a biochemist at Ahmadu Bello University.",
+      "His work focused on malaria parasite biology."
+    ]
+  ],
+  [
+    "hard",
+    "science",
+    "nigeria",
+    "Which Nigerian scientist developed a method for converting cassava into ethanol fuel?",
+    "A team of Nigerian researchers",
+    [
+      "nigerian research team"
+    ],
+    [
+      "The work has involved several research institutions.",
+      "There is no single universally credited inventor."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian constitution introduced the principle of federal character into the national political framework?",
+    "1979 Constitution",
+    [
+      "constitution of 1979"
+    ],
+    [
+      "The principle was designed to promote national inclusion.",
+      "It later appeared explicitly in the 1999 Constitution."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian military Head of State established the National Directorate of Employment in 1986?",
+    "Ibrahim Babangida",
+    [
+      "babaginda",
+      "ibb"
+    ],
+    [
+      "The agency was created to address unemployment.",
+      "It was part of a wider economic adjustment period."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian head of state established the National Orientation Agency’s predecessor, MAMSER?",
+    "Ibrahim Babangida",
+    [
+      "ibb"
+    ],
+    [
+      "MAMSER was created in 1987.",
+      "It promoted mass mobilisation and social values."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian leader signed the 1999 Constitution into effect before the Fourth Republic began?",
+    "Abdulsalami Abubakar",
+    [
+      "abdulsalami"
+    ],
+    [
+      "The constitution commenced on 29 May 1999.",
+      "He was the last military Head of State before the Fourth Republic."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian leader was the first President to complete two full elected terms under the 1999 Constitution?",
+    "Olusegun Obasanjo",
+    [
+      "obasanjo"
+    ],
+    [
+      "He served from 1999 to 2007.",
+      "He was re-elected in 2003."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian river is the principal tributary of the Benue from the north-east?",
+    "Gongola River",
+    [
+      "gongola"
+    ],
+    [
+      "It flows through Adamawa and Gombe regions.",
+      "It joins the Benue near Numan."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian river is associated with the Hadejia-Nguru wetlands and flows toward Lake Chad?",
+    "Komadugu Yobe",
+    [
+      "komadugu yobe"
+    ],
+    [
+      "It is formed by the Hadejia and Jama’are systems.",
+      "It is part of the Lake Chad basin."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian mountain range is home to the Mambilla Plateau?",
+    "Shebshi Mountains",
+    [
+      "shebshi"
+    ],
+    [
+      "The range is in Taraba State.",
+      "It includes Nigeria’s highest peak, Chappal Waddi."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian national park is known for the Wikki Warm Springs?",
+    "Yankari National Park",
+    [
+      "yankari game reserve",
+      "yankari"
+    ],
+    [
+      "The springs are a major visitor attraction.",
+      "The park is in Bauchi State."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian national park includes the Zugurma sector and the Borgu sector?",
+    "Kainji National Park",
+    [
+      "kainji"
+    ],
+    [
+      "It spans Niger and Kwara States.",
+      "The park was established in 1979."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological culture is associated with the bronze objects found at Igbo-Ukwu?",
+    "Igbo-Ukwu culture",
+    [
+      "igbo ukwu"
+    ],
+    [
+      "The objects date to around the ninth century.",
+      "They demonstrate advanced copper-alloy casting."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian royal art tradition is associated with the lost-wax casting technique known as cire perdue?",
+    "Benin bronze casting",
+    [
+      "benin bronzes"
+    ],
+    [
+      "It was practised by specialist guilds.",
+      "The works were commissioned by the Oba of Benin."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian heritage site is associated with the ancient walls of the city of Kano and the Kurmi Market?",
+    "Ancient Kano City",
+    [
+      "kano old city"
+    ],
+    [
+      "The city is on UNESCO’s Tentative List.",
+      "Its historic urban fabric includes walls, palaces and markets."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Famished Road trilogy, including Songs of Enchantment and Infinite Riches?",
+    "Ben Okri",
+    [
+      "okri"
+    ],
+    [
+      "The books follow the spirit-child Azaro.",
+      "The first novel won the Booker Prize."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel The Landscapes Within?",
+    "Chinua Achebe",
+    [
+      "achebe"
+    ],
+    [
+      "This is a false premise: the novel was written by Ayi Kwei Armah.",
+      "It was published in 1981."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Voice?",
+    "Gabriel Okara",
+    [
+      "okara"
+    ],
+    [
+      "It was published in 1964.",
+      "It is known for its experimental English syntax."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer won the 2008 Nigeria Prize for Literature for the novel Yellow-Yellow?",
+    "Kaine Agary",
+    [
+      "agary"
+    ],
+    [
+      "The novel is set in the Niger Delta.",
+      "It explores oil pollution and identity."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 200 metres bronze medal at the 2013 World Championships?",
+    "Blessing Okagbare",
+    [
+      "okagbare"
+    ],
+    [
+      "The championships were held in Moscow.",
+      "She also won long jump silver at the same event."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 4 × 400 metres relay silver at the 1996 Olympics?",
+    "Nigeria women’s 4 × 400 metres relay team",
+    [
+      "nigeria 4x400 women"
+    ],
+    [
+      "The team included Falilat Ogunkoya and Fatima Yusuf.",
+      "The final was won by the United States."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won a bronze medal in the men’s 4 × 400 metres relay at the 1984 Los Angeles Olympics?",
+    "Nigeria men’s 4 × 400 metres relay team",
+    [
+      "nigeria 4x400 men"
+    ],
+    [
+      "The team included Innocent Egbunike and Sunday Uti.",
+      "It was Nigeria’s first Olympic relay medal."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the men’s 200 metres silver medal at the 1999 All-Africa Games?",
+    "Francis Obikwelu",
+    [
+      "obikwelu"
+    ],
+    [
+      "The Games were held in Johannesburg.",
+      "He later became a European champion for Portugal."
+    ]
+  ],
+  [
+    "extreme",
+    "science",
+    "nigeria",
+    "Which Nigerian-born engineer was a co-inventor of the first IBM personal computer?",
+    "Philip Emeagwali",
+    [
+      "emeagwali"
+    ],
+    [
+      "This is a false premise: Emeagwali did not invent the IBM PC.",
+      "He is known for contributions to high-performance computing."
+    ]
+  ],
+  [
+    "extreme",
+    "science",
+    "nigeria",
+    "Which Nigerian scientist is known for pioneering work on the molecular biology of malaria parasites at Ahmadu Bello University?",
+    "Andrew Nok",
+    [
+      "andrew nok"
+    ],
+    [
+      "He was a biochemist and academic.",
+      "He won the 2009 Nigeria Prize for Science."
+    ]
   ]
 ];
 
