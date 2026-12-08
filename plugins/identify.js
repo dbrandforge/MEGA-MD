@@ -146,9 +146,9 @@ export function renderClue(prompt) {
   if (match) return 'The ' + match[1].toLowerCase() + ' associated with this event is ____: ' + match[2] + '.';
 
   match = text.match(/^What are (.+)$/i);
-  if (match) return 'The ' + match[1] + ' are _____.';
+  if (match) return 'The ' + match[1].replace(/^the\\s+/i, '') + ' are _____.';
   match = text.match(/^What does (.+?) (symbolise|symbolize|represent|mean)$/i);
-  if (match) return 'What the ' + match[1] + ' ' + match[2].toLowerCase() + ' is _____.';
+  if (match) return 'The ' + match[1].replace(/^the\\s+/i, '') + ' ' + (match[2].toLowerCase() === 'mean' ? 'means' : match[2].toLowerCase() + 's') + ' _____.';
   match = text.match(/^What do (.+?) (symbolise|symbolize|represent|mean)$/i);
   if (match) return 'What the ' + match[1] + ' ' + match[2].toLowerCase() + ' is _____.';
   match = text.match(/^What (.+?) is (.+)$/i);
