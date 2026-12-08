@@ -9511,6 +9511,1008 @@ const rows = [
       "This is a false premise: Emeagwali did not invent the IBM PC.",
       "He is known for contributions to high-performance computing."
     ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "Who designed Nigeria’s national flag?",
+    "Michael Taiwo Akinkunmi",
+    [
+      "taiwo akinkunmi",
+      "michael akinkunmi"
+    ],
+    [
+      "He won a national flag-design competition in 1959.",
+      "He was a student at the time."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "What are the two colours on Nigeria’s national flag?",
+    "Green and white",
+    [
+      "green white"
+    ],
+    [
+      "The flag has three vertical bands.",
+      "The outer bands share one colour."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "What does the white band on Nigeria’s flag symbolise?",
+    "Peace",
+    [
+      "peace and unity"
+    ],
+    [
+      "It is the central vertical band.",
+      "The green bands represent natural wealth."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "What is Nigeria’s national motto?",
+    "Unity and Faith, Peace and Progress",
+    [
+      "unity and faith peace and progress"
+    ],
+    [
+      "It appears beneath the coat of arms.",
+      "It was adopted in 1978."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "Which flower is Nigeria’s national flower?",
+    "Costus spectabilis",
+    [
+      "costus"
+    ],
+    [
+      "It is a yellow trumpet-shaped flower.",
+      "It appears at the base of the national coat of arms."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "Which bird appears above the shield on Nigeria’s coat of arms?",
+    "Red eagle",
+    [
+      "eagle"
+    ],
+    [
+      "It symbolises the strength of the nation.",
+      "It is positioned above the shield."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "What do the white horses supporting Nigeria’s coat of arms represent?",
+    "Dignity",
+    [
+      "dignity"
+    ],
+    [
+      "There is one on each side of the shield.",
+      "They are called chargers in heraldry."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "What do the white Y-shaped bands on Nigeria’s coat of arms represent?",
+    "The Niger and Benue Rivers",
+    [
+      "niger and benue",
+      "rivers niger and benue"
+    ],
+    [
+      "The rivers meet at Lokoja.",
+      "The symbol appears on the black shield."
+    ]
+  ],
+  [
+    "easy",
+    "national-symbols",
+    "nigeria",
+    "In which year was Nigeria’s flag officially adopted?",
+    "1960",
+    [
+      "nineteen sixty"
+    ],
+    [
+      "It was first raised on Independence Day.",
+      "The date was 1 October."
+    ]
+  ],
+  [
+    "easy",
+    "history",
+    "nigeria",
+    "In which year was the Federal Capital Territory created?",
+    "1976",
+    [
+      "nineteen seventy six"
+    ],
+    [
+      "It was created under a military government.",
+      "Abuja later replaced Lagos as the national capital."
+    ]
+  ],
+  [
+    "easy",
+    "history",
+    "nigeria",
+    "In which year did Abuja officially become Nigeria’s capital?",
+    "1991",
+    [
+      "nineteen ninety one"
+    ],
+    [
+      "The move took place during the Babangida administration.",
+      "Lagos had been the capital before then."
+    ]
+  ],
+  [
+    "easy",
+    "history",
+    "nigeria",
+    "Which Nigerian city was the capital of the country at independence in 1960?",
+    "Lagos",
+    [
+      "lagos"
+    ],
+    [
+      "The capital moved to Abuja in 1991.",
+      "It remains Nigeria’s leading commercial city."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is known as the Land of Promise?",
+    "Akwa Ibom State",
+    [
+      "akwa ibom"
+    ],
+    [
+      "Its capital is Uyo.",
+      "The state was created in 1987."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is nicknamed the Sunshine State?",
+    "Ondo State",
+    [
+      "ondo"
+    ],
+    [
+      "Its capital is Akure.",
+      "It is in south-western Nigeria."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is nicknamed the Salt of the Nation?",
+    "Ebonyi State",
+    [
+      "ebonyi"
+    ],
+    [
+      "Its capital is Abakaliki.",
+      "The state is known for rice and salt production."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is known as the Centre of Excellence?",
+    "Lagos State",
+    [
+      "lagos"
+    ],
+    [
+      "It is Nigeria’s major commercial hub.",
+      "Its capital is Ikeja."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is called the Home of Peace and Tourism?",
+    "Plateau State",
+    [
+      "plateau"
+    ],
+    [
+      "Its capital is Jos.",
+      "It is known for its highland climate."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is known as the Food Basket of the Nation?",
+    "Benue State",
+    [
+      "benue"
+    ],
+    [
+      "Its capital is Makurdi.",
+      "It is a major producer of yams and other crops."
+    ]
+  ],
+  [
+    "easy",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is nicknamed the Treasure Base of the Nation?",
+    "Rivers State",
+    [
+      "rivers"
+    ],
+    [
+      "Its capital is Port Harcourt.",
+      "It is a major oil-producing state."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who designed Nigeria’s coat of arms?",
+    "The design was created by a committee of experts",
+    [
+      "committee of experts"
+    ],
+    [
+      "The coat of arms was adopted in May 1960.",
+      "Its symbols include an eagle, horses and a black shield."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian anthem was readopted as the national anthem in May 2024?",
+    "Nigeria, We Hail Thee",
+    [
+      "nigeria we hail thee"
+    ],
+    [
+      "It was the country’s original anthem at independence.",
+      "It replaced Arise, O Compatriots."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who wrote the lyrics of Nigeria’s original national anthem, Nigeria, We Hail Thee?",
+    "Lillian Jean Williams",
+    [
+      "lillian williams"
+    ],
+    [
+      "She was a British expatriate living in Nigeria.",
+      "The anthem was first adopted in 1960."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Who composed the music for Nigeria’s original national anthem?",
+    "Frances Benda",
+    [
+      "frances benda"
+    ],
+    [
+      "The anthem was called Nigeria, We Hail Thee.",
+      "It was adopted at independence."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian leader changed the national anthem to Arise, O Compatriots in 1978?",
+    "The military government of Olusegun Obasanjo",
+    [
+      "olusegun obasanjo government",
+      "obasanjo military government"
+    ],
+    [
+      "The change took place on 1 October 1978.",
+      "The anthem remained in use until 2024."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian military government adopted the current national motto in 1978?",
+    "The military government of Olusegun Obasanjo",
+    [
+      "obasanjo government"
+    ],
+    [
+      "The motto is Unity and Faith, Peace and Progress.",
+      "It appears beneath the coat of arms."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian state was created first among the states established in 1987?",
+    "Akwa Ibom State",
+    [
+      "akwa ibom"
+    ],
+    [
+      "It was created on 23 September 1987.",
+      "Katsina State was created on the same date."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "How many states were created in Nigeria in 1996?",
+    "Six",
+    [
+      "6"
+    ],
+    [
+      "The exercise brought the country to 36 states.",
+      "It took place on 1 October 1996."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian military ruler created six states on 1 October 1996?",
+    "Sani Abacha",
+    [
+      "general sani abacha",
+      "abacha"
+    ],
+    [
+      "The exercise increased the federation to 36 states.",
+      "It was the last major state-creation exercise."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian state was created from the old Gongola State in 1991?",
+    "Taraba State",
+    [
+      "taraba"
+    ],
+    [
+      "Its capital is Jalingo.",
+      "It includes the Mambilla Plateau."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian festival was added to UNESCO’s Intangible Cultural Heritage list in 2024?",
+    "Durbar in Kano",
+    [
+      "kano durbar",
+      "durbar"
+    ],
+    [
+      "It features mounted horsemen and royal processions.",
+      "It is associated with Eid celebrations."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian element of intangible heritage was inscribed by UNESCO in 2023 alongside Sango Festival?",
+    "Traditional midwifery knowledge, skills and practices",
+    [
+      "midwifery"
+    ],
+    [
+      "The inscription recognises community knowledge and practices.",
+      "It is part of Nigeria’s intangible cultural heritage list."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian cultural tradition was inscribed by UNESCO in 2008 as oral heritage?",
+    "Gelede",
+    [
+      "gelede"
+    ],
+    [
+      "It is associated with Yoruba communities.",
+      "It includes masked performances and songs."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional knowledge system was inscribed by UNESCO in 2008?",
+    "Ifa divination system",
+    [
+      "ifa"
+    ],
+    [
+      "It is associated with Yoruba cosmology.",
+      "It uses an extensive corpus of oral verses."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete became the first African woman to win an Olympic gold medal in athletics?",
+    "Chioma Ajunwa",
+    [
+      "ajunwa"
+    ],
+    [
+      "She won the long jump at Atlanta 1996.",
+      "Her winning jump measured 7.12 metres."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football team won the men’s Olympic football gold medal in 1996?",
+    "Nigeria Olympic football team",
+    [
+      "dream team"
+    ],
+    [
+      "It defeated Argentina in the final.",
+      "The team was popularly called the Dream Team."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club won the African Cup Winners’ Cup in 1994?",
+    "Bendel Insurance",
+    [
+      "insurance"
+    ],
+    [
+      "The club is based in Benin City.",
+      "It defeated Al-Merrikh in the final."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian club won the CAF Cup in 1993?",
+    "Shooting Stars",
+    [
+      "3sc",
+      "shooting stars sports club"
+    ],
+    [
+      "The club is based in Ibadan.",
+      "It defeated Nakivubo Villa in the final."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian leader introduced the 1979 Constitution’s presidential system after the military transition?",
+    "Olusegun Obasanjo",
+    [
+      "obasanjo"
+    ],
+    [
+      "He was Head of State during the transition.",
+      "The constitution came into force on 1 October 1979."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian commission organised the 1979 general election?",
+    "Federal Electoral Commission",
+    [
+      "fec"
+    ],
+    [
+      "It was chaired by Chief Michael Ani.",
+      "It preceded the later FEDECO and INEC."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian electoral body conducted the 1993 presidential election?",
+    "National Electoral Commission",
+    [
+      "nec"
+    ],
+    [
+      "It was chaired by Humphrey Nwosu.",
+      "The election was annulled by the Babangida government."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian electoral commission introduced the Option A4 voting system?",
+    "National Electoral Commission",
+    [
+      "nec"
+    ],
+    [
+      "The system was used in the 1993 election.",
+      "It involved voters queuing behind candidates’ photographs."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian activist founded the Movement for the Survival of the Ogoni People?",
+    "Ken Saro-Wiwa",
+    [
+      "saro wiwa"
+    ],
+    [
+      "The organisation is abbreviated MOSOP.",
+      "It campaigned for environmental justice in Ogoniland."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian environmental activist was executed in 1995 alongside eight other Ogoni activists?",
+    "Ken Saro-Wiwa",
+    [
+      "saro wiwa"
+    ],
+    [
+      "The execution drew international condemnation.",
+      "He was a writer and environmental campaigner."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Oloibiri oilfield where commercial crude oil was first discovered?",
+    "Bayelsa State",
+    [
+      "bayelsa"
+    ],
+    [
+      "The discovery was made in 1956.",
+      "Oloibiri is in present-day Ogbia Local Government Area."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian town is the site of the country’s first commercial oil discovery?",
+    "Oloibiri",
+    [
+      "oloibiri town"
+    ],
+    [
+      "The discovery was made in 1956.",
+      "It is in present-day Bayelsa State."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Mungo Park House museum?",
+    "Niger State",
+    [
+      "niger"
+    ],
+    [
+      "The site is in Jebba.",
+      "It commemorates the Scottish explorer’s journeys."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the historic town of Badagry?",
+    "Lagos State",
+    [
+      "lagos"
+    ],
+    [
+      "It was an important port during the transatlantic slave trade.",
+      "It is near the border with Benin."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the ancient town of Owo, known for archaeological discoveries?",
+    "Ondo State",
+    [
+      "ondo"
+    ],
+    [
+      "The town is associated with Yoruba history.",
+      "The Owo Museum houses archaeological objects."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian art tradition is associated with the bronze heads of the ancient Kingdom of Ife?",
+    "Ife bronze casting",
+    [
+      "ife art",
+      "ife bronzes"
+    ],
+    [
+      "The heads are noted for naturalistic features.",
+      "They are associated with the Yoruba city of Ile-Ife."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional craft is associated with the women of Akwete in Abia State?",
+    "Akwete weaving",
+    [
+      "akwete cloth"
+    ],
+    [
+      "The craft produces distinctive handwoven textiles.",
+      "The cloth is traditionally woven on upright looms."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian festival marks the annual renewal of the traditional ruler’s authority in Onitsha?",
+    "Ofala Festival",
+    [
+      "ofala"
+    ],
+    [
+      "It is celebrated by the Obi of Onitsha.",
+      "It includes ceremonial appearances and cultural performances."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer won the 2023 Nigeria Prize for Literature for the play Grit?",
+    "Obari Gomba",
+    [
+      "gomba"
+    ],
+    [
+      "The winning genre was drama.",
+      "The prize is sponsored by NLNG."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet won the 2022 Nigeria Prize for Literature for the collection Nomad?",
+    "Romeo Oriogun",
+    [
+      "oriogun"
+    ],
+    [
+      "The winning genre was poetry.",
+      "He is a Nigerian poet and academic."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer won the 2025 Nigeria Prize for Literature for the novel Sanya?",
+    "Oyin Olugbile",
+    [
+      "olugbile"
+    ],
+    [
+      "The work won in the prose-fiction category.",
+      "The award is administered by NLNG."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won bronze in the men’s 200 metres at the 1999 World Championships?",
+    "Francis Obikwelu",
+    [
+      "obikwelu"
+    ],
+    [
+      "The championships were held in Seville.",
+      "He later became a European champion for Portugal."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer won the 1996 Olympic football tournament and later played for Ajax and Arsenal?",
+    "Nwankwo Kanu",
+    [
+      "kanu"
+    ],
+    [
+      "He was part of the Dream Team squad.",
+      "He won African Footballer of the Year in 1996."
+    ]
+  ],
+  [
+    "hard",
+    "science",
+    "nigeria",
+    "Which Nigerian scientist was awarded the 2009 Nigeria Prize for Science for malaria research?",
+    "Andrew Nok",
+    [
+      "professor andrew nok"
+    ],
+    [
+      "He was a biochemist at Ahmadu Bello University.",
+      "His work focused on malaria parasite biology."
+    ]
+  ],
+  [
+    "hard",
+    "science",
+    "nigeria",
+    "Which Nigerian agency operates the National Space Research and Development Agency?",
+    "Federal Ministry of Innovation, Science and Technology",
+    [
+      "federal ministry of science and technology"
+    ],
+    [
+      "NASRDA is a federal agency.",
+      "It oversees Nigeria’s space programme."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian constitution first created the office of the President of the Federal Republic?",
+    "1963 Republican Constitution",
+    [
+      "1963 constitution"
+    ],
+    [
+      "It replaced the Governor-General with a President.",
+      "Nnamdi Azikiwe became the first President."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian political crisis led to the declaration of a state of emergency in the Western Region in 1962?",
+    "Western Region crisis",
+    [
+      "action group crisis",
+      "western region emergency"
+    ],
+    [
+      "It involved a split in the Action Group.",
+      "The emergency was declared by the federal government."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian military Head of State established the National Agency for Food and Drug Administration and Control in 1993?",
+    "Ibrahim Babangida",
+    [
+      "ibb"
+    ],
+    [
+      "NAFDAC was formally established by Decree 15 of 1993.",
+      "The agency regulates food and drug products."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the confluence of the Kaduna and Niger rivers?",
+    "Niger State",
+    [
+      "niger"
+    ],
+    [
+      "The confluence is near the town of Muregi.",
+      "The Kaduna is a tributary of the Niger."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the source area of the Osun River?",
+    "Ekiti State",
+    [
+      "ekiti"
+    ],
+    [
+      "The river flows south-west toward Osogbo and beyond.",
+      "It is associated with Yoruba sacred geography."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian state is home to the Ogbunike Caves, a UNESCO tentative-list property?",
+    "Anambra State",
+    [
+      "anambra"
+    ],
+    [
+      "The caves are in Oyi Local Government Area.",
+      "They are a network of tunnels and chambers."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian cultural heritage element was inscribed on UNESCO’s Representative List in 2023 and concerns traditional birth attendants?",
+    "Midwifery: knowledge, skills and practices",
+    [
+      "traditional midwifery"
+    ],
+    [
+      "It recognises community-based knowledge.",
+      "The inscription was made in 2023."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian heritage tradition was inscribed by UNESCO in 2008 and uses an extensive oral corpus known as Odu?",
+    "Ifa divination system",
+    [
+      "ifa"
+    ],
+    [
+      "Its corpus is organised into 256 principal literary divisions.",
+      "It is associated with Yoruba religious practice."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian playwright won the 2014 Nigeria Prize for Literature with the play Iredi War?",
+    "Sam Ukala",
+    [
+      "ukala"
+    ],
+    [
+      "The prize category was drama.",
+      "The play draws on Urhobo history."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet won the 2013 Nigeria Prize for Literature with The Sahara Testaments?",
+    "Tade Ipadeola",
+    [
+      "ipadeola"
+    ],
+    [
+      "The work is a long-form poetry collection.",
+      "The award category was poetry."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won silver in the women’s 4 × 400 metres relay at Atlanta 1996 as part of the quartet with Falilat Ogunkoya?",
+    "Nigeria women’s 4 × 400 metres relay team",
+    [
+      "nigeria 4x400 relay"
+    ],
+    [
+      "The team finished behind the United States.",
+      "The final was held at the 1996 Olympics."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the 200 metres bronze at the 1999 World Championships before later representing Portugal?",
+    "Francis Obikwelu",
+    [
+      "obikwelu"
+    ],
+    [
+      "The championships were held in Seville.",
+      "He later won European sprint titles."
+    ]
+  ],
+  [
+    "extreme",
+    "science",
+    "nigeria",
+    "Which Nigerian satellite was launched in 2011 with NigeriaSat-X and NigeriaSat-2?",
+    "NigeriaSat-2",
+    [
+      "nigeriasat 2"
+    ],
+    [
+      "Both satellites were launched together from Russia.",
+      "They supported Earth observation and disaster monitoring."
+    ]
   ]
 ];
 
