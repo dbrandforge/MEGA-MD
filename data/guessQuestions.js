@@ -15207,7 +15207,11 @@ const rows = [
     [
       "It passes the Houses of Parliament.",
       "It flows into the North Sea."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.riverthamessociety.org.uk/about-river-thames"
+    }
   ],
   [
     "normal",
@@ -15687,7 +15691,11 @@ const rows = [
     [
       "It premiered in Vienna in 1791.",
       "It includes the Queen of the Night aria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rbo.org.uk/opera-essentials-the-magic-flute"
+    }
   ],
   [
     "normal",
@@ -15931,7 +15939,11 @@ const rows = [
     [
       "It flows through the north-east.",
       "It drains parts of Adamawa and Gombe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "hard",
@@ -16603,7 +16615,11 @@ const rows = [
     [
       "It lies in the Afar Region.",
       "The area is known for colourful salt and geothermal formations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/"
+    }
   ],
   [
     "hard",
@@ -17210,7 +17226,11 @@ const rows = [
     [
       "The concept generalises Euclidean space.",
       "It is fundamental in functional analysis and quantum mechanics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/"
+    }
   ],
   [
     "extreme",
@@ -17346,7 +17366,11 @@ const rows = [
     [
       "He founded the observatory where Pluto was discovered.",
       "His calculations motivated the search."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/planet-x/"
+    }
   ],
   [
     "extreme",
@@ -17397,7 +17421,11 @@ const rows = [
     [
       "He proposed the ring structure of benzene.",
       "His work shaped structural organic chemistry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/chicago-scholarship-online/book/22525/chapter-abstract/182839860"
+    }
   ],
   [
     "extreme",
@@ -17411,7 +17439,11 @@ const rows = [
     [
       "The work took place at the University of Toronto.",
       "He shared the 1923 Nobel Prize in Physiology or Medicine."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=89169&id=15392"
+    }
   ],
   [
     "extreme",
@@ -17425,7 +17457,11 @@ const rows = [
     [
       "He announced the discovery in 1882.",
       "The bacterium is now called Mycobacterium tuberculosis."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/medicine/1905/koch/facts/"
+    }
   ],
   [
     "extreme",
@@ -17453,7 +17489,11 @@ const rows = [
     [
       "The first human treatment was given in 1885.",
       "His work helped establish microbiology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.pasteur.fr/en/institut-pasteur/history"
+    }
   ],
   [
     "extreme",
@@ -17467,7 +17507,11 @@ const rows = [
     [
       "He used material from cowpox lesions.",
       "His vaccination work began in 1796."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.historyofvaccines.org/content/jenner-and-smallpox"
+    }
   ],
   [
     "extreme",
@@ -17528,6 +17572,10 @@ const rows = [
       "He published it in 1926.",
       "The equation describes the evolution of a quantum state."
     ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/schroedinger.html"
+    },
     {
       "reviewStatus": "editorially-reviewed",
       "sourceUrl": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/schroedinger.html"
@@ -17689,7 +17737,11 @@ const rows = [
     [
       "The name changed in 1975.",
       "Its capital is Porto-Novo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://history.state.gov/countries/benin"
+    }
   ],
   [
     "extreme",
@@ -17703,7 +17755,11 @@ const rows = [
     [
       "It became independent in 1966.",
       "Its capital is Gaborone."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1966/23/enacted/data.html"
+    }
   ],
   [
     "extreme",
@@ -17717,7 +17773,11 @@ const rows = [
     [
       "It became independent in 1964.",
       "Its capital is Lilongwe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/46/body/enacted"
+    }
   ],
   [
     "extreme",
@@ -17731,7 +17791,11 @@ const rows = [
     [
       "It became independent in 1964.",
       "Its capital is Lusaka."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.legislation.gov.uk/ukpga/1964/65/england/enacted"
+    }
   ],
   [
     "extreme",
@@ -17759,7 +17823,11 @@ const rows = [
     [
       "The union took place in 1964.",
       "Its capital is Dodoma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.un.org/en/node/122916"
+    }
   ],
   [
     "extreme",
