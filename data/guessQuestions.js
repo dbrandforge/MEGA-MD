@@ -2136,7 +2136,11 @@ const rows = [
     [
       "Its capital is Ilorin.",
       "The nickname refers to harmony."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kwarastate.gov.ng/discover-kwara/history-society/"
+    }
   ],
   [
     "easy",
@@ -2249,7 +2253,11 @@ const rows = [
     [
       "It is a major economic hub.",
       "Its capital is Ikeja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lasbca.lagosstate.gov.ng/sanwo-olu-launches-rebranded-certificate-of-fitness-for-habitation/"
+    }
   ],
   [
     "normal",
@@ -2263,7 +2271,11 @@ const rows = [
     [
       "Its capital shares the state’s name.",
       "Coal mining shaped its history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nipc.gov.ng/nigeria/enugu"
+    }
   ],
   [
     "normal",
@@ -2377,7 +2389,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "Its capital is Yola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://adamawastate.gov.ng/history/"
+    }
   ],
   [
     "hard",
@@ -2657,7 +2673,11 @@ const rows = [
     [
       "It shares a border with Lagos State.",
       "Its capital is Abeokuta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ogunstate.gov.ng/"
+    }
   ],
   [
     "normal",
