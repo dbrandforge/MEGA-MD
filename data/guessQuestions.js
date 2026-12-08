@@ -15344,7 +15344,11 @@ const rows = [
     [
       "He used cathode ray experiments.",
       "He received the 1906 Nobel Prize in Physics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/physics/1906/thomson/facts/"
+    }
   ],
   [
     "normal",
@@ -15467,7 +15471,11 @@ const rows = [
     [
       "It expresses mass-energy equivalence.",
       "It appeared in his 1905 work on special relativity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "normal",
@@ -15517,7 +15525,11 @@ const rows = [
     [
       "The final was played in Montevideo.",
       "They defeated Argentina."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fifa.com/en/tournaments/mens/worldcup/uruguay-1930"
+    }
   ],
   [
     "normal",
@@ -16151,7 +16163,11 @@ const rows = [
     [
       "He conducted experiments with garden peas.",
       "His work became foundational to genetics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/genetics-glossary/Gregor-Johann-Mendel"
+    }
   ],
   [
     "hard",
@@ -16569,7 +16585,11 @@ const rows = [
     [
       "The delta is an inland wetland.",
       "It is fed by the Okavango River."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1432"
+    }
   ],
   [
     "hard",
@@ -16597,7 +16617,11 @@ const rows = [
     [
       "It was a major Silk Road city.",
       "It is known for Registan Square."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/603"
+    }
   ],
   [
     "hard",
@@ -16611,7 +16635,11 @@ const rows = [
     [
       "It was an important centre of Islamic learning.",
       "Its historic centre is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/602"
+    }
   ],
   [
     "hard",
@@ -16625,7 +16653,11 @@ const rows = [
     [
       "It was the royal capital of Laos.",
       "Its historic centre is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/479"
+    }
   ],
   [
     "hard",
@@ -16639,7 +16671,11 @@ const rows = [
     [
       "It was a major trading port.",
       "Its old town is a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/948"
+    }
   ],
   [
     "hard",
@@ -16653,7 +16689,11 @@ const rows = [
     [
       "It is known for thousands of Buddhist temples and stupas.",
       "It was the capital of the Pagan Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1588"
+    }
   ],
   [
     "hard",
@@ -16667,7 +16707,11 @@ const rows = [
     [
       "It is famous for rock-hewn churches.",
       "The churches were carved from volcanic rock."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/18"
+    }
   ],
   [
     "hard",
@@ -16681,7 +16725,11 @@ const rows = [
     [
       "It was a major oasis city on the Silk Road.",
       "Its ruins are a UNESCO World Heritage Site."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/886"
+    }
   ],
   [
     "hard",
@@ -16695,7 +16743,11 @@ const rows = [
     [
       "It was a medieval Armenian city.",
       "The ruins lie near the border with Armenia."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/1518"
+    }
   ],
   [
     "hard",
@@ -16709,7 +16761,11 @@ const rows = [
     [
       "It was an important oasis on caravan routes.",
       "Its monumental ruins date largely to the Roman period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/23"
+    }
   ],
   [
     "extreme",
@@ -16724,7 +16780,11 @@ const rows = [
     [
       "The scheme was created after the Civil War.",
       "It was introduced under Yakubu Gowon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nysc.gov.ng/about.html"
+    }
   ],
   [
     "extreme",
@@ -16802,8 +16862,8 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian head of state created the National Universities Commission as a statutory body in 1974?",
-    "Yakubu Gowon",
+    "Which Nigerian commission became a statutory body in 1974 to oversee university education?",
+    "National Universities Commission",
     [
       "gowon"
     ],
@@ -16842,7 +16902,11 @@ const rows = [
     [
       "It drains parts of north-eastern Nigeria.",
       "It flows through Adamawa and Gombe regions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "extreme",
@@ -16867,7 +16931,7 @@ const rows = [
     "geography",
     "nigeria",
     "Which Nigerian game reserve contains the Wikki Warm Springs?",
-    "Yankari National Park",
+    "Yankari Game Reserve",
     [
       "yankari game reserve",
       "yankari"
@@ -16875,7 +16939,11 @@ const rows = [
     [
       "The springs are a major visitor attraction.",
       "The park is in Bauchi State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "extreme",
@@ -17016,7 +17084,11 @@ const rows = [
     [
       "The prize category was drama.",
       "The play explores conflict in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-ahmed-yerima"
+    }
   ],
   [
     "extreme",
@@ -17030,7 +17102,11 @@ const rows = [
     [
       "The award was in the poetry category.",
       "The work explores migration and displacement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=romeo_oriogun"
+    }
   ],
   [
     "extreme",
@@ -17044,7 +17120,11 @@ const rows = [
     [
       "The award was in the drama category.",
       "The prize is sponsored by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=obari-gomba-2"
+    }
   ],
   [
     "extreme",
@@ -17429,7 +17509,11 @@ const rows = [
     [
       "It was published in its final form in 1915.",
       "It describes gravity as the curvature of spacetime."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobel.mpg.de/en/albert-einstein"
+    }
   ],
   [
     "extreme",
@@ -17443,7 +17527,11 @@ const rows = [
     [
       "He published it in 1926.",
       "The equation describes the evolution of a quantum state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/schroedinger.html"
+    }
   ],
   [
     "extreme",
@@ -17471,7 +17559,11 @@ const rows = [
     [
       "The discovery was made in 1831.",
       "It is the basis of electric generators and transformers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rigb.org/about-us/our-history"
+    }
   ],
   [
     "extreme",
