@@ -12506,6 +12506,793 @@ const rows = [
       "It was a ceremonial capital of the Achaemenid Empire.",
       "Alexander the Great captured it in 330 BCE."
     ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian military Head of State established the National Youth Service Corps in 1973?",
+    "Yakubu Gowon",
+    [
+      "gowon"
+    ],
+    [
+      "The scheme was introduced after the Civil War.",
+      "It was designed to promote national unity."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was the first indigenous Inspector-General of Police?",
+    "Louis Edet",
+    [
+      "edet"
+    ],
+    [
+      "He assumed office in 1964.",
+      "He was the first Nigerian to head the police force."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian woman became the first female senator in 1983?",
+    "Franca Afegbua",
+    [
+      "afegbua"
+    ],
+    [
+      "She represented Bendel State.",
+      "She was elected during the Second Republic."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian woman was the first female professor of mathematics in Africa?",
+    "Grace Alele-Williams",
+    [
+      "alele williams"
+    ],
+    [
+      "She later became Vice-Chancellor of the University of Benin.",
+      "She was a pioneer in mathematics education."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian politician was the first civilian governor of Lagos State?",
+    "Lateef Jakande",
+    [
+      "jakande"
+    ],
+    [
+      "He served from 1979 to 1983.",
+      "He was a journalist before entering politics."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian activist was a prominent leader of the Aba Women’s War of 1929?",
+    "Nwanyeruwa",
+    [
+      "madam nwanyeruwa"
+    ],
+    [
+      "Her confrontation with a warrant chief helped spark protests.",
+      "The protests spread across several communities."
+    ]
+  ],
+  [
+    "hard",
+    "history",
+    "nigeria",
+    "Which Nigerian labour leader was popularly known as Labour Leader No. 1?",
+    "Michael Imoudu",
+    [
+      "imoudu"
+    ],
+    [
+      "He was a pioneering trade unionist.",
+      "He was active in the colonial-era labour movement."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian river is the main tributary of the Benue from the north-east and joins it near Numan?",
+    "Gongola River",
+    [
+      "gongola"
+    ],
+    [
+      "It flows through the north-east.",
+      "It drains parts of Adamawa and Gombe."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Dufuna canoe discovery site?",
+    "Yobe State",
+    [
+      "yobe"
+    ],
+    [
+      "The canoe was found near Fune.",
+      "It is among the oldest known watercraft in Africa."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the historic town of Owo and its archaeological museum?",
+    "Ondo State",
+    [
+      "ondo"
+    ],
+    [
+      "Owo is known for archaeological discoveries.",
+      "The town has a long Yoruba cultural history."
+    ]
+  ],
+  [
+    "hard",
+    "geography",
+    "nigeria",
+    "Which Nigerian state contains the Kainji Lake National Park?",
+    "Niger and Kwara States",
+    [
+      "niger kwara"
+    ],
+    [
+      "The park has Borgu and Zugurma sectors.",
+      "It was established in 1979."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological culture is associated with the terracotta head discovered near Jemaa?",
+    "Nok culture",
+    [
+      "nok"
+    ],
+    [
+      "The culture is named after a village in Kaduna State.",
+      "Its terracottas are among the earliest in sub-Saharan Africa."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological site is known for its ninth-century bronze and copper-alloy objects?",
+    "Igbo-Ukwu",
+    [
+      "igbo ukwu"
+    ],
+    [
+      "The finds were discovered in 1938.",
+      "They show advanced metalworking techniques."
+    ]
+  ],
+  [
+    "hard",
+    "culture",
+    "nigeria",
+    "Which Nigerian royal court commissioned the famous bronze plaques known as the Benin Bronzes?",
+    "Oba of Benin’s court",
+    [
+      "benin royal court",
+      "oba of benin"
+    ],
+    [
+      "Specialist guilds produced the works.",
+      "They are associated with the historic Kingdom of Benin."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Slave Girl?",
+    "Buchi Emecheta",
+    [
+      "emecheta"
+    ],
+    [
+      "It was published in 1977.",
+      "The central character is Ojebeta."
+    ]
+  ],
+  [
+    "hard",
+    "literature",
+    "nigeria",
+    "Which Nigerian author wrote the novel The Concubine?",
+    "Elechi Amadi",
+    [
+      "amadi"
+    ],
+    [
+      "It was published in 1966.",
+      "The story is set in an Igbo village."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian footballer scored Nigeria’s first goal at the 1994 FIFA World Cup?",
+    "Rashidi Yekini",
+    [
+      "yekini"
+    ],
+    [
+      "He scored against Bulgaria.",
+      "His celebration became an iconic World Cup image."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won silver in the men’s 400 metres at the 1987 World Championships?",
+    "Innocent Egbunike",
+    [
+      "egbunike"
+    ],
+    [
+      "The championships were held in Rome.",
+      "He was one of Nigeria’s leading quarter-milers."
+    ]
+  ],
+  [
+    "hard",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club became the first in the country to win the CAF Champions League?",
+    "Enyimba",
+    [
+      "enyimba international"
+    ],
+    [
+      "It won the title in 2003.",
+      "The club is based in Aba."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which mathematician proved the incompleteness theorems?",
+    "Kurt Gödel",
+    [
+      "kurt godel"
+    ],
+    [
+      "The theorems concern limits of formal mathematical systems.",
+      "He published them in 1931."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which mathematician introduced the concept of a Turing machine?",
+    "Alan Turing",
+    [
+      "turing"
+    ],
+    [
+      "The model is foundational to theoretical computer science.",
+      "He described it in 1936."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which scientist formulated the laws of inheritance using pea plants?",
+    "Gregor Mendel",
+    [
+      "mendel"
+    ],
+    [
+      "He conducted experiments with garden peas.",
+      "His work became foundational to genetics."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which scientist discovered the neutron in 1932?",
+    "James Chadwick",
+    [
+      "chadwick"
+    ],
+    [
+      "He was a British physicist.",
+      "The discovery helped explain atomic nuclei."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which scientist proposed the continental drift hypothesis?",
+    "Alfred Wegener",
+    [
+      "wegener"
+    ],
+    [
+      "He was a German meteorologist.",
+      "He published the idea in 1912."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which geologist proposed the theory of seafloor spreading?",
+    "Harry Hess",
+    [
+      "hess"
+    ],
+    [
+      "He was an American geologist.",
+      "His work helped support plate tectonics."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which scientist discovered the structure of benzene as a ring?",
+    "August Kekulé",
+    [
+      "kekule"
+    ],
+    [
+      "He was a German chemist.",
+      "He proposed the ring structure in the nineteenth century."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which physicist discovered the photoelectric effect explanation that earned a Nobel Prize?",
+    "Albert Einstein",
+    [
+      "einstein"
+    ],
+    [
+      "He received the 1921 Nobel Prize in Physics.",
+      "His explanation treated light as quantised energy."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which astronomer discovered the planet Uranus in 1781?",
+    "William Herschel",
+    [
+      "herschel"
+    ],
+    [
+      "He was a German-born British astronomer.",
+      "He originally thought it might be a comet."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which astronomer predicted the existence of Neptune using mathematical calculations?",
+    "Urbain Le Verrier",
+    [
+      "le verrier"
+    ],
+    [
+      "His calculations guided the 1846 discovery.",
+      "Johann Galle observed the planet."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the archaeological site of Göbekli Tepe?",
+    "Turkey",
+    [
+      "turkiye"
+    ],
+    [
+      "The site dates to the Pre-Pottery Neolithic.",
+      "It contains monumental stone pillars."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Carthage?",
+    "Tunisia",
+    [
+      "tunisia"
+    ],
+    [
+      "It was a major Phoenician and Punic city.",
+      "Rome destroyed it in 146 BCE."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which empire built the city of Persepolis?",
+    "Achaemenid Persian Empire",
+    [
+      "achaemenid empire",
+      "persian empire"
+    ],
+    [
+      "The city was founded by Darius I.",
+      "It was a ceremonial capital."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which ancient civilisation built the city of Tikal?",
+    "Maya civilisation",
+    [
+      "maya"
+    ],
+    [
+      "The site is in present-day Guatemala.",
+      "It was a major Classic-period Maya city."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which ancient civilisation built the city of Chichén Itzá?",
+    "Maya civilisation",
+    [
+      "maya"
+    ],
+    [
+      "The site is in the Yucatán Peninsula.",
+      "It includes the pyramid known as El Castillo."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which ancient city was the capital of the Hittite Empire?",
+    "Hattusa",
+    [
+      "hattusha"
+    ],
+    [
+      "It is in modern Turkey.",
+      "The site contains monumental gates and temples."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which ancient kingdom had its capital at Aksum?",
+    "Kingdom of Aksum",
+    [
+      "aksumite empire",
+      "axum"
+    ],
+    [
+      "It flourished in the Horn of Africa.",
+      "It developed a distinctive monumental stelae tradition."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which African empire was ruled by Mansa Musa in the fourteenth century?",
+    "Mali Empire",
+    [
+      "mali"
+    ],
+    [
+      "His pilgrimage to Mecca became famous for its wealth.",
+      "Timbuktu was an important centre in the empire."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which African kingdom built the stone city of Great Zimbabwe?",
+    "Kingdom of Zimbabwe",
+    [
+      "great zimbabwe civilisation"
+    ],
+    [
+      "The site is in present-day Zimbabwe.",
+      "It flourished between the eleventh and fifteenth centuries."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which African kingdom was centred at Benin City’s namesake in present-day Nigeria?",
+    "Kingdom of Benin",
+    [
+      "benin kingdom"
+    ],
+    [
+      "It developed sophisticated court arts.",
+      "Its rulers were known as Obas."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which sea is connected to the Atlantic Ocean by the Strait of Gibraltar?",
+    "Mediterranean Sea",
+    [
+      "mediterranean"
+    ],
+    [
+      "The strait lies between Spain and Morocco.",
+      "It is bordered by Europe, Africa and Asia."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which river forms part of the border between the United States and Mexico?",
+    "Rio Grande",
+    [
+      "rio bravo"
+    ],
+    [
+      "It is known as Río Bravo in Mexico.",
+      "It flows into the Gulf of Mexico."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which river passes through Baghdad?",
+    "Tigris",
+    [
+      "tigris river"
+    ],
+    [
+      "It is one of the two major rivers of Mesopotamia.",
+      "The Euphrates is the other."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which river passes through Budapest?",
+    "Danube",
+    [
+      "danube river"
+    ],
+    [
+      "It divides Buda and Pest historically.",
+      "It flows through several European capitals."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which mountain range contains Mount Elbrus, the highest peak in Europe under the common Caucasus boundary convention?",
+    "Caucasus Mountains",
+    [
+      "the caucasus"
+    ],
+    [
+      "The range lies between the Black and Caspian seas.",
+      "Mount Elbrus is in Russia."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the Atacama Desert?",
+    "Chile",
+    [
+      "chile"
+    ],
+    [
+      "It is one of the driest non-polar deserts.",
+      "It lies along the Pacific coast of South America."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the Okavango Delta?",
+    "Botswana",
+    [
+      "botswana"
+    ],
+    [
+      "The delta is an inland wetland.",
+      "It is fed by the Okavango River."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the Danakil Depression?",
+    "Ethiopia",
+    [
+      "ethiopia"
+    ],
+    [
+      "It is part of the Afar Triangle.",
+      "It is known for extreme heat and volcanic landscapes."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Samarkand?",
+    "Uzbekistan",
+    [
+      "uzbekistan"
+    ],
+    [
+      "It was a major Silk Road city.",
+      "It is known for Registan Square."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Bukhara?",
+    "Uzbekistan",
+    [
+      "uzbekistan"
+    ],
+    [
+      "It was an important centre of Islamic learning.",
+      "Its historic centre is a UNESCO World Heritage Site."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Luang Prabang?",
+    "Laos",
+    [
+      "lao people s democratic republic"
+    ],
+    [
+      "It was the royal capital of Laos.",
+      "Its historic centre is a UNESCO World Heritage Site."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Hoi An?",
+    "Vietnam",
+    [
+      "viet nam"
+    ],
+    [
+      "It was a major trading port.",
+      "Its old town is a UNESCO World Heritage Site."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Bagan?",
+    "Myanmar",
+    [
+      "burma"
+    ],
+    [
+      "It is known for thousands of Buddhist temples and stupas.",
+      "It was the capital of the Pagan Kingdom."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Lalibela?",
+    "Ethiopia",
+    [
+      "ethiopia"
+    ],
+    [
+      "It is famous for rock-hewn churches.",
+      "The churches were carved from volcanic rock."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Merv?",
+    "Turkmenistan",
+    [
+      "turkmenistan"
+    ],
+    [
+      "It was a major oasis city on the Silk Road.",
+      "Its ruins are a UNESCO World Heritage Site."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Ani?",
+    "Turkey",
+    [
+      "turkiye"
+    ],
+    [
+      "It was a medieval Armenian city.",
+      "The ruins lie near the border with Armenia."
+    ]
+  ],
+  [
+    "hard",
+    "international",
+    "international",
+    "Which country contains the ancient city of Palmyra?",
+    "Syria",
+    [
+      "syria"
+    ],
+    [
+      "It was an important oasis on caravan routes.",
+      "Its monumental ruins date largely to the Roman period."
+    ]
   ]
 ];
 
