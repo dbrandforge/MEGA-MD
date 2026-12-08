@@ -8088,14 +8088,14 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "What is the capital of Kebbi State’s neighbouring Sokoto State?",
+    "Which Nigerian city was the seat of the Sokoto Caliphate under Usman dan Fodio?",
     "Sokoto",
     [
       "sokoto city"
     ],
     [
-      "It is an important historic city in the north-west.",
-      "The Sokoto Caliphate was centred in this region."
+      "It is the present-day capital of Sokoto State.",
+      "The caliphate was established in the early nineteenth century."
     ]
   ],
   [
