@@ -1731,15 +1731,19 @@ const rows = [
     "extreme",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological culture is associated with the terracotta head found at Jemaa?",
-    "Nok culture",
+    "Which Nok archaeological site is known for some of Nigeria’s earliest iron-smelting furnaces?",
+    "Taruga",
     [
-      "nok"
+      "taruga site"
     ],
     [
-      "The site is in present-day Kaduna State.",
-      "Nok terracottas are among Africa’s earliest known figurative sculptures."
-    ]
+      "Archaeologists excavated thirteen iron-smelting furnaces at the site.",
+      "The site is associated with the Nok culture in central Nigeria."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.antiquity.ac.uk/projgall/kahlheber316/"
+    }
   ],
   [
     "extreme",
@@ -3832,15 +3836,19 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian footballer was a key member of the team that won Olympic football gold in 1996?",
+    "Which Nigerian footballer was part of Ajax’s 1995 UEFA Champions League-winning squad?",
     "Nwankwo Kanu",
     [
       "kanu"
     ],
     [
-      "He was nicknamed Papilo.",
-      "He later played for Arsenal."
-    ]
+      "He was 18 years old when Ajax defeated AC Milan in the final.",
+      "He later played for Arsenal in the English Premier League."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/news/0250-0e99a1320258-062bdd128088-1000--snap-shot-ajax-s-1995-champions-league-winners/"
+    }
   ],
   [
     "normal",
@@ -5911,15 +5919,20 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian boxer won the country’s first Olympic medal?",
-    "Nojim Maiyegun",
+    "Which weight division did Nojim Maiyegun compete in when he won Olympic bronze at Tokyo 1964?",
+    "Light-middleweight",
     [
-      "nojim"
+      "light middleweight",
+      "light middleweight division"
     ],
     [
-      "He won a boxing bronze medal.",
-      "The medal came at the 1964 Tokyo Olympics."
-    ]
+      "He won the bronze medal in the men’s boxing event.",
+      "He became the first Nigerian athlete to win an Olympic medal."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/4785"
+    }
   ],
   [
     "normal",
@@ -6327,15 +6340,19 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s 100 metres hurdles silver medal at the 2000 Sydney Olympics?",
+    "Which Nigerian hurdler won the women’s 100 metres hurdles at the 1999 All-Africa Games?",
     "Glory Alozie",
     [
-      "glory"
+      "alozie"
     ],
     [
-      "She competed in the hurdles.",
-      "She later represented Spain internationally."
-    ]
+      "She won the gold medal on the final day of the athletics competition.",
+      "Her victory was part of Nigeria’s sprint gold-medal haul."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/nigerian-harvest-of-gold-medals-in-the-sprint"
+    }
   ],
   [
     "normal",
@@ -6420,15 +6437,19 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian quarter-miler won silver in the men’s 400 metres at the 1987 World Championships?",
+    "Which Nigerian quarter-miler set the men’s 400 metres national record of 44.17 seconds in 1987?",
     "Innocent Egbunike",
     [
       "egbunike"
     ],
     [
-      "He was a leading Nigerian sprinter in the 1980s.",
-      "His event is one lap of a standard outdoor track."
-    ]
+      "He set the mark on 19 August 1987.",
+      "He also won silver in the 400 metres at the 1987 World Championships."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/athletes/nigeria/innocent-egbunike-14357836"
+    }
   ],
   [
     "hard",
@@ -8774,15 +8795,19 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian football club is based in Aba and is nicknamed the People’s Elephant?",
-    "Enyimba",
+    "In which Nigerian city is Enyimba Football Club based?",
+    "Aba",
     [
-      "enyimba international"
+      "aba city"
     ],
     [
-      "It won back-to-back CAF Champions League titles.",
-      "Its name means elephant in Igbo."
-    ]
+      "The club’s home city is in Abia State.",
+      "The club was founded in 1976 as a state-owned team."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://npfl.com.ng/club/enyimbafc/"
+    }
   ],
   [
     "normal",
@@ -10300,15 +10325,19 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian footballer won the 1996 Olympic football tournament and later played for Ajax and Arsenal?",
-    "Nwankwo Kanu",
+    "Who scored Nigeria’s winning goal in the 1996 Olympic men’s football final against Argentina?",
+    "Emmanuel Amunike",
     [
-      "kanu"
+      "amunike"
     ],
     [
-      "He was part of the Dream Team squad.",
-      "He won African Footballer of the Year in 1996."
-    ]
+      "Nigeria won the final 3–2.",
+      "He came on as a substitute and scored the decisive goal."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://inside.fifa.com/tournaments/mens/mensolympic/rio2016/news/amuneke-nigeria-can-repeat-1996-heroics-2769007"
+    }
   ],
   [
     "hard",
@@ -10511,15 +10540,20 @@ const rows = [
     "extreme",
     "science",
     "nigeria",
-    "Which Nigerian satellite was launched in 2011 with NigeriaSat-X and NigeriaSat-2?",
-    "NigeriaSat-2",
+    "Which Nigerian communication satellite was launched in December 2011 as a replacement for NigComSat-1?",
+    "NigComSat-1R",
     [
-      "nigeriasat 2"
+      "nigcomsat 1r",
+      "nigcomsat-1r"
     ],
     [
-      "Both satellites were launched together from Russia.",
-      "They supported Earth observation and disaster monitoring."
-    ]
+      "It replaced the first NigComSat satellite after that spacecraft failed in orbit in 2008.",
+      "It was launched from Xichang, China, in December 2011."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigcomsat.gov.ng/index.php/fleet/nigcomsat"
+    }
   ],
   [
     "easy",
@@ -12698,29 +12732,37 @@ const rows = [
     "hard",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological culture is associated with the terracotta head discovered near Jemaa?",
-    "Nok culture",
+    "In which Nigerian state is the village of Nok, from which the Nok culture takes its name?",
+    "Kaduna State",
     [
-      "nok"
+      "kaduna"
     ],
     [
-      "The culture is named after a village in Kaduna State.",
-      "Its terracottas are among the earliest in sub-Saharan Africa."
-    ]
+      "The village lies in southern Kaduna State.",
+      "Tin miners found a terracotta head near the village in 1943."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ccaf.africa/atlas/nok-nigeria-terracotta-sculpture-and-early-iron/?lang=en"
+    }
   ],
   [
     "hard",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological site is known for its ninth-century bronze and copper-alloy objects?",
-    "Igbo-Ukwu",
+    "Who first discovered the Igbo-Ukwu bronzes while digging a water cistern in 1938?",
+    "Isaiah Anozie",
     [
-      "igbo ukwu"
+      "isaiah anozie"
     ],
     [
-      "The finds were discovered in 1938.",
-      "They show advanced metalworking techniques."
-    ]
+      "He made the discovery in his compound at Igbo-Ukwu.",
+      "The finds later prompted major archaeological excavations."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "hard",
@@ -13527,15 +13569,19 @@ const rows = [
     "extreme",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological site is known for sophisticated ninth-century copper-alloy casting?",
-    "Igbo-Ukwu",
+    "Which archaeologist led the major excavations at Igbo-Ukwu from 1959 to 1960?",
+    "Thurstan Shaw",
     [
-      "igbo ukwu"
+      "thurstan shaw"
     ],
     [
-      "The finds were discovered in 1938.",
-      "The objects include elaborate vessels and regalia."
-    ]
+      "He was invited by Nigeria’s Department of Antiquities in 1958.",
+      "His excavations covered Igbo Isaiah and neighbouring compounds."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786/"
+    }
   ],
   [
     "extreme",
