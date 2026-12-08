@@ -489,7 +489,11 @@ const rows = [
     [
       "It is in Kaduna State.",
       "It was established in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://abu.edu.ng/history/"
+    }
   ],
   [
     "easy",
@@ -503,7 +507,11 @@ const rows = [
     [
       "It was formerly known as the University of Ife.",
       "It is in Osun State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/about-us/"
+    }
   ],
   [
     "easy",
@@ -518,7 +526,11 @@ const rows = [
     [
       "The beans are soaked and blended.",
       "The mixture is steamed in leaves or containers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigerianembassythehague.nl/wp-content/uploads/2023/11/Netherlands-Food-Cuisine-Final-print-version_compressed.pdf#page=27"
+    }
   ],
   [
     "easy",
@@ -532,7 +544,11 @@ const rows = [
     [
       "It is boiled before pounding.",
       "The finished food is often served with soup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.fao.org/4/t0207e/t0207e06.htm"
+    }
   ],
   [
     "easy",
@@ -546,7 +562,11 @@ const rows = [
     [
       "It is commonly eaten with soups such as egusi or okra.",
       "Its main ingredient is processed cassava granules."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://agriculture.gov.ng/wp-content/uploads/2024/06/HarvestPlus-Recipe-Book.pdf#page=26"
+    }
   ],
   [
     "easy",
@@ -560,7 +580,11 @@ const rows = [
     [
       "The soup is associated with the Efik and Ibibio people.",
       "Ugu is another important vegetable in the dish."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/edikang-ikong/"
+    }
   ],
   [
     "easy",
@@ -574,7 +598,11 @@ const rows = [
     [
       "It uses afang leaves and waterleaf.",
       "It is popular in Akwa Ibom and Cross River States."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/peoples/ibibio/"
+    }
   ],
   [
     "easy",
@@ -588,7 +616,11 @@ const rows = [
     [
       "The phrase means the house of the ruler.",
       "Hausa is widely spoken in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/b96a1699-b41b-48b8-840d-65a4f29d776b/content#page=56"
+    }
   ],
   [
     "easy",
@@ -603,21 +635,31 @@ const rows = [
     [
       "It is a common expression of gratitude.",
       "The language is widely spoken in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://en.wiktionary.org/wiki/%E1%BA%B9_%E1%B9%A3e"
+    }
   ],
   [
     "easy",
     "language",
     "nigeria",
-    "What is the Igbo word commonly used to greet someone with ‘good morning’?",
-    "Ụtụtụ ọma",
+    "Which Igbo morning greeting asks whether someone has woken up?",
+    "Ị bọọla chi?",
     [
-      "ututu oma"
+      "I boola chi",
+      "I saala chi",
+      "Ị saala chi"
     ],
     [
-      "It combines a word for morning with a word meaning good or fine.",
-      "Igbo is widely spoken in south-eastern Nigeria."
-    ]
+      "It asks whether the person has woken up.",
+      "A common regional alternative is Ị saala chi."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://igboapp.com/index.php/lesson-5-greetings-in-igbo-ekele-nigbo/"
+    }
   ],
   [
     "easy",
@@ -631,7 +673,11 @@ const rows = [
     [
       "The plateau is in the south-eastern part of the state.",
       "It is known for its high elevation and cool climate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/culture/tourism/"
+    }
   ],
   [
     "easy",
@@ -645,7 +691,11 @@ const rows = [
     [
       "The reserve is known for wildlife and warm springs.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "normal",
@@ -660,7 +710,11 @@ const rows = [
     [
       "He took office at independence in 1960.",
       "He remained prime minister until the 1966 coup."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/balewa.html"
+    }
   ],
   [
     "normal",
@@ -675,13 +729,17 @@ const rows = [
     [
       "He had served as Governor-General before the republic.",
       "He was popularly called Zik of Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian nationalist founded the Nigerian National Democratic Party in 1923?",
+    "Which Nigerian nationalist founded the Nigerian National Democratic Party?",
     "Herbert Macaulay",
     [
       "herbert macaulay",
@@ -690,7 +748,11 @@ const rows = [
     [
       "The party was Nigeria’s first political party.",
       "He is often described as a father of Nigerian nationalism."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "normal",
@@ -704,7 +766,11 @@ const rows = [
     [
       "It was named after Governor Arthur Richards.",
       "It followed the Clifford Constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=160"
+    }
   ],
   [
     "normal",
@@ -718,7 +784,11 @@ const rows = [
     [
       "It followed consultations across Nigeria.",
       "It was named after Governor John Macpherson."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "normal",
@@ -732,7 +802,11 @@ const rows = [
     [
       "It followed the Macpherson Constitution.",
       "It was named after Oliver Lyttelton."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://hmcwordpress.humanities.mcmaster.ca/Truthcommissions/wp-content/uploads/2018/10/Nigeria.HRVIC_.Report-FULL.pdf#page=160"
+    }
   ],
   [
     "normal",
@@ -764,13 +838,17 @@ const rows = [
     [
       "He took office in 1960.",
       "He succeeded the British Governor-General James Robertson."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/Currency/Biodata/Azikiwe.html"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian region declared itself the Republic of Biafra in 1967?",
+    "Which former Nigerian region did Biafra secede from in 1967?",
     "Eastern Region",
     [
       "eastern nigeria",
@@ -779,7 +857,11 @@ const rows = [
     [
       "The declaration was made on 30 May 1967.",
       "It led to the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/copr/Nigeria.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -793,7 +875,11 @@ const rows = [
     [
       "The conflict began in 1967.",
       "Biafra surrendered in January of that year."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/copr/Nigeria.pdf#page=4"
+    }
   ],
   [
     "normal",
@@ -807,7 +893,11 @@ const rows = [
     [
       "The confluence is at Lokoja.",
       "Lokoja is the state capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "normal",
@@ -821,13 +911,17 @@ const rows = [
     [
       "It is in the Mambilla region.",
       "Its elevation is about 2,419 metres."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/tourism"
+    }
   ],
   [
     "normal",
     "geography",
     "nigeria",
-    "Which river forms much of the boundary between Nigeria and Niger?",
+    "Which river forms part of the boundary between Nigeria and Niger before flowing towards Lake Chad?",
     "Komadugu Yobe",
     [
       "yobe river",
@@ -836,7 +930,11 @@ const rows = [
     [
       "It flows through the Lake Chad basin.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.droughtmanagement.info/literature/UNEP_lake_chad_basin_2004.pdf#page=111"
+    }
   ],
   [
     "normal",
@@ -850,7 +948,11 @@ const rows = [
     [
       "It is shared by several countries.",
       "Its shoreline has changed significantly over time."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "normal",
@@ -864,7 +966,11 @@ const rows = [
     [
       "It is in the highlands near the Cameroon border.",
       "The resort is associated with the Obudu Plateau."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pppportal.ipb.cr.gov.ng/projectDetail.php?pppID=1"
+    }
   ],
   [
     "normal",
@@ -879,7 +985,11 @@ const rows = [
     [
       "It is Nigeria’s largest national park.",
       "The park spans two north-eastern states."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6918/"
+    }
   ],
   [
     "normal",
@@ -893,7 +1003,11 @@ const rows = [
     [
       "It protects lowland rainforest.",
       "It is near Benin City."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/overview/"
+    }
   ],
   [
     "normal",
@@ -907,7 +1021,11 @@ const rows = [
     [
       "It is celebrated in Oyo.",
       "UNESCO inscribed it in 2023."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
@@ -921,7 +1039,11 @@ const rows = [
     [
       "It honours the spiritual power of women.",
       "UNESCO inscribed the tradition in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "normal",
