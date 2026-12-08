@@ -52,9 +52,16 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(78);
+    expect(reviewed).toHaveLength(90);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 78);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 90);
+  });
+
+  it('uses the verified 1998 African Championships men’s 100m champion', () => {
+    const question = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian athlete won the men’s 100 metres at the 1998 African Championships?');
+    expect(question.answer).toBe('Seun Ogunkoya');
+    expect(question.reviewStatus).toBe('editorially-reviewed');
+    expect(question.sourceUrl).toContain('worldathletics.org');
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
