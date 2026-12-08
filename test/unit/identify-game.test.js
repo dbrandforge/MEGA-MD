@@ -48,8 +48,8 @@ describe('GUESS game', () => {
 
   it('keeps prompts unique and the bank Nigeria-first with usable clues', () => {
     const normalize = value => value.normalize('NFKD')
-      .replace(/\\p{M}/gu, '').toLowerCase()
-      .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\\s+/g, ' ');
+      .replace(/\p{M}/gu, '').toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ').trim().replace(/\s+/g, ' ');
     const prompts = GUESS_QUESTIONS.map(question => normalize(question.prompt));
     expect(new Set(prompts).size).toBe(prompts.length);
     const nigeriaCount = GUESS_QUESTIONS.filter(question => question.region === 'nigeria').length;
