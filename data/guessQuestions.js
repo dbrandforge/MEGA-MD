@@ -2836,7 +2836,28 @@ const rows = [
     "Burkina Faso",
     ["republic of burkina faso"],
     ["It adopted its current name in 1984.","It is a landlocked country in West Africa."]
-  ]
+  ],
+  ["easy","capital","nigeria","What is the capital city of Nigeria?","Abuja",["federal capital territory"],["It became Nigeria’s capital in 1991.","It is located in the Federal Capital Territory."]],
+  ["easy","geography","nigeria","How many states make up the Federal Republic of Nigeria?","36",["thirty six","thirty-six"],["The Federal Capital Territory is counted separately.","The number is more than thirty and fewer than forty."]],
+  ["easy","language","nigeria","What is the official language of Nigeria?","English",["the english language"],["It is widely used in government and formal education.","It was inherited from the colonial period."]],
+  ["easy","currency","nigeria","What is the official currency of Nigeria?","Naira",["nigerian naira","₦"],["Its symbol is ₦.","One naira is subdivided into 100 kobo."]],
+  ["easy","geography","nigeria","How many Local Government Areas does Nigeria have?","774",["seven hundred and seventy four","seven hundred seventy four"],["They are spread across the 36 states and the FCT.","The number is commonly used in descriptions of Nigeria’s administrative structure."]],
+  ["normal","sport","nigeria","In which year did Nigeria first compete at the Summer Olympic Games?","1952",["nineteen fifty two"],["The host city was Helsinki.","It was the Games held in Finland."]],
+  ["normal","sport","nigeria","Which Nigerian boxer won the country’s first Olympic medal?","Nojim Maiyegun",["nojim"],["He won a boxing bronze medal.","The medal came at the 1964 Tokyo Olympics."]],
+  ["normal","sport","nigeria","Which Nigerian athlete won the women’s long jump at the 1996 Atlanta Olympics?","Chioma Ajunwa",["chioma"],["She became Nigeria’s first individual Olympic champion.","Her winning event was a field event, not a track race."]],
+  ["normal","landmark","nigeria","Which Nigerian cultural site was added to the UNESCO World Heritage List in 2005?","Osun-Osogbo Sacred Grove",["osun osogbo sacred grove","osun osogbo"],["It is in Osogbo, Osun State.","It is associated with the river goddess Osun."]],
+  ["normal","history","nigeria","In which year was the Nigeria Olympic Committee formed?","1951",["nineteen fifty one"],["It was formed before Nigeria’s first Olympic appearance.","The organisation is Nigeria’s National Olympic Committee."]],
+  ["hard","sport","nigeria","Which Nigerian athlete won bronze in the women’s 400 metres at the 1996 Atlanta Olympics?","Falilat Ogunkoya",["falilat"],["She also won silver as part of the women’s 4 × 400 metres relay team.","Her individual event was one lap of the track."]],
+  ["hard","sport","nigeria","Which Nigerian team won men’s football gold at the 1996 Atlanta Olympics?","Nigeria Olympic football team",["dream team","nigeria dream team","super eagles"],["The team defeated Argentina in the final.","It was Nigeria’s first Olympic football gold."]],
+  ["hard","history","nigeria","Which Summer Olympic Games did Nigeria boycott?","Montreal 1976",["1976 montreal olympics","1976 summer olympics"],["The Games were held in Canada.","The boycott was part of a wider African-led protest."]],
+  ["hard","landmark","nigeria","In which local government area is the Sukur Cultural Landscape located?","Madagali",["madagali local government area"],["It is in Adamawa State.","The site lies in the Mandara Mountains near the Cameroon border."]],
+  ["hard","sport","nigeria","Which Nigerian athlete won silver in the women’s 100 metres hurdles at the 2000 Sydney Olympics?","Glory Alozie",["alozie"],["She represented Nigeria at the Games.","Her event involves sprinting over ten hurdles."]],
+  ["extreme","landmark","nigeria","In which year was the Sukur Cultural Landscape inscribed on the UNESCO World Heritage List?","1999",["nineteen ninety nine"],["It was Nigeria’s first property on the World Heritage List.","The inscription recognises its cultural landscape."]],
+  ["extreme","landmark","nigeria","Which three UNESCO criteria were used to inscribe the Sukur Cultural Landscape?","Criteria iii, v and vi",["iii v vi","criteria 3 5 and 6","criteria three five and six"],["The criteria concern cultural tradition, land use and spiritual significance.","The Roman numerals are three, five and six."]],
+  ["extreme","culture","nigeria","What historic industrial activity is especially documented by the remains at Sukur?","Iron smelting",["iron production","iron working"],["The site contains remains of furnaces.","The activity supported trade and the settlement’s economy."]],
+  ["extreme","culture","nigeria","What title is used for the traditional political and spiritual head of the Sukur community?","Hidi",["the hidi"],["The person’s palace stands on the hill above the villages.","The title is identified in UNESCO’s description of the site."]],
+  ["extreme","landmark","nigeria","What is the area of the core zone of the Sukur Cultural Landscape, in hectares?","764.4 hectares",["764.4 ha","764.4"],["UNESCO lists the property’s core zone separately from its buffer zone.","The figure is just over 760 hectares."]]
+
 ];
 
 export const GUESS_QUESTIONS = Object.freeze(rows.map(([difficulty, category, region, prompt, answer, acceptedAnswers, hints], index) => Object.freeze({
