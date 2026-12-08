@@ -12567,7 +12567,11 @@ const rows = [
     [
       "It was chaired by Chief Michael Ani.",
       "It preceded the later FEDECO and INEC."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about"
+    }
   ],
   [
     "hard",
@@ -12581,7 +12585,11 @@ const rows = [
     [
       "It was chaired by Humphrey Nwosu.",
       "The election was annulled by the Babangida government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about"
+    }
   ],
   [
     "hard",
@@ -12595,7 +12603,11 @@ const rows = [
     [
       "The system was used in the 1993 election.",
       "It involved voters queuing behind candidates’ photographs."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://wp1.inecnigeria.org/the-commission/"
+    }
   ],
   [
     "hard",
@@ -12609,7 +12621,11 @@ const rows = [
     [
       "The organisation is abbreviated MOSOP.",
       "It campaigned for environmental justice in Ogoniland."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kswfoundation.org/history/"
+    }
   ],
   [
     "hard",
@@ -12758,7 +12774,11 @@ const rows = [
     [
       "The winning genre was drama.",
       "The prize is sponsored by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/obari-gomba-2"
+    }
   ],
   [
     "hard",
@@ -12772,7 +12792,11 @@ const rows = [
     [
       "The winning genre was poetry.",
       "He is a Nigerian poet and academic."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/profile/romeo_oriogun"
+    }
   ],
   [
     "hard",
@@ -12786,7 +12810,11 @@ const rows = [
     [
       "The work won in the prose-fiction category.",
       "The award is administered by NLNG."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/news/sanya-by-oyin-olugbile-wins-the-nigeria-prize-for-literature-2025"
+    }
   ],
   [
     "hard",
@@ -12828,7 +12856,7 @@ const rows = [
     "hard",
     "science",
     "nigeria",
-    "Which Nigerian scientist was awarded the 2009 Nigeria Prize for Science for malaria research?",
+    "Which Nigerian scientist won the 2009 Nigeria Prize for Science for discovering the gene responsible for sialidase, an enzyme linked to sleeping sickness?",
     "Andrew Nok",
     [
       "professor andrew nok"
@@ -12836,7 +12864,11 @@ const rows = [
     [
       "He was a biochemist at Ahmadu Bello University.",
       "His work focused on malaria parasite biology."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thenigeriaprizes.org/?profile=prof-andrew-jonathan-nok"
+    }
   ],
   [
     "hard",
@@ -12850,7 +12882,11 @@ const rows = [
     [
       "It is the federal ministry responsible for science and technology policy.",
       "NASRDA is one of the agencies under its supervision."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://scienceandtech.gov.ng/"
+    }
   ],
   [
     "extreme",
@@ -12879,13 +12915,17 @@ const rows = [
     [
       "It involved a split in the Action Group.",
       "The emergency was declared by the federal government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/39f2a32a-c71e-40e8-9db8-72300bf4152b/content#page=196"
+    }
   ],
   [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian military Head of State established the National Agency for Food and Drug Administration and Control in 1993?",
+    "Which Nigerian agency was established by Decree No. 15 of 1993 to regulate food, drugs and related products?",
     "Ibrahim Babangida",
     [
       "ibb"
@@ -12893,7 +12933,11 @@ const rows = [
     [
       "NAFDAC was formally established by Decree 15 of 1993.",
       "The agency regulates food and drug products."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/about-nafdac/"
+    }
   ],
   [
     "extreme",
@@ -12967,7 +13011,11 @@ const rows = [
     [
       "Its corpus is organised into 256 principal literary divisions.",
       "It is associated with Yoruba religious practice."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/baul-traditions-00146"
+    }
   ],
   [
     "extreme",
