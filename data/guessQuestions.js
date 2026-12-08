@@ -11435,7 +11435,11 @@ const rows = [
     [
       "The Sultan is a leading traditional and religious figure.",
       "The caliphate was founded in the early nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sokotostate.gov.ng/history-of-sokoto/religion/"
+    }
   ],
   [
     "hard",
@@ -11776,7 +11780,11 @@ const rows = [
     [
       "The city is on UNESCO’s Tentative List.",
       "Its historic urban fabric includes walls, palaces and markets."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "extreme",
@@ -13918,7 +13926,11 @@ const rows = [
     [
       "Its rings are made mainly of ice and rock.",
       "It is the sixth planet from the Sun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/saturn/facts/"
+    }
   ],
   [
     "easy",
@@ -13932,7 +13944,11 @@ const rows = [
     [
       "It ranks 10 on the Mohs hardness scale.",
       "It is made of carbon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ga.gov.au/education/minerals-energy/australian-mineral-facts/diamond"
+    }
   ],
   [
     "easy",
@@ -13946,7 +13962,11 @@ const rows = [
     [
       "The pyramid was built for Pharaoh Khufu.",
       "It is part of the Giza pyramid complex."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://egymonuments.gov.eg/monuments/the-great-pyramid/"
+    }
   ],
   [
     "easy",
@@ -13960,7 +13980,11 @@ const rows = [
     [
       "It is one of the world’s largest metropolitan areas.",
       "It became the imperial capital in the nineteenth century."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
   ],
   [
     "easy",
@@ -14002,7 +14026,11 @@ const rows = [
     [
       "It was inaugurated in 1960.",
       "It was planned by architect Oscar Niemeyer and urban planner Lúcio Costa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.br/g20/en/about-the-g20/host-cities/brasilia-df"
+    }
   ],
   [
     "easy",
@@ -14016,7 +14044,11 @@ const rows = [
     [
       "It is spoken mainly in China.",
       "It belongs to the Sino-Tibetan language family."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://observatoriodelespanol.cervantes.org/wp-content/uploads/2025/10/Spanish_a_language_to_the_world_2025.pdf#page=48"
+    }
   ],
   [
     "easy",
@@ -14030,7 +14062,11 @@ const rows = [
     [
       "He published them in Principia in 1687.",
       "They describe the relationship between force and motion."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/"
+    }
   ],
   [
     "easy",
@@ -14044,7 +14080,11 @@ const rows = [
     [
       "It is essential for aerobic respiration.",
       "It makes up about one-fifth of Earth’s atmosphere."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/8/Oxygen"
+    }
   ],
   [
     "easy",
@@ -14058,7 +14098,11 @@ const rows = [
     [
       "It is also a country.",
       "It lies between the Indian and Pacific oceans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.dcceew.gov.au/sites/default/files/env/pages/5822457a-1744-4aaa-a5e0-74dc485f825d/files/flora-australia-01-introduction-second-edition-2.pdf#page=236"
+    }
   ],
   [
     "easy",
@@ -14072,7 +14116,11 @@ const rows = [
     [
       "It is a barred spiral galaxy.",
       "Our Solar System lies in one of its spiral arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/solar-system-facts/"
+    }
   ],
   [
     "easy",
@@ -14086,7 +14134,11 @@ const rows = [
     [
       "Its chemical symbol is Hg.",
       "It was historically used in thermometers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/80/mercury"
+    }
   ],
   [
     "easy",
@@ -14100,7 +14152,11 @@ const rows = [
     [
       "He published the special theory in 1905.",
       "He received the Nobel Prize in Physics in 1921."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.ethz.ch/en/collections-and-archives/short-portraits/einstein-albert-1879-1955.html"
+    }
   ],
   [
     "normal",
@@ -14132,7 +14188,11 @@ const rows = [
     [
       "He was the Sardauna of Sokoto.",
       "He was assassinated in 1966."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579581987"
+    }
   ],
   [
     "normal",
@@ -14207,7 +14267,11 @@ const rows = [
     [
       "It is woven on traditional looms.",
       "The craft is associated with women weavers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/318457"
+    }
   ],
   [
     "normal",
@@ -14221,7 +14285,11 @@ const rows = [
     [
       "Indigo is a traditional dye colour.",
       "Abeokuta is a historic centre of the craft."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles/"
+    }
   ],
   [
     "normal",
@@ -14235,7 +14303,11 @@ const rows = [
     [
       "The festival honours the Obi of Onitsha.",
       "It features royal appearances and cultural displays."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nico.gov.ng/ofala-festival/"
+    }
   ],
   [
     "normal",
@@ -14263,7 +14335,11 @@ const rows = [
     [
       "King Sunny Adé is a major performer in the genre.",
       "It developed from palm-wine music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.allmusic.com/style/juju-ma0000002646"
+    }
   ],
   [
     "normal",
@@ -14277,7 +14353,11 @@ const rows = [
     [
       "It blends West African rhythms with jazz and funk.",
       "It is distinct from the later Afrobeats genre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/about"
+    }
   ],
   [
     "normal",
@@ -14291,7 +14371,11 @@ const rows = [
     [
       "It developed from Yoruba Muslim were music.",
       "It became popular in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.degruyterbrill.com/document/doi/10.1515/lass-2021-070406/pdf?licenseType=free#page=5"
+    }
   ],
   [
     "normal",
@@ -14320,7 +14404,11 @@ const rows = [
     [
       "He was a saxophonist and bandleader.",
       "His music often carried political messages."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/about"
+    }
   ],
   [
     "normal",
@@ -14335,7 +14423,11 @@ const rows = [
     [
       "He led the Green Spots and later African Beats.",
       "His music helped bring juju to international audiences."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.washingtonpost.com/archive/lifestyle/1983/07/27/new-king-of-the-beats/4f614ef9-2511-4c74-9ebe-25368605b614/"
+    }
   ],
   [
     "normal",
@@ -14349,7 +14441,11 @@ const rows = [
     [
       "It won the 2008 Nigeria Prize for Literature.",
       "The novel is set in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://books.google.com/books/about/Yellow_yellow.html?id=x9xlAAAAMAAJ"
+    }
   ],
   [
     "normal",
@@ -14391,7 +14487,11 @@ const rows = [
     [
       "It won the 2016 Nigeria Prize for Literature.",
       "The story is set in northern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://cassavarepublic.biz/product/season-of-crimson-blossoms-paperback/"
+    }
   ],
   [
     "normal",
@@ -14419,7 +14519,11 @@ const rows = [
     [
       "The club is based in Enugu.",
       "It was founded in 1970."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.rangersintl.com/"
+    }
   ],
   [
     "normal",
@@ -14469,7 +14573,11 @@ const rows = [
     [
       "The theorem relates the sides of a right triangle.",
       "His name is used for the theorem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.monash.edu/student-academic-success/mathematics/shape-and-measurement/pythagoras-theorem"
+    }
   ],
   [
     "normal",
@@ -14497,7 +14605,11 @@ const rows = [
     [
       "It is a foundational concept in quantum mechanics.",
       "It concerns limits on simultaneous knowledge of certain pairs of properties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.aps.org/apsnews/2008/02/1927-heisenberg-uncertainty-principle"
+    }
   ],
   [
     "normal",
@@ -14525,7 +14637,11 @@ const rows = [
     [
       "His inactivated vaccine was licensed in 1955.",
       "He was an American medical researcher."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.salk.edu/about/history-of-salk/jonas-salk/"
+    }
   ],
   [
     "normal",
@@ -14539,7 +14655,11 @@ const rows = [
     [
       "His vaccine used weakened live virus.",
       "It was introduced in the late 1950s and early 1960s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-polio-vaccination"
+    }
   ],
   [
     "normal",
