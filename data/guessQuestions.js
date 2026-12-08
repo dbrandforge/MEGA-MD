@@ -13763,7 +13763,7 @@ const rows = [
     "easy",
     "culture",
     "nigeria",
-    "Which Nigerian traditional cap is commonly associated with Igbo men?",
+    "Which traditional cap is worn by titled Igbo men, including Ozo members?",
     "Red cap",
     [
       "igbo red cap"
@@ -13771,7 +13771,11 @@ const rows = [
     [
       "It is often worn by titled men.",
       "It can signify status and achievement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ozikoro.com/the-history-and-significance-of-the-igbo-red-cap-okpu-mme-okpu-ododo/pdf#page=3"
+    }
   ],
   [
     "easy",
@@ -13799,7 +13803,11 @@ const rows = [
     [
       "It is often worn for ceremonies and formal occasions.",
       "It is associated with Hausa and Fulani dress traditions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://collections.bowers.org/objects/146441/robe-babban-riga"
+    }
   ],
   [
     "easy",
@@ -13827,7 +13835,11 @@ const rows = [
     [
       "It is wrapped and styled around the head.",
       "It is often worn for weddings and special events."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cooperhewitt.org/2015/06/25/yoruba-complete/"
+    }
   ],
   [
     "easy",
@@ -13841,7 +13853,11 @@ const rows = [
     [
       "It is a harvest celebration.",
       "Yam is an important traditional crop."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/new-yam-festival-anambra-communities-celebrate-harvest-preserve-igbo-cultural-heritage/"
+    }
   ],
   [
     "easy",
@@ -13855,7 +13871,11 @@ const rows = [
     [
       "It is used as a seasoning in soups and stews.",
       "It has a strong, distinctive aroma."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564609/"
+    }
   ],
   [
     "easy",
@@ -13929,7 +13949,11 @@ const rows = [
     [
       "Plants use it to build sugars.",
       "The process also releases oxygen."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.open.edu/openlearn/science-maths-technology/science/chemistry/carbon-process-photosynthesis"
+    }
   ],
   [
     "easy",
@@ -13979,7 +14003,11 @@ const rows = [
     [
       "The symbol comes from the Latin word aurum.",
       "It is a precious metal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/79/Gold"
+    }
   ],
   [
     "easy",
@@ -13993,7 +14021,11 @@ const rows = [
     [
       "It is a muscular organ.",
       "It circulates blood through arteries and veins."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK279249/"
+    }
   ],
   [
     "easy",
@@ -14044,7 +14076,11 @@ const rows = [
     [
       "It may contain a digital sensor or liquid column.",
       "The word comes from Greek roots meaning heat and measure."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.nationalgeographic.org/resource/thermometer/"
+    }
   ],
   [
     "easy",
@@ -14743,7 +14779,11 @@ const rows = [
     [
       "He was born in Royal Prussia.",
       "His model placed the Sun near the centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/"
+    }
   ],
   [
     "normal",
@@ -14775,7 +14815,11 @@ const rows = [
     [
       "He was a Scottish bacteriologist.",
       "The discovery came from observing a mould contaminating a culture plate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.path.ox.ac.uk/centenary/the-discovery-of-penicillin/"
+    }
   ],
   [
     "normal",
@@ -14825,7 +14869,11 @@ const rows = [
     [
       "It is the lightest chemical element.",
       "It is the most abundant element in the universe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/1/hydrogen"
+    }
   ],
   [
     "normal",
@@ -14839,7 +14887,11 @@ const rows = [
     [
       "It is the basis of organic chemistry.",
       "It has several allotropes including diamond and graphite."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://periodic-table.rsc.org/element/6/Carbon"
+    }
   ],
   [
     "normal",
@@ -14853,7 +14905,11 @@ const rows = [
     [
       "It is a gas giant.",
       "It has a famous Great Red Spot."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+    }
   ],
   [
     "normal",
@@ -14867,7 +14923,11 @@ const rows = [
     [
       "Its axial tilt is about 98 degrees.",
       "It is an ice giant."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/uranus/facts/"
+    }
   ],
   [
     "normal",
@@ -15155,7 +15215,11 @@ const rows = [
     [
       "He used observations made by Tycho Brahe.",
       "The laws describe elliptical planetary orbits."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/"
+    }
   ],
   [
     "normal",
@@ -15169,7 +15233,11 @@ const rows = [
     [
       "The moons include Io, Europa, Ganymede and Callisto.",
       "They are known as the Galilean moons."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons/"
+    }
   ],
   [
     "normal",
@@ -15198,7 +15266,11 @@ const rows = [
     [
       "The domains are Bacteria, Archaea and Eukarya.",
       "He used ribosomal RNA comparisons."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/2112744/"
+    }
   ],
   [
     "normal",
@@ -15212,7 +15284,11 @@ const rows = [
     [
       "It produces much of the cell’s ATP.",
       "It has its own DNA."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nih.gov/news-events/nih-research-matters/mitochondria-health"
+    }
   ],
   [
     "normal",
@@ -15227,7 +15303,11 @@ const rows = [
     [
       "It lacks A, B and RhD antigens.",
       "Compatibility still depends on clinical testing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.redcrossblood.org/donate-blood/blood-types.html"
+    }
   ],
   [
     "normal",
@@ -15241,7 +15321,11 @@ const rows = [
     [
       "It helps regulate calcium and phosphate.",
       "Diet and supplements can also provide it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK56061/"
+    }
   ],
   [
     "normal",
@@ -15255,7 +15339,11 @@ const rows = [
     [
       "Its structure is a double helix.",
       "It is made from nucleotide units."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+    }
   ],
   [
     "normal",
@@ -15269,7 +15357,11 @@ const rows = [
     [
       "Their 1953 paper described the model.",
       "Rosalind Franklin’s data were crucial to the discovery."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix"
+    }
   ],
   [
     "normal",
