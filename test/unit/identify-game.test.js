@@ -37,9 +37,9 @@ describe('GUESS game', () => {
 
   it('ships at least fifteen unique questions for every selectable difficulty', () => {
     const stats = getGuessQuestionBankStats();
-    expect(stats.total).toBeGreaterThanOrEqual(60);
+    expect(stats.total).toBeGreaterThan(1000);
     for (const difficulty of ['easy', 'normal', 'hard', 'extreme']) {
-      expect(stats.byDifficulty[difficulty]).toBeGreaterThanOrEqual(15);
+      expect(stats.byDifficulty[difficulty]).toBeGreaterThanOrEqual(200);
     }
     expect(new Set(GUESS_QUESTIONS.map(question => question.id)).size).toBe(GUESS_QUESTIONS.length);
     expect(GUESS_QUESTIONS.every(question => question.prompt && question.answer && question.reviewStatus === 'initial-seed')).toBe(true);
