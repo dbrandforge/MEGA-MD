@@ -5022,15 +5022,19 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the 1998 World Junior Championships 100 metres title and later became a world champion?",
+    "Which Nigerian sprinter won the men’s 100 metres at the 1996 World Junior Championships?",
     "Francis Obikwelu",
     [
       "obikwelu"
     ],
     [
-      "He later represented Portugal.",
-      "He was born in Nigeria."
-    ]
+      "He won the final in 10.21 seconds in Sydney.",
+      "He also won the 200 metres title at the same championships."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/competitions/world-athletics-u20-championships/6th-iaaf-world-junior-championships-6952065/results/men/100-metres/final/result"
+    }
   ],
   [
     "normal",
@@ -9512,15 +9516,19 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the men’s 200 metres silver medal at the 1999 All-Africa Games?",
+    "Which Nigerian sprinter won the men’s 200 metres at the 1999 All-Africa Games?",
     "Francis Obikwelu",
     [
       "obikwelu"
     ],
     [
-      "The Games were held in Johannesburg.",
-      "He later became a European champion for Portugal."
-    ]
+      "He won in a championship-record 20.06 seconds.",
+      "He was one of three Nigerian sprinters who won gold on the final day."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://worldathletics.org/news/news/nigerian-harvest-of-gold-medals-in-the-sprint"
+    }
   ],
   [
     "extreme",
