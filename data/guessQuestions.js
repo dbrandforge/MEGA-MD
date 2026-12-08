@@ -277,7 +277,7 @@ const rows = [
   [
     "easy",
     "literature",
-    "nigeria",
+    "international",
     "Who wrote the novel So Long a Letter?",
     "Mariama Ba",
     [
@@ -734,7 +734,7 @@ const rows = [
     "normal",
     "geography",
     "nigeria",
-    "Which Nigerian lake is a major feature of the country’s north-east?",
+    "Which transboundary lake borders Nigeria in the north-east?",
     "Lake Chad",
     [
       "chad"
@@ -1244,7 +1244,7 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian river flows through the Niger Delta and is a major tributary of the Niger?",
+    "Which Nigerian river joins the Niger at Lokoja and is one of its two principal tributaries?",
     "Benue River",
     [
       "benue"
@@ -7652,14 +7652,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the men’s 100 metres at the 2014 Commonwealth Games?",
-    "Blessing Okagbare",
+    "Which Nigerian sprinter finished fifth in the men’s 100 metres final at the 2014 Commonwealth Games?",
+    "Mark Jelks",
     [
-      "okagbare"
+      "jelks"
     ],
     [
-      "She also won the women’s 200 metres.",
-      "The Games were held in Glasgow."
+      "He represented Nigeria at Glasgow 2014.",
+      "He finished fifth in the final behind the medalists."
     ]
   ],
   [
@@ -7946,42 +7946,32 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian writer won the 2012 Nigeria Prize for Literature for the children’s book The Last Days at Forcados High School?",
-    "A.H. Mohammed",
+    "Which Nigerian children’s novel by A.H. Mohammed is set in a secondary school?",
+    "The Last Days at Forcados High School",
     [
-      "ah mohammed"
+      "last days at forcados high school"
     ],
     [
-      "The prize category that year was children’s literature.",
-      "The book is set in a secondary school."
+      "The story is set in a Nigerian secondary school.",
+      "Its author is also known by the name A.H. Mohammed."
     ]
   ],
   [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian writer won the 2013 Nigeria Prize for Literature for the poetry collection The Sahara Testaments?",
-    "Tanure Ojaide",
-    [
-      "ojaide"
-    ],
-    [
-      "The work is a collection of poetry.",
-      "He is a professor and poet from Delta State."
-    ]
-  ],
-  [
+       [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian writer won the 2014 Nigeria Prize for Literature for the novel The Flight of the Iban?",
-    "Chika Unigwe",
+    "Which Nigerian playwright won the 2014 Nigeria Prize for Literature with the play Iredi War?",
+    "Sam Ukala",
     [
-      "unigwe"
+      "ukala"
     ],
     [
-      "The book was the winning work in the prose-fiction cycle.",
-      "She is a Nigerian novelist based in Belgium."
+      "The winning work was a play.",
+      "The award cycle was for drama."
     ]
   ],
   [
