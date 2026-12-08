@@ -8147,15 +8147,19 @@ const rows = [
     "sport",
     "nigeria",
     "Why was Nigeria’s men’s 4 × 400 metres relay team awarded the 2000 Olympic gold medal years after the Sydney Games?",
-    "The original winning team was disqualified for doping",
+    "The United States team was disqualified after Antonio Pettigrew admitted doping",
     [
-      "usa team disqualified for doping",
-      "the united states team was disqualified"
+      "The US relay team was disqualified after a doping admission.",
+      "Nigeria’s team had originally finished second."
     ],
     [
-      "The result was upgraded after a later disqualification.",
-      "Nigeria’s relay team had originally finished second."
-    ]
+      "Antonio Pettigrew admitted using performance-enhancing drugs.",
+      "The IOC later reallocated the gold medal to Nigeria."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympics.com/ioc/news/ioc-decision-in-the-case-of-mr-antonio-pettigrew"
+    }
   ],
   [
     "extreme",
@@ -8215,7 +8219,11 @@ const rows = [
     [
       "The novel was published in 1966.",
       "She was an influential Nigerian woman writer."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bloomsbury.com/uk/author/flora-nwapa/"
+    }
   ],
   [
     "easy",
@@ -8247,7 +8255,11 @@ const rows = [
     [
       "The play adapts a famous Greek tragedy to an African setting.",
       "He was a Nigerian playwright and theatre director."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4678"
+    }
   ],
   [
     "easy",
@@ -8279,7 +8291,11 @@ const rows = [
     [
       "It is the capital of Rivers State.",
       "The designation recognises its literary and reading activities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/world-book-capital/port-harcourt"
+    }
   ],
   [
     "normal",
@@ -8293,7 +8309,11 @@ const rows = [
     [
       "The novel blends realism with mythic elements.",
       "He was 32 when he won the prize."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "normal",
@@ -8307,7 +8327,11 @@ const rows = [
     [
       "He won for the story Love Poems.",
       "The prize recognises African writing in English."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.caineprize.com/the-prize"
+    }
   ],
   [
     "normal",
@@ -8321,7 +8345,11 @@ const rows = [
     [
       "The story is set during the Nigerian Civil War.",
       "It is her second novel."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "normal",
@@ -8335,7 +8363,11 @@ const rows = [
     [
       "The club became an important Lagos music venue.",
       "He was a pioneer of Nigerian highlife."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/journal-and-stories/story/the-music-that-taught-the-world-to-listen/"
+    }
   ],
   [
     "normal",
@@ -8351,7 +8383,11 @@ const rows = [
     [
       "He led the Blue Spots band.",
       "He was awarded an MBE in 1963."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/"
+    }
   ],
   [
     "hard",
@@ -8365,7 +8401,11 @@ const rows = [
     [
       "He was an early Lagos palm-wine guitarist.",
       "His recordings helped shape Yoruba popular music."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://journals.co.za/doi/10.62250/nsuk.2022.30.1.1-20"
+    }
   ],
   [
     "hard",
@@ -8380,7 +8420,11 @@ const rows = [
     [
       "He led the Rivers Men band.",
       "He was a major highlife singer from the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/culture-tradition-and-heritage/"
+    }
   ],
   [
     "hard",
@@ -8394,7 +8438,11 @@ const rows = [
     [
       "The novel is set in an Igbo village community.",
       "He was also a poet and playwright."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.waveland.com/browse.php?r=a%7C945&t=719"
+    }
   ],
   [
     "hard",
@@ -8426,7 +8474,11 @@ const rows = [
     [
       "The novel is set in a pre-colonial West African context.",
       "He also wrote Jagua Nana."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://opac.uniabuja.edu.ng/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=4737"
+    }
   ],
   [
     "extreme",
@@ -8440,7 +8492,11 @@ const rows = [
     [
       "He was the first African laureate in the category.",
       "The award recognised his literary work."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nobelprize.org/prizes/literature/1986/summary/"
+    }
   ],
   [
     "extreme",
@@ -8454,7 +8510,11 @@ const rows = [
     [
       "He was 32 years old at the time.",
       "The novel was published in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://thebookerprizes.com/the-booker-library/books/the-famished-road"
+    }
   ],
   [
     "extreme",
@@ -8468,7 +8528,11 @@ const rows = [
     [
       "The award was for fiction.",
       "The novel concerns the Biafran War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chimamanda.com/half-of-a-yellow-sun/"
+    }
   ],
   [
     "extreme",
@@ -8482,7 +8546,11 @@ const rows = [
     [
       "He won for Love Poems.",
       "The Caine Prize is associated with African writing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.caineprize.com/the-prize"
+    }
   ],
   [
     "extreme",
@@ -8496,7 +8564,11 @@ const rows = [
     [
       "It became the 14th city to receive the designation.",
       "The programme promotes books, reading and literacy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.unesco.org/en/world-book-capital/port-harcourt"
+    }
   ],
   [
     "normal",
@@ -8567,21 +8639,27 @@ const rows = [
     [
       "She assumed office in 2012.",
       "She was also the first woman appointed to the Supreme Court of Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.africanwil.org/chief-justices/aloma-mariam-mukhtar"
+    }
   ],
   [
     "normal",
     "history",
     "nigeria",
-    "Who was Nigeria’s first indigenous Chief Justice?",
-    "Adetokunbo Ademola",
+    "Which Chief Justice succeeded Adetokunbo Ademola in 1972?",
+    "Taslim Olawale Elias",
+    ["Justice Taslim Olawale Elias"],
     [
-      "sir adetokunbo ademola"
+      "He served from 1972 to 1975.",
+      "He succeeded Adetokunbo Ademola."
     ],
-    [
-      "He served as Chief Justice from 1958 to 1972.",
-      "He was the son of the Alake of Egbaland."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://website.supremecourt.gov.ng/past-chief-justices"
+    }
   ],
   [
     "normal",
@@ -8596,7 +8674,11 @@ const rows = [
     [
       "He served from 1979 to 1983.",
       "He was a journalist before entering politics."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://lagospanorama.com/inaugural-address-of-governor-jakande-to-the-people-of-lagos-state-1st-october-1979/"
+    }
   ],
   [
     "normal",
@@ -8610,7 +8692,11 @@ const rows = [
     [
       "He served during the Second Republic.",
       "He was a member of the People’s Redemption Party."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kanostate.gov.ng/History/"
+    }
   ],
   [
     "normal",
@@ -8671,15 +8757,17 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "Which Nigerian masquerade tradition is associated with the Igbo community of Nnewi and surrounding areas?",
+    "Which tall Igbo masquerade is performed in many Anambra communities during dry-season celebrations and burial ceremonies?",
     "Ijele",
-    [
-      "ijele masquerade"
-    ],
+    ["Ijele masquerade"],
     [
       "It is a large, elaborate masquerade.",
       "It is inscribed on UNESCO’s intangible heritage list."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ijele-masquerade-00194"
+    }
   ],
   [
     "normal",
@@ -8694,7 +8782,11 @@ const rows = [
     [
       "It takes place in Osogbo.",
       "It is associated with the Osun Sacred Grove."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.osunosogbo.ng/about"
+    }
   ],
   [
     "normal",
@@ -8727,7 +8819,11 @@ const rows = [
     [
       "It combines visual art, music and performance.",
       "UNESCO inscribed it in 2019."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00983"
+    }
   ],
   [
     "normal",
@@ -8741,7 +8837,11 @@ const rows = [
     [
       "It features a large-scale fishing competition.",
       "It was inscribed by UNESCO in 2016."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "normal",
@@ -8773,7 +8873,11 @@ const rows = [
     [
       "It is in Anambra State.",
       "The festival marks the new yam season."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nnewi.info/nnewi-afiaolu-festival/"
+    }
   ],
   [
     "normal",
@@ -8788,7 +8892,11 @@ const rows = [
     [
       "It is celebrated in many Igbo communities.",
       "It marks the beginning of the yam harvest season."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://anambrastate.gov.ng/new-yam-festival-anambra-communities-celebrate-harvest-preserve-igbo-cultural-heritage/"
+    }
   ],
   [
     "normal",
