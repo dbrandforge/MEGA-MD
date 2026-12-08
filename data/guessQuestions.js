@@ -7838,14 +7838,14 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian river is the main outlet of the Lake Chad basin within the country?",
+    "Which Nigerian river system carries the Hadejia-Jama’are waters toward Lake Chad?",
     "Komadugu Yobe",
     [
       "komadugu yobe river"
     ],
     [
-      "It is formed by the Hadejia and Jama’are river systems.",
-      "It flows toward Lake Chad."
+      "It flows eastward toward Lake Chad.",
+      "It drains parts of northeastern Nigeria."
     ]
   ],
   [
