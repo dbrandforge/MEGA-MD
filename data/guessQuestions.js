@@ -5479,13 +5479,13 @@ const rows = [
     "history",
     "nigeria",
     "Which Nigerian political party formed the opposition in the first federal parliament after the 1959 election?",
-    "National Council of Nigeria and the Cameroons",
+    "Action Group",
     [
-      "ncnc"
+      "ag"
     ],
     [
-      "It was associated with Nnamdi Azikiwe.",
-      "It later became the National Council of Nigerian Citizens."
+      "It was led by Obafemi Awolowo.",
+      "The NPC and NCNC formed the governing coalition."
     ]
   ],
   [
@@ -7342,14 +7342,14 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian leader was the first civilian governor of the old Western Region?",
+    "Which Nigerian leader served as Premier of the Western Region from 1954 to 1959?",
     "Obafemi Awolowo",
     [
       "awolowo"
     ],
     [
-      "He served as Premier from 1954 to 1959.",
-      "He founded the Action Group."
+      "He founded the Action Group in 1951.",
+      "He later became a leading national opposition figure."
     ]
   ],
   [
@@ -8534,14 +8534,16 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian nationalist was the first president of the Nigerian Youth Movement?",
-    "Ernest Ikoli",
+    "Who was the first president of the Lagos Youth Movement, predecessor to the Nigerian Youth Movement?",
+    "Dr. J.C. Vaughan",
     [
-      "ikoli"
+      "jc vaughan",
+      "j c vaughan",
+      "james churchill vaughan"
     ],
     [
-      "He was a journalist from the Niger Delta.",
-      "The movement was founded in 1934."
+      "He was a Lagos medical practitioner and one of the movement’s founders.",
+      "The organisation later adopted the Nigerian Youth Movement name."
     ]
   ],
   [
@@ -8884,7 +8886,7 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Which Nigerian politician was the first civilian governor of the old Mid-Western Region?",
+    "Who was the first Premier of Nigeria’s Mid-Western Region?",
     "Dennis Osadebay",
     [
       "osadebay"
@@ -9813,14 +9815,14 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian state was created first among the states established in 1987?",
+    "Which Nigerian state was created from Cross River State on 23 September 1987?",
     "Akwa Ibom State",
     [
       "akwa ibom"
     ],
     [
-      "It was created on 23 September 1987.",
-      "Katsina State was created on the same date."
+      "Its capital is Uyo.",
+      "It was created alongside Katsina State in 1987."
     ]
   ],
   [
@@ -9856,14 +9858,14 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian state was created from the old Gongola State in 1991?",
+    "Which Nigerian state with its capital at Jalingo was created from Gongola State in 1991?",
     "Taraba State",
     [
       "taraba"
     ],
     [
-      "Its capital is Jalingo.",
-      "It includes the Mambilla Plateau."
+      "It was created on 27 August 1991.",
+      "It shares its origin in Gongola State with Adamawa."
     ]
   ],
   [
