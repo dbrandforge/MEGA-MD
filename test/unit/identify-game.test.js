@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(328);
+    expect(reviewed).toHaveLength(359);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 328);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 359);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -96,6 +96,17 @@ describe('GUESS game', () => {
     expect(mountain.answer).toBe('2,400 metres');
     const park = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian national park extends along the Nigeria–Cameroon border in Taraba and Adamawa?');
     expect(park.answer).toBe('Gashaka-Gumti National Park');
+  });
+
+  it('uses accurate literary, music and Nigerian food clue classifications', () => {
+    const achebe = GUESS_QUESTIONS.find(item => item.prompt === 'Which Chinua Achebe memoir was published posthumously in 2012?');
+    expect(achebe.answer).toBe('There Was a Country');
+    const burna = GUESS_QUESTIONS.find(item => item.prompt === 'Which Burna Boy album was nominated for Best World Music Album at the 2020 Grammys?');
+    expect(burna.answer).toBe('African Giant');
+    const jollof = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian rice dish is commonly cooked with tomatoes, pepper and spices?');
+    expect(jollof.answer).toBe('Jollof rice');
+    const edikang = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian soup is popularly prepared with waterleaf and fluted pumpkin leaves?');
+    expect(edikang.answer).toBe('Edikang ikong');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
