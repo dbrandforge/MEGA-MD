@@ -5932,16 +5932,20 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "How many Local Government Areas does Nigeria have?",
+    "How many local government areas and FCT area councils are counted together in Nigeria’s commonly cited total?",
     "774",
     [
       "seven hundred and seventy four",
-      "seven hundred seventy four"
+      "768 local government areas and 6 area councils"
     ],
     [
-      "They are spread across the 36 states and the FCT.",
-      "The number is commonly used in descriptions of Nigeria’s administrative structure."
-    ]
+      "The Constitution lists 768 local government areas.",
+      "The FCT has six area councils, which are commonly counted with them to give 774."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=24"
+    }
   ],
   [
     "normal",
@@ -8219,7 +8223,11 @@ const rows = [
     [
       "The state was created in 1991.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8233,7 +8241,11 @@ const rows = [
     [
       "The state was created in 1996.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8247,7 +8259,11 @@ const rows = [
     [
       "The state is known for the Argungu fishing festival.",
       "It is in north-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8261,7 +8277,11 @@ const rows = [
     [
       "It is in the Niger Delta.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8275,7 +8295,11 @@ const rows = [
     [
       "It is in south-eastern Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8289,7 +8313,11 @@ const rows = [
     [
       "It is in south-western Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8303,7 +8331,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8317,7 +8349,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "It was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8331,7 +8367,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "It was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8345,7 +8385,11 @@ const rows = [
     [
       "It is the largest state by land area.",
       "It is in north-central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8359,7 +8403,11 @@ const rows = [
     [
       "The Benue River flows through its capital.",
       "It is a major agricultural state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8373,7 +8421,11 @@ const rows = [
     [
       "It borders Cameroon.",
       "It is in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8387,7 +8439,11 @@ const rows = [
     [
       "It is in north-eastern Nigeria.",
       "The city is a major centre around the Lake Chad basin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8401,7 +8457,11 @@ const rows = [
     [
       "It is in south-western Nigeria.",
       "The state is a major cocoa-producing area."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -8415,7 +8475,11 @@ const rows = [
     [
       "The city is on the western bank of the Niger.",
       "The state is in the Niger Delta region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -9860,15 +9924,19 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is called the Home of Peace and Tourism?",
+    "Which North-Central Nigerian state uses the slogan “Home of Peace and Tourism”?",
     "Plateau State",
     [
       "plateau"
     ],
     [
-      "Its capital is Jos.",
-      "It is known for its highland climate."
-    ]
+      "The state’s own government describes Plateau as “Home of Peace and Tourism”.",
+      "Its capital is Jos."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.plateaustate.gov.ng/uploads/Plateau_State_Labour_Information.pdf#page=13"
+    }
   ],
   [
     "easy",
@@ -10683,7 +10751,11 @@ const rows = [
     [
       "Jalingo is the state capital.",
       "The state includes the Mambilla Plateau."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10697,7 +10769,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state hosts the Argungu fishing festival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10711,7 +10787,11 @@ const rows = [
     [
       "Gusau is its capital.",
       "The state was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10725,7 +10805,11 @@ const rows = [
     [
       "Dutse is its capital.",
       "The state was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10739,7 +10823,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is a historic Hausa city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10753,7 +10841,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Yankari Game Reserve is in this state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10767,7 +10859,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10781,7 +10877,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10795,7 +10895,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10809,7 +10913,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10823,7 +10931,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10855,7 +10967,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The Benue River flows through it."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10869,7 +10985,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state borders Cameroon."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10883,7 +11003,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is a major centre in north-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10897,7 +11021,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It lies on the western bank of the River Niger."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10911,7 +11039,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state is in the Niger Delta."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10925,7 +11057,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state was created in 1987."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10939,7 +11075,11 @@ const rows = [
     [
       "The city is the state capital.",
       "The state is in south-eastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10953,7 +11093,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Aba is another major city in the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10967,7 +11111,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Onitsha is a major commercial centre in the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10981,7 +11129,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is in south-western Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -10995,7 +11147,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It hosts the annual Osun-Osogbo festival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11009,7 +11165,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is in north-central Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11023,7 +11183,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is near the confluence of the Niger and Benue rivers."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11037,7 +11201,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is known for its highland climate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11051,7 +11219,11 @@ const rows = [
     [
       "The city is the state capital.",
       "Olumo Rock is a major landmark there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11065,7 +11237,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It hosts the annual Calabar Carnival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11079,7 +11255,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It is an important port and energy centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
@@ -11093,7 +11273,11 @@ const rows = [
     [
       "The city is the state capital.",
       "It was the centre of the historic Benin Kingdom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.inecnigeria.org/about/state-offices"
+    }
   ],
   [
     "easy",
