@@ -113,6 +113,10 @@ describe('gameplay-aware AI protection', () => {
         expect(store.getSettingOrThrow).not.toHaveBeenCalled();
     });
 
+    it('recognizes an active GUESS session', () => {
+        expect(hasActiveGameplayState({ identify: { status: 'active' } })).toBe(true);
+    });
+
     it('recognizes active PICK YOUR SIN and Scrabble sessions', () => {
         expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active' } } })).toBe(true);
         expect(hasActiveGameplayState({ scrabble: { one: { status: 'active' } } })).toBe(true);
