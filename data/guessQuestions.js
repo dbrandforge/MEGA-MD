@@ -11396,6 +11396,1116 @@ const rows = [
       "He published the special theory in 1905.",
       "He received the Nobel Prize in Physics in 1921."
     ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian leader was the first Premier of the Western Region?",
+    "Obafemi Awolowo",
+    [
+      "awolowo"
+    ],
+    [
+      "He led the Action Group.",
+      "He served from 1954 to 1959."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian leader was the first Premier of the Northern Region?",
+    "Ahmadu Bello",
+    [
+      "sardauna"
+    ],
+    [
+      "He was the Sardauna of Sokoto.",
+      "He was assassinated in 1966."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist founded the newspaper The Nigerian Tribune?",
+    "Obafemi Awolowo",
+    [
+      "awolowo"
+    ],
+    [
+      "The newspaper was founded in 1949.",
+      "It was established in Ibadan."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian political party was founded by Aminu Kano?",
+    "Northern Elements Progressive Union",
+    [
+      "nepu"
+    ],
+    [
+      "It advocated for ordinary people in Northern Nigeria.",
+      "It was active during the late colonial period."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was popularly known as the Sardauna of Sokoto?",
+    "Ahmadu Bello",
+    [
+      "sardauna"
+    ],
+    [
+      "He was Premier of Northern Nigeria.",
+      "He founded Ahmadu Bello University."
+    ]
+  ],
+  [
+    "normal",
+    "history",
+    "nigeria",
+    "Which Nigerian nationalist was popularly known as the Awo?",
+    "Obafemi Awolowo",
+    [
+      "awolowo"
+    ],
+    [
+      "He founded the Action Group.",
+      "He served as Premier of the Western Region."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional cloth is woven by the people of Akwete in Abia State?",
+    "Akwete cloth",
+    [
+      "akwete"
+    ],
+    [
+      "It is woven on traditional looms.",
+      "The craft is associated with women weavers."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian textile is made using a Yoruba resist-dyeing technique?",
+    "Adire",
+    [
+      "adire cloth"
+    ],
+    [
+      "Indigo is a traditional dye colour.",
+      "Abeokuta is a historic centre of the craft."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian town is famous for its annual Ofala Festival?",
+    "Onitsha",
+    [
+      "onitsha"
+    ],
+    [
+      "The festival honours the Obi of Onitsha.",
+      "It features royal appearances and cultural displays."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian cultural celebration is associated with the Ooni of Ife and the creation of the world?",
+    "Olojo Festival",
+    [
+      "olojo"
+    ],
+    [
+      "It is celebrated in Ile-Ife.",
+      "It is associated with Yoruba cosmology."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian traditional music genre is associated with Yoruba praise singing and talking drums?",
+    "Juju",
+    [
+      "juju music"
+    ],
+    [
+      "King Sunny Adé is a major performer in the genre.",
+      "It developed from palm-wine music."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian music genre was pioneered by Fela Anikulapo Kuti?",
+    "Afrobeat",
+    [
+      "afro beat"
+    ],
+    [
+      "It blends West African rhythms with jazz and funk.",
+      "It is distinct from the later Afrobeats genre."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian music genre is strongly associated with Alhaji Sikiru Ayinde Barrister?",
+    "Fuji",
+    [
+      "fuji music"
+    ],
+    [
+      "It developed from Yoruba Muslim were music.",
+      "It became popular in south-western Nigeria."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian music genre is associated with King Sunny Adé?",
+    "Juju",
+    [
+      "juju music"
+    ],
+    [
+      "It uses guitar, percussion and talking drums.",
+      "He helped popularise it internationally."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian musician is widely known as the creator of Afrobeat?",
+    "Fela Anikulapo Kuti",
+    [
+      "fela kuti",
+      "fela"
+    ],
+    [
+      "He was a saxophonist and bandleader.",
+      "His music often carried political messages."
+    ]
+  ],
+  [
+    "normal",
+    "culture",
+    "nigeria",
+    "Which Nigerian musician is known as the King of Juju?",
+    "King Sunny Adé",
+    [
+      "sunny ade",
+      "sunday adeniyi"
+    ],
+    [
+      "He led the Green Spots and later African Beats.",
+      "His music helped bring juju to international audiences."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer wrote the novel Yellow-Yellow?",
+    "Kaine Agary",
+    [
+      "agary"
+    ],
+    [
+      "It won the 2008 Nigeria Prize for Literature.",
+      "The novel is set in the Niger Delta."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Who wrote the play Iredi War?",
+    "Sam Ukala",
+    [
+      "ukala"
+    ],
+    [
+      "It won the 2014 Nigeria Prize for Literature.",
+      "The play draws on Urhobo history."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote The Sahara Testaments?",
+    "Tade Ipadeola",
+    [
+      "ipadeola"
+    ],
+    [
+      "It won the 2013 Nigeria Prize for Literature.",
+      "He is also a lawyer."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Who wrote the novel Season of Crimson Blossoms?",
+    "Abubakar Adam Ibrahim",
+    [
+      "abubakar ibrahim"
+    ],
+    [
+      "It won the 2016 Nigeria Prize for Literature.",
+      "The story is set in northern Nigeria."
+    ]
+  ],
+  [
+    "normal",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet wrote The Heresiad?",
+    "Ikeogu Oke",
+    [
+      "ikeogu"
+    ],
+    [
+      "It won the 2017 Nigeria Prize for Literature.",
+      "It is an epic poem."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is nicknamed the Flying Antelopes?",
+    "Rangers International",
+    [
+      "rangers"
+    ],
+    [
+      "The club is based in Enugu.",
+      "It was founded in 1970."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club is nicknamed Sai Masu Gida?",
+    "Kano Pillars",
+    [
+      "pillars"
+    ],
+    [
+      "The club is based in Kano.",
+      "Its home ground is Sani Abacha Stadium."
+    ]
+  ],
+  [
+    "normal",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s long jump bronze medal at the 2023 World Championships?",
+    "Ese Brume",
+    [
+      "brume"
+    ],
+    [
+      "The championships were held in Budapest.",
+      "She had won silver at the 2022 championships."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which ancient Greek mathematician is associated with the theorem about right-angled triangles?",
+    "Pythagoras",
+    [
+      "pythagoras of samos"
+    ],
+    [
+      "The theorem relates the sides of a right triangle.",
+      "His name is used for the theorem."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist proposed the heliocentric model of the Solar System in the sixteenth century?",
+    "Nicolaus Copernicus",
+    [
+      "copernicus"
+    ],
+    [
+      "He was born in Royal Prussia.",
+      "His model placed the Sun near the centre."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which physicist formulated the uncertainty principle?",
+    "Werner Heisenberg",
+    [
+      "heisenberg"
+    ],
+    [
+      "It is a foundational concept in quantum mechanics.",
+      "It concerns limits on simultaneous knowledge of certain pairs of properties."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist discovered penicillin in 1928?",
+    "Alexander Fleming",
+    [
+      "fleming"
+    ],
+    [
+      "He was a Scottish bacteriologist.",
+      "The discovery came from observing a mould contaminating a culture plate."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist developed the first successful polio vaccine?",
+    "Jonas Salk",
+    [
+      "salk"
+    ],
+    [
+      "His inactivated vaccine was licensed in 1955.",
+      "He was an American medical researcher."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist developed the first widely used oral polio vaccine?",
+    "Albert Sabin",
+    [
+      "sabin"
+    ],
+    [
+      "His vaccine used weakened live virus.",
+      "It was introduced in the late 1950s and early 1960s."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which element has atomic number 1?",
+    "Hydrogen",
+    [
+      "h"
+    ],
+    [
+      "It is the lightest chemical element.",
+      "It is the most abundant element in the universe."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which element has atomic number 6?",
+    "Carbon",
+    [
+      "c"
+    ],
+    [
+      "It is the basis of organic chemistry.",
+      "It has several allotropes including diamond and graphite."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which planet is the largest in the Solar System?",
+    "Jupiter",
+    [
+      "jupiter"
+    ],
+    [
+      "It is a gas giant.",
+      "It has a famous Great Red Spot."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which planet rotates on its side relative to its orbit?",
+    "Uranus",
+    [
+      "uranus"
+    ],
+    [
+      "Its axial tilt is about 98 degrees.",
+      "It is an ice giant."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country has the city of Kyoto?",
+    "Japan",
+    [
+      "japan"
+    ],
+    [
+      "It was Japan’s imperial capital for more than a thousand years.",
+      "It is known for historic temples and gardens."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the ancient city of Timbuktu?",
+    "Mali",
+    [
+      "republic of mali"
+    ],
+    [
+      "It was a major centre of Islamic scholarship.",
+      "It lies near the Niger River."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country contains the ancient city of Petra?",
+    "Jordan",
+    [
+      "jordan"
+    ],
+    [
+      "It was developed by the Nabataeans.",
+      "Its buildings are carved into sandstone cliffs."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the ancient city of Angkor?",
+    "Cambodia",
+    [
+      "kingdom of cambodia"
+    ],
+    [
+      "The site includes Angkor Wat.",
+      "It was the centre of the Khmer Empire."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the archaeological site of Machu Picchu?",
+    "Peru",
+    [
+      "peru"
+    ],
+    [
+      "It was built by the Inca.",
+      "It lies high in the Andes Mountains."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the ancient city of Palmyra?",
+    "Syria",
+    [
+      "syrian arab republic"
+    ],
+    [
+      "It was an important oasis city on trade routes.",
+      "Its ruins include monumental Roman-era architecture."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country has the largest population in South America?",
+    "Brazil",
+    [
+      "federative republic of brazil"
+    ],
+    [
+      "It is the continent’s largest country by area.",
+      "Portuguese is its official language."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the world’s largest coral reef system, the Great Barrier Reef?",
+    "Australia",
+    [
+      "commonwealth of australia"
+    ],
+    [
+      "It lies off Queensland’s coast.",
+      "It is visible from space only in broad patterns, not as a single structure."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which sea separates Europe from Africa?",
+    "Mediterranean Sea",
+    [
+      "the mediterranean"
+    ],
+    [
+      "It connects to the Atlantic through the Strait of Gibraltar.",
+      "It is bordered by three continents."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which strait connects the Mediterranean Sea to the Atlantic Ocean?",
+    "Strait of Gibraltar",
+    [
+      "gibraltar"
+    ],
+    [
+      "It lies between Spain and Morocco.",
+      "It is a key maritime passage."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which river flows through Paris?",
+    "Seine",
+    [
+      "seine river"
+    ],
+    [
+      "It passes landmarks such as the Louvre and Notre-Dame.",
+      "It flows into the English Channel."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which river flows through London?",
+    "River Thames",
+    [
+      "thames"
+    ],
+    [
+      "It passes the Houses of Parliament.",
+      "It flows into the North Sea."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which river flows through Rome?",
+    "Tiber",
+    [
+      "tiber river"
+    ],
+    [
+      "It is associated with the founding legends of Rome.",
+      "It flows into the Tyrrhenian Sea."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which ocean lies between Africa and Australia?",
+    "Indian Ocean",
+    [
+      "the indian"
+    ],
+    [
+      "It is the third-largest ocean.",
+      "It includes the Arabian Sea and Bay of Bengal."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which mountain is the highest in Africa?",
+    "Mount Kilimanjaro",
+    [
+      "kilimanjaro"
+    ],
+    [
+      "It is in Tanzania.",
+      "Its highest point is Uhuru Peak."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which mountain range separates France and Spain?",
+    "Pyrenees",
+    [
+      "the pyrenees"
+    ],
+    [
+      "It forms a natural border between the countries.",
+      "It extends from the Bay of Biscay to the Mediterranean."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which desert covers much of Botswana and parts of Namibia and South Africa?",
+    "Kalahari Desert",
+    [
+      "kalahari"
+    ],
+    [
+      "It is a large semi-arid sandy savanna.",
+      "It is home to diverse wildlife."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist is known for the laws of planetary motion?",
+    "Johannes Kepler",
+    [
+      "kepler"
+    ],
+    [
+      "He used observations made by Tycho Brahe.",
+      "The laws describe elliptical planetary orbits."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which astronomer discovered the four largest moons of Jupiter in 1610?",
+    "Galileo Galilei",
+    [
+      "galileo"
+    ],
+    [
+      "The moons include Io, Europa, Ganymede and Callisto.",
+      "They are known as the Galilean moons."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist discovered the electron?",
+    "J. J. Thomson",
+    [
+      "thomson",
+      "joseph john thomson"
+    ],
+    [
+      "He used cathode ray experiments.",
+      "He received the 1906 Nobel Prize in Physics."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist first proposed the three-domain system of life?",
+    "Carl Woese",
+    [
+      "woese"
+    ],
+    [
+      "The domains are Bacteria, Archaea and Eukarya.",
+      "He used ribosomal RNA comparisons."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which organelle is often called the powerhouse of the cell?",
+    "Mitochondrion",
+    [
+      "mitochondria"
+    ],
+    [
+      "It produces much of the cell’s ATP.",
+      "It has its own DNA."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which blood type is commonly called the universal red-cell donor?",
+    "O negative",
+    [
+      "o-",
+      "o negative"
+    ],
+    [
+      "It lacks A, B and RhD antigens.",
+      "Compatibility still depends on clinical testing."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which vitamin is produced in the skin after exposure to ultraviolet B radiation?",
+    "Vitamin D",
+    [
+      "vitamin d3"
+    ],
+    [
+      "It helps regulate calcium and phosphate.",
+      "Diet and supplements can also provide it."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which molecule carries genetic instructions in most living organisms?",
+    "DNA",
+    [
+      "deoxyribonucleic acid"
+    ],
+    [
+      "Its structure is a double helix.",
+      "It is made from nucleotide units."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which scientist proposed the double-helix model of DNA with Francis Crick?",
+    "James Watson",
+    [
+      "watson"
+    ],
+    [
+      "Their 1953 paper described the model.",
+      "Rosalind Franklin’s data were crucial to the discovery."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which physicist is associated with the equation E = mc²?",
+    "Albert Einstein",
+    [
+      "einstein"
+    ],
+    [
+      "It expresses mass-energy equivalence.",
+      "It appeared in his 1905 work on special relativity."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country hosted the first modern Olympic Games in 1896?",
+    "Greece",
+    [
+      "hellenic republic"
+    ],
+    [
+      "The Games were held in Athens.",
+      "They revived the ancient Olympic tradition."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which city hosted the first FIFA World Cup in 1930?",
+    "Montevideo",
+    [
+      "uruguay"
+    ],
+    [
+      "The tournament was hosted by Uruguay.",
+      "The host country won the inaugural competition."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country won the first FIFA World Cup in 1930?",
+    "Uruguay",
+    [
+      "uruguay"
+    ],
+    [
+      "The final was played in Montevideo.",
+      "They defeated Argentina."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country won the first Rugby World Cup in 1987?",
+    "New Zealand",
+    [
+      "all blacks"
+    ],
+    [
+      "The tournament was co-hosted by New Zealand and Australia.",
+      "The final was played in Auckland."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which tennis tournament is played on the grass courts of the All England Club?",
+    "Wimbledon",
+    [
+      "the championships"
+    ],
+    [
+      "It is one of the four Grand Slam tournaments.",
+      "It is held in London."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which chess piece moves in an L-shape?",
+    "Knight",
+    [
+      "the knight"
+    ],
+    [
+      "It is the only piece that can jump over others.",
+      "Its movement is two squares in one direction and one perpendicular."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which artist painted The Starry Night?",
+    "Vincent van Gogh",
+    [
+      "van gogh"
+    ],
+    [
+      "He painted it in 1889.",
+      "The work depicts a view from an asylum in Saint-Rémy."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which artist painted Guernica?",
+    "Pablo Picasso",
+    [
+      "picasso"
+    ],
+    [
+      "The painting was completed in 1937.",
+      "It responds to the bombing of the Basque town during the Spanish Civil War."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which playwright wrote Hamlet?",
+    "William Shakespeare",
+    [
+      "shakespeare"
+    ],
+    [
+      "The tragedy is set in Denmark.",
+      "It includes the line about being or not being."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which novelist wrote One Hundred Years of Solitude?",
+    "Gabriel García Márquez",
+    [
+      "garcia marquez"
+    ],
+    [
+      "It is a landmark of magical realism.",
+      "The story centres on the Buendía family."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which author created the detective Sherlock Holmes?",
+    "Arthur Conan Doyle",
+    [
+      "conan doyle"
+    ],
+    [
+      "The character first appeared in A Study in Scarlet.",
+      "Holmes lives at 221B Baker Street in the stories."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which composer wrote the opera The Magic Flute?",
+    "Wolfgang Amadeus Mozart",
+    [
+      "mozart"
+    ],
+    [
+      "It premiered in Vienna in 1791.",
+      "It includes the Queen of the Night aria."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which composer wrote the Ninth Symphony, including the Ode to Joy?",
+    "Ludwig van Beethoven",
+    [
+      "beethoven"
+    ],
+    [
+      "It premiered in 1824.",
+      "The final movement includes a chorus."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which empire built the road network known as the Qhapaq Ñan?",
+    "Inca Empire",
+    [
+      "inca"
+    ],
+    [
+      "The network stretched across the Andes.",
+      "It connected administrative and ceremonial centres."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which ancient civilisation developed cuneiform writing in Mesopotamia?",
+    "Sumerians",
+    [
+      "sumerian civilisation"
+    ],
+    [
+      "Their cities included Uruk and Ur.",
+      "The writing system began as accounting marks."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which ancient civilisation built the city of Mohenjo-daro?",
+    "Indus Valley Civilisation",
+    [
+      "harappan civilisation"
+    ],
+    [
+      "The city is in present-day Pakistan.",
+      "It had planned streets and drainage systems."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which ancient civilisation built the city of Teotihuacan?",
+    "Teotihuacan civilisation",
+    [
+      "teotihuacan"
+    ],
+    [
+      "The city is in central Mexico.",
+      "It includes the Pyramid of the Sun and Pyramid of the Moon."
+    ]
+  ],
+  [
+    "normal",
+    "international",
+    "international",
+    "Which country is home to the ancient city of Persepolis?",
+    "Iran",
+    [
+      "islamic republic of iran"
+    ],
+    [
+      "It was a ceremonial capital of the Achaemenid Empire.",
+      "Alexander the Great captured it in 330 BCE."
+    ]
   ]
 ];
 
