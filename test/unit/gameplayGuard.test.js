@@ -34,6 +34,7 @@ describe('gameplay-aware AI protection', () => {
             trivia: { active: false },
             hangman: { status: 'ended', expiresAt: now + 60_000 }
         }, now)).toBe(false);
+        expect(hasActiveGameplayState({ identify: { status: 'active', updatedAt: now - 13 * 60 * 60 * 1000 } }, now)).toBe(false);
     });
 
     it('recognizes active social-game sessions and active TicTacToe', () => {
