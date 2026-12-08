@@ -96,6 +96,15 @@ describe('GUESS game', () => {
     expect(after.scores).toEqual({});
   });
 
+  it('does not recycle questions for the same group and difficulty across sessions', async () => {
+    await run(HOST, ['easy']);
+    await run(HOST, ['stop']);
+    const history = state.values.get(GROUP + ':identifyQuestionHistory');
+    expect(history.easy).toHaveLength(15);
+    await run(HOST, ['easy']);
+    expect(state.values.get(GROUP + ':partyGame_identify').status).toBe('stopped');
+  });
+
   it('rejects starting a second session while one is active', async () => {
     await run(HOST, ['extreme']);
     await run('2348000000002@s.whatsapp.net', ['easy']);
