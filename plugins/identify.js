@@ -122,7 +122,7 @@ async function finishGame(sock, chatId, game, send) {
     const previous = records[jid] || {};
     records[jid] = {
       points: Number(previous.points || 0) + Number(score || 0),
-      sessions: Number(previous.sessions || 0) + 1,
+      matches: Number(previous.matches || 0) + 1,
       bestScore: Math.max(Number(previous.bestScore || 0), Number(score || 0)),
       lastScore: Number(score || 0),
       lastPlayedAt: Date.now()
@@ -201,7 +201,7 @@ export default {
         const records = await store.getSettingOrThrow(chatId, RECORD_KEY) || {};
         const rows = Object.entries(records).sort((a, b) => Number(b[1]?.points || 0) - Number(a[1]?.points || 0)).slice(0, 10);
         return send('🏆 *GUESS ALL-TIME LEADERBOARD*\n\n' + (rows.length
-          ? rows.map(([jid, record], index) => (index + 1) + '. ' + mention(jid) + ' — *' + record.points + '* pts · ' + record.sessions + ' sessions').join('\n')
+          ? rows.map(([jid, record], index) => (index + 1) + '. ' + mention(jid) + ' — *' + record.points + '* pts · ' + record.matches + ' matches').join('\n')
           : 'No completed GUESS sessions yet.'));
       }
 
