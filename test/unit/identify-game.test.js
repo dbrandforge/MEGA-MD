@@ -80,11 +80,25 @@ describe('GUESS game', () => {
     const capitalQuestions = GUESS_QUESTIONS.filter(question =>
       /^Which Nigerian state (?:has the capital city|is home to the city of)/i.test(question.prompt)
     );
-    expect(capitalQuestions).toHaveLength(44);
+    expect(capitalQuestions).toHaveLength(30);
     expect(capitalQuestions.every(question =>
       question.reviewStatus === 'editorially-reviewed' &&
       question.sourceUrl === 'https://www.inecnigeria.org/about/state-offices'
     )).toBe(true);
+      'Which two Nigerian states share the Foge Islands Ramsar site?',
+      'Which Nigerian state is home to the Kuyambana Game Reserve?',
+      'Which two Nigerian states share the Nguru Lake and Marma Channel Ramsar complex?',
+      'Which Nigerian state contains Maladumba Lake, a Ramsar wetland?',
+      'Which Nigerian state contains Dagona Sanctuary Lake, a Ramsar site?',
+      'Which Nigerian state is known for the salt deposits at Okposi and Uburu?',
+      'Which Nigerian state is home to Arinta Waterfalls at Ipole-Iloro?',
+      'Which Nigerian state contains the Pandam and Wase Lakes Ramsar site?',
+      'Which Nigerian state is home to Ikwe Holiday Resort in Gwer East?',
+      'Which Nigerian state contains the Sukur Cultural Landscape, a UNESCO World Heritage Site?',
+      'Which Nigerian state contains the Lake Chad Wetlands Ramsar site?',
+      'Which Nigerian state is home to Mungo Park House in Asaba?',
+      'Which Nigerian state contains the Apoi Creek Forests Ramsar site?',
+      'Which Nigerian state is home to the Igogo Festival, held in Owo?',
     const lga = GUESS_QUESTIONS.find(question =>
       question.prompt === 'How many local government areas and FCT area councils are counted together in Nigeria’s commonly cited total?'
     );
