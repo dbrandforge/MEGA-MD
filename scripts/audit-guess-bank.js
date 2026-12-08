@@ -31,6 +31,9 @@ for (const question of GUESS_QUESTIONS) {
   if (question.reviewStatus !== 'initial-seed' && question.reviewStatus !== 'editorially-reviewed') {
     errors.push('Invalid editorial review status: ' + question.id);
   }
+  if (releaseAudit && question.reviewStatus !== 'editorially-reviewed') {
+    errors.push('Question has not passed editorial review: ' + question.id);
+  }
   stats.difficulty[question.difficulty] = (stats.difficulty[question.difficulty] || 0) + 1;
   stats.region[question.region] = (stats.region[question.region] || 0) + 1;
   stats.category[question.category] = (stats.category[question.category] || 0) + 1;
