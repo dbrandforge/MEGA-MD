@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(90);
+    expect(reviewed).toHaveLength(92);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 90);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 92);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -62,6 +62,18 @@ describe('GUESS game', () => {
     expect(question.answer).toBe('Seun Ogunkoya');
     expect(question.reviewStatus).toBe('editorially-reviewed');
     expect(question.sourceUrl).toContain('worldathletics.org');
+  });
+
+  it('renders clarified Eastern Region premiership and University of Ife clues', () => {
+    const prompts = [
+      'Who was appointed Premier of the Eastern Region when the formal premiership was established in October 1954?',
+      'Which Nigerian university was originally named the University of Ife before being renamed in 1987?'
+    ];
+    for (const prompt of prompts) {
+      const question = GUESS_QUESTIONS.find(item => item.prompt === prompt);
+      expect(question).toBeTruthy();
+      expect(renderClue(question.prompt).endsWith('_____.')).toBe(true);
+    }
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
