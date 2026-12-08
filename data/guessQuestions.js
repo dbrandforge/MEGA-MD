@@ -7188,20 +7188,6 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian footballer scored a hat-trick against Spain at the 1998 FIFA World Cup?",
-    "No Nigerian player",
-    [
-      "none"
-    ],
-    [
-      "Nigeria did not score a hat-trick against Spain.",
-      "The match ended in a 3–2 Nigerian victory."
-    ]
-  ],
-  [
-    "normal",
-    "sport",
-    "nigeria",
     "Which Nigerian team won the FIFA U-17 World Cup in 2013?",
     "Golden Eaglets",
     [
@@ -7238,20 +7224,6 @@ const rows = [
     [
       "They defeated Spain in the final on penalties.",
       "The tournament was held in South Korea."
-    ]
-  ],
-  [
-    "normal",
-    "science",
-    "nigeria",
-    "Which Nigerian engineer designed the first Nigerian satellite, NigeriaSat-1?",
-    "A team at NASRDA",
-    [
-      "nasrda engineering team"
-    ],
-    [
-      "The satellite was launched in 2003.",
-      "It was developed with international partners."
     ]
   ],
   [
@@ -7716,34 +7688,6 @@ const rows = [
     [
       "The Games were held on the Gold Coast.",
       "She represented Nigeria in athletics."
-    ]
-  ],
-  [
-    "hard",
-    "science",
-    "nigeria",
-    "Which Nigerian-born physicist won the 1999 Nobel Prize in Physics?",
-    "None",
-    [
-      "no nigerian born physicist"
-    ],
-    [
-      "The 1999 laureates were Gerardus ’t Hooft and Martinus Veltman.",
-      "No Nigerian-born physicist won that year."
-    ]
-  ],
-  [
-    "hard",
-    "science",
-    "nigeria",
-    "Which Nigerian scientist is known for developing the first Nigerian-made computer, the Zinox computer?",
-    "Leo Stan Ekeh",
-    [
-      "leo ekeh"
-    ],
-    [
-      "He is an entrepreneur, not the computer’s sole engineer.",
-      "Zinox Technologies introduced the computer in 2001."
     ]
   ],
   [
@@ -9190,20 +9134,6 @@ const rows = [
   ],
   [
     "hard",
-    "literature",
-    "nigeria",
-    "Which Nigerian poet wrote the poem The Anvil and the Hammer?",
-    "Kofi Awoonor",
-    [
-      "awo onor"
-    ],
-    [
-      "He was Ghanaian, not Nigerian.",
-      "The poem explores cultural identity and colonial influence."
-    ]
-  ],
-  [
-    "hard",
     "sport",
     "nigeria",
     "Which Nigerian athlete won the women’s 400 metres at the 1998 African Championships in Athletics?",
@@ -9270,34 +9200,6 @@ const rows = [
     [
       "He was a prominent Nigerian sprinter.",
       "He competed at the 1996 Olympics."
-    ]
-  ],
-  [
-    "hard",
-    "science",
-    "nigeria",
-    "Which Nigerian scientist won the 2009 Nigeria Prize for Science for research into malaria?",
-    "Andrew Nok",
-    [
-      "professor andrew nok"
-    ],
-    [
-      "He was a biochemist at Ahmadu Bello University.",
-      "His work focused on malaria parasite biology."
-    ]
-  ],
-  [
-    "hard",
-    "science",
-    "nigeria",
-    "Which Nigerian scientist developed a method for converting cassava into ethanol fuel?",
-    "A team of Nigerian researchers",
-    [
-      "nigerian research team"
-    ],
-    [
-      "The work has involved several research institutions.",
-      "There is no single universally credited inventor."
     ]
   ],
   [
@@ -9608,20 +9510,6 @@ const rows = [
     [
       "This is a false premise: Emeagwali did not invent the IBM PC.",
       "He is known for contributions to high-performance computing."
-    ]
-  ],
-  [
-    "extreme",
-    "science",
-    "nigeria",
-    "Which Nigerian scientist is known for pioneering work on the molecular biology of malaria parasites at Ahmadu Bello University?",
-    "Andrew Nok",
-    [
-      "andrew nok"
-    ],
-    [
-      "He was a biochemist and academic.",
-      "He won the 2009 Nigeria Prize for Science."
     ]
   ]
 ];
