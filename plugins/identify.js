@@ -303,13 +303,14 @@ export async function handleIdentifyContinuity(sock, chatId, message, senderId) 
       await sock.sendMessage(chatId, { text: 'You have already submitted a guess for this question.' }, { quoted: message });
       return true;
     }
-    game.submittedBy[player] = { answer: submitted, submittedAt: Date.now() };
-    game.updatedAt = Date.now();
+    const submittedAt = Date.now();
+    game.submittedBy[player] = { answer: submitted, submittedAt };
+    game.updatedAt = submittedAt;
     const question = currentQuestion(game);
     if (question && matchGuessAnswer(question, submitted)) {
       if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
       roundTimers.delete(chatId);
-      const remainingSeconds = Math.max(0, Math.ceil((game.closesAt - Date.now()) / 1000));
+      const remainingSeconds = Math.max(0, Math.ceil((game.closesAt - submittedAt) / 1000));
       const base = difficultyPoints(game.difficulty);
       const points = base + remainingSeconds;
       game.scores[player] = Number(game.scores[player] || 0) + points;
