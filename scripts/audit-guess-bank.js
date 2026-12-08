@@ -24,6 +24,13 @@ for (const question of GUESS_QUESTIONS) {
   prompts.add(prompt);
   if (!question.answer || !Array.isArray(question.acceptedAnswers) || !Array.isArray(question.hints)) {
     errors.push('Invalid answer/alias/hint schema: ' + question.id);
+  } else {
+    if (question.acceptedAnswers.some(alias => !String(alias).trim())) {
+      errors.push('Blank accepted-answer alias: ' + question.id);
+    }
+    if (question.hints.length < 2 || question.hints.some(hint => !String(hint).trim())) {
+      errors.push('Question requires at least two non-empty hints: ' + question.id);
+    }
   }
   if (!GUESS_DIFFICULTIES.includes(question.difficulty)) errors.push('Unknown difficulty: ' + question.id);
   if (!['nigeria', 'international'].includes(question.region)) errors.push('Unknown region: ' + question.id);
@@ -51,7 +58,7 @@ for (const [answer, questionIds] of answers) {
 }
 
 if (releaseAudit) {
-  if (stats.total < 1000) errors.push('Release requires at least 1,000 unique questions; found ' + stats.total);
+  if (stats.total <= 1000) errors.push('Release requires more than 1,000 unique questions; found ' + stats.total);
   for (const difficulty of GUESS_DIFFICULTIES) {
     if ((stats.difficulty[difficulty] || 0) < 200) {
       errors.push('Release requires at least 200 questions at ' + difficulty + '; found ' + (stats.difficulty[difficulty] || 0));
