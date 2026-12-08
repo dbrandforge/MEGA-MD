@@ -2716,7 +2716,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "Its capital begins with D."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "hard",
@@ -2898,7 +2902,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is the seat of Abia State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2912,7 +2920,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is on the Benue River basin."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2926,7 +2938,11 @@ const rows = [
     [
       "It is in the South-South region.",
       "It is known for its stadium and urban development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2940,7 +2956,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is also known for metalworking traditions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2954,7 +2974,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2968,7 +2992,11 @@ const rows = [
     [
       "It is in the Niger Delta.",
       "It became a state capital when Bayelsa was created in 1996."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2982,7 +3010,11 @@ const rows = [
     [
       "It lies along the Benue River.",
       "It is a major agricultural centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -2996,7 +3028,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is also known as the Borno State capital city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3010,7 +3046,11 @@ const rows = [
     [
       "It is a historic coastal city.",
       "It hosts the annual Calabar Carnival."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3024,7 +3064,11 @@ const rows = [
     [
       "It is on the western bank of the Niger River.",
       "It became the state capital after Delta State was created."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3038,7 +3082,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "The area is known for rice production."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3052,7 +3100,11 @@ const rows = [
     [
       "It is the historic centre of the Benin Kingdom.",
       "It is in southern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3067,7 +3119,11 @@ const rows = [
     [
       "It is in southwestern Nigeria.",
       "The city gives the state capital its name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3081,7 +3137,11 @@ const rows = [
     [
       "It is associated with Nigeria’s coal-mining history.",
       "It is in the southeast."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3095,7 +3155,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is in northeastern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3109,7 +3173,11 @@ const rows = [
     [
       "It is in southeastern Nigeria.",
       "It is known for its hospitality and food culture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3123,7 +3191,11 @@ const rows = [
     [
       "It is in northern Nigeria.",
       "It became the capital when Jigawa State was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3137,7 +3209,11 @@ const rows = [
     [
       "It is an important northern Nigerian centre.",
       "The city shares its name with the state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3151,7 +3227,11 @@ const rows = [
     [
       "It is a historic commercial centre.",
       "It is one of northern Nigeria’s largest cities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3165,7 +3245,11 @@ const rows = [
     [
       "The city shares its name with the state.",
       "It is known for its historic emirate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3179,7 +3263,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "It is the seat of the Kebbi State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3193,7 +3281,11 @@ const rows = [
     [
       "It is near the confluence of the Niger and Benue rivers.",
       "It has an important place in Nigerian colonial history."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3207,7 +3299,11 @@ const rows = [
     [
       "It is a major city in north-central Nigeria.",
       "It is the centre of the Ilorin Emirate."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3221,7 +3317,11 @@ const rows = [
     [
       "It is in the Lagos metropolitan area.",
       "The state government is headquartered there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3235,7 +3335,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It is the seat of the state government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3249,7 +3353,11 @@ const rows = [
     [
       "It is in north-central Nigeria.",
       "It is a major railway town."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3263,7 +3371,11 @@ const rows = [
     [
       "Its name is often translated as 'under the rock'.",
       "Olumo Rock is a major landmark there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3277,7 +3389,11 @@ const rows = [
     [
       "It is in southwestern Nigeria.",
       "It is the seat of the Ondo State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3291,7 +3407,11 @@ const rows = [
     [
       "It is associated with the Osun-Osogbo Sacred Grove.",
       "It is in southwestern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3305,7 +3425,11 @@ const rows = [
     [
       "It is one of West Africa’s largest historic cities.",
       "The University of Ibadan is located there."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3319,7 +3443,11 @@ const rows = [
     [
       "It is known for its cooler climate and plateau setting.",
       "It has a history linked to tin mining."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3334,7 +3462,11 @@ const rows = [
     [
       "It is a major Niger Delta port city.",
       "It is an important centre for Nigeria’s oil industry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3348,7 +3480,11 @@ const rows = [
     [
       "It is a historic centre of the Sokoto Caliphate.",
       "It is in northwestern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3362,7 +3498,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It is the seat of the Taraba State government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3376,7 +3516,11 @@ const rows = [
     [
       "It is in northeastern Nigeria.",
       "It became the state capital when Yobe was created in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "normal",
@@ -3390,7 +3534,11 @@ const rows = [
     [
       "It is in northwestern Nigeria.",
       "It is the seat of the state government."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf#page=137"
+    }
   ],
   [
     "easy",
@@ -9788,7 +9936,11 @@ const rows = [
     [
       "He won a national flag-design competition in 1959.",
       "He was a student at the time."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9802,21 +9954,30 @@ const rows = [
     [
       "The flag has three vertical bands.",
       "The outer bands share one colour."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
     "national-symbols",
     "nigeria",
     "What does the white band on Nigeria’s flag symbolise?",
-    "Peace",
+    "Peace and unity",
     [
-      "peace and unity"
+      "peace",
+      "unity and peace"
     ],
     [
-      "It is the central vertical band.",
-      "The green bands represent natural wealth."
-    ]
+      "The official national-symbols guide describes the white band as representing both peace and unity.",
+      "The green bands represent Nigeria’s natural wealth."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9830,7 +9991,11 @@ const rows = [
     [
       "It appears beneath the coat of arms.",
       "It was adopted in 1978."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9844,7 +10009,11 @@ const rows = [
     [
       "It is a yellow trumpet-shaped flower.",
       "It appears at the base of the national coat of arms."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9858,7 +10027,11 @@ const rows = [
     [
       "It symbolises the strength of the nation.",
       "It is positioned above the shield."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9872,7 +10045,11 @@ const rows = [
     [
       "There is one on each side of the shield.",
       "They are called chargers in heraldry."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9887,7 +10064,11 @@ const rows = [
     [
       "The rivers meet at Lokoja.",
       "The symbol appears on the black shield."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
@@ -9901,7 +10082,11 @@ const rows = [
     [
       "It was first raised on Independence Day.",
       "The date was 1 October."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriahighcommissionkenya.org/nigeria/symbols"
+    }
   ],
   [
     "easy",
