@@ -9596,7 +9596,11 @@ const rows = [
     [
       "He was also a playwright.",
       "He was associated with the Mbari literary movement."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/songs-cowrie-shell-4"
+    }
   ],
   [
     "hard",
@@ -9737,15 +9741,17 @@ const rows = [
     "extreme",
     "history",
     "nigeria",
-    "Which Nigerian Senate President was removed from office in 2000 after a controversy over his academic credentials?",
+    "Which Nigerian Senate President was removed from office in August 2000 amid allegations of financial impropriety?",
     "Chuba Okadigbo",
+    ["Dr Chuba Okadigbo"],
     [
-      "chuba"
+      "A Senate committee investigated contract awards and public spending.",
+      "He was succeeded by Pius Anyim."
     ],
-    [
-      "He succeeded Evan Enwerem.",
-      "He was known as Oyi of Oyi."
-    ]
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.lmu.edu.ng/3235/1/2019_Book_TheNigerianNationalAssembly.pdf#page=129"
+    }
   ],
   [
     "extreme",
@@ -9787,7 +9793,11 @@ const rows = [
     [
       "The campaign promoted public order and discipline.",
       "He was Head of State from 1983 to 1985."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.britannica.com/biography/Muhammadu-Buhari"
+    }
   ],
   [
     "extreme",
@@ -9861,7 +9871,11 @@ const rows = [
     [
       "It protects a remnant of lowland rainforest.",
       "Okomu National Park lies within the wider forest landscape."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2014/08/12/okomu-national-park/"
+    }
   ],
   [
     "extreme",
