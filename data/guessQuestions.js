@@ -5283,14 +5283,14 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Owu Waterfall near Ife?",
+    "Which Nigerian state is home to the Owu Waterfall attraction at Ife Grand Resorts?",
     "Osun State",
     [
       "osun"
     ],
     [
-      "It is among the notable waterfalls in southwestern Nigeria.",
-      "It is in the Ife area."
+      "The resort is located in Ile-Ife.",
+      "This attraction is distinct from the natural Owu Falls in Kwara State."
     ]
   ],
   [
