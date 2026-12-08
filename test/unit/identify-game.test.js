@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(146);
+    expect(reviewed).toHaveLength(162);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 146);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 162);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -100,6 +100,22 @@ describe('GUESS game', () => {
       'Which Nigerian state is home to Mungo Park House in Asaba?',
       'Which Nigerian state contains the Apoi Creek Forests Ramsar site?',
       'Which Nigerian state is home to the Igogo Festival, held in Owo?',
+      'In which village did the 1929 Women’s War begin?',
+      'Which Nigerian activist led the 1947 Abeokuta Women’s Revolt against the Alake?',
+      'Which Nigerian mathematician became the first Nigerian woman to earn a doctorate in 1963?',
+      'In which year did Grace Alele-Williams become the first female Vice-Chancellor of the University of Benin?',
+      'In which year did Louis Edet become Nigeria’s first indigenous Inspector-General of Police?',
+      'Which Nigerian woman led the 1929 women’s protests in Oloko, near Aba?',
+      'Which Nigerian activist led the Abeokuta Women’s Union and campaigned against colonial taxation?',
+      'Which Nigerian woman became the first female member of the Federal Parliament in 1960?',
+      'Which Nigerian woman became the country’s first elected female senator in 1983?',
+      'Which Nigerian woman mathematician became the first female vice-chancellor of a Nigerian university, at the University of Benin?',
+      'Which Nigerian nationalist served as the first indigenous Inspector-General of Police?',
+      'Who was Nigeria’s first indigenous Speaker of the House of Representatives?',
+      'Which Nigerian politician was the first Senate President of the Fourth Republic?',
+      'Which Nigerian woman was elected to the Eastern Regional House of Assembly in 1961?',
+      'Which Nigerian activist founded the Aba Market Women Association?',
+      'Which Nigerian woman was a prominent anti-colonial activist and founder of the Nigerian Women’s Union?',
       'Which Nigerian state is home to the ancient Nri Kingdom?',
       'Which Nigerian state is home to Awhum Waterfall, a cave-and-waterfall site in Udi LGA?',
       'Which natural warm spring is located within Yankari National Park?',
@@ -136,6 +152,21 @@ describe('GUESS game', () => {
     expect(ekpo.answer).toBe('Margaret Ekpo');
     expect(ikoli.reviewStatus).toBe('editorially-reviewed');
     expect(ekpo.reviewStatus).toBe('editorially-reviewed');
+  });
+
+  it('checks sourced Nigerian women’s political-history corrections', () => {
+    const oloko = GUESS_QUESTIONS.find(item => item.prompt === 'In which village did the 1929 Women’s War begin?');
+    const abeokuta = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian activist led the 1947 Abeokuta Women’s Revolt against the Alake?');
+    const wuraola = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian woman became the first female member of the Federal Parliament in 1960?');
+    const franca = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian woman became the country’s first elected female senator in 1983?');
+    expect(oloko.answer).toBe('Oloko');
+    expect(abeokuta.answer).toBe('Funmilayo Ransome-Kuti');
+    expect(wuraola.answer).toBe('Wuraola Esan');
+    expect(franca.answer).toBe('Franca Afegbua');
+    for (const question of [oloko, abeokuta, wuraola, franca]) {
+      expect(question.reviewStatus).toBe('editorially-reviewed');
+      expect(question.sourceUrl.startsWith('https://')).toBe(true);
+    }
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
