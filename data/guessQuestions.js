@@ -12433,14 +12433,14 @@ const rows = [
     "normal",
     "international",
     "international",
-    "Which ancient civilisation built the city of Teotihuacan?",
-    "Teotihuacan civilisation",
+    "Which ancient Mesoamerican city is famous for the Pyramid of the Sun and Pyramid of the Moon?",
+    "Teotihuacan",
     [
       "teotihuacan"
     ],
     [
-      "The city is in central Mexico.",
-      "It includes the Pyramid of the Sun and Pyramid of the Moon."
+      "It lies northeast of present-day Mexico City.",
+      "Its builders’ precise ethnic identity remains uncertain."
     ]
   ],
   [
