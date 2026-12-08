@@ -15765,7 +15765,11 @@ const rows = [
     [
       "The scheme was introduced after the Civil War.",
       "It was designed to promote national unity."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nysc.gov.ng/about.html"
+    }
   ],
   [
     "hard",
@@ -16650,7 +16654,11 @@ const rows = [
     [
       "The Corps was created in 1988.",
       "It is responsible for road safety administration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.frsc.gov.ng/about-us/who-we-are/"
+    }
   ],
   [
     "extreme",
@@ -16664,7 +16672,11 @@ const rows = [
     [
       "The agency regulates food, drugs and related products.",
       "It was established during the Babangida administration."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nafdac.gov.ng/about-nafdac/"
+    }
   ],
   [
     "extreme",
@@ -16678,7 +16690,11 @@ const rows = [
     [
       "The bank commenced operations in 1959.",
       "It is Nigeria’s monetary authority."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/AboutCBN/History.html"
+    }
   ],
   [
     "extreme",
@@ -16692,7 +16708,11 @@ const rows = [
     [
       "The commission coordinates university education.",
       "It succeeded an advisory body created in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://education.gov.ng/wp-content/uploads/2022/04/Compendium-Of-Education-Sector-Laws-In-Nigeria-Third-Edition-Vol.1.pdf#page=274"
+    }
   ],
   [
     "extreme",
@@ -16720,7 +16740,11 @@ const rows = [
     [
       "The FCT was created by Decree No. 6.",
       "Abuja was selected as the new capital."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://statehouse.gov.ng/presidential-villa/the-villa/"
+    }
   ],
   [
     "extreme",
@@ -16748,13 +16772,17 @@ const rows = [
     [
       "It is part of the Lake Chad basin.",
       "It flows along the Nigeria-Niger border region."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://waterandnature.org/wp-content/uploads/2024/05/komadugu_yobe_water_audit_2006.pdf#page=189"
+    }
   ],
   [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian national park contains the Wikki Warm Springs?",
+    "Which Nigerian game reserve contains the Wikki Warm Springs?",
     "Yankari National Park",
     [
       "yankari game reserve",
@@ -16777,7 +16805,11 @@ const rows = [
     [
       "It spans Niger and Kwara States.",
       "It was established in 1979."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -16791,7 +16823,11 @@ const rows = [
     [
       "It protects rainforest ecosystems.",
       "It lies in Cross River State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2023/11/17/nigeria-national-parks-service-brochure/"
+    }
   ],
   [
     "extreme",
@@ -16805,7 +16841,11 @@ const rows = [
     [
       "It rises to about 2,419 metres.",
       "It is in the Shebshi Mountains of Taraba State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.thefactbook.org/nigeria/elevation"
+    }
   ],
   [
     "extreme",
@@ -16819,7 +16859,11 @@ const rows = [
     [
       "The canoe was discovered in Yobe State.",
       "It is among the oldest known watercraft in Africa."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.panafprehistory.org/images/uploads/THE_8000-_YEAR-_OLD_DUGOUT_CANOE_FROM_DUFUNA_NEGERIA_Peter_Breunig_1.pdf#page=1"
+    }
   ],
   [
     "extreme",
@@ -16870,7 +16914,11 @@ const rows = [
     [
       "It combines puppetry, masks and storytelling.",
       "It is a form of theatrical performance."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kwagh-hir-theatrical-performance-00683"
+    }
   ],
   [
     "extreme",
