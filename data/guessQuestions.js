@@ -4694,15 +4694,20 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Yankari Game Reserve?",
-    "Bauchi State",
+    "Which natural warm spring is located within Yankari National Park?",
+    "Wikki Warm Springs",
     [
-      "bauchi"
+      "wikki warm spring",
+      "wikki springs"
     ],
     [
-      "The reserve is known for wildlife and warm springs.",
-      "It is in northeastern Nigeria."
-    ]
+      "The spring is one of the best-known attractions inside Yankari.",
+      "Bauchi State’s tourism authority identifies Wikki as a natural warm spring."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bauchistate.gov.ng/tourism/"
+    }
   ],
   [
     "easy",
@@ -5733,15 +5738,19 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Ngwo Pine Forest and caves?",
+    "Which Nigerian state is home to Awhum Waterfall, a cave-and-waterfall site in Udi LGA?",
     "Enugu State",
     [
       "enugu"
     ],
     [
-      "The attraction is near Enugu city.",
-      "It includes a waterfall and cave."
-    ]
+      "Awhum Waterfall is in Udi Local Government Area.",
+      "Enugu State Government lists Awhum among its tourism development sites."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://works.enugustate.gov.ng/news/27"
+    }
   ],
   [
     "extreme",
@@ -10390,15 +10399,19 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state contains the ancient town of Owo, known for archaeological discoveries?",
+    "Which Nigerian state is home to Olowo Wildlife Park in Owo?",
     "Ondo State",
     [
       "ondo"
     ],
     [
-      "The town is associated with Yoruba history.",
-      "The Owo Museum houses archaeological objects."
-    ]
+      "The wildlife park is located in Owo.",
+      "Ondo State’s official tourism directory lists Olowo Wildlife Park among its attractions."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ondostate.gov.ng/tourism"
+    }
   ],
   [
     "hard",
@@ -10624,15 +10637,19 @@ const rows = [
     "extreme",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Ogbunike Caves, a UNESCO tentative-list property?",
+    "Which Nigerian state is home to the ancient Nri Kingdom?",
     "Anambra State",
     [
       "anambra"
     ],
     [
-      "The caves are in Oyi Local Government Area.",
-      "They are a network of tunnels and chambers."
-    ]
+      "The Nri Kingdom is located in present-day Anambra State.",
+      "Nri is an important centre of Igbo ritual and political history."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://repositorio.ulisboa.pt/bitstream/10400.5/20783/1/TD-UVPA-2020.pdf#page=58"
+    }
   ],
   [
     "extreme",
