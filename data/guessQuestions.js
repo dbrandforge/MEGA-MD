@@ -2280,7 +2280,11 @@ const rows = [
     [
       "It is associated with communities in Anambra State.",
       "UNESCO inscribed Ijele in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ijele-masquerade-00194"
+    }
   ],
   [
     "extreme",
@@ -2294,13 +2298,17 @@ const rows = [
     [
       "He received the prize in 1986.",
       "The award recognised his dramatic and literary work."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.chu.cam.ac.uk/fellows/professor-wole-soyinka/"
+    }
   ],
   [
     "extreme",
     "literature",
     "nigeria",
-    "Which novel by Chinua Achebe was published posthumously in 2012?",
+    "Which Chinua Achebe memoir was published posthumously in 2012?",
     "There Was a Country",
     [
       "there was a country a personal history of biafra"
@@ -2308,7 +2316,11 @@ const rows = [
     [
       "It is a memoir about the Nigerian Civil War.",
       "Achebe died in 2013."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguin.co.uk/books/183886/there-was-a-country-by-achebe-chinua/9780141973678"
+    }
   ],
   [
     "extreme",
@@ -2322,7 +2334,11 @@ const rows = [
     [
       "It was published in 1952.",
       "The novel draws on Yoruba folktales and oral storytelling."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://groveatlantic.com/book/the-palm-wine-drinkard/"
+    }
   ],
   [
     "extreme",
@@ -2336,7 +2352,11 @@ const rows = [
     [
       "It is known for its experimental language.",
       "Okara was also a poet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/voice-6"
+    }
   ],
   [
     "extreme",
@@ -2350,7 +2370,11 @@ const rows = [
     [
       "It was published in 1966.",
       "The story is set in an Igbo village community."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://libcat.kyu.ac.ug/cgi-bin/koha/opac-detail.pl?biblionumber=38931"
+    }
   ],
   [
     "extreme",
@@ -2364,7 +2388,11 @@ const rows = [
     [
       "It was published in 1976.",
       "The novel is set during the Nigerian Civil War."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ttl.run.edu.ng/bib/26849"
+    }
   ],
   [
     "extreme",
@@ -2378,7 +2406,11 @@ const rows = [
     [
       "It was published in 1993.",
       "It continues the story of Azaro."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/124276/songs-of-enchantment-by-ben-okri/"
+    }
   ],
   [
     "extreme",
@@ -2482,7 +2514,11 @@ const rows = [
     [
       "It was established by the Central Bank of Nigeria Act 1958.",
       "The first Governor was Roy Pentelow Fenton."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/AboutCBN/History.html"
+    }
   ],
   [
     "easy",
@@ -2496,7 +2532,11 @@ const rows = [
     [
       "It is a party favourite.",
       "It is often served with fried plantain."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigerianembassythehague.nl/wp-content/uploads/2023/11/Netherlands-Food-Cuisine-Culture-Final-print-version_compressed.pdf#page=15"
+    }
   ],
   [
     "easy",
@@ -2510,7 +2550,11 @@ const rows = [
     [
       "It is popular across Nigeria.",
       "Its key ingredient is melon seed."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/egusi/"
+    }
   ],
   [
     "easy",
@@ -2524,7 +2568,11 @@ const rows = [
     [
       "It is deep-fried.",
       "Its main ingredient is blended beans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/akara/"
+    }
   ],
   [
     "easy",
@@ -2539,7 +2587,11 @@ const rows = [
     [
       "It is used in pepper soup and stew.",
       "It is a hot pepper."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/ingredients/ata-rodo/"
+    }
   ],
   [
     "easy",
@@ -2553,13 +2605,17 @@ const rows = [
     [
       "He is an Afrobeats artist from Benin City.",
       "His stage name has four letters."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mavinrecords.com/artists/rema/"
+    }
   ],
   [
     "easy",
     "artist",
     "nigeria",
-    "Which Nigerian singer is popularly known as the African Giant?",
+    "Which Nigerian singer released the album African Giant?",
     "Burna Boy",
     [
       "burnaboy",
@@ -2568,7 +2624,11 @@ const rows = [
     [
       "He released the album African Giant.",
       "His real name is Damini Ogulu."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/african-giant/1471446047"
+    }
   ],
   [
     "easy",
@@ -2583,7 +2643,11 @@ const rows = [
     [
       "He is also known as Starboy.",
       "His real name is Ayodeji Balogun."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.grammy.com/songs/essence-3/"
+    }
   ],
   [
     "easy",
@@ -2615,7 +2679,11 @@ const rows = [
     [
       "It is Nigeria’s largest commercial centre.",
       "The airport is named after a former head of state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://faan.gov.ng/contact/"
+    }
   ],
   [
     "easy",
@@ -2629,7 +2697,11 @@ const rows = [
     [
       "It is common on Nigerian roads.",
       "Think Corolla."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://global.toyota/en/mobility/toyota-brand/gallery/"
+    }
   ],
   [
     "easy",
@@ -2643,7 +2715,11 @@ const rows = [
     [
       "Its capital is Paris.",
       "The landmark stands in Paris."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.toureiffel.paris/en"
+    }
   ],
   [
     "easy",
@@ -2657,7 +2733,11 @@ const rows = [
     [
       "It is an island country in East Asia.",
       "Its capital is Tokyo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
   ],
   [
     "normal",
@@ -2671,7 +2751,11 @@ const rows = [
     [
       "It is associated with the Efik and Ibibio people.",
       "It is a rich vegetable soup from Cross River and Akwa Ibom."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/recipes/edikang-ikong/"
+    }
   ],
   [
     "normal",
@@ -2685,7 +2769,11 @@ const rows = [
     [
       "It has a strong aroma.",
       "It is made by fermenting locust beans."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13564609/"
+    }
   ],
   [
     "normal",
@@ -2700,7 +2788,11 @@ const rows = [
     [
       "It produces a characteristic draw.",
       "It comes from the African bush mango tree."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://naerls.gov.ng/wp-content/uploads/2022/11/Production-and-utilization-of-ogbono-Irvingia-Gabonensis.pdf#page=14"
+    }
   ],
   [
     "normal",
@@ -2750,7 +2842,11 @@ const rows = [
     [
       "It is an important northern Nigerian centre.",
       "The city shares its name with its state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://kdsg.gov.ng/"
+    }
   ],
   [
     "normal",
@@ -2764,7 +2860,11 @@ const rows = [
     [
       "She is married to Adekunle Gold.",
       "Her full first name is Simisola."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=-L8hLkg21MQ"
+    }
   ],
   [
     "normal",
@@ -2778,7 +2878,11 @@ const rows = [
     [
       "She is a Nigerian film director.",
       "Both films are Nollywood productions."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://theweddingpartymovies.com/kemi-adetiba-director/"
+    }
   ],
   [
     "normal",
@@ -2792,7 +2896,11 @@ const rows = [
     [
       "It is in the Middle East.",
       "Petra is famous for rock-cut architecture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/326"
+    }
   ],
   [
     "normal",
@@ -2806,7 +2914,11 @@ const rows = [
     [
       "Its logo is circular and blue-white.",
       "Its initials stand for Bayerische Motoren Werke."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.bmwusa.com/all-bmws.html"
+    }
   ],
   [
     "hard",
@@ -2821,7 +2933,11 @@ const rows = [
     [
       "He was a member of the Ogoni people.",
       "He founded MOSOP."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.goldmanprize.org/recipient/ken-saro-wiwa/"
+    }
   ],
   [
     "hard",
@@ -2836,7 +2952,11 @@ const rows = [
     [
       "It happened under Lord Lugard.",
       "It created the colonial entity called Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://2023census.gov.ng/pages/history-of-census"
+    }
   ],
   [
     "hard",
@@ -5677,7 +5797,11 @@ const rows = [
     [
       "The album was nominated for a Grammy.",
       "He is known as the African Giant."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://music.apple.com/us/album/african-giant/1471446047"
+    }
   ],
   [
     "normal",
