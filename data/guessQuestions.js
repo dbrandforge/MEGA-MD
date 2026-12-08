@@ -4684,15 +4684,16 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Which Nigerian nationalist was popularly known as the Lion of Lisabi?",
-    "Obafemi Awolowo",
+    "Which Nigerian activist was known as the Lioness of Lisabi?",
+    "Funmilayo Ransome-Kuti",
     [
-      "chief obafemi awolowo",
-      "awolowo"
+      "funmilayo ransome kuti",
+      "ransome kuti",
+      "funmilayo"
     ],
     [
-      "He was a leading Yoruba politician.",
-      "He founded the Action Group."
+      "She led the Abeokuta Women’s Union.",
+      "She campaigned against colonial taxation of women."
     ]
   ],
   [
