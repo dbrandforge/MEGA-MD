@@ -9990,7 +9990,7 @@ const rows = [
     "hard",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the Mungo Park House museum?",
+    "Which Nigerian state is home to the Mungo Park Cenotaph at Jebba?",
     "Niger State",
     [
       "niger"
