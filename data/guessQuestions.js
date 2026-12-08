@@ -1582,6 +1582,10 @@ const rows = [
     "Which Nigerian mountain range includes Chappal Waddi?",
     "Gotel Mountains",
     [
+      "Gotel",
+      "Gotel Mountain range"
+    ],
+    [
       "The range lies in the highlands near the Nigeria–Cameroon border.",
       "Gangirwal is another prominent peak in the same mountain area."
     ],
