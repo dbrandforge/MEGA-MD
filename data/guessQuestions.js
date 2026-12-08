@@ -13937,14 +13937,14 @@ const rows = [
     "extreme",
     "international",
     "international",
-    "Which mathematician developed the first widely recognised algorithm intended for a machine?",
+    "Which mathematician wrote an 1843 program for the Analytical Engine to calculate Bernoulli numbers?",
     "Ada Lovelace",
     [
       "lovelace"
     ],
     [
-      "She wrote notes on Babbage’s Analytical Engine.",
-      "Her notes included a method for calculating Bernoulli numbers."
+      "Her notes described a sequence of operations for Charles Babbage’s proposed machine.",
+      "She is often described as an early computer programmer."
     ]
   ],
   [
