@@ -10789,7 +10789,11 @@ const rows = [
     [
       "He was a Lagos medical practitioner and one of the movement’s founders.",
       "The organisation later adopted the Nigerian Youth Movement name."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eprints.soas.ac.uk/33816/1/11010606.pdf#page=89"
+    }
   ],
   [
     "normal",
@@ -11109,7 +11113,11 @@ const rows = [
     [
       "He is Nigeria’s all-time leading men’s international scorer.",
       "He scored Nigeria’s first World Cup goal."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.independent.co.uk/sport/racing-maradona-meets-the-bull-of-kaduna-group-d-rashidi-yekini-leads-the-super-eagles-into-tonight-s-match-with-argentina-in-foxboro-phil-shaw-reports-1424951.html"
+    }
   ],
   [
     "normal",
@@ -11371,7 +11379,11 @@ const rows = [
     [
       "It is near Enugu city.",
       "The site includes a cave and waterfall."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://works.enugustate.gov.ng/news/27"
+    }
   ],
   [
     "hard",
@@ -11600,7 +11612,11 @@ const rows = [
     [
       "The agency was created to address unemployment.",
       "It was part of a wider economic adjustment period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nde.gov.ng/about-duplicate/"
+    }
   ],
   [
     "extreme",
@@ -11650,7 +11666,11 @@ const rows = [
     [
       "He served from 1999 to 2007.",
       "He was re-elected in 2003."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.i.ac/about-us/members/members/olusegun-obasanjo.html"
+    }
   ],
   [
     "extreme",
@@ -11664,7 +11684,11 @@ const rows = [
     [
       "It flows through Adamawa and Gombe regions.",
       "It joins the Benue near Numan."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.triming.org/wp-content/uploads/2019/10/Final-cleared-TOR_Benue_Basin_Devt_Proposal_TRIMING_II_Cleared-12012021_6.pdf#page=13"
+    }
   ],
   [
     "extreme",
@@ -11925,7 +11949,11 @@ const rows = [
     [
       "His award-winning work involved oil-reservoir simulation.",
       "The prize recognised his use of massively parallel computing."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://escholarship.org/uc/item/9hw756vd"
+    }
   ],
   [
     "easy",
@@ -12122,7 +12150,11 @@ const rows = [
     [
       "The move took place during the Babangida administration.",
       "Lagos had been the capital before then."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://digitallibrary.un.org/nanna/record/114431/files/ST_CS_SER-F_342-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=58"
+    }
   ],
   [
     "easy",
@@ -12136,7 +12168,11 @@ const rows = [
     [
       "The capital moved to Abuja in 1991.",
       "It remains Nigeria’s leading commercial city."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -14325,7 +14361,11 @@ const rows = [
     [
       "It advocated for ordinary people in Northern Nigeria.",
       "It was active during the late colonial period."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://repository.uniben.edu/sites/default/files/2026-04/NDIDIAMAKA%20RAKIYA%20DIAGBONYA_0.pdf#page=24"
+    }
   ],
   [
     "normal",
@@ -14613,7 +14653,11 @@ const rows = [
     [
       "It won the 2017 Nigeria Prize for Literature.",
       "It is an epic poem."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://newbooksnigeria.wordpress.com/2019/11/11/the-heresiad-by-ikeogu-oke/"
+    }
   ],
   [
     "normal",
