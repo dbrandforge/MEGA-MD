@@ -1939,14 +1939,14 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian football club became the first from the country to win the CAF Champions League?",
-    "Enyimba",
+    "Which year marks the founding of Enyimba Football Club?",
+    "1976",
     [
-      "enyimba international"
+      "nineteen seventy six"
     ],
     [
-      "It won the title in 2003.",
-      "The club is based in Aba."
+      "The club was established in November 1976.",
+      "Its home city is Aba, in Abia State."
     ]
   ],
   [
@@ -3784,14 +3784,14 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s long jump gold medal at the 1996 Atlanta Olympics?",
+    "Which Nigerian athlete earned silver in the women’s long jump at the 1997 World Indoor Championships?",
     "Chioma Ajunwa",
     [
-      "chioma"
+      "chioma ajunwa"
     ],
     [
-      "She became Nigeria’s first individual Olympic gold medallist.",
-      "She competed in athletics."
+      "She earned the medal at the 1997 championships in Paris.",
+      "She later became Nigeria’s first individual Olympic gold medallist."
     ]
   ],
   [
@@ -3870,15 +3870,14 @@ const rows = [
     "hard",
     "history",
     "nigeria",
-    "Who was Nigeria’s first indigenous Governor-General after independence?",
-    "Nnamdi Azikiwe",
+    "Which year marks the founding of the West African Pilot by Nnamdi Azikiwe?",
+    "1937",
     [
-      "dr nnamdi azikiwe",
-      "azikiwe"
+      "nineteen thirty seven"
     ],
     [
-      "He later became the first President of the republic.",
-      "He succeeded the British representative at independence."
+      "Azikiwe founded the newspaper in 1937.",
+      "He later served as Nigeria’s Governor-General and President."
     ]
   ],
   [
@@ -3973,14 +3972,14 @@ const rows = [
     "hard",
     "personality",
     "nigeria",
-    "Which Nigerian writer wrote the novel The Concubine?",
-    "Elechi Amadi",
+    "Which novel by Elechi Amadi centres on a dispute between two villages over a fertile pond?",
+    "The Great Ponds",
     [
-      "elechi"
+      "great ponds"
     ],
     [
-      "The novel was published in 1966.",
-      "He was from the Ikwerre area of Rivers State."
+      "The story follows a feud between two rival villages over a fertile pond.",
+      "The novel was first published in 1969."
     ]
   ],
   [
@@ -5212,14 +5211,14 @@ const rows = [
     "hard",
     "literature",
     "nigeria",
-    "Which Nigerian writer wrote the novel The Voice?",
-    "Gabriel Okara",
+    "Which poem by Gabriel Okara explores the disrespect shown to Nigerian culture by European visitors?",
+    "You Laughed and Laughed and Laughed",
     [
-      "okara"
+      "you laughed and laughed"
     ],
     [
-      "The novel was published in 1964.",
-      "It is known for its experimental use of language."
+      "The poem contrasts genuine warmth with insincere social behaviour.",
+      "It appears among Okara’s early lyrics in his Collected Poems."
     ]
   ],
   [
@@ -5283,14 +5282,15 @@ const rows = [
     "hard",
     "culture",
     "nigeria",
-    "Which Nigerian festival in Kano features a procession of decorated horses and riders during Eid celebrations?",
-    "Durbar",
+    "Who is the central figure in the Durbar procession in Kano?",
+    "Emir of Kano",
     [
-      "kano durbar"
+      "the emir",
+      "emir"
     ],
     [
-      "It is associated with emirate traditions.",
-      "It takes place around major Islamic festivals."
+      "The Emir is accompanied by palace courtiers, officials and bodyguards.",
+      "The procession takes place around Eid al-Fitr and Eid al-Kabir."
     ]
   ],
   [
@@ -5851,14 +5851,14 @@ const rows = [
     "normal",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won the women’s long jump at the 1996 Atlanta Olympics?",
+    "Which Nigerian athlete won bronze in the women’s 4 × 100 metres relay at the 1990 Commonwealth Games?",
     "Chioma Ajunwa",
     [
-      "chioma"
+      "chioma ajunwa"
     ],
     [
-      "She became Nigeria’s first individual Olympic champion.",
-      "Her winning event was a field event, not a track race."
+      "The relay medal came at the Auckland Games.",
+      "She later won Olympic long-jump gold at Atlanta in 1996."
     ]
   ],
   [
@@ -6297,14 +6297,14 @@ const rows = [
     "hard",
     "sport",
     "nigeria",
-    "Which Nigerian hurdler won the women’s 100 metres hurdles at the 2022 World Athletics Championships?",
+    "Which Nigerian hurdler claimed her third consecutive African Games women’s 100 metres hurdles title in 2024?",
     "Tobi Amusan",
     [
       "amusan"
     ],
     [
-      "She set a world record in the semi-final.",
-      "She became Nigeria’s first world outdoor athletics champion."
+      "She clocked 12.89 seconds in the final in Accra.",
+      "The 2024 victory completed her third consecutive African Games title in the event."
     ]
   ],
   [
@@ -6882,14 +6882,15 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "Which Hausa-Fulani cultural event is marked by colourful horse parades during Eid celebrations?",
-    "Durbar",
+    "How many processions make up the Durbar in Kano?",
+    "Four",
     [
-      "kano durbar"
+      "4",
+      "four processions"
     ],
     [
-      "It is held in several northern Nigerian cities.",
-      "Kano’s Durbar is recognised by UNESCO."
+      "Each procession has its own purpose, timing and costumes.",
+      "The Emir’s procession is one of the four."
     ]
   ],
   [
@@ -9242,14 +9243,14 @@ const rows = [
     "extreme",
     "literature",
     "nigeria",
-    "Which Nigerian author wrote the novel The Famished Road trilogy, including Songs of Enchantment and Infinite Riches?",
-    "Ben Okri",
+    "Which novel was Ben Okri’s first?",
+    "Flowers and Shadows",
     [
-      "okri"
+      "flowers & shadows"
     ],
     [
-      "The books follow the spirit-child Azaro.",
-      "The first novel won the Booker Prize."
+      "It was published in 1980.",
+      "His next novel, The Landscapes Within, appeared in 1982."
     ]
   ],
   [
@@ -10510,14 +10511,14 @@ const rows = [
     "easy",
     "geography",
     "nigeria",
-    "Which Nigerian state is home to the city of Minna?",
+    "Which Nigerian state contains the Shiroro Hydroelectric Power Station?",
     "Niger State",
     [
       "niger"
     ],
     [
-      "The city is the state capital.",
-      "It is the largest state in Nigeria by land area."
+      "The power station is located in Shiroro on the Kaduna River.",
+      "The station began operating in 1990."
     ]
   ],
   [
@@ -12546,14 +12547,14 @@ const rows = [
     "hard",
     "literature",
     "nigeria",
-    "Which Nigerian author wrote the novel The Slave Girl?",
-    "Buchi Emecheta",
+    "Which novel was Buchi Emecheta’s first, published in 1972?",
+    "In the Ditch",
     [
-      "emecheta"
+      "in ditch"
     ],
     [
-      "It was published in 1977.",
-      "The central character is Ojebeta."
+      "It was Emecheta’s debut novel, published in 1972.",
+      "It follows Adah’s struggle to raise her children in London."
     ]
   ],
   [
@@ -13404,14 +13405,14 @@ const rows = [
     "extreme",
     "sport",
     "nigeria",
-    "Which Nigerian athlete won bronze in the women’s long jump at the Tokyo 2020 Olympics?",
+    "Which Nigerian long jumper won the women’s long jump at the 2022 Commonwealth Games?",
     "Ese Brume",
     [
       "brume"
     ],
     [
-      "The Games took place in 2021.",
-      "She jumped 6.97 metres."
+      "She won the Birmingham final with a 7.00-metre jump.",
+      "She had earlier earned Olympic bronze at Tokyo 2020."
     ]
   ],
   [
