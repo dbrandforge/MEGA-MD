@@ -8341,7 +8341,7 @@ const rows = [
     "easy",
     "culture",
     "nigeria",
-    "Which Nigerian city is famous for the production of Akwete cloth?",
+    "Which Nigerian town is famous for the production of Akwete cloth?",
     "Akwete",
     [
       "akwete town"
@@ -8609,14 +8609,14 @@ const rows = [
     "normal",
     "culture",
     "nigeria",
-    "Which Nigerian cultural practice uses elaborate body painting and masquerade performances among the Ekpeye people?",
+    "Which Ekpeye masquerade tradition uses carved masks, raffia costumes and leg rattles?",
     "Owu",
     [
       "owu festival"
     ],
     [
-      "The Ekpeye people live mainly in Rivers State.",
-      "The practice is part of local cultural celebrations."
+      "It is a traditional performance from Rivers State.",
+      "The name also refers to a facial mask in Ekpeye."
     ]
   ],
   [
@@ -9015,14 +9015,14 @@ const rows = [
     "hard",
     "culture",
     "nigeria",
-    "Which Nigerian archaeological culture is associated with the Dufuna canoe, dated to around 8,000 years ago?",
-    "Dufuna",
+    "What is the name given to the ancient canoe discovered at Dufuna in Yobe State?",
+    "Dufuna canoe",
     [
       "dufuna"
     ],
     [
-      "The canoe was found in Yobe State.",
-      "It is one of the oldest known boats in Africa."
+      "It is dated to about 8,000 years before present.",
+      "The discovery site is in northeastern Nigeria."
     ]
   ],
   [
