@@ -4808,15 +4808,19 @@ const rows = [
     "normal",
     "history",
     "nigeria",
-    "Who was the first Premier of the Eastern Region of Nigeria?",
+    "Who was appointed Premier of the Eastern Region when the formal premiership was established in October 1954?",
     "Nnamdi Azikiwe",
     [
       "azikiwe"
     ],
     [
-      "He was a leading nationalist and journalist.",
-      "He later became Nigeria’s first president."
-    ]
+      "The Eastern House of Assembly records his appointment on 1 October 1954.",
+      "He later became Nigeria’s first President when the country became a republic."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ir.nilds.gov.ng/bitstream/handle/123456789/711/EHA%201st%20meeting%201954.pdf?isAllowed=y&sequence=1#page=12"
+    }
   ],
   [
     "normal",
@@ -8585,15 +8589,20 @@ const rows = [
     "normal",
     "education",
     "nigeria",
-    "Which Nigerian university was established in 1962 as the University of Ife?",
+    "Which Nigerian university was originally named the University of Ife before being renamed in 1987?",
     "Obafemi Awolowo University",
     [
-      "oau"
+      "oau",
+      "university of ife"
     ],
     [
-      "It is located in Ile-Ife.",
-      "It was renamed in 1987."
-    ]
+      "The university is located in Ile-Ife, Osun State.",
+      "It adopted the name Obafemi Awolowo University in 1987."
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://oauife.edu.ng/the-foundation/"
+    }
   ],
   [
     "normal",
