@@ -4892,7 +4892,11 @@ const rows = [
     [
       "The walls once enclosed the old city.",
       "They are a major part of Kano’s heritage."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5171/"
+    }
   ],
   [
     "normal",
@@ -4907,7 +4911,11 @@ const rows = [
     [
       "It is commonly eaten in northern Nigeria.",
       "Different versions use rice, maize or millet."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://unescoref.org/flavour-and-voices/peoples/hausa/"
+    }
   ],
   [
     "normal",
@@ -4922,7 +4930,11 @@ const rows = [
     [
       "It may include assorted fish and seafood.",
       "It is distinct from tomato-based party jollof."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://eating-ng.tech/r/native-rice"
+    }
   ],
   [
     "hard",
@@ -4936,7 +4948,11 @@ const rows = [
     [
       "It followed the 1953 constitutional crisis.",
       "It formalised Nigeria’s federal system."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://sccr.gov.ng/?page_id=119"
+    }
   ],
   [
     "hard",
@@ -4986,7 +5002,11 @@ const rows = [
     [
       "He was a pioneer of modern Nigerian historiography.",
       "He served as University of Ibadan vice-chancellor."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.cbn.gov.ng/cgi-bin/koha/opac-detail.pl?biblionumber=7026"
+    }
   ],
   [
     "hard",
@@ -5001,7 +5021,11 @@ const rows = [
     [
       "It contributed to political instability before the 1966 coup.",
       "It is also associated with the term 'Operation Wetie'."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://placng.org/i/wp-content/uploads/2020/02/PEV.pdf#page=21"
+    }
   ],
   [
     "hard",
@@ -5015,7 +5039,11 @@ const rows = [
     [
       "The declaration preceded the Nigerian Civil War.",
       "It was led by Chukwuemeka Odumegwu Ojukwu."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.uk/government/publications/nigeria-country-policy-and-information-notes/country-policy-and-information-note-separatist-groups-in-the-south-east-nigeria-april-2026-accessible"
+    }
   ],
   [
     "hard",
@@ -5031,7 +5059,11 @@ const rows = [
     [
       "He was a military officer and politician.",
       "He declared Biafra’s independence in 1967."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.gov.uk/government/publications/nigeria-country-policy-and-information-notes/country-policy-and-information-note-separatist-groups-in-the-south-east-nigeria-april-2026-accessible"
+    }
   ],
   [
     "hard",
@@ -5045,7 +5077,11 @@ const rows = [
     [
       "It is in present-day Kaduna State.",
       "The culture is known for early terracotta sculpture."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+    }
   ],
   [
     "hard",
@@ -5095,7 +5131,11 @@ const rows = [
     [
       "It honours ancestral spirits.",
       "It is observed in Yoruba communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://old.oyostate.gov.ng/wp-content/uploads/2020/10/OYO-STATE-AT-A-GLANCE-NEW.pdf#page=23"
+    }
   ],
   [
     "hard",
@@ -5109,7 +5149,11 @@ const rows = [
     [
       "It is a prestigious traditional institution.",
       "Its customs vary among Igbo communities."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://igbostudies.unn.edu.ng/wp-content/uploads/sites/56/2025/09/12-Taking-the-Ozo-Title-in-Igbo-Cultural-Area-Anthonia-Odinakachukwu-Odezulu.pdf#page=1"
+    }
   ],
   [
     "hard",
@@ -5123,7 +5167,11 @@ const rows = [
     [
       "It is associated with Kainji Dam.",
       "It is in Niger State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.esa.int/media/kainji-lake-en-377816"
+    }
   ],
   [
     "hard",
@@ -5137,7 +5185,11 @@ const rows = [
     [
       "It is in Edo State.",
       "It protects lowland rainforest habitat."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nigeriaparkservice.gov.ng/blog/2014/08/12/okomu-national-park/"
+    }
   ],
   [
     "hard",
@@ -5151,7 +5203,11 @@ const rows = [
     [
       "The theatre is in Iganmu.",
       "The city is Nigeria’s largest commercial centre."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nationaltheatre.gov.ng/ourstory"
+    }
   ],
   [
     "hard",
@@ -5184,21 +5240,21 @@ const rows = [
     [
       "He named the genre Afrobeat.",
       "The album title also matches a Chinua Achebe novel."
-    ]
-  ],
-  [
-    "hard",
-    "food",
-    "nigeria",
-    "Which traditional Tiv dish is made from pounded cocoyam leaves and is often called pounded yam of the Tiv?",
-    "Alekya",
-    [
-      "alegya"
     ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://felakuti.com/gb/about"
+    }
+  ],
+    ["Ruam Kumen", "Ruam Nahan"],
     [
       "It is associated with Benue State.",
       "It is a traditional Tiv food."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.tivheritage.com/collections/foods"
+    }
   ],
   [
     "hard",
@@ -5230,7 +5286,11 @@ const rows = [
     [
       "It was named after Governor Hugh Clifford.",
       "It introduced a limited franchise."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.electoralhub.org/resources/constitutions/"
+    }
   ],
   [
     "extreme",
@@ -5244,7 +5304,11 @@ const rows = [
     [
       "It contested elections under the Clifford Constitution.",
       "It was one of Nigeria’s earliest political parties."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.mohest.jg.gov.ng/wp-content/uploads/2024/01/Government-SS-3.pdf#page=14"
+    }
   ],
   [
     "extreme",
@@ -5258,7 +5322,11 @@ const rows = [
     [
       "He was an engineer and political activist.",
       "He helped establish the NNDP in 1923."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cbn.gov.ng/currency/Biodata/Macualey.html"
+    }
   ],
   [
     "extreme",
@@ -5273,7 +5341,11 @@ const rows = [
     [
       "It involved consultations across Nigeria.",
       "The constitution came into effect in 1951."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=85"
+    }
   ],
   [
     "extreme",
@@ -5287,7 +5359,11 @@ const rows = [
     [
       "It was named after Governor John Macpherson.",
       "It followed extensive consultations."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=85"
+    }
   ],
   [
     "extreme",
@@ -5302,7 +5378,11 @@ const rows = [
     [
       "He was a leading constitutional lawyer.",
       "The committee prepared proposals for the 1979 constitution."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=270"
+    }
   ],
   [
     "extreme",
@@ -5317,7 +5397,11 @@ const rows = [
     [
       "Nigeria adopted a republican constitution in 1963.",
       "Nnamdi Azikiwe became its first president."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "extreme",
@@ -5331,7 +5415,11 @@ const rows = [
     [
       "He handed power to the Second Republic.",
       "He was a military head of state before becoming an elected president later."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1979-october-1-alhaji-shehu-shagari-was-sworn-in-as-president/"
+    }
   ],
   [
     "extreme",
@@ -5346,7 +5434,11 @@ const rows = [
     [
       "It overthrew the Second Republic.",
       "Buhari became head of state."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://1997-2001.state.gov/background_notes/nigeria_0008_bgn.html"
+    }
   ],
   [
     "extreme",
@@ -5360,13 +5452,17 @@ const rows = [
     [
       "He held the office from 1990 to 2000.",
       "He is from Obosi in Anambra State."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ng.tzembassy.go.tz/resources/view/h-e-dr-benson-alfred-bana-tanzania-high-commissioner-visits-chief-emeka-anyaoku-gcvo-cfr-con-former-commonwealth-secretary-general"
+    }
   ],
   [
     "extreme",
     "culture",
     "nigeria",
-    "Which Nigerian art tradition is associated with the carved wooden doors and palace panels of the Yoruba kingdom of Owo?",
+    "Which Nigerian art tradition is associated with carved wooden doors and palace panels of the Yoruba kingdom of Owo?",
     "Owo woodcarving",
     [
       "owo carving"
@@ -5374,7 +5470,11 @@ const rows = [
     [
       "Owo is in Ondo State.",
       "The tradition is known for intricate relief carving."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.ajol.info/index.php/mjas/article/download/129685/119884#page=17"
+    }
   ],
   [
     "extreme",
@@ -5388,7 +5488,11 @@ const rows = [
     [
       "It rises in the Adamawa Plateau region of Cameroon.",
       "Its confluence with the Niger is at Lokoja."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://niwrmc.gov.ng/wp-content/uploads/2026/01/FINAL-Report-of-National_IWRM-and-Water_Efficiency_Plan-Nige-2.pdf#page=5"
+    }
   ],
   [
     "extreme",
@@ -5402,7 +5506,11 @@ const rows = [
     [
       "It is in the Mandara Mountains area.",
       "It was inscribed on the UNESCO World Heritage List in 1999."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://whc.unesco.org/en/list/938"
+    }
   ],
   [
     "extreme",
@@ -5417,7 +5525,11 @@ const rows = [
     [
       "It was the historic capital of the Oyo Empire.",
       "Its ruins are within Old Oyo National Park."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.si.edu/object/oyo-empire%3Asiris_sil_552036"
+    }
   ],
   [
     "extreme",
