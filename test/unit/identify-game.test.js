@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(238);
+    expect(reviewed).toHaveLength(268);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 238);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 268);
   });
 
   it('uses the verified 1998 African Championships men’s 100m champion', () => {
@@ -62,6 +62,19 @@ describe('GUESS game', () => {
     expect(question.answer).toBe('Seun Ogunkoya');
     expect(question.reviewStatus).toBe('editorially-reviewed');
     expect(question.sourceUrl).toContain('worldathletics.org');
+  });
+
+  it('uses regionally appropriate Igbo morning greeting and precise history/geography wording', () => {
+    const greeting = GUESS_QUESTIONS.find(item => item.prompt === 'Which Igbo morning greeting asks whether someone has woken up?');
+    expect(greeting.answer).toBe('Ị bọọla chi?');
+    expect(greeting.acceptedAnswers).toContain('I saala chi');
+    expect(greeting.reviewStatus).toBe('editorially-reviewed');
+    const nndp = GUESS_QUESTIONS.find(item => item.prompt === 'Which Nigerian nationalist founded the Nigerian National Democratic Party?');
+    expect(nndp.answer).toBe('Herbert Macaulay');
+    const biafra = GUESS_QUESTIONS.find(item => item.prompt === 'Which former Nigerian region did Biafra secede from in 1967?');
+    expect(biafra.answer).toBe('Eastern Region');
+    const river = GUESS_QUESTIONS.find(item => item.prompt === 'Which river forms part of the boundary between Nigeria and Niger before flowing towards Lake Chad?');
+    expect(river.answer).toBe('Komadugu Yobe');
   });
 
   it('renders clarified Eastern Region premiership and University of Ife clues', () => {
