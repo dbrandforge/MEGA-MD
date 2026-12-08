@@ -460,7 +460,7 @@ const rows = [
     "extreme",
     "landmark",
     "nigeria",
-    "Which archaeological culture in central Nigeria is famous for its remarkable terracotta sculptures?",
+    "Which archaeological site in Anambra State is associated with an ancient Igbo culture known for sophisticated bronze artefacts?",
     "Igbo-Ukwu",
     [
       "igbo ukwu"
@@ -729,8 +729,8 @@ const rows = [
       "azikiwe"
     ],
     [
-      "He was an early Yoruba musician.",
-      "This is a historical music question."
+      "He was a leading nationalist and journalist.",
+      "He became president in 1963."
     ]
   ],
   [
@@ -794,8 +794,8 @@ const rows = [
     "extreme",
     "landmark",
     "nigeria",
-    "Which ancient settlement in Niger State is known for the remarkable terracotta figures associated with an early West African culture?",
-    "Nok",
+    "Which archaeological culture of central Nigeria is famous for its remarkable terracotta sculptures?",
+    "Nok culture",
     [
       "nok culture",
       "nok settlement"
