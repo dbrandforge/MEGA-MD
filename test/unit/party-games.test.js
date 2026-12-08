@@ -371,6 +371,8 @@ describe('multiplayer party-game registration', () => {
     expect(matchFamilyFeudAnswer(question, 'JEWELRY!')).toMatchObject({ answer: 'Jewelry', points: 35, ranked: true });
     const aliasQuestion = { a: [['Mobile phone', 35], ['Radio', 25], ['Television', 18], ['Laptop', 12], ['Tablet', 10]] };
     expect(matchFamilyFeudAnswer(aliasQuestion, 'phone')).toMatchObject({ answer: 'Mobile phone', points: 35, ranked: true });
+    const tvQuestion = { a: [['Television', 35], ['Radio', 25], ['Laptop', 18], ['Phone', 12], ['Tablet', 10]] };
+    expect(matchFamilyFeudAnswer(tvQuestion, 'TV')).toMatchObject({ answer: 'Television', points: 35, ranked: true });
     const ambiguous = { a: [['Cat', 35], ['Car', 25], ['Bat', 18], ['Bag', 12], ['Hat', 10]] };
     expect(matchFamilyFeudAnswer(ambiguous, 'cap')).toBeNull();
   });
