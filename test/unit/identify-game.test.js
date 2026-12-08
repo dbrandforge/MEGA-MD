@@ -52,9 +52,9 @@ describe('GUESS game', () => {
   it('tracks question-level editorial status and source citations without bulk-clearing the seed bank', () => {
     const reviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'editorially-reviewed');
     const unreviewed = GUESS_QUESTIONS.filter(question => question.reviewStatus === 'initial-seed');
-    expect(reviewed).toHaveLength(54);
+    expect(reviewed).toHaveLength(65);
     expect(reviewed.every(question => question.sourceUrl.startsWith('https://') || question.sourceUrl.startsWith('http://'))).toBe(true);
-    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 54);
+    expect(unreviewed).toHaveLength(GUESS_QUESTIONS.length - 65);
   });
 
   it('ships more than 1,000 unique questions, with at least 200 per difficulty and a Nigeria-first mix', () => {
@@ -239,6 +239,17 @@ describe('GUESS game', () => {
       'Which wetlands in northeastern Nigeria are formed where the Hadejia and Jama’are rivers meet?',
       'Which Nigerian striker scored 37 goals for the Super Eagles in 58 appearances?',
       'Which university was founded in 1962 as the University of Ife and later renamed in honour of Obafemi Awolowo?',
+      'Which Nigerian communication satellite was launched in December 2011 as a replacement for NigComSat-1?',
+      'Which Nigerian quarter-miler set the men’s 400 metres national record of 44.17 seconds in 1987?',
+      'Which Nigerian footballer was part of Ajax’s 1995 UEFA Champions League-winning squad?',
+      'Who scored Nigeria’s winning goal in the 1996 Olympic men’s football final against Argentina?',
+      'Which Nigerian hurdler won the women’s 100 metres hurdles at the 1999 All-Africa Games?',
+      'Which weight division did Nojim Maiyegun compete in when he won Olympic bronze at Tokyo 1964?',
+      'In which Nigerian state is the village of Nok, from which the Nok culture takes its name?',
+      'Which Nok archaeological site is known for some of Nigeria’s earliest iron-smelting furnaces?',
+      'Who first discovered the Igbo-Ukwu bronzes while digging a water cistern in 1938?',
+      'Which archaeologist led the major excavations at Igbo-Ukwu from 1959 to 1960?',
+      'In which Nigerian city is Enyimba Football Club based?',
       'Which method transmits the skills related to Durbar in Kano?'
     ];
     for (const prompt of revisedPrompts) {
