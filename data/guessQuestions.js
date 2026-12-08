@@ -12,7 +12,11 @@ const rows = [
     [
       "The date is marked annually as Independence Day.",
       "It was the start of the 1960s."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "easy",
@@ -26,7 +30,11 @@ const rows = [
     [
       "It happened three years after independence.",
       "The first president was Nnamdi Azikiwe."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://fmino.gov.ng/1st-october-nigerias-history/"
+    }
   ],
   [
     "easy",
@@ -40,7 +48,11 @@ const rows = [
     [
       "It remains a major commercial centre.",
       "The federal capital moved in 1991."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -55,7 +67,11 @@ const rows = [
     [
       "He later became the first Governor-General of amalgamated Nigeria.",
       "His wife was Flora Shaw."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hanotech.co.za/nhc/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -69,7 +85,11 @@ const rows = [
     [
       "It occurred during British colonial rule.",
       "It preceded independence by 46 years."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/history/"
+    }
   ],
   [
     "easy",
@@ -84,7 +104,11 @@ const rows = [
     [
       "It flows through West Africa.",
       "Its delta is in southern Nigeria."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://foreignaffairs.gov.ng/nigeria/history-of-nigeria/"
+    }
   ],
   [
     "easy",
@@ -99,7 +123,11 @@ const rows = [
     [
       "Lokoja is in Kogi State.",
       "The confluence is a well-known Nigerian landmark."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://documents.worldbank.org/curated/en/577101468759555278/pdf/E86310PAPER.pdf#page=23"
+    }
   ],
   [
     "easy",
@@ -113,7 +141,11 @@ const rows = [
     [
       "It is part of the Atlantic Ocean.",
       "Nigeria’s coastline faces this gulf."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -127,7 +159,11 @@ const rows = [
     [
       "It shares a land border with Nigeria.",
       "Its capital is Porto-Novo."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -141,7 +177,11 @@ const rows = [
     [
       "It shares a long land border with Nigeria.",
       "The border includes the area around the Mandara Mountains."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.nigeria-manila.org/our-geography/"
+    }
   ],
   [
     "easy",
@@ -156,7 +196,11 @@ const rows = [
     [
       "It takes place in north-western Nigeria.",
       "Its UNESCO intangible heritage inscription dates to 2016."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901"
+    }
   ],
   [
     "easy",
@@ -170,7 +214,11 @@ const rows = [
     [
       "It is associated with Igbo communities.",
       "UNESCO inscribed it in 2009."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -185,7 +233,11 @@ const rows = [
     [
       "It is associated with Yoruba knowledge traditions.",
       "UNESCO inscribed it in 2008."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -200,7 +252,11 @@ const rows = [
     [
       "It combines puppetry, masquerade and storytelling.",
       "UNESCO inscribed it in 2019."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/state/nigeria-NG"
+    }
   ],
   [
     "easy",
@@ -215,7 +271,11 @@ const rows = [
     [
       "It is associated with major Muslim festivals.",
       "UNESCO inscribed it in 2024."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+    }
   ],
   [
     "easy",
@@ -229,7 +289,11 @@ const rows = [
     [
       "It was published in 1958.",
       "The story centres on Okonkwo and an Igbo community."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/"
+    }
   ],
   [
     "easy",
@@ -243,7 +307,11 @@ const rows = [
     [
       "The town is central to his best-known novel.",
       "The novel was first published in 1958."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/"
+    }
   ],
   [
     "easy",
@@ -258,7 +326,11 @@ const rows = [
     [
       "It was her debut novel.",
       "It won the Commonwealth Writers’ Prize for Best First Book in 2005."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.hachettebookgroup.com/titles/chimamanda-ngozi-adichie/purple-hibiscus/9781616202415/"
+    }
   ],
   [
     "easy",
@@ -272,7 +344,11 @@ const rows = [
     [
       "It was published in 1964.",
       "It is part of Achebe’s African Trilogy."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/node/244935"
+    }
   ],
   [
     "easy",
@@ -286,7 +362,11 @@ const rows = [
     [
       "She was a Senegalese writer, not Nigerian.",
       "The novel is a major work of African feminist literature."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://library.au.int/so-long-letter-4"
+    }
   ],
   [
     "easy",
@@ -318,7 +398,11 @@ const rows = [
     [
       "It was Nigeria’s first Olympic medal.",
       "He competed in the light-middleweight division."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.olympedia.org/athletes/4785"
+    }
   ],
   [
     "easy",
@@ -332,7 +416,11 @@ const rows = [
     [
       "He later coached Nigeria to the 2013 AFCON title.",
       "He was nicknamed the Big Boss."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://www.cafonline.com/caf-africa-cup-of-nations/news/el-gohary-and-keshi-a-feat-for-two"
+    }
   ],
   [
     "easy",
@@ -346,7 +434,11 @@ const rows = [
     [
       "It is responsible for Nigeria’s space science and technology programme.",
       "Its full name contains the words Space Research and Development."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nasrda.gov.ng/faqs/"
+    }
   ],
   [
     "easy",
@@ -361,7 +453,11 @@ const rows = [
     [
       "The agency is commonly called NiMet.",
       "It provides weather and climate services."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://nimet.gov.ng/contact"
+    }
   ],
   [
     "easy",
@@ -375,7 +471,11 @@ const rows = [
     [
       "It began as University College Ibadan in 1948.",
       "It became a full university in 1962."
-    ]
+    ],
+    {
+      "reviewStatus": "editorially-reviewed",
+      "sourceUrl": "https://ui.edu.ng/content/history"
+    }
   ],
   [
     "easy",
