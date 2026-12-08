@@ -13293,6 +13293,1131 @@ const rows = [
       "It was an important oasis on caravan routes.",
       "Its monumental ruins date largely to the Roman period."
     ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian law established the National Youth Service Corps?",
+    "Decree No. 24 of 1973",
+    [
+      "nySC decree 1973",
+      "decree 24"
+    ],
+    [
+      "The scheme was created after the Civil War.",
+      "It was introduced under Yakubu Gowon."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian decree established the Federal Road Safety Corps?",
+    "Decree No. 45 of 1988",
+    [
+      "frsc decree 45"
+    ],
+    [
+      "The Corps was created in 1988.",
+      "It is responsible for road safety administration."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian decree established NAFDAC in 1993?",
+    "Decree No. 15 of 1993",
+    [
+      "nafdac decree 15"
+    ],
+    [
+      "The agency regulates food, drugs and related products.",
+      "It was established during the Babangida administration."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian law established the Central Bank of Nigeria?",
+    "Central Bank of Nigeria Act 1958",
+    [
+      "cbn act 1958"
+    ],
+    [
+      "The bank commenced operations in 1959.",
+      "It is Nigeria’s monetary authority."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian law established the National Universities Commission?",
+    "Decree No. 1 of 1974",
+    [
+      "nuc decree 1 1974"
+    ],
+    [
+      "The commission coordinates university education.",
+      "It succeeded an advisory body created in 1962."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian head of state created the National Universities Commission as a statutory body in 1974?",
+    "Yakubu Gowon",
+    [
+      "gowon"
+    ],
+    [
+      "The NUC began as an advisory body in 1962.",
+      "The decree gave it statutory status."
+    ]
+  ],
+  [
+    "extreme",
+    "history",
+    "nigeria",
+    "Which Nigerian leader created the Federal Capital Territory in 1976?",
+    "Murtala Mohammed",
+    [
+      "murtala"
+    ],
+    [
+      "The FCT was created by Decree No. 6.",
+      "Abuja was selected as the new capital."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian river is the principal tributary of the Benue that joins it near Numan?",
+    "Gongola River",
+    [
+      "gongola"
+    ],
+    [
+      "It drains parts of north-eastern Nigeria.",
+      "It flows through Adamawa and Gombe regions."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian river system drains the Hadejia and Jama’are rivers toward Lake Chad?",
+    "Komadugu Yobe",
+    [
+      "komadugu yobe river"
+    ],
+    [
+      "It is part of the Lake Chad basin.",
+      "It flows along the Nigeria-Niger border region."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian national park contains the Wikki Warm Springs?",
+    "Yankari National Park",
+    [
+      "yankari game reserve",
+      "yankari"
+    ],
+    [
+      "The springs are a major visitor attraction.",
+      "The park is in Bauchi State."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian national park is divided into the Borgu and Zugurma sectors?",
+    "Kainji National Park",
+    [
+      "kainji"
+    ],
+    [
+      "It spans Niger and Kwara States.",
+      "It was established in 1979."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian national park includes the Oban and Okwangwo divisions?",
+    "Cross River National Park",
+    [
+      "cross river park"
+    ],
+    [
+      "It protects rainforest ecosystems.",
+      "It lies in Cross River State."
+    ]
+  ],
+  [
+    "extreme",
+    "geography",
+    "nigeria",
+    "Which Nigerian peak is the highest point in the country?",
+    "Chappal Waddi",
+    [
+      "chappal waddi"
+    ],
+    [
+      "It rises to about 2,419 metres.",
+      "It is in the Shebshi Mountains of Taraba State."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological site is associated with a canoe dated to about 8,000 years before present?",
+    "Dufuna",
+    [
+      "dufuna"
+    ],
+    [
+      "The canoe was discovered in Yobe State.",
+      "It is among the oldest known watercraft in Africa."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian archaeological site is known for sophisticated ninth-century copper-alloy casting?",
+    "Igbo-Ukwu",
+    [
+      "igbo ukwu"
+    ],
+    [
+      "The finds were discovered in 1938.",
+      "The objects include elaborate vessels and regalia."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian heritage tradition is associated with the oral corpus of 256 Odu?",
+    "Ifa divination system",
+    [
+      "ifa"
+    ],
+    [
+      "It is part of Yoruba religious knowledge.",
+      "The corpus is transmitted by trained diviners."
+    ]
+  ],
+  [
+    "extreme",
+    "culture",
+    "nigeria",
+    "Which Nigerian UNESCO heritage tradition was inscribed in 2019 and is associated with the Tiv people?",
+    "Kwagh-Hir",
+    [
+      "kwagh hir"
+    ],
+    [
+      "It combines puppetry, masks and storytelling.",
+      "It is a form of theatrical performance."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian playwright won the 2006 Nigeria Prize for Literature with Hard Ground?",
+    "Ahmed Yerima",
+    [
+      "yerima"
+    ],
+    [
+      "The prize category was drama.",
+      "The play explores conflict in the Niger Delta."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian writer won the 2018 Nigeria Prize for Literature with the play Embers?",
+    "Soji Cole",
+    [
+      "soji"
+    ],
+    [
+      "The award was in the drama category.",
+      "The play deals with violence and social conflict."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian poet won the 2022 Nigeria Prize for Literature with Nomad?",
+    "Romeo Oriogun",
+    [
+      "oriogun"
+    ],
+    [
+      "The award was in the poetry category.",
+      "The work explores migration and displacement."
+    ]
+  ],
+  [
+    "extreme",
+    "literature",
+    "nigeria",
+    "Which Nigerian playwright won the 2023 Nigeria Prize for Literature with Grit?",
+    "Obari Gomba",
+    [
+      "gomba"
+    ],
+    [
+      "The award was in the drama category.",
+      "The prize is sponsored by NLNG."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the 200 metres bronze at the 1999 World Championships?",
+    "Francis Obikwelu",
+    [
+      "obikwelu"
+    ],
+    [
+      "The championships were held in Seville.",
+      "He later represented Portugal."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won bronze in the women’s long jump at the Tokyo 2020 Olympics?",
+    "Ese Brume",
+    [
+      "brume"
+    ],
+    [
+      "The Games took place in 2021.",
+      "She jumped 6.97 metres."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian athlete won the women’s 100 metres hurdles at the 2022 World Athletics Championships?",
+    "Tobi Amusan",
+    [
+      "amusan"
+    ],
+    [
+      "The championships were held in Eugene.",
+      "She ran 12.06 seconds in the final."
+    ]
+  ],
+  [
+    "extreme",
+    "sport",
+    "nigeria",
+    "Which Nigerian football club won the CAF Champions League in both 2003 and 2004?",
+    "Enyimba",
+    [
+      "enyimba international"
+    ],
+    [
+      "The club is based in Aba.",
+      "It became the first Nigerian club to win the competition."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which mathematician proved that the continuum hypothesis is independent of the standard Zermelo-Fraenkel axioms, assuming consistency?",
+    "Paul Cohen",
+    [
+      "cohen"
+    ],
+    [
+      "He developed the method of forcing.",
+      "He received the Fields Medal in 1966."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which mathematician introduced the concept of a Hilbert space?",
+    "David Hilbert",
+    [
+      "hilbert"
+    ],
+    [
+      "The concept generalises Euclidean space.",
+      "It is fundamental in functional analysis and quantum mechanics."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which mathematician proved the prime number theorem independently with Jacques Hadamard?",
+    "Charles-Jean de la Vallée Poussin",
+    [
+      "de la vallee poussin"
+    ],
+    [
+      "The theorem describes the asymptotic distribution of primes.",
+      "The proof appeared in 1896."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which mathematician introduced the notation for the integral sign still used today?",
+    "Gottfried Wilhelm Leibniz",
+    [
+      "leibniz"
+    ],
+    [
+      "He developed calculus independently of Newton.",
+      "The elongated S represents the Latin summa."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist formulated the Dirac equation?",
+    "Paul Dirac",
+    [
+      "dirac"
+    ],
+    [
+      "It combines quantum mechanics and special relativity.",
+      "It predicted the existence of antimatter."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist proposed the exclusion principle?",
+    "Wolfgang Pauli",
+    [
+      "pauli"
+    ],
+    [
+      "It explains the structure of electron shells.",
+      "He received the 1945 Nobel Prize in Physics."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist discovered the cosmic microwave background radiation with Robert Wilson?",
+    "Arno Penzias",
+    [
+      "penzias"
+    ],
+    [
+      "The discovery was made in 1964.",
+      "They shared the 1978 Nobel Prize in Physics."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which astronomer first measured the parallax of a star successfully?",
+    "Friedrich Bessel",
+    [
+      "bessel"
+    ],
+    [
+      "He measured the parallax of 61 Cygni in 1838.",
+      "The measurement provided direct evidence of stellar distances."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which astronomer discovered Pluto in 1930?",
+    "Clyde Tombaugh",
+    [
+      "tombaugh"
+    ],
+    [
+      "He worked at Lowell Observatory.",
+      "Pluto was reclassified as a dwarf planet in 2006."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which astronomer proposed the existence of a ninth planet beyond Neptune, leading to the search that found Pluto?",
+    "Percival Lowell",
+    [
+      "lowell"
+    ],
+    [
+      "He founded the observatory where Pluto was discovered.",
+      "His calculations motivated the search."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which chemist developed the periodic table and predicted the properties of undiscovered elements?",
+    "Dmitri Mendeleev",
+    [
+      "mendeleev"
+    ],
+    [
+      "He published an early periodic table in 1869.",
+      "He left gaps for elements not yet identified."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which chemist discovered the elements polonium and radium with Pierre Curie?",
+    "Marie Curie",
+    [
+      "curie",
+      "marie sklodowska curie"
+    ],
+    [
+      "She won Nobel Prizes in two scientific fields.",
+      "Her work helped establish the science of radioactivity."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which chemist proposed the theory of chemical structure and valence?",
+    "August Kekulé",
+    [
+      "kekule"
+    ],
+    [
+      "He proposed the ring structure of benzene.",
+      "His work shaped structural organic chemistry."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist first isolated insulin for therapeutic use with Charles Best?",
+    "Frederick Banting",
+    [
+      "banting"
+    ],
+    [
+      "The work took place at the University of Toronto.",
+      "He shared the 1923 Nobel Prize in Physiology or Medicine."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist discovered the bacterium responsible for tuberculosis?",
+    "Robert Koch",
+    [
+      "koch"
+    ],
+    [
+      "He announced the discovery in 1882.",
+      "The bacterium is now called Mycobacterium tuberculosis."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist discovered the causative agent of cholera?",
+    "Filippo Pacini",
+    [
+      "pacini"
+    ],
+    [
+      "He identified the organism in 1854.",
+      "Robert Koch later independently described it."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist developed the first vaccine against rabies?",
+    "Louis Pasteur",
+    [
+      "pasteur"
+    ],
+    [
+      "The first human treatment was given in 1885.",
+      "His work helped establish microbiology."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist developed the first successful smallpox vaccine?",
+    "Edward Jenner",
+    [
+      "jenner"
+    ],
+    [
+      "He used material from cowpox lesions.",
+      "His vaccination work began in 1796."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist proposed the endosymbiotic theory for the origin of eukaryotic organelles in modern biology?",
+    "Lynn Margulis",
+    [
+      "margulis"
+    ],
+    [
+      "The theory explains the origin of mitochondria and chloroplasts.",
+      "She published a major formulation in 1967."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which scientist discovered the structure of the ribosome using X-ray crystallography?",
+    "Ada Yonath",
+    [
+      "yonath"
+    ],
+    [
+      "She shared the 2009 Nobel Prize in Chemistry.",
+      "Her work helped reveal how antibiotics interact with ribosomes."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist developed the theory of general relativity?",
+    "Albert Einstein",
+    [
+      "einstein"
+    ],
+    [
+      "It was published in its final form in 1915.",
+      "It describes gravity as the curvature of spacetime."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist proposed the wave equation of quantum mechanics?",
+    "Erwin Schrödinger",
+    [
+      "schrodinger"
+    ],
+    [
+      "He published it in 1926.",
+      "The equation describes the evolution of a quantum state."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist introduced the concept of complementarity in quantum mechanics?",
+    "Niels Bohr",
+    [
+      "bohr"
+    ],
+    [
+      "It concerns the wave and particle descriptions of quantum objects.",
+      "He developed the Copenhagen interpretation."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which physicist discovered the law of electromagnetic induction?",
+    "Michael Faraday",
+    [
+      "faraday"
+    ],
+    [
+      "The discovery was made in 1831.",
+      "It is the basis of electric generators and transformers."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which mathematician developed the first widely recognised algorithm intended for a machine?",
+    "Ada Lovelace",
+    [
+      "lovelace"
+    ],
+    [
+      "She wrote notes on Babbage’s Analytical Engine.",
+      "Her notes included a method for calculating Bernoulli numbers."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which computer scientist proposed the concept of a universal Turing machine?",
+    "Alan Turing",
+    [
+      "turing"
+    ],
+    [
+      "The concept was described in 1936.",
+      "It formalised the idea of general computation."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which computer scientist introduced the term software engineering at a 1968 NATO conference?",
+    "Friedrich Bauer",
+    [
+      "bauer"
+    ],
+    [
+      "The conference addressed the software crisis.",
+      "He was a German computer scientist."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which programming language was designed by Niklaus Wirth and named after a French mathematician?",
+    "Pascal",
+    [
+      "pascal"
+    ],
+    [
+      "It was designed as a teaching language.",
+      "The mathematician was Blaise Pascal."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Abyssinia?",
+    "Ethiopia",
+    [
+      "ethiopia"
+    ],
+    [
+      "The historical name was used widely in European sources.",
+      "It is one of the world’s oldest continuously existing states."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Burma?",
+    "Myanmar",
+    [
+      "myanmar"
+    ],
+    [
+      "The official English name changed in 1989.",
+      "Its largest city is Yangon."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Siam?",
+    "Thailand",
+    [
+      "thailand"
+    ],
+    [
+      "The name changed in 1939, with a later return and change.",
+      "Its capital is Bangkok."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as the Dutch East Indies?",
+    "Indonesia",
+    [
+      "indonesia"
+    ],
+    [
+      "It became independent after the Second World War.",
+      "Its capital region is Jakarta."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Dahomey?",
+    "Benin",
+    [
+      "republic of benin"
+    ],
+    [
+      "The name changed in 1975.",
+      "Its capital is Porto-Novo."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Bechuanaland?",
+    "Botswana",
+    [
+      "botswana"
+    ],
+    [
+      "It became independent in 1966.",
+      "Its capital is Gaborone."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Nyasaland?",
+    "Malawi",
+    [
+      "malawi"
+    ],
+    [
+      "It became independent in 1964.",
+      "Its capital is Lilongwe."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Northern Rhodesia?",
+    "Zambia",
+    [
+      "zambia"
+    ],
+    [
+      "It became independent in 1964.",
+      "Its capital is Lusaka."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Southern Rhodesia?",
+    "Zimbabwe",
+    [
+      "zimbabwe"
+    ],
+    [
+      "It became independent in 1980.",
+      "Its capital is Harare."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as Tanganyika before its union with Zanzibar?",
+    "Tanzania",
+    [
+      "united republic of tanzania"
+    ],
+    [
+      "The union took place in 1964.",
+      "Its capital is Dodoma."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as the Gold Coast?",
+    "Ghana",
+    [
+      "ghana"
+    ],
+    [
+      "It became independent in 1957.",
+      "Its capital is Accra."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as French Somaliland?",
+    "Djibouti",
+    [
+      "djibouti"
+    ],
+    [
+      "It became independent in 1977.",
+      "Its capital shares the country’s name."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as the Belgian Congo?",
+    "Democratic Republic of the Congo",
+    [
+      "drc",
+      "congo kinshasa"
+    ],
+    [
+      "It became independent in 1960.",
+      "Its capital is Kinshasa."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which country was formerly known as the Kingdom of Serbs, Croats and Slovenes?",
+    "Yugoslavia",
+    [
+      "yugoslavia"
+    ],
+    [
+      "The name changed in 1929.",
+      "The state later broke apart in the 1990s."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which treaty formally ended the state of war between Germany and the Allied Powers after World War I?",
+    "Treaty of Versailles",
+    [
+      "versailles"
+    ],
+    [
+      "It was signed in 1919.",
+      "It imposed territorial and military terms on Germany."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which treaty established the European Economic Community in 1957?",
+    "Treaty of Rome",
+    [
+      "rome treaty"
+    ],
+    [
+      "It was signed by six founding states.",
+      "It created a common market framework."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which treaty created the European Union in 1993?",
+    "Maastricht Treaty",
+    [
+      "treaty on european union"
+    ],
+    [
+      "It was signed in 1992.",
+      "It entered into force in 1993."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which agreement established the World Trade Organization in 1995?",
+    "Marrakesh Agreement",
+    [
+      "marrakesh agreement establishing the wto"
+    ],
+    [
+      "It was signed in 1994.",
+      "It concluded the Uruguay Round of trade negotiations."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which international agreement established the International Criminal Court?",
+    "Rome Statute",
+    [
+      "rome statute of the international criminal court"
+    ],
+    [
+      "It was adopted in 1998.",
+      "The Court began operating in 2002."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which convention is the principal international treaty on biological diversity?",
+    "Convention on Biological Diversity",
+    [
+      "cbd"
+    ],
+    [
+      "It was opened for signature at the 1992 Rio Earth Summit.",
+      "It entered into force in 1993."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which international agreement aims to limit global warming to well below 2 degrees Celsius?",
+    "Paris Agreement",
+    [
+      "paris climate agreement"
+    ],
+    [
+      "It was adopted in 2015.",
+      "It is part of the UN climate framework."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which international treaty established the legal framework for the law of the sea?",
+    "United Nations Convention on the Law of the Sea",
+    [
+      "unclos",
+      "law of the sea convention"
+    ],
+    [
+      "It was adopted in 1982.",
+      "It entered into force in 1994."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which organisation publishes the annual Human Development Report?",
+    "United Nations Development Programme",
+    [
+      "undp"
+    ],
+    [
+      "The report includes the Human Development Index.",
+      "The first report appeared in 1990."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which organisation administers the International System of Units through the General Conference on Weights and Measures?",
+    "BIPM",
+    [
+      "international bureau of weights and measures"
+    ],
+    [
+      "Its headquarters are in Sèvres, France.",
+      "The acronym comes from its French name."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which organisation maintains the International Union of Pure and Applied Chemistry nomenclature standards?",
+    "IUPAC",
+    [
+      "iupac"
+    ],
+    [
+      "It standardises chemical naming and terminology.",
+      "Its name includes Pure and Applied Chemistry."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which organisation awards the Abel Prize in mathematics?",
+    "Norwegian Academy of Science and Letters",
+    [
+      "norwegian academy of science and letters"
+    ],
+    [
+      "The prize was established in 2002.",
+      "It is named after mathematician Niels Henrik Abel."
+    ]
+  ],
+  [
+    "extreme",
+    "international",
+    "international",
+    "Which organisation awards the Fields Medal?",
+    "International Mathematical Union",
+    [
+      "imu"
+    ],
+    [
+      "The medals are awarded every four years.",
+      "They recognise outstanding mathematical achievement by younger mathematicians."
+    ]
   ]
 ];
 
