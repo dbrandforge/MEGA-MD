@@ -68,7 +68,10 @@ async function getSession(chatId, { allowResume = false } = {}) {
 async function saveGameState(chatId, key, value) {
     if (!await store.saveSettingVerified(chatId, key, value)) throw new Error(`Hot Seat state (${key}) could not be persisted.`);
 }
-async function saveSession(chatId, session) { await saveGameState(chatId, HOTSEAT_KEY, session); }
+async function saveSession(chatId, session) {
+    if (session && typeof session === 'object') session.lastActivity = Date.now();
+    await saveGameState(chatId, HOTSEAT_KEY, session);
+}
 async function clearSession(chatId) { await saveGameState(chatId, HOTSEAT_KEY, null); }
 function getMentions(message) {
     const context = message?.message?.extendedTextMessage?.contextInfo
