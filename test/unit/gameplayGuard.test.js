@@ -55,13 +55,13 @@ describe('gameplay-aware AI protection', () => {
         const now = Date.now();
         expect(hasActiveGameplayState({
             hotseat: { status: 'active', startedAt: now - 1000 },
-            wyr: { player: { expiresAt: now + 60_000 } }
+            wyr: { player: { expiresAt: now + 60_000, updatedAt: now - 1000 } }
         }, now)).toBe(true);
         expect(hasActiveGameplayState({
             tod: { player: { status: 'active', lastActivity: now - 1000 } }
         }, now)).toBe(true);
         expect(hasActiveGameplayState({
-            basket: { player: { questionMessageId: 'q1', updatedAt: now - 1000 } }
+            basket: { player: { questionMessageId: 'q1', currentDare: 'fresh dare', updatedAt: now - 1000 } }
         }, now)).toBe(true);
         expect(hasActiveGameplayState({}, now)).toBe(false);
     });
