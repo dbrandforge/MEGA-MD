@@ -106,4 +106,21 @@ describe('.mute timed group persistence', () => {
             { quoted: taggedMessage }
         );
     });
+
+    it('accepts a typed phone number for an individual soft mute', async () => {
+        const target = '2348012345678@s.whatsapp.net';
+        const sock = {
+            sendMessage: vi.fn(async () => {}),
+            groupMetadata: vi.fn(async () => ({ participants: [{ id: target, phoneNumber: target, admin: null }] }))
+        };
+        const typedMessage = {
+            key: { remoteJid: GROUP },
+            message: { conversation: '.mute 08012345678 15m' }
+        };
+
+        await mute.handler(sock, typedMessage, ['08012345678', '15m'], { chatId: GROUP, channelInfo: {} });
+
+        expect(mocks.softMuteUser).toHaveBeenCalledWith(sock, GROUP, target, 900000);
+    });
+
 });
