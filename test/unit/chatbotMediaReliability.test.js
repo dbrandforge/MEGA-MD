@@ -93,6 +93,8 @@ describe('zero-cost Groq media provider', () => {
     beforeEach(() => {
         settings.clear();
         axiosPost.mockReset();
+        addressGate.mockReset();
+        identityMatch.mockReset();
         vi.useRealTimers();
     });
 
