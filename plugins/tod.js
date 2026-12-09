@@ -29,6 +29,11 @@ export async function hasActiveTodSession(chatId, userId, sock = global.__forgeS
     for (const session of Object.values(sessions)) {
         if (session.status === 'paused' && Date.now() >= Number(session.recoveryDeadlineAt || 0)) continue;
         if (!['active', 'choosing_mode', 'paused'].includes(session.status)) continue;
+        if (session.status === 'active') {
+            const lastActivity = Number(session.lastActivity);
+            if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > Date.now()
+                || Date.now() - lastActivity >= TIMEOUT_MS) continue;
+        }
         for (const player of session.players || []) if (await sameWhatsAppUser(sock, player, userId)) return true;
         for (const [archivedPlayer, archive] of Object.entries(session.recoveryArchives || {})) {
             if (Number(archive.recoveryDeadlineAt) > Date.now() && await sameWhatsAppUser(sock, archivedPlayer, userId)) return true;
@@ -335,7 +340,7 @@ export default {
             if (!active.length) {
                 return sock.sendMessage(chatId, { text: 'You do not have an active Truth or Dare session to end.', ...channelInfo }, { quoted: message });
             }
-            for (const session of active) {
+            for (const session of freshActive) {
                 session.status = 'ended';
                 session.endedAt = Date.now();
                 session.endedBy = senderId;
@@ -551,8 +556,21 @@ export async function replaceTodPlayer(sock, chatId, removedId, replacementId) {
 export async function resumeTodSessions(sock, chatId) {
     if (!isFeatureGroup(chatId)) return 0;
     const sessions = await getSessions(chatId, { allowResume: true });
+    const now = Date.now();
     const active = Object.values(sessions).filter(session => session?.status === 'active');
-    if (!active.length) return 0;
+    for (const session of active) {
+        const lastActivity = Number(session.lastActivity);
+        if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now
+            || now - lastActivity >= TIMEOUT_MS) {
+            await endSession(sock, chatId, session, 'timeout');
+        }
+    }
+    const freshActive = active.filter(session => {
+        const lastActivity = Number(session.lastActivity);
+        return Number.isFinite(lastActivity) && lastActivity > 0 && lastActivity <= now
+            && now - lastActivity < TIMEOUT_MS;
+    });
+    if (!freshActive.length) return 0;
     const access = await isGameAllowed(chatId, 'tod');
     if (!access.ok) return 0;
     await saveSessions(chatId, sessions);
