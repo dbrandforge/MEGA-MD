@@ -188,7 +188,8 @@ export default {
       if (!challenge || challenge.expiresAt <= now) { delete sessions.challenges[id]; dirty = true; }
     }
     for (const match of Object.values(sessions.matches)) {
-      if (match.status === 'active' && match.updatedAt && now - match.updatedAt > 48 * 60 * 60 * 1000) {
+      const lastActivityAt = Number(match.updatedAt || match.createdAt);
+      if (match.status === 'active' && (!Number.isFinite(lastActivityAt) || lastActivityAt <= 0 || lastActivityAt > now || now - lastActivityAt > 48 * 60 * 60 * 1000)) {
         match.status = 'finished'; match.result = 'inactive-timeout'; match.endedAt = now; dirty = true;
       }
     }
