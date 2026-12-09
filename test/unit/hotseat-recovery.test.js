@@ -111,7 +111,7 @@ describe('Hot Seat question limits and recovery', () => {
 
     expect(await resumeHotSeatSession(sock, chatId)).toBe(0);
     expect(state.hotseatSession).toBeNull();
-    expect(sock.sendMessage).not.toHaveBeenCalled();
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('start time was invalid'))).toBe(true);
   });
 
   it('restores the original Hot Seat player with the same question and count', async () => {
