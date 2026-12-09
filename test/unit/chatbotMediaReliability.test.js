@@ -56,7 +56,7 @@ describe('zero-cost Groq media provider', () => {
         const message = {
             key: { remoteJid: 'media-group@g.us' },
             message: {
-                audioMessage: { ptt: true },
+                audioMessage: { ptt: true, contextInfo: {} },
                 messageContextInfo: { mentionedJid: [botJid] }
             }
         };
