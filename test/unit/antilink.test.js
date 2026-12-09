@@ -1,14 +1,19 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-    saveSettingVerified: vi.fn(async () => true)
+    saveSettingVerified: vi.fn(async () => true),
+    getSettingResult: vi.fn(async () => ({ ok: true, found: true, value: { enabled: true, action: 'delete' } })),
+    isOwnerOrSudo: vi.fn(async () => false),
+    isAdmin: vi.fn(async () => ({ metadataVerified: true, isSenderAdmin: false }))
 }));
 
 vi.mock('../../lib/lightweight_store.js', () => ({
-    default: { saveSettingVerified: mocks.saveSettingVerified }
+    default: { saveSettingVerified: mocks.saveSettingVerified, getSettingResult: mocks.getSettingResult }
 }));
+vi.mock('../../lib/isOwner.js', () => ({ default: mocks.isOwnerOrSudo }));
+vi.mock('../../lib/isAdmin.js', () => ({ default: mocks.isAdmin }));
 
-import antilink from '../../plugins/antilink.js';
+import antilink, { handleLinkDetection } from '../../plugins/antilink.js';
 import { detectLinkType } from '../../lib/linkDetection.js';
 
 const GROUP = '120363000000000001@g.us';
@@ -83,6 +88,53 @@ describe('antilink persistence feedback', () => {
         );
         expect(sent.at(-1).content.text).toContain('Antilink disabled');
     });
+
+    it('does not delete ordinary prose matching the production false-positive report', async () => {
+        const sock = { sendMessage: vi.fn(async () => ({})) };
+        const message = {
+            key: {
+                id: 'false-positive-regression',
+                remoteJid: GROUP,
+                participant: '2348012345678@s.whatsapp.net'
+            },
+            message: { conversation: "Omoh bot fast past Render ooo Render hasn't finished printing the message before the bot deleted it..." }
+        };
+
+        const result = await handleLinkDetection(
+            sock,
+            GROUP,
+            message,
+            "omoh bot fast past render ooo render hasn't finished printing the message before the bot deleted it...",
+            '2348012345678@s.whatsapp.net'
+        );
+
+        expect(result).toBeUndefined();
+        expect(sock.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('does not delete the recovered sneaky-link conversational phrase', async () => {
+        const sock = { sendMessage: vi.fn(async () => ({})) };
+        const message = {
+            key: {
+                id: 'sneaky-link-regression',
+                remoteJid: GROUP,
+                participant: '2348012345678@s.whatsapp.net'
+            },
+            message: { conversation: 'I get sneaky link wey dey remit on a normal like better fundz oh. All.of us dey same WhatsApp gc.' }
+        };
+
+        const result = await handleLinkDetection(
+            sock,
+            GROUP,
+            message,
+            message.message.conversation.toLowerCase(),
+            '2348012345678@s.whatsapp.net'
+        );
+
+        expect(result).toBeUndefined();
+        expect(sock.sendMessage).not.toHaveBeenCalled();
+    });
+
 });
 
 
@@ -91,6 +143,7 @@ describe('public-suffix-aware anti-link detection', () => {
         ['ordinary word', 'link', null],
         ['relationship phrase', 'I have a sneaky link wey dey remit', null],
         ['recovered message false positive', 'Ok the guy on the ss wants relationship and me no dey do relationship. And I get sneaky link wey dey remit on a normal like better fundz oh. All.of us dey same WhatsApp gc.', null],
+        ['production Render status phrase', "Omoh bot fast past Render ooo Render hasn't finished printing the message before the bot deleted it...", null],
         ['dotted phrase with invalid suffix', 'friend.enemy', null],
         ['spoken dot phrase', 'friend dot enemy', null],
         ['email address', 'Contact me at person@gmail.com', null],
