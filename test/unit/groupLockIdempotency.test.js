@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGroupInFlightGuard } from '../../plugins/grouplock.js';
+import { createGroupInFlightGuard, isGroupSettingRateLimitError } from '../../plugins/grouplock.js';
 
 describe('GroupLock in-flight guards', () => {
   it('skips overlapping work for the same group while allowing other groups', async () => {
@@ -18,6 +18,14 @@ describe('GroupLock in-flight guards', () => {
 
     releaseFirst('completed');
     await expect(first).resolves.toBe('completed');
+  });
+
+
+  it('recognizes WhatsApp group-setting rate limits so scheduled retries can back off', () => {
+    expect(isGroupSettingRateLimitError({ message: 'rate-overlimit' })).toBe(true);
+    expect(isGroupSettingRateLimitError({ response: { status: 429 } })).toBe(true);
+    expect(isGroupSettingRateLimitError({ statusCode: 429 })).toBe(true);
+    expect(isGroupSettingRateLimitError(new Error('temporary connection failure'))).toBe(false);
   });
 
   it('releases the group guard after an operation rejects', async () => {
