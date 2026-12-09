@@ -286,6 +286,7 @@ function armRoundTimer(sock, chatId, game) {
   const existing = roundTimers.get(chatId);
   if (existing) clearTimeout(existing);
   const token = game.roundToken;
+  const allowedRoundTokens = new Set([token]);
   if (Number(game.noParticipationExpiresAt) > 0) {
     const expiresAt = Number(game.noParticipationExpiresAt);
     const timer = scheduleGameSessionCallback(sock, async () => {
@@ -299,7 +300,7 @@ function armRoundTimer(sock, chatId, game) {
     }, Math.max(0, expiresAt - Date.now()), {
       isCurrent: async () => {
         const latest = await readGame(chatId);
-        return Boolean(latest && latest.roundToken === token && (
+        return Boolean(latest && allowedRoundTokens.has(latest.roundToken) && (
           (latest.status === 'active' && Number(latest.noParticipationExpiresAt) === expiresAt)
           || (latest.status === 'finished' && latest.finishReason === 'no-participation')
         ));
@@ -333,12 +334,14 @@ function armRoundTimer(sock, chatId, game) {
         return;
       }
       latest.questionIndex += 1;
-      await postNextQuestion(sock, chatId, latest);
+      const nextRoundToken = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      allowedRoundTokens.add(nextRoundToken);
+      await postNextQuestion(sock, chatId, latest, undefined, nextRoundToken);
     });
   }, Math.max(0, game.closesAt - Date.now()), {
     isCurrent: async () => {
       const latest = await readGame(chatId);
-      return Boolean(latest && latest.roundToken === token && (
+      return Boolean(latest && allowedRoundTokens.has(latest.roundToken) && (
         latest.status === 'active' || (latest.status === 'finished' && latest.finishReason === 'completed')
       ));
     },
