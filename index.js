@@ -15,6 +15,7 @@ import { smsg } from './lib/myfunc.js';
 import { rotateGameSessionRuntime } from './lib/gameSessionRuntime.js';
 import { compileAll } from './lib/compile.js';
 import makeWASocket, { BufferJSON, proto, useMultiFileAuthState, DisconnectReason, fetchLatestWaWebVersion, Browsers, jidDecode, jidNormalizedUser, makeCacheableSignalKeyStore, delay } from '@whiskeysockets/baileys';
+import { createWaWebVersionResolver } from './lib/waWebVersion.js';
 import NodeCache from 'node-cache';
 import pino from 'pino';
 import config from './config.js';
@@ -599,16 +600,14 @@ async function initializeSession() {
 server.listen(PORT, () => {
     printLog('success', `Server listening on port ${PORT}`);
 });
+const resolveWaWebVersion = createWaWebVersionResolver({
+    fetchVersion: fetchLatestWaWebVersion,
+    log: (level, message) => printLog(level, message),
+    cooldownMs: 60000,
+});
 async function startQasimDev() {
     try {
-        const versionResult = await fetchLatestWaWebVersion();
-        if (!versionResult.isLatest) {
-            const reason = versionResult.error?.message || 'WhatsApp Web client revision could not be read';
-            printLog('error', `[WhatsApp Version] Live version lookup failed; refusing stale Baileys fallback: ${reason}`);
-            throw new Error(`Live WhatsApp Web version lookup failed: ${reason}`);
-        }
-        const { version } = versionResult;
-        printLog('info', `[WhatsApp Version] Using live WhatsApp Web revision ${version.join('.')}`);
+        const version = await resolveWaWebVersion();
         ensureSessionDirectory();
         await delay(1000);
         const { state, saveCreds } = await useMultiFileAuthState(`./session`);
@@ -1319,7 +1318,13 @@ async function startQasimDev() {
                     printLog('error', `WhatsApp authentication rejected (status ${statusCode}). Session files preserved; automatic reconnect paused pending controlled relink.`);
                     return;
                 }
-                scheduleReconnect(5000, { reason: `connection closed (status ${statusCode ?? 'unknown'})` });
+                // A 405 means WhatsApp rejected the advertised client revision.
+                // Back off before refreshing the live revision; never erase auth state.
+                const versionRejected = Number(statusCode) === 405;
+                if (versionRejected) {
+                    printLog('warning', '[WhatsApp Version] Server rejected the advertised client revision (405); refreshing after a controlled backoff. Auth state remains untouched.');
+                }
+                scheduleReconnect(versionRejected ? 60000 : 5000, { reason: versionRejected ? 'WhatsApp client revision rejected (405)' : `connection closed (status ${statusCode ?? 'unknown'})` });
             }
         });
         QasimDev.ev.on('call', async (calls) => {
