@@ -29,6 +29,11 @@ export async function hasActiveTodSession(chatId, userId, sock = global.__forgeS
     for (const session of Object.values(sessions)) {
         if (session.status === 'paused' && Date.now() >= Number(session.recoveryDeadlineAt || 0)) continue;
         if (!['active', 'choosing_mode', 'paused'].includes(session.status)) continue;
+        if (session.status === 'active') {
+            const lastActivity = Number(session.lastActivity);
+            if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > Date.now()
+                || Date.now() - lastActivity >= TIMEOUT_MS) continue;
+        }
         for (const player of session.players || []) if (await sameWhatsAppUser(sock, player, userId)) return true;
         for (const [archivedPlayer, archive] of Object.entries(session.recoveryArchives || {})) {
             if (Number(archive.recoveryDeadlineAt) > Date.now() && await sameWhatsAppUser(sock, archivedPlayer, userId)) return true;
@@ -89,8 +94,11 @@ export async function isTodVoiceSubmissionExpected(chatId, senderId, sock = glob
     if (!chatId?.endsWith('@g.us') || !senderId) return false;
     const sessions = await getSessions(chatId);
     for (const candidate of Object.values(sessions)) {
-        if (candidate.status !== 'active' || candidate.currentType !== 'dare'
-            || getTodDareResponseType(candidate.currentPrompt) !== 'voice' || !candidate.waitingFor) continue;
+        const lastActivity = Number(candidate.lastActivity);
+        if (candidate.status !== 'active' || !Number.isFinite(lastActivity) || lastActivity <= 0
+            || lastActivity > Date.now() || Date.now() - lastActivity >= TIMEOUT_MS
+            || candidate.currentType !== 'dare' || getTodDareResponseType(candidate.currentPrompt) !== 'voice'
+            || !candidate.waitingFor) continue;
         if (await sameWhatsAppUser(sock, candidate.waitingFor, senderId)) return true;
     }
     return false;
@@ -103,7 +111,7 @@ function getPatternType(round) {
     return ((round - 1) % 3 === 2) ? 'dare' : 'truth';
 }
 
-async function endSession(sock, chatId, session, reason = 'ended') {
+async function endSession(sock, chatId, session, reason = 'ended', timedOutAt = Date.now()) {
     const sessions = await getSessions(chatId);
     const stored = sessions[session.id];
     if (stored) {
@@ -111,7 +119,7 @@ async function endSession(sock, chatId, session, reason = 'ended') {
             stored.status = 'paused';
             stored.pauseReason = 'inactivity';
             stored.removedPlayer = stored.waitingFor || stored.currentAnswerer || null;
-            stored.removedAt = Date.now();
+            stored.removedAt = Number(timedOutAt);
             stored.recoveryDeadlineAt = stored.removedAt + RECOVERY_WINDOW_MS;
             stored.warningSent = false;
         } else {
@@ -125,6 +133,39 @@ async function endSession(sock, chatId, session, reason = 'ended') {
         : `🛑 *Truth or Dare session ended*\n\n${session.players.map(mention).join(' & ')}`;
     if (reason === 'manual') text += `\n\nEnded by a player.`;
     await sock.sendMessage(chatId, { text, mentions: session.players });
+}
+
+async function expireInactiveTodSession(sock, chatId, session, now = Date.now()) {
+    const lastActivity = Number(session?.lastActivity);
+    const sessions = await getSessions(chatId);
+    const stored = sessions[session?.id];
+    if (!stored || stored.status !== 'active') return false;
+    if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now) {
+        stored.status = 'ended';
+        stored.pauseReason = 'invalid-legacy-session';
+        stored.endedAt = now;
+        await saveSessions(chatId, sessions);
+        await sock.sendMessage(chatId, {
+            text: '⌛ An old Truth or Dare session with no valid activity timestamp was closed instead of being restored.',
+            mentions: stored.players || []
+        });
+        return true;
+    }
+    const timeoutAt = lastActivity + TIMEOUT_MS;
+    if (now < timeoutAt) return false;
+    if (timeoutAt + RECOVERY_WINDOW_MS <= now) {
+        stored.status = 'ended';
+        stored.pauseReason = 'inactivity-recovery-expired';
+        stored.endedAt = now;
+        await saveSessions(chatId, sessions);
+        await sock.sendMessage(chatId, {
+            text: '⌛ An inactive Truth or Dare session and its 15-minute recovery window have both expired. Start a new session when ready.',
+            mentions: stored.players || []
+        });
+    } else {
+        await endSession(sock, chatId, stored, 'timeout', timeoutAt);
+    }
+    return true;
 }
 
 async function startRound(sock, chatId, session) {
@@ -249,6 +290,7 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
         return null;
     })();
     if (!session) return false;
+    if (await expireInactiveTodSession(sock, chatId, session)) return true;
     if (session.advancing) return true;
 
     const validation = validateTodSubmission(session, options.message, options.text);
@@ -335,7 +377,7 @@ export default {
             if (!active.length) {
                 return sock.sendMessage(chatId, { text: 'You do not have an active Truth or Dare session to end.', ...channelInfo }, { quoted: message });
             }
-            for (const session of active) {
+            for (const session of freshActive) {
                 session.status = 'ended';
                 session.endedAt = Date.now();
                 session.endedBy = senderId;
@@ -551,8 +593,17 @@ export async function replaceTodPlayer(sock, chatId, removedId, replacementId) {
 export async function resumeTodSessions(sock, chatId) {
     if (!isFeatureGroup(chatId)) return 0;
     const sessions = await getSessions(chatId, { allowResume: true });
+    const now = Date.now();
     const active = Object.values(sessions).filter(session => session?.status === 'active');
-    if (!active.length) return 0;
+    for (const session of active) {
+        await expireInactiveTodSession(sock, chatId, session, now);
+    }
+    const freshActive = active.filter(session => {
+        const lastActivity = Number(session.lastActivity);
+        return Number.isFinite(lastActivity) && lastActivity > 0 && lastActivity <= now
+            && now - lastActivity < TIMEOUT_MS;
+    });
+    if (!freshActive.length) return 0;
     const access = await isGameAllowed(chatId, 'tod');
     if (!access.ok) return 0;
     await saveSessions(chatId, sessions);
@@ -597,11 +648,13 @@ export async function checkTodTimeouts(sock, chatId) {
     const now = Date.now();
     for (const session of Object.values(sessions)) {
         if (session.status !== 'active') continue;
-        const inactive = now - (session.lastActivity || 0);
-        if (inactive >= TIMEOUT_MS) {
-            await endSession(sock, chatId, session, 'timeout');
+        const lastActivity = Number(session.lastActivity);
+        if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now
+            || now - lastActivity >= TIMEOUT_MS) {
+            await expireInactiveTodSession(sock, chatId, session, now);
             continue;
         }
+        const inactive = now - lastActivity;
         if (inactive >= WARNING_MS && !session.warningSent) {
             session.warningSent = true;
             await saveSessions(chatId, sessions);

@@ -21,7 +21,7 @@ vi.mock('../../lib/whatsappIdentity.js', () => ({
   sameWhatsAppUser: vi.fn(async (_sock, a, b) => a === b)
 }));
 
-import pickYourSinPlugin, { beginPickYourSinSession, handlePickYourSinMessage, resetPickYourSinDailyCount, recoverPickYourSinPlayer, replacePickYourSinPlayer } from '../../plugins/pick-your-sin.js';
+import pickYourSinPlugin, { beginPickYourSinSession, handlePickYourSinMessage, resetPickYourSinDailyCount, recoverPickYourSinPlayer, replacePickYourSinPlayer, resumePickYourSinSessions } from '../../plugins/pick-your-sin.js';
 
 const chatId = '120363000000000000@g.us';
 const goodTruthAnswer = 'I remember that moment clearly because it happened after our first date and changed how I felt.';
@@ -37,6 +37,78 @@ describe('Pick Your Sin sessions', () => {
     for (const key of Object.keys(state)) delete state[key];
   });
   afterEach(() => vi.useRealTimers());
+
+  it('does not revive a Pick Your Sin prompt that exceeded its ten-minute inactivity window', async () => {
+    const player = players[0];
+    state.pickYourSinSessions = {
+      pys_old: {
+        id: 'pys_old',
+        status: 'active',
+        createdAt: Date.now() - 60 * 60 * 1000,
+        players: [player],
+        playerStates: {
+          [player]: {
+            status: 'active',
+            waiting: true,
+            waitingSince: Date.now() - (10 * 60 * 1000) - 1,
+            inactivityToken: 'old-token',
+            currentType: 'truth',
+            currentCard: 'Old truth prompt',
+            step: 1
+          }
+        },
+        recoveryArchives: {}
+      }
+    };
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected-resume' } })) };
+
+    await resumePickYourSinSessions(sock, chatId);
+
+    expect(state.pickYourSinSessions.pys_old.playerStates[player]).toMatchObject({
+      status: 'out',
+      waiting: false,
+      waitingForReplacement: true,
+      inactivityToken: null
+    });
+    expect(state.pickYourSinSessions.pys_old.playerStates[player].replacementDeadlineAt).toBeGreaterThan(Date.now());
+    expect(sock.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('does not reopen a Pick Your Sin replacement window after the full 25-minute inactivity period', async () => {
+    const player = players[0];
+    state.pickYourSinSessions = {
+      pys_old: {
+        id: 'pys_old',
+        status: 'active',
+        players: [player],
+        playerStates: {
+          [player]: {
+            status: 'active',
+            waiting: true,
+            waitingSince: Date.now() - (26 * 60 * 1000),
+            inactivityToken: 'expired-token',
+            currentType: 'truth',
+            currentCard: 'Old truth prompt',
+            step: 1
+          }
+        },
+        recoveryArchives: {}
+      }
+    };
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected-resume' } })) };
+
+    await resumePickYourSinSessions(sock, chatId);
+
+    expect(state.pickYourSinSessions.pys_old.playerStates[player]).toMatchObject({
+      status: 'out',
+      waiting: false,
+      waitingForReplacement: false,
+      replacementExpired: true,
+      replacementDeadlineAt: null
+    });
+    expect(state.pickYourSinSessions.pys_old.status).toBe('complete');
+    expect(sock.sendMessage).not.toHaveBeenCalled();
+  });
 
   it('creates five independent players with 150 truths and 30 dares per colour and gender', async () => {
     const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'announcement' } })) };

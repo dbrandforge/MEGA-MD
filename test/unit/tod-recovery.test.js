@@ -14,12 +14,13 @@ vi.mock('../../data/todLists.js', () => ({
   randomFrom: vi.fn(list => list[0])
 }));
 vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn(async () => ({ ok: true })) }));
+vi.mock('../../lib/featureGroups.js', () => ({ isFeatureGroup: vi.fn(() => true) }));
 vi.mock('../../lib/whatsappIdentity.js', () => ({
   canonicalWhatsAppUserId: vi.fn(async (_sock, id) => id),
   sameWhatsAppUser: vi.fn(async (_sock, a, b) => a === b)
 }));
 
-import { recoverTodPlayer, replaceTodPlayer } from '../../plugins/tod.js';
+import { recoverTodPlayer, replaceTodPlayer, resumeTodSessions, hasActiveTodSession } from '../../plugins/tod.js';
 
 const chatId = '120363000000000000@g.us';
 const removed = '234800000000@s.whatsapp.net';
@@ -47,6 +48,52 @@ describe('Truth or Dare inactivity recovery', () => {
   beforeEach(() => {
     for (const key of Object.keys(state)) delete state[key];
     state.todSessions = pausedSession();
+  });
+
+  it('does not restore a group Truth or Dare session after its ten-minute inactivity timeout', async () => {
+    state.todSessions.tod_1 = {
+      ...state.todSessions.tod_1,
+      status: 'active',
+      lastActivity: Date.now() - (10 * 60 * 1000) - 1,
+      waitingFor: removed,
+      currentPrompt: 'Stale prompt'
+    };
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected' } })) };
+
+    expect(await resumeTodSessions(sock, chatId)).toBe(0);
+    expect(state.todSessions.tod_1.status).toBe('paused');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('Truth or Dare paused'))).toBe(true);
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('RESUMED'))).toBe(false);
+    expect(await hasActiveTodSession(chatId, removed)).toBe(true); // paused session remains recoverable inside its 15-minute admin window
+  });
+
+  it('does not grant a new recovery window when Truth or Dare timed out over 15 minutes ago', async () => {
+    state.todSessions.tod_1 = {
+      ...state.todSessions.tod_1,
+      status: 'active',
+      lastActivity: Date.now() - (26 * 60 * 1000)
+    };
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected' } })) };
+
+    expect(await resumeTodSessions(sock, chatId)).toBe(0);
+    expect(state.todSessions.tod_1.status).toBe('ended');
+    expect(state.todSessions.tod_1.pauseReason).toBe('inactivity-recovery-expired');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('recovery window have both expired'))).toBe(true);
+  });
+
+  it('expires legacy active Truth or Dare sessions with no last-activity timestamp', async () => {
+    state.todSessions.tod_1 = {
+      ...state.todSessions.tod_1,
+      status: 'active'
+    };
+    delete state.todSessions.tod_1.lastActivity;
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected' } })) };
+
+    expect(await resumeTodSessions(sock, chatId)).toBe(0);
+    expect(state.todSessions.tod_1.status).toBe('ended');
+    expect(state.todSessions.tod_1.pauseReason).toBe('invalid-legacy-session');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('no valid activity timestamp was closed'))).toBe(true);
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('RESUMED'))).toBe(false);
   });
 
   it('resumes the original player on the exact saved round and prompt', async () => {

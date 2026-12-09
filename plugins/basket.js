@@ -8,6 +8,14 @@ import { savePendingGenderGame } from '../lib/genderGameContinuation.js';
 
 const USED_KEY = 'devilsBasketUsed';
 const SESSION_KEY = 'devilsBasketSessions';
+const BASKET_SESSION_TTL_MS = 15 * 60 * 1000;
+
+function isBasketSessionFresh(session, now = Date.now()) {
+    const updatedAt = Number(session?.updatedAt || session?.lastActivityAt || 0);
+    return Boolean(session?.currentDare && Number.isFinite(updatedAt) && updatedAt > 0
+        && updatedAt <= now && now - updatedAt <= BASKET_SESSION_TTL_MS
+        && (!session.expiresAt || Number(session.expiresAt) > now));
+}
 const GENDER_PROMPT = 'You need to set your gender first before Devil’s Basket.\n\nType:\n.gender guy\nor\n.gender lady\n\n(You can only set this once. After that only an admin can change it.)';
 
 function numMatch(a, b) {
@@ -47,6 +55,11 @@ export async function resumeBasketSession(sock, chatId, senderId, message, chann
     const sessions = (await store.getSettingForGameResume(chatId, SESSION_KEY)) || {};
     const session = sessions[senderId];
     if (!session?.currentDare) return false;
+    if (!isBasketSessionFresh(session)) {
+        delete sessions[senderId];
+        if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Expired Basket session could not be cleared.');
+        return false;
+    }
     const allowed = await isGameAllowed(chatId, 'basket');
     if (!allowed.ok) {
         await sock.sendMessage(chatId, { text: allowed.msg, ...channelInfo }, message ? { quoted: message } : {});
@@ -58,6 +71,7 @@ export async function resumeBasketSession(sock, chatId, senderId, message, chann
     }, message ? { quoted: message } : undefined);
     session.questionMessageId = sent?.key?.id || null;
     session.updatedAt = Date.now();
+    session.expiresAt = session.updatedAt + BASKET_SESSION_TTL_MS;
     sessions[senderId] = session;
     if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket session could not be resumed.');
     return true;
@@ -66,8 +80,18 @@ export async function resumeBasketSession(sock, chatId, senderId, message, chann
 export async function resumeBasketSessions(sock, chatId) {
     if (!chatId?.endsWith('@g.us')) return 0;
     const sessions = (await store.getSettingForGameResume(chatId, SESSION_KEY)) || {};
-    const activePlayers = Object.entries(sessions).filter(([, session]) => session?.currentDare);
-    if (!activePlayers.length) return 0;
+    const activePlayers = Object.entries(sessions).filter(([, session]) => isBasketSessionFresh(session));
+    let changed = false;
+    for (const [senderId, session] of Object.entries(sessions)) {
+        if (session?.currentDare && !isBasketSessionFresh(session)) {
+            delete sessions[senderId];
+            changed = true;
+        }
+    }
+    if (!activePlayers.length) {
+        if (changed && !await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Expired Basket sessions could not be cleared.');
+        return 0;
+    }
     const allowed = await isGameAllowed(chatId, 'basket');
     if (!allowed.ok) return 0;
     let resumed = 0;
@@ -78,6 +102,7 @@ export async function resumeBasketSessions(sock, chatId) {
         });
         session.questionMessageId = sent?.key?.id || null;
         session.updatedAt = Date.now();
+        session.expiresAt = session.updatedAt + BASKET_SESSION_TTL_MS;
         resumed++;
     }
     if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket sessions could not be resumed.');
@@ -87,7 +112,7 @@ export async function resumeBasketSessions(sock, chatId) {
 export async function hasActiveBasketSession(chatId, senderId) {
     if (!chatId?.endsWith('@g.us') || !senderId) return false;
     const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
-    return Boolean(sessions[senderId]?.questionMessageId && sessions[senderId]?.currentDare);
+    return Boolean(sessions[senderId]?.questionMessageId && isBasketSessionFresh(sessions[senderId]));
 }
 
 export function basketResponseProblem(dare, message) {
@@ -126,6 +151,11 @@ export async function handleBasketContinuity(sock, chatId, message, senderId) {
     const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
     const session = sessions[senderId];
     if (!session) return false;
+    if (!isBasketSessionFresh(session)) {
+        delete sessions[senderId];
+        if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Expired Basket session could not be cleared.');
+        return false;
+    }
     const replied = !!(ctx.stanzaId && session.questionMessageId && ctx.stanzaId === session.questionMessageId);
     if (!replied && !tagged) return false;
     if (replied) {
@@ -168,7 +198,8 @@ export async function handleBasketContinuity(sock, chatId, message, senderId) {
         text: `*Devil’s Basket — ${gender === 'lady' ? 'Ladies' : 'Guys'} #${selected.number}* 🎰\n\n@${senderId.split('@')[0]}\n\n${selected.dare}\n\nComplete this. Failure = 10h mute.\n\n_Reply to this dare or tag the bot for another._`,
         mentions: [senderId]
     }, { quoted: message });
-    sessions[senderId] = { questionMessageId: sent?.key?.id || null, currentDare: selected.dare, updatedAt: Date.now(), attempts: session.attempts || 0, lastAttemptAt: session.lastAttemptAt || Date.now() };
+    const updatedAt = Date.now();
+    sessions[senderId] = { questionMessageId: sent?.key?.id || null, currentDare: selected.dare, updatedAt, expiresAt: updatedAt + BASKET_SESSION_TTL_MS, attempts: session.attempts || 0, lastAttemptAt: session.lastAttemptAt || updatedAt };
     if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket session state could not be persisted.');
     return true;
 }
@@ -255,7 +286,8 @@ export default {
                 mentions: [senderId], ...channelInfo
             }, { quoted: message });
             const sessions = (await store.getSettingOrThrow(chatId, SESSION_KEY)) || {};
-            sessions[senderId] = { questionMessageId: sent?.key?.id || null, currentDare: selected.dare, updatedAt: Date.now(), attempts: (sessions[senderId]?.attempts || 0), lastAttemptAt: sessions[senderId]?.lastAttemptAt || null };
+            const updatedAt = Date.now();
+            sessions[senderId] = { questionMessageId: sent?.key?.id || null, currentDare: selected.dare, updatedAt, expiresAt: updatedAt + BASKET_SESSION_TTL_MS, attempts: (sessions[senderId]?.attempts || 0), lastAttemptAt: sessions[senderId]?.lastAttemptAt || null };
             if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket session state could not be persisted.');
             return;
         } catch (error) {

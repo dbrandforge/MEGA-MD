@@ -5,7 +5,15 @@ vi.mock('../../lib/lightweight_store.js', () => ({
   default: {
     getSettingResult: vi.fn(async (chatId, key) => {
       const id = chatId + ':' + key;
-      return { ok:true, found:state.values.has(id), value:state.values.get(id) ?? null };
+      const value = state.values.get(id) ?? null;
+      // Real game creation always writes activity timestamps. Add those to
+      // hand-built non-regression fixtures; the explicit ABC123 fixture tests
+      // the missing-timestamp legacy cleanup path.
+      if (value && key.startsWith('partyGame_') && !value.createdAt && !value.updatedAt && value.id !== 'ABC123') {
+        value.createdAt = Date.now();
+        value.updatedAt = Date.now();
+      }
+      return { ok:true, found:state.values.has(id), value };
     }),
     saveSettingVerified: vi.fn(async (chatId, key, value) => {
       state.values.set(chatId + ':' + key, value);
@@ -45,6 +53,20 @@ describe('multiplayer party-game registration', () => {
   it('exposes the shared room handler and restart timer recovery', () => {
     expect(typeof runPartyGame).toBe('function');
     expect(typeof restorePartyGameTimers).toBe('function');
+  });
+
+  it('expires legacy party-game rooms when both activity timestamps are missing', async () => {
+    const stale = { id: 'ABC123', type: 'mafia', chatId: GROUP, status: 'active', players: [HOST] };
+    state.values.set(GROUP + ':partyGame_mafia', stale);
+    const sock = { sendMessage: vi.fn(async () => ({})) };
+    const message = { key: { remoteJid: GROUP, participant: HOST }, message: { conversation: '.mafia status' } };
+
+    await runPartyGame('mafia', sock, message, ['status'], {
+      chatId: GROUP, senderId: HOST, config: { prefix: '.' }, channelInfo: {}
+    });
+
+    expect(state.values.get(GROUP + ':partyGame_mafia').status).toBe('finished');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('expired after 12 hours'))).toBe(true);
   });
 
   it('creates persistent lobbies for all five games with unique room IDs', async () => {

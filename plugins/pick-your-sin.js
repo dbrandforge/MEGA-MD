@@ -156,6 +156,10 @@ async function getSessions(chatId, { allowResume = false } = {}) {
   return result.found && result.value && typeof result.value === 'object' ? result.value : {};
 }
 async function saveSessions(chatId, sessions) {
+  const now = Date.now();
+  for (const session of Object.values(sessions || {})) {
+    if (session?.status === 'active') session.updatedAt = now;
+  }
   if (!await store.saveSettingVerified(chatId, KEY, sessions)) {
     throw new Error('Pick Your Sin session state could not be persisted.');
   }
@@ -264,8 +268,29 @@ export async function resumePickYourSinSessions(sock, chatId) {
     }
     for (const [playerId, state] of Object.entries(session.playerStates || {})) {
       if (state.status === 'active' && state.waiting) {
-        // Manual resume starts a fresh inactivity window. Never execute a timer
-        // that expired while the bot was offline.
+        const waitingSince = Number(state.waitingSince);
+        const validWaitingSince = Number.isFinite(waitingSince) && waitingSince > 0 && waitingSince <= now;
+        const inactivityExpired = !validWaitingSince || now - waitingSince >= PLAYER_INACTIVITY_MS;
+        if (inactivityExpired) {
+          const timeoutAt = validWaitingSince ? waitingSince + PLAYER_INACTIVITY_MS : now;
+          const recoveryDeadlineAt = validWaitingSince ? timeoutAt + REPLACEMENT_WINDOW_MS : now;
+          state.status = 'out';
+          state.waiting = false;
+          state.inactivityToken = null;
+          state.waitingSince = null;
+          state.removedAt = timeoutAt;
+          state.waitingForReplacement = recoveryDeadlineAt > now;
+          state.replacementExpired = recoveryDeadlineAt <= now;
+          state.replacementDeadlineAt = recoveryDeadlineAt > now ? recoveryDeadlineAt : null;
+          if (state.waitingForReplacement) {
+            pendingReplacement.push({ sessionId: session.id, playerId, deadline: state.replacementDeadlineAt });
+          }
+          changed = true;
+          continue;
+        }
+        // A prompt that was still within its answer window when the process
+        // stopped may be restored with a fresh window; overdue prompts are
+        // removed above instead of being revived indefinitely.
         state.waitingSince = now;
         state.inactivityToken = `${now}-${Math.random().toString(36).slice(2, 8)}`;
         state.questionMessageId = null;
@@ -284,6 +309,18 @@ export async function resumePickYourSinSessions(sock, chatId) {
           pendingReplacement.push({ sessionId: session.id, playerId, deadline });
         }
       }
+    }
+    const allPlayersFinished = (session.players || []).every(playerId => {
+      const state = session.playerStates?.[playerId];
+      return state?.status === 'complete' || (state?.status === 'out' && !state.waitingForReplacement);
+    });
+    const allArchivesExpired = Object.values(session.recoveryArchives || {}).every(item =>
+      item.recoveryExpired || !item.replacementDeadlineAt
+    );
+    if (allPlayersFinished && allArchivesExpired) {
+      session.status = 'complete';
+      session.completedAt = session.completedAt || now;
+      changed = true;
     }
   }
   if (changed) await saveSessions(chatId, sessions);

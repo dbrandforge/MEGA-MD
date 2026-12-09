@@ -43,7 +43,12 @@ export default {
         }
 
         const mentions = getMentionedUsers(message);
-        const phoneNumbers = extractPhoneNumbers(args.slice(1));
+        // WhatsApp serializes a visible mention as @<number> in command text while
+        // also supplying its JID in contextInfo. Do not count that same target twice.
+        const targetArgs = mentions.length
+            ? args.slice(1).filter(token => !String(token || '').trim().startsWith('@'))
+            : args.slice(1);
+        const phoneNumbers = extractPhoneNumbers(targetArgs);
         if (mentions.length + phoneNumbers.length !== 1) {
             return sock.sendMessage(chatId, {
                 text: `Provide exactly one target: *.creator ${action} @user* or *.creator ${action} 2348012345678*.`

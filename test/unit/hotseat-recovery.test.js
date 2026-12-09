@@ -22,6 +22,7 @@ vi.mock('../../data/hotseatQuestions.js', () => ({
 
 import {
   handleHotSeatAnswer,
+  resumeHotSeatSession,
   recoverHotSeatPlayer,
   replaceHotSeatPlayer
 } from '../../plugins/hotseat.js';
@@ -93,6 +94,24 @@ describe('Hot Seat question limits and recovery', () => {
       status: 'complete', questionsAnswered: 15
     });
     expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('completed all *15 Hot Seat questions*'))).toBe(true);
+  });
+
+  it('clears an expired or timestamp-less active session instead of restoring old prompts', async () => {
+    const sock = makeSocket();
+    state.hotseatSession = activeSession();
+    state.hotseatSession.startedAt = Date.now() - (2 * 60 * 60 * 1000) - 1;
+
+    expect(await resumeHotSeatSession(sock, chatId)).toBe(0);
+    expect(state.hotseatSession).toBeNull();
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('two-hour session limit'))).toBe(true);
+
+    state.hotseatSession = activeSession();
+    delete state.hotseatSession.startedAt;
+    sock.sendMessage.mockClear();
+
+    expect(await resumeHotSeatSession(sock, chatId)).toBe(0);
+    expect(state.hotseatSession).toBeNull();
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('start time was invalid'))).toBe(true);
   });
 
   it('restores the original Hot Seat player with the same question and count', async () => {
