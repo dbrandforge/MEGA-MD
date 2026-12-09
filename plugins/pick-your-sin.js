@@ -156,6 +156,10 @@ async function getSessions(chatId, { allowResume = false } = {}) {
   return result.found && result.value && typeof result.value === 'object' ? result.value : {};
 }
 async function saveSessions(chatId, sessions) {
+  const now = Date.now();
+  for (const session of Object.values(sessions || {})) {
+    if (session?.status === 'active') session.updatedAt = now;
+  }
   if (!await store.saveSettingVerified(chatId, KEY, sessions)) {
     throw new Error('Pick Your Sin session state could not be persisted.');
   }
