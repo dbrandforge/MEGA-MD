@@ -542,6 +542,11 @@ export async function handleHotSeatAnswer(sock, chatId, message, senderId) {
 
     const session = await getSession(chatId);
     if (!session || session.status !== 'active') return false;
+    if (!isHotSeatSessionWithinLimit(session)) {
+        await clearSession(chatId);
+        await sock.sendMessage(chatId, { text: '🛑 Hot Seat has ended. Its two-hour session limit has been reached.' }, { quoted: message });
+        return true;
+    }
     const playerKey = await resolveSessionPlayerKey(sock, session, senderId);
     const state = session.playerStates?.[playerKey];
     if (!state || state.status !== 'active' || !state.waiting) return false;
