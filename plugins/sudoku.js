@@ -24,10 +24,15 @@ export default {
     const access = await isGameAllowed(chatId, 'sudoku');
     const sessions = action === 'resume' ? await readSessionsForResume(chatId) : await readSessions(chatId);
     let game = sessions[senderId];
-    if (game?.status === 'active' && game.expiresAt && game.expiresAt <= Date.now()) {
-      delete sessions[senderId];
-      await writeSessions(chatId, sessions);
-      game = null;
+    if (game?.status === 'active') {
+      const now = Date.now();
+      const lastMoveAt = Number(game.lastMoveAt);
+      const expiresAt = Number(game.expiresAt || (lastMoveAt > 0 ? lastMoveAt + 12 * 60 * 60 * 1000 : 0));
+      if (!Number.isFinite(expiresAt) || expiresAt <= 0 || expiresAt > now + 12 * 60 * 60 * 1000 || expiresAt <= now) {
+        delete sessions[senderId];
+        await writeSessions(chatId, sessions);
+        game = null;
+      }
     }
 
     if (action === 'resume') {
