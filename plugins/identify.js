@@ -299,8 +299,10 @@ function armRoundTimer(sock, chatId, game) {
     }, Math.max(0, expiresAt - Date.now()), {
       isCurrent: async () => {
         const latest = await readGame(chatId);
-        return Boolean(latest && latest.status === 'active' && latest.roundToken === token
-          && Number(latest.noParticipationExpiresAt) === expiresAt);
+        return Boolean(latest && latest.roundToken === token && (
+          (latest.status === 'active' && Number(latest.noParticipationExpiresAt) === expiresAt)
+          || (latest.status === 'finished' && latest.finishReason === 'no-participation')
+        ));
       },
       onFire: () => { if (roundTimers.get(chatId) === timer) roundTimers.delete(chatId); }
     });
@@ -336,7 +338,9 @@ function armRoundTimer(sock, chatId, game) {
   }, Math.max(0, game.closesAt - Date.now()), {
     isCurrent: async () => {
       const latest = await readGame(chatId);
-      return Boolean(latest && latest.status === 'active' && latest.roundToken === token);
+      return Boolean(latest && latest.roundToken === token && (
+        latest.status === 'active' || (latest.status === 'finished' && latest.finishReason === 'completed')
+      ));
     },
     onFire: () => { if (roundTimers.get(chatId) === timer) roundTimers.delete(chatId); }
   });
