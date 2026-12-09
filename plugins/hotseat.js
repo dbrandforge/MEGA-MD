@@ -222,7 +222,7 @@ async function sendPlayerQuestion(sock, chatId, player) {
         await sock.sendMessage(chatId, { text: access.msg });
         return;
     }
-    if (Date.now() - session.startedAt >= SESSION_MS) {
+    if (!isHotSeatSessionWithinLimit(session)) {
         await clearSession(chatId);
         await sock.sendMessage(chatId, { text: '🛑 *Hot Seat ended* — 2-hour limit reached.', mentions: session.players });
         return;
@@ -309,6 +309,11 @@ export async function recoverHotSeatPlayer(sock, chatId, player) {
     const session = await getSession(chatId, { allowResume: true });
     if (session) await saveSession(chatId, session);
     if (!session || session.status !== 'active') return false;
+    if (!isHotSeatSessionWithinLimit(session)) {
+        await clearSession(chatId);
+        await sock.sendMessage(chatId, { text: '🛑 Hot Seat has ended. Its two-hour session limit has been reached.' });
+        return false;
+    }
     let playerKey = await resolveSessionPlayerKey(sock, session, player);
     let state = session.playerStates?.[playerKey];
     if (!state) playerKey = await normalizeHotSeatJid(sock, player);
@@ -381,7 +386,7 @@ export async function recoverHotSeatPlayer(sock, chatId, player) {
 export async function replaceHotSeatPlayer(sock, chatId, removedPlayer, replacementPlayer) {
     if (!isFeatureGroup(chatId) || !removedPlayer || !replacementPlayer) return false;
     const session = await getSession(chatId);
-    if (!session || session.status !== 'active') return false;
+    if (!session || session.status !== 'active' || !isHotSeatSessionWithinLimit(session)) return false;
     const removedKey = await resolveSessionPlayerKey(sock, session, removedPlayer);
     const replacementKey = await normalizeHotSeatJid(sock, replacementPlayer);
     const removedState = session.playerStates?.[removedKey];
@@ -436,6 +441,11 @@ export async function resumeHotSeatSession(sock, chatId) {
         return 1;
     }
     if (session.status !== 'active') return 0;
+    if (!isHotSeatSessionWithinLimit(session, now)) {
+        await clearSession(chatId);
+        await sock.sendMessage(chatId, { text: '🛑 *Hot Seat ended* — its two-hour session limit was reached or its start time was invalid. Old player prompts were not restored.' });
+        return 0;
+    }
     const access = await isGameAllowed(chatId, 'hotseat');
     if (!access.ok) return 0;
     let resumed = 0;
