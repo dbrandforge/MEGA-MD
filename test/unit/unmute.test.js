@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
     getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     setManualUnlock: vi.fn(async () => true),
+    recordGroupLockFailure: vi.fn(() => true),
     cancelQuickLock: vi.fn(async () => null),
     restoreQuickLock: vi.fn(async () => true),
     scheduleTimedMute: vi.fn(() => true),
@@ -21,6 +22,7 @@ vi.mock('../../lib/groupFeatureAccess.js', () => ({
 }));
 vi.mock('../../plugins/grouplock.js', () => ({
     setManualGroupUnlockOverride: mocks.setManualUnlock,
+    recordGroupLockFailure: mocks.recordGroupLockFailure,
     cancelQuickLock: mocks.cancelQuickLock,
     restoreQuickLock: mocks.restoreQuickLock
 }));
@@ -73,7 +75,7 @@ describe('.unmute group inverse behaviour', () => {
         expect(mocks.scheduleTimedMute).toHaveBeenCalledWith(sock, GROUP, previousMute);
         expect(mocks.restoreQuickLock).toHaveBeenCalledWith(sock, GROUP, previousQuick);
         expect(sock.sendMessage).toHaveBeenCalledWith(GROUP, expect.objectContaining({
-            text: expect.stringContaining('previous mute record was restored')
+            text: expect.stringContaining('previous mute and schedule state were restored')
         }), { quoted: message });
     });
 
