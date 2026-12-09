@@ -310,6 +310,18 @@ export async function resumePickYourSinSessions(sock, chatId) {
         }
       }
     }
+    const allPlayersFinished = (session.players || []).every(playerId => {
+      const state = session.playerStates?.[playerId];
+      return state?.status === 'complete' || (state?.status === 'out' && !state.waitingForReplacement);
+    });
+    const allArchivesExpired = Object.values(session.recoveryArchives || {}).every(item =>
+      item.recoveryExpired || !item.replacementDeadlineAt
+    );
+    if (allPlayersFinished && allArchivesExpired) {
+      session.status = 'complete';
+      session.completedAt = session.completedAt || now;
+      changed = true;
+    }
   }
   if (changed) await saveSessions(chatId, sessions);
   for (const item of resumedPrompts) {
