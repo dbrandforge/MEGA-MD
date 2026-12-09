@@ -22,6 +22,7 @@ import { detectMessageLanguage, getLocalizedAnswerPrefix, getLocalizedSourceSumm
 import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext, formatLiveKnowledgeSources, formatLiveKnowledgeEvidenceSummary, formatLiveKnowledgeUnavailable, resolveContextualBusinessFollowup } from '../lib/liveKnowledge.js';
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
+import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
@@ -47,19 +48,6 @@ const chatMemory = { messages: new Map(), loaded: new Set() };
 global.__forgeChatbotCacheStats = () => ({ histories: chatMemory.messages.size, loaded: chatMemory.loaded.size });
 const runConversationSerial = createKeyedSerialExecutor();
 const runLocalMemoryWriteSerial = createKeyedSerialExecutor();
-// Newer inbound turns supersede older queued or still-generating replies for the same person/chat.
-const latestChatbotTurn = new Map();
-const MAX_LATEST_CHATBOT_TURNS = 1000;
-function markLatestChatbotTurn(memoryKey, messageId) {
-    latestChatbotTurn.delete(memoryKey);
-    latestChatbotTurn.set(memoryKey, messageId);
-    while (latestChatbotTurn.size > MAX_LATEST_CHATBOT_TURNS) {
-        latestChatbotTurn.delete(latestChatbotTurn.keys().next().value);
-    }
-}
-function isLatestChatbotTurn(memoryKey, messageId) {
-    return Boolean(messageId) && latestChatbotTurn.get(memoryKey) === messageId;
-}
 const MEMORY_SETTING = 'chatbotConversationMemory';
 const MAX_HISTORY_MESSAGES = 16;
 const MAX_HISTORY_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -267,17 +255,15 @@ export async function handleChatbotResponse(sock, chatId, message, userMessage, 
         console.warn('[Chatbot] Skipping group response because the sender identity could not be resolved.');
         return;
     }
-    const messageId = message?.key?.id;
-    markLatestChatbotTurn(memoryKey, messageId);
     return runConversationSerial(memoryKey, () =>
-        handleChatbotResponseForConversation(sock, chatId, message, userMessage, participantId, memoryKey, messageId)
+        handleChatbotResponseForConversation(sock, chatId, message, userMessage, participantId, memoryKey)
     );
 }
 
 // Live replies are selected locally from the curated personality bank.
-async function handleChatbotResponseForConversation(sock, chatId, message, userMessage, senderId, memoryKey, messageId) {
-    if (!isLatestChatbotTurn(memoryKey, messageId) || isMessageTooOld(message) || isMessageRevoked(message)) {
-        printLog('info', '[Chatbot] Skipped superseded or expired queued turn before context generation.');
+async function handleChatbotResponseForConversation(sock, chatId, message, userMessage, senderId, memoryKey) {
+    if (isMessageTooOld(message) || isMessageRevoked(message)) {
+        printLog('info', '[Chatbot] Skipped expired or revoked queued turn before context generation.');
         return;
     }
     const data = await loadUserGroupData();
@@ -302,10 +288,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const botLid = sock.user?.lid || '';
         const botJids = [botId, `${botNumber}@s.whatsapp.net`, botLid].filter(Boolean);
 
-        const contextInfo = message.message?.extendedTextMessage?.contextInfo
-            || message.message?.imageMessage?.contextInfo
-            || message.message?.videoMessage?.contextInfo
-            || {};
+        const contextInfo = getPickYourSinMessageContext(message);
         const mentioned = contextInfo.mentionedJid || [];
         let isMention = false;
         for (const mentionedJid of mentioned) {
@@ -554,8 +537,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         // AI/search/database work can outlive the inbound-message window. Recheck
         // the original WhatsApp timestamp immediately before sending, not just
         // when the message entered the queue.
-        if (!isLatestChatbotTurn(memoryKey, messageId) || isMessageTooOld(message) || isMessageRevoked(message)) {
-            printLog('warning', '[Chatbot] Suppressed superseded or expired reply after response generation.');
+        if (isMessageTooOld(message) || isMessageRevoked(message)) {
+            printLog('warning', '[Chatbot] Suppressed expired or revoked reply after response generation.');
             return;
         }
         printLog('info', `[Chatbot DM] Attempting reply via destinationType=${chatId.endsWith('@lid') ? 'LID' : 'PN_or_group'}`);
