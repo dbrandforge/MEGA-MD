@@ -71,6 +71,7 @@ export async function resumeBasketSession(sock, chatId, senderId, message, chann
     }, message ? { quoted: message } : undefined);
     session.questionMessageId = sent?.key?.id || null;
     session.updatedAt = Date.now();
+    session.expiresAt = session.updatedAt + BASKET_SESSION_TTL_MS;
     sessions[senderId] = session;
     if (!await store.saveSettingVerified(chatId, SESSION_KEY, sessions)) throw new Error('Basket session could not be resumed.');
     return true;
