@@ -26,6 +26,25 @@ import { canonicalWhatsAppUserId, sameWhatsAppUser } from '../lib/whatsappIdenti
 const TRUTH_MARKER = '🔥 *TRUTH*';
 const DARE_MARKER = '🔥 *DARE*';
 const SESSIONS_KEY = 'soloTruthDareSessions';
+const SOLO_TOD_IDLE_MS = 15 * 60 * 1000;
+
+function isSoloSessionFresh(session, now = Date.now()) {
+    const lastActivity = Number(session?.lastActivity);
+    return Number.isFinite(lastActivity) && lastActivity > 0 && lastActivity <= now
+        && now - lastActivity < SOLO_TOD_IDLE_MS;
+}
+
+async function pruneExpiredSoloSessions(chatId, sessions, now = Date.now()) {
+    let changed = false;
+    for (const [userId, session] of Object.entries(sessions)) {
+        if (!isSoloSessionFresh(session, now)) {
+            delete sessions[userId];
+            changed = true;
+        }
+    }
+    if (changed) await saveSessions(chatId, sessions);
+    return changed;
+}
 
 async function getSessions(chatId) {
     return (await store.getSettingOrThrow(chatId, SESSIONS_KEY)) || {};
@@ -46,6 +65,7 @@ export async function hasActiveSoloTruthDareSession(chatId, userId, sock = globa
     const canonicalId = await canonicalWhatsAppUserId(sock, userId);
     if (!canonicalId) return false;
     const sessions = await getSessions(chatId);
+    await pruneExpiredSoloSessions(chatId, sessions);
     return Boolean(await findSoloSessionKey(sock, sessions, userId));
 }
 
@@ -58,6 +78,7 @@ export async function startSoloSession(chatId, senderId, type, gender, sock = gl
         throw new Error('You are already in an active Truth or Dare session. Finish or end that session before starting another.');
     }
     const sessions = await getSessions(chatId);
+    await pruneExpiredSoloSessions(chatId, sessions);
     if (await findSoloSessionKey(sock, sessions, senderId)) throw new Error('You already have an active solo Truth/Dare session. Type *stop* to finish it first.');
     sessions[senderId] = { type, gender, startedAt: Date.now(), lastActivity: Date.now(), questionMessageId: null, questionsAnswered: 0 };
     await saveSessions(chatId, sessions);
@@ -153,6 +174,12 @@ export async function handleTruthDareContinue(sock, chatId, message, userMessage
         const canonicalSenderId = await canonicalWhatsAppUserId(sock, senderId);
         const sessionKey = await findSoloSessionKey(sock, sessions, senderId);
         const session = sessionKey ? sessions[sessionKey] : null;
+        if (session && !isSoloSessionFresh(session)) {
+            delete sessions[sessionKey];
+            await saveSessions(chatId, sessions);
+            await sock.sendMessage(chatId, { text: '⌛ Your solo Truth/Dare session expired after 15 minutes without activity. Start a fresh one with *.truth* or *.dare*.' }, { quoted: message });
+            return true;
+        }
 
         // Stop/end: the session owner can always end their own session.
         if (session && (lower === 'stop' || lower === 'end' || lower === '.stop')) {
