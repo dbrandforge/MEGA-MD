@@ -20,6 +20,10 @@ function playerLimits() { return { min: MIN_PLAYERS, max: MAX_PLAYERS }; }
 function shuffle(items) { return [...items].sort(() => Math.random() - 0.5); }
 function mention(jid) { return '@' + String(jid || '').split('@')[0]; }
 function stripDevice(jid) { return String(jid || '').replace(/:\d+(?=@)/, ''); }
+function isHotSeatSessionWithinLimit(session, now = Date.now()) {
+    const startedAt = Number(session?.startedAt);
+    return Number.isFinite(startedAt) && startedAt > 0 && startedAt <= now && now - startedAt < SESSION_MS;
+}
 
 async function normalizeHotSeatJid(sock, jid) {
     let normalized = stripDevice(jid);
