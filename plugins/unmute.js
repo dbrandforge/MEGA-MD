@@ -1,10 +1,9 @@
 import { softUnmuteUser } from './softmute.js';
 import store from '../lib/lightweight_store.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
-import { setManualGroupUnlockOverride, recordGroupLockFailure } from './grouplock.js';
+import { setManualGroupUnlockOverride, recordGroupLockFailure, cancelQuickLock, restoreQuickLock } from './grouplock.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
 import { cancelTimedGroupMuteTimer } from './schedule.js';
-import { cancelQuickLock, restoreQuickLock } from './grouplock.js';
 import { scheduleTimedGroupMuteExpiry } from './schedule.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
