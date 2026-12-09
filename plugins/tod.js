@@ -94,8 +94,11 @@ export async function isTodVoiceSubmissionExpected(chatId, senderId, sock = glob
     if (!chatId?.endsWith('@g.us') || !senderId) return false;
     const sessions = await getSessions(chatId);
     for (const candidate of Object.values(sessions)) {
-        if (candidate.status !== 'active' || candidate.currentType !== 'dare'
-            || getTodDareResponseType(candidate.currentPrompt) !== 'voice' || !candidate.waitingFor) continue;
+        const lastActivity = Number(candidate.lastActivity);
+        if (candidate.status !== 'active' || !Number.isFinite(lastActivity) || lastActivity <= 0
+            || lastActivity > Date.now() || Date.now() - lastActivity >= TIMEOUT_MS
+            || candidate.currentType !== 'dare' || getTodDareResponseType(candidate.currentPrompt) !== 'voice'
+            || !candidate.waitingFor) continue;
         if (await sameWhatsAppUser(sock, candidate.waitingFor, senderId)) return true;
     }
     return false;
@@ -254,6 +257,12 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
         return null;
     })();
     if (!session) return false;
+    const lastActivity = Number(session.lastActivity);
+    if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > Date.now()
+        || Date.now() - lastActivity >= TIMEOUT_MS) {
+        await endSession(sock, chatId, session, 'timeout');
+        return true;
+    }
     if (session.advancing) return true;
 
     const validation = validateTodSubmission(session, options.message, options.text);
