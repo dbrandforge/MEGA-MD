@@ -265,17 +265,22 @@ export async function resumePickYourSinSessions(sock, chatId) {
     for (const [playerId, state] of Object.entries(session.playerStates || {})) {
       if (state.status === 'active' && state.waiting) {
         const waitingSince = Number(state.waitingSince);
-        const inactivityExpired = !Number.isFinite(waitingSince) || waitingSince <= 0
-          || waitingSince > now || now - waitingSince >= PLAYER_INACTIVITY_MS;
+        const validWaitingSince = Number.isFinite(waitingSince) && waitingSince > 0 && waitingSince <= now;
+        const inactivityExpired = !validWaitingSince || now - waitingSince >= PLAYER_INACTIVITY_MS;
         if (inactivityExpired) {
+          const timeoutAt = validWaitingSince ? waitingSince + PLAYER_INACTIVITY_MS : now;
+          const recoveryDeadlineAt = validWaitingSince ? timeoutAt + REPLACEMENT_WINDOW_MS : now;
           state.status = 'out';
           state.waiting = false;
           state.inactivityToken = null;
           state.waitingSince = null;
-          state.removedAt = now;
-          state.waitingForReplacement = true;
-          state.replacementDeadlineAt = now + REPLACEMENT_WINDOW_MS;
-          pendingReplacement.push({ sessionId: session.id, playerId, deadline: state.replacementDeadlineAt });
+          state.removedAt = timeoutAt;
+          state.waitingForReplacement = recoveryDeadlineAt > now;
+          state.replacementExpired = recoveryDeadlineAt <= now;
+          state.replacementDeadlineAt = recoveryDeadlineAt > now ? recoveryDeadlineAt : null;
+          if (state.waitingForReplacement) {
+            pendingReplacement.push({ sessionId: session.id, playerId, deadline: state.replacementDeadlineAt });
+          }
           changed = true;
           continue;
         }
