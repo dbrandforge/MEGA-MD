@@ -1,25 +1,19 @@
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
+import { extractGroupTargetJids } from '../lib/groupTarget.js';
 
 export default {
     command: 'kick',
     aliases: ['remove', 'fire'],
     category: 'admin',
     description: 'Remove user(s) from the group',
-    usage: '.kick @user or reply to message',
+    usage: '.kick @user or reply to message, or .kick 2348012345678',
     groupOnly: true,
     adminOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
-        let usersToKick = [];
-        const mentionedJids = message.message?.extendedTextMessage?.contextInfo?.mentionedJid;
-        if (mentionedJids && mentionedJids.length > 0) {
-            usersToKick = mentionedJids;
-        }
-        else if (message.message?.extendedTextMessage?.contextInfo?.participant) {
-            usersToKick = [message.message.extendedTextMessage.contextInfo.participant];
-        }
+        const usersToKick = extractGroupTargetJids(message, args, { multiple: true });
         if (usersToKick.length === 0) {
             await sock.sendMessage(chatId, {
                 text: '❌ *Please mention a user or reply to their message*\n\nUsage: `.kick @user` or reply with `.kick`'
