@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     canonicalWhatsAppUserId: vi.fn(async (_sock, jid) => jid),
-    extractPhoneNumbers: vi.fn(args => args.map(value => String(value).replace(/^@/, '')).filter(value => /^\\d{8,15}$/.test(value))),
+    extractPhoneNumbers: vi.fn(args => args.map(value => String(value).replace(/^@/, '')).filter(value => /^\d{8,15}$/.test(value))),
     getPickYourSinMessageContext: vi.fn(() => ({ mentionedJid: [] })),
     isRootCreator: vi.fn(() => true),
     addCreatorAccount: vi.fn(async (_actor, target) => ({ added: true, number: String(target).split('@')[0] })),
