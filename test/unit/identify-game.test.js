@@ -620,7 +620,7 @@ describe('GUESS game', () => {
       expect(sock.sendMessage).toHaveBeenCalledWith(
         GROUP,
         expect.objectContaining({ text: expect.stringContaining('GUESS SESSION ENDED: NO PARTICIPATION') }),
-        expect.anything()
+        undefined
       );
     } finally {
       vi.useRealTimers();
