@@ -37,6 +37,20 @@ describe('gameplay-aware AI protection', () => {
         expect(hasActiveGameplayState({ identify: { status: 'active', updatedAt: now - 13 * 60 * 60 * 1000 } }, now)).toBe(false);
     });
 
+    it('does not treat legacy active flags without fresh timestamps or expiry as live games', () => {
+        const now = Date.now();
+        expect(hasActiveGameplayState({
+            math: { active: true },
+            trivia: { active: true },
+            hangman: { status: 'active' },
+            hotseat: { status: 'active' },
+            basket: { player: { questionMessageId: 'old', currentDare: 'old dare' } },
+            sudoku: { player: { status: 'active' } },
+            identify: { status: 'active' },
+            scrabble: { player: { status: 'active' } }
+        }, now)).toBe(false);
+    });
+
     it('recognizes active social-game sessions and active TicTacToe', () => {
         const now = Date.now();
         expect(hasActiveGameplayState({
@@ -114,13 +128,18 @@ describe('gameplay-aware AI protection', () => {
         expect(store.getSettingOrThrow).not.toHaveBeenCalled();
     });
 
-    it('recognizes an active GUESS session', () => {
-        expect(hasActiveGameplayState({ identify: { status: 'active' } })).toBe(true);
+    it('recognizes an active GUESS session only while it has recent activity', () => {
+        const now = Date.now();
+        expect(hasActiveGameplayState({ identify: { status: 'active', updatedAt: now } }, now)).toBe(true);
+        expect(hasActiveGameplayState({ identify: { status: 'active' } }, now)).toBe(false);
     });
 
-    it('recognizes active PICK YOUR SIN and Scrabble sessions', () => {
-        expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active' } } })).toBe(true);
-        expect(hasActiveGameplayState({ scrabble: { one: { status: 'active' } } })).toBe(true);
+    it('recognizes active PICK YOUR SIN and Scrabble sessions only with recent activity', () => {
+        const now = Date.now();
+        expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active', updatedAt: now } } }, now)).toBe(true);
+        expect(hasActiveGameplayState({ scrabble: { one: { status: 'active', updatedAt: now } } }, now)).toBe(true);
+        expect(hasActiveGameplayState({ pickYourSin: { one: { status: 'active' } } }, now)).toBe(false);
+        expect(hasActiveGameplayState({ scrabble: { one: { status: 'active' } } }, now)).toBe(false);
     });
 
     it('recognizes explicit AI commands, direct bot questions and quoted answer requests', () => {
