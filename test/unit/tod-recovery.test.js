@@ -14,6 +14,7 @@ vi.mock('../../data/todLists.js', () => ({
   randomFrom: vi.fn(list => list[0])
 }));
 vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn(async () => ({ ok: true })) }));
+vi.mock('../../lib/featureGroups.js', () => ({ isFeatureGroup: vi.fn(() => true) }));
 vi.mock('../../lib/whatsappIdentity.js', () => ({
   canonicalWhatsAppUserId: vi.fn(async (_sock, id) => id),
   sameWhatsAppUser: vi.fn(async (_sock, a, b) => a === b)
