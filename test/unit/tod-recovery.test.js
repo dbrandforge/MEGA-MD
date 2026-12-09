@@ -66,6 +66,20 @@ describe('Truth or Dare inactivity recovery', () => {
     expect(await hasActiveTodSession(chatId, removed)).toBe(true); // paused session remains recoverable inside its 15-minute admin window
   });
 
+  it('does not grant a new recovery window when Truth or Dare timed out over 15 minutes ago', async () => {
+    state.todSessions.tod_1 = {
+      ...state.todSessions.tod_1,
+      status: 'active',
+      lastActivity: Date.now() - (26 * 60 * 1000)
+    };
+    const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected' } })) };
+
+    expect(await resumeTodSessions(sock, chatId)).toBe(0);
+    expect(state.todSessions.tod_1.status).toBe('ended');
+    expect(state.todSessions.tod_1.pauseReason).toBe('inactivity-recovery-expired');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('recovery window have both expired'))).toBe(true);
+  });
+
   it('expires legacy active Truth or Dare sessions with no last-activity timestamp', async () => {
     state.todSessions.tod_1 = {
       ...state.todSessions.tod_1,
