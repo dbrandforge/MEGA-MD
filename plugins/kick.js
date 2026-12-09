@@ -16,7 +16,7 @@ export default {
         const usersToKick = extractGroupTargetJids(message, args, { multiple: true });
         if (usersToKick.length === 0) {
             await sock.sendMessage(chatId, {
-                text: '❌ *Please mention, reply to, or enter a member’s phone number*\\n\\nUsage: `.kick @user`, `.kick 2348012345678`, or reply with `.kick`'
+                text: '❌ *Please mention, reply to, or enter a member’s phone number*\n\nUsage: `.kick @user`, `.kick 2348012345678`, or reply with `.kick`'
             }, { quoted: message });
             return;
         }
@@ -113,7 +113,7 @@ export default {
             await sock.groupParticipantsUpdate(chatId, resolvedKickTargets, 'remove');
             const usernames = mentionTargets.map(jid => `@${String(jid).split('@')[0].split(':')[0]}`);
             await sock.sendMessage(chatId, {
-                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\\n\\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!`,
+                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!`,
                 mentions: mentionTargets
             }, { quoted: message });
         }
