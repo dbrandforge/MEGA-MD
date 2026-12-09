@@ -8,6 +8,7 @@ import { cancelQuickLock, restoreQuickLock } from './grouplock.js';
 import { scheduleTimedGroupMuteExpiry } from './schedule.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
+import { extractGroupTargetJids } from '../lib/groupTarget.js';
 
 function mention(jid) {
     return `@${(jid || '').split('@')[0]}`;
@@ -18,18 +19,13 @@ export default {
     aliases: ['unsoftmute'],
     category: 'admin',
     description: 'Unlock the group or unmute a soft-muted user',
-    usage: '.unmute | .unmute @user',
+    usage: '.unmute | .unmute @user | .unmute 2348012345678',
     groupOnly: true,
     adminOnly: true,
     async handler(sock, message, args, context) {
         const { chatId, channelInfo } = context;
 
-        let user = null;
-        const mentioned = message.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
-        if (mentioned.length > 0) user = mentioned[0];
-        else if (message.message?.extendedTextMessage?.contextInfo?.participant) {
-            user = message.message.extendedTextMessage.contextInfo.participant;
-        }
+        const user = extractGroupTargetJids(message, args);
 
         if (context.isRestrictedCreator && !user) {
             return sock.sendMessage(chatId, {
