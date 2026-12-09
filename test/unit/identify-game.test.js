@@ -573,4 +573,58 @@ describe('GUESS game', () => {
     }
   });
 
+
+  it('pauses for five minutes when nobody submits and resumes on a reply of next', async () => {
+    vi.useFakeTimers();
+    let messageNumber = 0;
+    sock.sendMessage.mockImplementation(async () => ({ key: { id: 'guess-msg-' + (++messageNumber) } }));
+    try {
+      await run(HOST, ['easy']);
+      await vi.advanceTimersByTimeAsync(20_000);
+
+      const held = state.values.get(GROUP + ':partyGame_identify');
+      expect(held.questionIndex).toBe(1);
+      expect(held.noParticipationExpiresAt).toBe(Date.now() + 5 * 60 * 1000);
+      expect(held.noParticipationMessageId).toBe('guess-msg-4');
+
+      const handled = await handleIdentifyContinuity(
+        sock,
+        GROUP,
+        reply(PLAYER, 'next', held.noParticipationMessageId),
+        PLAYER
+      );
+      const resumed = state.values.get(GROUP + ':partyGame_identify');
+      expect(handled).toBe(true);
+      expect(resumed.questionIndex).toBe(1);
+      expect(resumed.noParticipationExpiresAt).toBeUndefined();
+      expect(resumed.questionMessageId).toBe('guess-msg-5');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('ends and announces the session when nobody replies next within five minutes', async () => {
+    vi.useFakeTimers();
+    let messageNumber = 0;
+    sock.sendMessage.mockImplementation(async () => ({ key: { id: 'guess-expiry-' + (++messageNumber) } }));
+    try {
+      await run(HOST, ['easy']);
+      await vi.advanceTimersByTimeAsync(20_000);
+      const held = state.values.get(GROUP + ':partyGame_identify');
+      expect(held.noParticipationExpiresAt).toBeGreaterThan(Date.now());
+
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+      const ended = state.values.get(GROUP + ':partyGame_identify');
+      expect(ended.status).toBe('finished');
+      expect(ended.finishReason).toBe('no-participation');
+      expect(sock.sendMessage).toHaveBeenCalledWith(
+        GROUP,
+        expect.objectContaining({ text: expect.stringContaining('GUESS SESSION ENDED: NO PARTICIPATION') }),
+        expect.anything()
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
 });
