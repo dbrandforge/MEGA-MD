@@ -135,6 +135,39 @@ async function endSession(sock, chatId, session, reason = 'ended', timedOutAt = 
     await sock.sendMessage(chatId, { text, mentions: session.players });
 }
 
+async function expireInactiveTodSession(sock, chatId, session, now = Date.now()) {
+    const lastActivity = Number(session?.lastActivity);
+    const sessions = await getSessions(chatId);
+    const stored = sessions[session?.id];
+    if (!stored || stored.status !== 'active') return false;
+    if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now) {
+        stored.status = 'ended';
+        stored.pauseReason = 'invalid-legacy-session';
+        stored.endedAt = now;
+        await saveSessions(chatId, sessions);
+        await sock.sendMessage(chatId, {
+            text: '⌛ An old Truth or Dare session with no valid activity timestamp was closed instead of being restored.',
+            mentions: stored.players || []
+        });
+        return true;
+    }
+    const timeoutAt = lastActivity + TIMEOUT_MS;
+    if (now < timeoutAt) return false;
+    if (timeoutAt + RECOVERY_WINDOW_MS <= now) {
+        stored.status = 'ended';
+        stored.pauseReason = 'inactivity-recovery-expired';
+        stored.endedAt = now;
+        await saveSessions(chatId, sessions);
+        await sock.sendMessage(chatId, {
+            text: '⌛ An inactive Truth or Dare session and its 15-minute recovery window have both expired. Start a new session when ready.',
+            mentions: stored.players || []
+        });
+    } else {
+        await endSession(sock, chatId, stored, 'timeout', timeoutAt);
+    }
+    return true;
+}
+
 async function startRound(sock, chatId, session) {
     session.advancing = false;
     session.questionMessageId = null;
@@ -257,12 +290,7 @@ export async function completeTodTurn(sock, chatId, senderId, options = {}) {
         return null;
     })();
     if (!session) return false;
-    const lastActivity = Number(session.lastActivity);
-    if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > Date.now()
-        || Date.now() - lastActivity >= TIMEOUT_MS) {
-        await endSession(sock, chatId, session, 'timeout');
-        return true;
-    }
+    if (await expireInactiveTodSession(sock, chatId, session)) return true;
     if (session.advancing) return true;
 
     const validation = validateTodSubmission(session, options.message, options.text);
@@ -568,27 +596,7 @@ export async function resumeTodSessions(sock, chatId) {
     const now = Date.now();
     const active = Object.values(sessions).filter(session => session?.status === 'active');
     for (const session of active) {
-        const lastActivity = Number(session.lastActivity);
-        if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now) {
-            session.status = 'ended';
-            session.pauseReason = 'invalid-legacy-session';
-            session.endedAt = now;
-            await saveSessions(chatId, sessions);
-            await sock.sendMessage(chatId, { text: '⌛ An old Truth or Dare session with no valid activity timestamp was closed instead of being restored.', mentions: session.players || [] });
-            continue;
-        }
-        if (now - lastActivity >= TIMEOUT_MS) {
-            const timeoutAt = lastActivity + TIMEOUT_MS;
-            if (timeoutAt + RECOVERY_WINDOW_MS <= now) {
-                session.status = 'ended';
-                session.pauseReason = 'inactivity-recovery-expired';
-                session.endedAt = now;
-                await saveSessions(chatId, sessions);
-                await sock.sendMessage(chatId, { text: '⌛ An inactive Truth or Dare session and its 15-minute recovery window have both expired. Start a new session when ready.', mentions: session.players || [] });
-            } else {
-                await endSession(sock, chatId, session, 'timeout', timeoutAt);
-            }
-        }
+        await expireInactiveTodSession(sock, chatId, session, now);
     }
     const freshActive = active.filter(session => {
         const lastActivity = Number(session.lastActivity);
@@ -640,11 +648,13 @@ export async function checkTodTimeouts(sock, chatId) {
     const now = Date.now();
     for (const session of Object.values(sessions)) {
         if (session.status !== 'active') continue;
-        const inactive = now - (session.lastActivity || 0);
-        if (inactive >= TIMEOUT_MS) {
-            await endSession(sock, chatId, session, 'timeout');
+        const lastActivity = Number(session.lastActivity);
+        if (!Number.isFinite(lastActivity) || lastActivity <= 0 || lastActivity > now
+            || now - lastActivity >= TIMEOUT_MS) {
+            await expireInactiveTodSession(sock, chatId, session, now);
             continue;
         }
+        const inactive = now - lastActivity;
         if (inactive >= WARNING_MS && !session.warningSent) {
             session.warningSent = true;
             await saveSessions(chatId, sessions);
