@@ -254,7 +254,7 @@ function roundDuration(game) {
   return ROUND_MS[game.difficulty] || ROUND_MS.easy;
 }
 
-async function postNextQuestion(sock, chatId, game, send = null) {
+async function postNextQuestion(sock, chatId, game, send = null, roundTokenOverride = null) {
   if (game.questionIndex >= QUESTIONS_PER_SESSION) {
     if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
     roundTimers.delete(chatId);
@@ -262,7 +262,7 @@ async function postNextQuestion(sock, chatId, game, send = null) {
     const sendResult = send || (text => sendGroupAll(sock, chatId, text));
     return finishGame(sock, chatId, game, sendResult);
   }
-  game.roundToken = String(Date.now()) + '-' + String(game.questionIndex) + '-' + Math.random().toString(36).slice(2,8);
+  game.roundToken = roundTokenOverride || (String(Date.now()) + '-' + String(game.questionIndex) + '-' + Math.random().toString(36).slice(2,8));
   game.roundStartedAt = Date.now();
   game.roundDurationMs = roundDuration(game);
   game.closesAt = game.roundStartedAt + game.roundDurationMs;
