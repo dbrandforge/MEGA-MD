@@ -207,7 +207,7 @@ export function isGroupSettingRateLimitError(error) {
         || /rate[- ]overlimit|rate limit|too many requests|throttl/i.test(String(error?.message || error || ''));
 }
 
-function recordGroupLockFailure(chatId, operation, error) {
+export function recordGroupLockFailure(chatId, operation, error) {
     const forbidden = isForbiddenGroupError(error);
     const rateLimited = isGroupSettingRateLimitError(error);
     if (!forbidden && !rateLimited) return false;
