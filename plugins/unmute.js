@@ -59,34 +59,92 @@ export default {
 
         if (!user) return withGroupControlLock(chatId, async () => {
             const previousMuteState = await store.getSettingOrThrow(chatId, 'timedGroupMute');
+            const hasSchedule = await hasMaturedMindedFeatures(chatId);
+            const lockKeys = ['groupLockManualOverride', 'groupLockState', 'groupLockLastAction'];
+            const previousLockValues = hasSchedule
+                ? await Promise.all(lockKeys.map(key => store.getSettingOrThrow(chatId, key)))
+                : [];
             const previousQuickLock = await cancelQuickLock(chatId, 'manual-unmute');
             cancelTimedGroupMuteTimer(chatId);
+
+            const restorePreviousTimers = async () => {
+                if (Number(previousMuteState?.until) > Date.now()) {
+                    scheduleTimedGroupMuteExpiry(sock, chatId, previousMuteState);
+                }
+                if (previousQuickLock) {
+                    await restoreQuickLock(sock, chatId, previousQuickLock)
+                        .catch(error => console.error('[UNMUTE] Quick-lock recovery failed:', error.message));
+                }
+            };
+            const restorePreviousLockState = async () => {
+                if (!hasSchedule) return;
+                for (let index = 0; index < lockKeys.length; index += 1) {
+                    const restored = await store.saveSettingVerified(chatId, lockKeys[index], previousLockValues[index] ?? null);
+                    if (!restored) throw new Error('Previous group-lock schedule state could not be restored.');
+                }
+            };
+
             if (!await store.saveSettingVerified(chatId, 'timedGroupMute', { until: null, clearedAt: Date.now() })) {
-                if (Number(previousMuteState?.until) > Date.now()) scheduleTimedGroupMuteExpiry(sock, chatId, previousMuteState);
-                if (previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock).catch(restoreError => console.error('[UNMUTE] Quick-lock recovery failed:', restoreError.message));
+                await restorePreviousTimers();
                 return sock.sendMessage(chatId, {
                     text: '❌ Could not persist the group-unlock state. The group was not changed.',
                     ...channelInfo
                 }, { quoted: message });
             }
+
+            // Persist the manual override BEFORE changing WhatsApp. The 15-second
+            // scheduler must never race the command and immediately re-lock the group.
+            if (hasSchedule) {
+                try {
+                    await setManualGroupUnlockOverride(chatId);
+                } catch (error) {
+                    await store.saveSettingVerified(chatId, 'timedGroupMute', previousMuteState || { until: null, clearedAt: Date.now() });
+                    await restorePreviousLockState().catch(restoreError => console.error('[UNMUTE] Lock-state rollback failed:', restoreError.message));
+                    await restorePreviousTimers();
+                    console.error('[UNMUTE] Manual schedule override could not be saved:', error.message);
+                    return sock.sendMessage(chatId, {
+                        text: '❌ The daily lock override could not be saved. I did not change the WhatsApp group setting.',
+                        ...channelInfo
+                    }, { quoted: message });
+                }
+            }
+
             try {
                 await sock.groupSettingUpdate(chatId, 'not_announcement');
             } catch (error) {
                 await store.saveSettingVerified(chatId, 'timedGroupMute', previousMuteState || { until: null, clearedAt: Date.now() });
-                if (Number(previousMuteState?.until) > Date.now()) scheduleTimedGroupMuteExpiry(sock, chatId, previousMuteState);
-                if (previousQuickLock) await restoreQuickLock(sock, chatId, previousQuickLock).catch(restoreError => console.error('[UNMUTE] Quick-lock recovery failed:', restoreError.message));
+                await restorePreviousLockState().catch(restoreError => console.error('[UNMUTE] Lock-state rollback failed:', restoreError.message));
+                await restorePreviousTimers();
                 console.error('[UNMUTE] Could not unlock group:', error.message);
                 return sock.sendMessage(chatId, {
-                    text: '❌ Could not unlock the group. The previous mute record was restored. Make sure the bot is a group admin.',
+                    text: '❌ WhatsApp rejected the unlock request. The previous mute and schedule state were restored. Make sure the bot is a group admin.',
                     ...channelInfo
                 }, { quoted: message });
             }
-            // Only the Matured Minded package owns the daily lock/unlock schedule.
-            if (await hasMaturedMindedFeatures(chatId)) {
-                try { await setManualGroupUnlockOverride(chatId); }
-                catch (error) { console.error('[UNMUTE] Manual schedule override could not be saved:', error.message); }
+
+            // WhatsApp can acknowledge the request before the group metadata view
+            // catches up. Never announce success until it reports announce=false.
+            let announceState = null;
+            for (let attempt = 0; attempt < 2; attempt += 1) {
+                try {
+                    const metadata = await sock.groupMetadata(chatId);
+                    announceState = typeof metadata?.announce === 'boolean' ? metadata.announce : null;
+                } catch (error) {
+                    console.warn('[UNMUTE] Group-setting verification read failed:', error.message);
+                }
+                if (announceState === false) break;
+                if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 500));
             }
-            return sendGroupAll(sock, chatId, '🔊 The group has been unlocked. Members can send messages again.', channelInfo, { quoted: message });
+            if (announceState !== false) {
+                // Keep the durable manual override: the scheduler must not fight
+                // an unlock request whose final WhatsApp state is still uncertain.
+                return sock.sendMessage(chatId, {
+                    text: '⚠️ I sent the unlock request, but WhatsApp still reports the group as admin-only or did not return a verifiable setting. I have paused the scheduled re-lock for today. Please check the group setting, then run *.unmute* again if needed.',
+                    ...channelInfo
+                }, { quoted: message });
+            }
+
+            return sendGroupAll(sock, chatId, '🔊 The group has been unlocked. WhatsApp confirms that all members can send messages again.', channelInfo, { quoted: message });
         });
 
         await softUnmuteUser(chatId, user, sock);
