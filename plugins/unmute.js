@@ -1,7 +1,7 @@
 import { softUnmuteUser } from './softmute.js';
 import store from '../lib/lightweight_store.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
-import { setManualGroupUnlockOverride } from './grouplock.js';
+import { setManualGroupUnlockOverride, recordGroupLockFailure } from './grouplock.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
 import { cancelTimedGroupMuteTimer } from './schedule.js';
 import { cancelQuickLock, restoreQuickLock } from './grouplock.js';
@@ -112,6 +112,7 @@ export default {
             try {
                 await sock.groupSettingUpdate(chatId, 'not_announcement');
             } catch (error) {
+                recordGroupLockFailure(chatId, 'manual unmute', error);
                 await store.saveSettingVerified(chatId, 'timedGroupMute', previousMuteState || { until: null, clearedAt: Date.now() });
                 await restorePreviousLockState().catch(restoreError => console.error('[UNMUTE] Lock-state rollback failed:', restoreError.message));
                 await restorePreviousTimers();
