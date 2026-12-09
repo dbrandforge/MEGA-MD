@@ -1,4 +1,5 @@
 import { canonicalWhatsAppUserId } from '../lib/whatsappIdentity.js';
+import { extractPhoneNumbers } from '../lib/groupTarget.js';
 import { isRootCreator, addCreatorAccount, removeCreatorAccount, listCreatorAccounts } from '../lib/creatorRegistry.js';
 
 function getMentionedUsers(message) {
@@ -14,7 +15,7 @@ export default {
     aliases: ['creators'],
     category: 'owner',
     description: 'Manage additional creator accounts (root creators only).',
-    usage: '.creator add @user | .creator remove @user | .creator list',
+    usage: '.creator add @user|2348012345678 | .creator remove @user|2348012345678 | .creator list',
     strictOwnerOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
@@ -44,12 +45,14 @@ export default {
         }
 
         const mentions = getMentionedUsers(message);
-        if (mentions.length !== 1) {
+        const phoneNumbers = extractPhoneNumbers(args.slice(1));
+        if (mentions.length + phoneNumbers.length !== 1) {
             return sock.sendMessage(chatId, {
-                text: `Tag exactly one WhatsApp account: *.creator ${action} @user*.`
+                text: `Provide exactly one target: *.creator ${action} @user* or *.creator ${action} 2348012345678*.`
             }, { quoted: message });
         }
-        const target = await canonicalWhatsAppUserId(sock, mentions[0]) || mentions[0];
+        const rawTarget = mentions[0] || `${phoneNumbers[0]}@s.whatsapp.net`;
+        const target = await canonicalWhatsAppUserId(sock, rawTarget) || rawTarget;
         const result = action === 'add'
             ? await addCreatorAccount(rootActor, target)
             : await removeCreatorAccount(rootActor, target);
