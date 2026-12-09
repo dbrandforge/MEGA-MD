@@ -3,6 +3,8 @@ import { isGameAllowed } from './daylock.js';
 import { GUESS_QUESTIONS, GUESS_DIFFICULTIES } from '../data/guessQuestions.js';
 import { scheduleGameSessionCallback } from '../lib/gameSessionCallback.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
+import { startNoParticipationGrace, hasNoParticipation } from '../lib/gameTimeouts.js';
+import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 
 const STATE_KEY = 'partyGame_identify';
 const RECORD_KEY = 'identifyHighScores';
@@ -98,9 +100,10 @@ async function readGame(chatId) {
 }
 
 async function saveGame(chatId, game) {
-  if (!await store.saveSettingVerified(chatId, STATE_KEY, game)) {
-    throw new Error('GUESS session could not be saved.');
-  }
+  let saved = await store.saveSettingVerified(chatId, STATE_KEY, game);
+  // Retry once so a transient Mongo write rejection does not silently lose a timed callback.
+  if (!saved) saved = await store.saveSettingVerified(chatId, STATE_KEY, game);
+  if (!saved) throw new Error('GUESS session could not be saved after retry.');
 }
 
 function currentQuestion(game) {
@@ -206,11 +209,14 @@ function scoreLines(scores, limit = 10) {
     : 'No points recorded yet.';
 }
 
-async function finishGame(sock, chatId, game, send) {
+async function finishGame(sock, chatId, game, send, reason = 'completed') {
   if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
   roundTimers.delete(chatId);
   game.status = 'finished';
   game.finishedAt = Date.now();
+  game.finishReason = reason;
+  delete game.noParticipationExpiresAt;
+  delete game.noParticipationMessageId;
   await saveGame(chatId, game);
 
   const records = await store.getSettingOrThrow(chatId, RECORD_KEY) || {};
@@ -227,7 +233,10 @@ async function finishGame(sock, chatId, game, send) {
   if (!await store.saveSettingVerified(chatId, RECORD_KEY, records)) {
     throw new Error('GUESS leaderboard could not be saved.');
   }
-  return send('🏁 *GUESS COMPLETE*\n\n' + scoreLines(game.scores)
+  const noParticipation = reason === 'no-participation';
+  return send((noParticipation ? '⏹️ *GUESS SESSION ENDED: NO PARTICIPATION*' : '🏁 *GUESS COMPLETE*')
+    + (noParticipation ? '\n\nNobody replied with *next* during the five-minute waiting period. The session has ended automatically.' : '')
+    + '\n\n' + scoreLines(game.scores)
     + '\n\nQuestions: *' + QUESTIONS_PER_SESSION + '* · Difficulty: *' + game.difficulty.toUpperCase() + '*');
 }
 
@@ -258,6 +267,9 @@ async function postNextQuestion(sock, chatId, game, send = null) {
   game.roundDurationMs = roundDuration(game);
   game.closesAt = game.roundStartedAt + game.roundDurationMs;
   game.submittedBy = {};
+  delete game.noParticipationExpiresAt;
+  delete game.noParticipationMessageId;
+  game.questionClosed = false;
   game.updatedAt = Date.now();
   await saveGame(chatId, game);
   const sent = await sendGroupAll(sock, chatId,
@@ -270,10 +282,32 @@ async function postNextQuestion(sock, chatId, game, send = null) {
 }
 
 function armRoundTimer(sock, chatId, game) {
-  if (!game || game.status !== 'active' || !game.closesAt || !game.roundToken) return;
+  if (!game || game.status !== 'active' || !game.roundToken) return;
   const existing = roundTimers.get(chatId);
   if (existing) clearTimeout(existing);
   const token = game.roundToken;
+  if (Number(game.noParticipationExpiresAt) > 0) {
+    const expiresAt = Number(game.noParticipationExpiresAt);
+    const timer = scheduleGameSessionCallback(sock, async () => {
+      await withQueue(chatId, async () => {
+        const latest = await readGame(chatId);
+        if (!latest || latest.status !== 'active' || latest.roundToken !== token
+          || Number(latest.noParticipationExpiresAt) !== expiresAt) return;
+        if (Date.now() < expiresAt) return armRoundTimer(sock, chatId, latest);
+        await finishGame(sock, chatId, latest, text => sendGroupAll(sock, chatId, text), 'no-participation');
+      });
+    }, Math.max(0, expiresAt - Date.now()), {
+      isCurrent: async () => {
+        const latest = await readGame(chatId);
+        return Boolean(latest && latest.status === 'active' && latest.roundToken === token
+          && Number(latest.noParticipationExpiresAt) === expiresAt);
+      },
+      onFire: () => { if (roundTimers.get(chatId) === timer) roundTimers.delete(chatId); }
+    });
+    roundTimers.set(chatId, timer);
+    return;
+  }
+  if (!game.closesAt) return;
   const timer = scheduleGameSessionCallback(sock, async () => {
     await withQueue(chatId, async () => {
       const latest = await readGame(chatId);
@@ -285,6 +319,17 @@ function armRoundTimer(sock, chatId, game) {
         return postNextQuestion(sock, chatId, latest);
       }
       await sendGroupAll(sock, chatId, '⏱️ *TIME UP!*\nThe answer was: *' + question.answer + '*');
+      if (hasNoParticipation(latest.submittedBy)) {
+        latest.questionIndex += 1;
+        Object.assign(latest, startNoParticipationGrace(latest));
+        await saveGame(chatId, latest);
+        const notice = await sendGroupAll(sock, chatId,
+          '⏸️ *GUESS SESSION ON HOLD*\n\nNobody submitted an answer for this question. The session is paused for *5 minutes*.\n\nReply directly to this message with *next* to continue. If nobody does, the session ends automatically.');
+        latest.noParticipationMessageId = notice?.key?.id || null;
+        await saveGame(chatId, latest);
+        armRoundTimer(sock, chatId, latest);
+        return;
+      }
       latest.questionIndex += 1;
       await postNextQuestion(sock, chatId, latest);
     });
@@ -300,16 +345,40 @@ function armRoundTimer(sock, chatId, game) {
 
 export async function handleIdentifyContinuity(sock, chatId, message, senderId) {
   if (!chatId?.endsWith('@g.us') || !message || message.key?.fromMe) return false;
-  const contextInfo = message.message?.extendedTextMessage?.contextInfo || {};
+  const contextInfo = getPickYourSinMessageContext(message);
   const quotedId = contextInfo.stanzaId;
-  if (!quotedId) return false;
   const raw = message.message?.conversation || message.message?.extendedTextMessage?.text
     || message.message?.imageMessage?.caption || message.message?.videoMessage?.caption || '';
   const submitted = String(raw).trim();
   if (!submitted || submitted.startsWith('.')) return false;
+  const canResume = /^(next|continue)$/i.test(submitted);
+  if (!quotedId && !canResume) return false;
   return withQueue(chatId, async () => {
     const game = await readGame(chatId);
-    if (!game || game.status !== 'active' || quotedId !== game.questionMessageId) return false;
+    if (!game || game.status !== 'active') return false;
+    if (Number(game.noParticipationExpiresAt) > 0) {
+      if (!canResume) {
+        if (quotedId && quotedId === game.noParticipationMessageId) {
+          await sock.sendMessage(chatId, { text: 'The GUESS session is on hold. Reply with *next* within the five-minute window to continue.' }, { quoted: message });
+          return true;
+        }
+        return false;
+      }
+      if (Date.now() >= Number(game.noParticipationExpiresAt)) {
+        await finishGame(sock, chatId, game, text => sendGroupAll(sock, chatId, text), 'no-participation');
+        return true;
+      }
+      if (quotedId && game.noParticipationMessageId && quotedId !== game.noParticipationMessageId) return false;
+      if (roundTimers.has(chatId)) clearTimeout(roundTimers.get(chatId));
+      roundTimers.delete(chatId);
+      delete game.noParticipationExpiresAt;
+      delete game.noParticipationMessageId;
+      game.questionClosed = false;
+      await saveGame(chatId, game);
+      await postNextQuestion(sock, chatId, game);
+      return true;
+    }
+    if (!quotedId || quotedId !== game.questionMessageId) return false;
     armRoundTimer(sock, chatId, game);
     if (Date.now() >= game.closesAt) return true;
     const player = senderId || message.key.participant;
@@ -377,7 +446,7 @@ export default {
       if (!access.ok && !controlActions.includes(action)) return send(access.msg);
 
       if (action === 'help' || action === 'rules') {
-        return send('🎯 *GUESS — FORGE GUARD*\n\nA timed, mixed Nigerian-first multiplayer guessing game. Clues are presented as fill-in-the-blank statements.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* Reply directly to the current question with your guess. No answer command, options, hints or passes.\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Easy 20s · Normal 30s · Hard 45s · Extreme 60s. One submission per player per question. The first correct answer wins and immediately advances the game. If nobody answers correctly before time expires, the answer is revealed and the next clue appears.');
+        return send('🎯 *GUESS — FORGE GUARD*\n\nA timed, mixed Nigerian-first multiplayer guessing game. Clues are presented as fill-in-the-blank statements.\n\n*Start:* .identify easy | normal | hard | extreme\n*Answer:* Reply directly to the current question with your guess. No answer command, options, hints or passes.\n*Status:* .identify status\n*Scores:* .identify score\n*Leaderboard:* .identify leaderboard\n*Stop:* .identify stop\n\n15 questions per session. Easy 20s · Normal 30s · Hard 45s · Extreme 60s. One submission per player per question. The first correct answer wins and immediately advances the game. If nobody submits an answer before time expires, the answer is revealed and the session pauses for five minutes. Reply to the hold notice with *next* to continue; otherwise the session ends automatically.');
       }
 
       if (GUESS_DIFFICULTIES.includes(action)) {
@@ -429,6 +498,9 @@ export default {
       if (action === 'status') {
         if (!game || game.status !== 'active') return send('There is no active GUESS session.');
         armRoundTimer(sock, chatId, game);
+        if (Number(game.noParticipationExpiresAt) > 0) {
+          return send('⏸️ *GUESS SESSION ON HOLD*\nQuestion: *' + Math.min(game.questionIndex, QUESTIONS_PER_SESSION) + '/' + QUESTIONS_PER_SESSION + '*\nDifficulty: *' + game.difficulty.toUpperCase() + '*\nTime remaining: *' + Math.max(0, Math.ceil((game.noParticipationExpiresAt - Date.now()) / 1000)) + ' seconds*\n\nReply to the hold notice with *next* to continue.\n\n' + scoreLines(game.scores));
+        }
         return send('🎯 *GUESS STATUS*\nQuestion: *' + (game.questionIndex + 1) + '/' + QUESTIONS_PER_SESSION + '*\nDifficulty: *' + game.difficulty.toUpperCase() + '*\n\n' + scoreLines(game.scores) + '\n\n' + questionText(game));
       }
 
