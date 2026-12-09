@@ -382,8 +382,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         // Keep ownership/build inquiries about this specific bot out of the AI
         // context in both DMs and addressed group conversations.
         if (isForgeGuardReplicationRequest(chatbotQuery)) {
-            if (!isLatestChatbotTurn(memoryKey, messageId) || isMessageTooOld(message) || isMessageRevoked(message)) {
-                printLog('warning', '[Chatbot] Suppressed expired reply before send.');
+            if (isMessageTooOld(message) || isMessageRevoked(message)) {
+                printLog('warning', '[Chatbot] Suppressed expired or revoked reply before send.');
                 return;
             }
             await sock.sendMessage(chatId, { text: FORGE_GUARD_REPLICATION_REPLY }, { quoted: message });
