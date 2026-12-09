@@ -264,8 +264,24 @@ export async function resumePickYourSinSessions(sock, chatId) {
     }
     for (const [playerId, state] of Object.entries(session.playerStates || {})) {
       if (state.status === 'active' && state.waiting) {
-        // Manual resume starts a fresh inactivity window. Never execute a timer
-        // that expired while the bot was offline.
+        const waitingSince = Number(state.waitingSince);
+        const inactivityExpired = !Number.isFinite(waitingSince) || waitingSince <= 0
+          || waitingSince > now || now - waitingSince >= PLAYER_INACTIVITY_MS;
+        if (inactivityExpired) {
+          state.status = 'out';
+          state.waiting = false;
+          state.inactivityToken = null;
+          state.waitingSince = null;
+          state.removedAt = now;
+          state.waitingForReplacement = true;
+          state.replacementDeadlineAt = now + REPLACEMENT_WINDOW_MS;
+          pendingReplacement.push({ sessionId: session.id, playerId, deadline: state.replacementDeadlineAt });
+          changed = true;
+          continue;
+        }
+        // A prompt that was still within its answer window when the process
+        // stopped may be restored with a fresh window; overdue prompts are
+        // removed above instead of being revived indefinitely.
         state.waitingSince = now;
         state.inactivityToken = `${now}-${Math.random().toString(36).slice(2, 8)}`;
         state.questionMessageId = null;
