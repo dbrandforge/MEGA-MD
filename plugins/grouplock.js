@@ -195,7 +195,9 @@ export async function restoreQuickLock(sock, chatId, record) {
 }
 
 function groupSettingErrorStatus(error) {
-    return Number(error?.data?.statusCode ?? error?.data ?? error?.statusCode ?? error?.output?.statusCode ?? error?.response?.status) || 0;
+    const candidates = [error?.data?.statusCode, error?.data?.status, error?.statusCode, error?.output?.statusCode, error?.response?.status];
+    const value = candidates.find(candidate => candidate !== undefined && candidate !== null && candidate !== '');
+    return Number(value) || 0;
 }
 
 function isForbiddenGroupError(error) {
