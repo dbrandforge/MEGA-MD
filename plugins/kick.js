@@ -1,28 +1,22 @@
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
+import { extractGroupTargetJids } from '../lib/groupTarget.js';
 
 export default {
     command: 'kick',
     aliases: ['remove', 'fire'],
     category: 'admin',
     description: 'Remove user(s) from the group',
-    usage: '.kick @user or reply to message',
+    usage: '.kick @user or reply to message, or .kick 2348012345678',
     groupOnly: true,
     adminOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
-        let usersToKick = [];
-        const mentionedJids = message.message?.extendedTextMessage?.contextInfo?.mentionedJid;
-        if (mentionedJids && mentionedJids.length > 0) {
-            usersToKick = mentionedJids;
-        }
-        else if (message.message?.extendedTextMessage?.contextInfo?.participant) {
-            usersToKick = [message.message.extendedTextMessage.contextInfo.participant];
-        }
+        const usersToKick = extractGroupTargetJids(message, args, { multiple: true });
         if (usersToKick.length === 0) {
             await sock.sendMessage(chatId, {
-                text: '❌ *Please mention a user or reply to their message*\n\nUsage: `.kick @user` or reply with `.kick`'
+                text: '❌ *Please mention, reply to, or enter a member’s phone number*\n\nUsage: `.kick @user`, `.kick 2348012345678`, or reply with `.kick`'
             }, { quoted: message });
             return;
         }
@@ -113,14 +107,14 @@ export default {
             }, { quoted: message });
             return;
         }
+        const resolvedKickTargets = matchedTargets.map(item => item.target.id || item.target.lid || item.userId);
+        const mentionTargets = matchedTargets.map(item => item.target.phoneNumber || item.target.id || item.userId);
         try {
-            await sock.groupParticipantsUpdate(chatId, usersToKick, "remove");
-            const usernames = await Promise.all(usersToKick.map(async (jid) => {
-                return `@${jid.split('@')[0]}`;
-            }));
+            await sock.groupParticipantsUpdate(chatId, resolvedKickTargets, 'remove');
+            const usernames = mentionTargets.map(jid => `@${String(jid).split('@')[0].split(':')[0]}`);
             await sock.sendMessage(chatId, {
-                text: `🚫 *User${usersToKick.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} has been kicked from the group!`,
-                mentions: usersToKick
+                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!`,
+                mentions: mentionTargets
             }, { quoted: message });
         }
         catch (error) {

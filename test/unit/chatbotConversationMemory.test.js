@@ -58,7 +58,7 @@ describe('Forge Guard individual conversation memory scopes', () => {
         })).toBeNull();
     });
 
-    it('serializes requests from one person while allowing different people to proceed independently', async () => {
+    it('preserves every inbound turn in FIFO order while allowing other people to proceed independently', async () => {
         const run = createKeyedSerialExecutor();
         const order = [];
         let releaseFirst;

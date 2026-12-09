@@ -4,20 +4,19 @@ import store from '../lib/lightweight_store.js';
 import { trackGroup, scheduleTimedGroupMuteExpiry, supersedeTimedMuteExpiryNotice } from './schedule.js';
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
+import { extractGroupTargetJids, normalizePhoneNumberToken } from '../lib/groupTarget.js';
 
 export default {
     command: 'mute',
     aliases: ['silence'],
     category: 'admin',
-    description: 'Mute the group, or soft-mute a tagged/replied user for a chosen duration',
-    usage: '.mute [30m|1h] | .mute @user [15m|1h|1h30m|2d]',
+    description: 'Mute the group, or soft-mute a tagged/replied user or phone number for a chosen duration',
+    usage: '.mute [30m|1h] | .mute @user|2348012345678 [15m|1h|1h30m|2d]',
     groupOnly: true,
     adminOnly: true,
     async handler(sock, message, args, context) {
         const { chatId, channelInfo } = context;
-        const mentioned = message.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
-        const repliedUser = message.message?.extendedTextMessage?.contextInfo?.participant;
-        const userToMute = mentioned[0] || repliedUser;
+        const userToMute = extractGroupTargetJids(message, args);
 
         // A target means individual soft mute; no target means group-wide mute.
         if (userToMute) {
@@ -53,7 +52,7 @@ export default {
             if (userToMute === botId || userToMute.endsWith('@g.us')) {
                 return sock.sendMessage(chatId, { text: '❌ That account cannot be muted with this command.', ...channelInfo }, { quoted: message });
             }
-            const durationToken = [...args].reverse().find(arg => /^\d+(?:[dhms]\d*)*$/i.test(String(arg)));
+            const durationToken = [...args].reverse().find(arg => !normalizePhoneNumberToken(arg) && /^\d+(?:[dhms]\d*)*$/i.test(String(arg)));
             const durationMs = durationToken ? parseMuteDuration(durationToken) : null;
             if (durationToken && !durationMs) {
                 return sock.sendMessage(chatId, { text: 'Invalid duration. Use 15m, 1h, 1h30m or 2d (maximum 7 days).', ...channelInfo }, { quoted: message });

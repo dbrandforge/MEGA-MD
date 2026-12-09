@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
     getSettingOrThrow: vi.fn(async () => null),
     saveSettingVerified: vi.fn(async () => true),
     setManualUnlock: vi.fn(async () => true),
+    recordGroupLockFailure: vi.fn(() => true),
     cancelQuickLock: vi.fn(async () => null),
     restoreQuickLock: vi.fn(async () => true),
     scheduleTimedMute: vi.fn(() => true),
@@ -21,6 +22,7 @@ vi.mock('../../lib/groupFeatureAccess.js', () => ({
 }));
 vi.mock('../../plugins/grouplock.js', () => ({
     setManualGroupUnlockOverride: mocks.setManualUnlock,
+    recordGroupLockFailure: mocks.recordGroupLockFailure,
     cancelQuickLock: mocks.cancelQuickLock,
     restoreQuickLock: mocks.restoreQuickLock
 }));
@@ -73,12 +75,42 @@ describe('.unmute group inverse behaviour', () => {
         expect(mocks.scheduleTimedMute).toHaveBeenCalledWith(sock, GROUP, previousMute);
         expect(mocks.restoreQuickLock).toHaveBeenCalledWith(sock, GROUP, previousQuick);
         expect(sock.sendMessage).toHaveBeenCalledWith(GROUP, expect.objectContaining({
-            text: expect.stringContaining('previous mute record was restored')
+            text: expect.stringContaining('previous mute and schedule state were restored')
         }), { quoted: message });
     });
 
-    it('unlocks the group and clears timed-mute state when no member is tagged', async () => {
+
+    it('accepts a typed phone number when unmuting an individual member', async () => {
         const sock = { groupSettingUpdate: vi.fn(async () => {}), sendMessage: vi.fn(async () => {}) };
+        const message = { key: { remoteJid: GROUP }, message: { conversation: '.unmute 08012345678' } };
+
+        await unmute.handler(sock, message, ['08012345678'], { chatId: GROUP, channelInfo: {} });
+
+        expect(mocks.softUnmuteUser).toHaveBeenCalledWith(GROUP, '2348012345678@s.whatsapp.net', sock);
+        expect(sock.groupSettingUpdate).not.toHaveBeenCalled();
+    });
+
+    it('does not announce an unlock when WhatsApp still reports admin-only posting', async () => {
+        const sock = {
+            groupSettingUpdate: vi.fn(async () => {}),
+            groupMetadata: vi.fn(async () => ({ announce: true })),
+            sendMessage: vi.fn(async () => {})
+        };
+        const message = { key: { remoteJid: GROUP }, message: {} };
+
+        await unmute.handler(sock, message, [], { chatId: GROUP, channelInfo: {} });
+
+        expect(sock.groupMetadata).toHaveBeenCalledTimes(2);
+        expect(sock.sendMessage).toHaveBeenCalledWith(GROUP, expect.objectContaining({
+            text: expect.stringContaining('WhatsApp still reports the group as admin-only')
+        }), { quoted: message });
+        expect(sock.sendMessage).not.toHaveBeenCalledWith(GROUP, expect.objectContaining({
+            text: expect.stringContaining('WhatsApp confirms')
+        }), expect.anything());
+    });
+
+    it('unlocks the group and clears timed-mute state when no member is tagged', async () => {
+        const sock = { groupSettingUpdate: vi.fn(async () => {}), groupMetadata: vi.fn(async () => ({ announce: false })), sendMessage: vi.fn(async () => {}) };
         const message = { key: { remoteJid: GROUP }, message: {} };
 
         await unmute.handler(sock, message, [], {
@@ -86,7 +118,9 @@ describe('.unmute group inverse behaviour', () => {
             channelInfo: {}
         });
 
+        expect(mocks.setManualUnlock.mock.invocationCallOrder[0]).toBeLessThan(sock.groupSettingUpdate.mock.invocationCallOrder[0]);
         expect(sock.groupSettingUpdate).toHaveBeenCalledWith(GROUP, 'not_announcement');
+        expect(sock.groupMetadata).toHaveBeenCalledWith(GROUP);
         expect(store.saveSettingVerified).toHaveBeenCalledWith(
             GROUP,
             'timedGroupMute',

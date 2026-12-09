@@ -64,7 +64,9 @@ const memberMuteCache = new Map();
 const MEMBER_CACHE_TTL_MS = 10000;
 const MEMBER_CACHE_MAX = 3000;
 const groupCountCache = new Map();
-const GROUP_COUNT_CACHE_TTL_MS = 5000;
+// Active-count mutations refresh this cache immediately, so a longer TTL avoids
+// repeated Mongo reads on every busy group message without delaying new mutes.
+const GROUP_COUNT_CACHE_TTL_MS = 30000;
 const migrationPromises = new Map();
 const migratedGroups = new Set();
 const groupCountQueues = new Map();

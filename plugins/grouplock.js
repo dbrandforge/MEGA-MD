@@ -194,19 +194,32 @@ export async function restoreQuickLock(sock, chatId, record) {
     return true;
 }
 
-function isForbiddenGroupError(error) {
-    const status = error?.data?.statusCode ?? error?.data ?? error?.statusCode ?? error?.output?.statusCode;
-    return Number(status) === 403 || /forbidden/i.test(String(error?.message || error || ''));
+function groupSettingErrorStatus(error) {
+    const candidates = [error?.data?.statusCode, error?.data?.status, error?.statusCode, error?.output?.statusCode, error?.response?.status];
+    const value = candidates.find(candidate => candidate !== undefined && candidate !== null && candidate !== '');
+    return Number(value) || 0;
 }
 
-function recordGroupLockFailure(chatId, operation, error) {
-    if (!isForbiddenGroupError(error)) return false;
+function isForbiddenGroupError(error) {
+    return groupSettingErrorStatus(error) === 403 || /forbidden/i.test(String(error?.message || error || ''));
+}
+
+export function isGroupSettingRateLimitError(error) {
+    return groupSettingErrorStatus(error) === 429
+        || /rate[- ]overlimit|rate limit|too many requests|throttl/i.test(String(error?.message || error || ''));
+}
+
+export function recordGroupLockFailure(chatId, operation, error) {
+    const forbidden = isForbiddenGroupError(error);
+    const rateLimited = isGroupSettingRateLimitError(error);
+    if (!forbidden && !rateLimited) return false;
     const now = Date.now();
     const previousUntil = groupForbiddenUntil.get(chatId) || 0;
     const retryAt = now + GROUP_FORBIDDEN_COOLDOWN_MS;
     groupForbiddenUntil.set(chatId, retryAt);
     if (previousUntil <= now) {
-        console.warn(`[GroupLock] WhatsApp returned 403 during ${operation} for group ${chatId}; pausing scheduled attempts for 5 minutes. Check that the bot is still a member and has the required admin permission.`);
+        const reason = rateLimited ? 'rate-limited (HTTP 429 / rate-overlimit)' : 'forbidden (HTTP 403)';
+        console.warn(`[GroupLock] WhatsApp returned ${reason} during ${operation} for group ${chatId}; pausing scheduled attempts for 5 minutes to avoid repeated group-setting requests.`);
     }
     return true;
 }

@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { settings, axiosPost } = vi.hoisted(() => ({
+const { settings, axiosPost, addressGate, identityMatch } = vi.hoisted(() => ({
     settings: new Map(),
-    axiosPost: vi.fn()
+    axiosPost: vi.fn(),
+    addressGate: vi.fn(),
+    identityMatch: vi.fn()
 }));
 
 vi.mock('axios', () => ({ default: { post: axiosPost } }));
@@ -27,8 +29,8 @@ vi.mock('../../plugins/chatbot.js', () => ({
     isChatbotEnabledForMessage: vi.fn()
 }));
 vi.mock('../../lib/chatbotAccess.js', () => ({
-    isExplicitlyAddressedInGroup: vi.fn(),
-    jidMatchesAnyBotIdentity: vi.fn()
+    isExplicitlyAddressedInGroup: addressGate,
+    jidMatchesAnyBotIdentity: identityMatch
 }));
 vi.mock('../../lib/print.js', () => ({ printLog: vi.fn() }));
 
@@ -42,13 +44,57 @@ import {
     reserveMediaSlot,
     shouldRetryGroqRequest,
     isUnclearVoiceTranscript,
-    normalizeVoiceMimeType
+    normalizeVoiceMimeType,
+    isMediaAddressedToBot
 } from '../../lib/chatbotMedia.js';
 
 describe('zero-cost Groq media provider', () => {
+    it('recognises group mentions stored in messageContextInfo for voice notes', async () => {
+        const botJid = '2348000000000@s.whatsapp.net';
+        identityMatch.mockResolvedValue(true);
+        addressGate.mockImplementation(({ isMention, isReplyToBot }) => Boolean(isMention || isReplyToBot));
+        const message = {
+            key: { remoteJid: 'media-group@g.us' },
+            message: {
+                audioMessage: { ptt: true, contextInfo: {} },
+                messageContextInfo: { mentionedJid: [botJid] }
+            }
+        };
+
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, message, 'media-group@g.us'))
+            .resolves.toBe(true);
+        expect(addressGate).toHaveBeenCalledWith(expect.objectContaining({ isMention: true }));
+    });
+
+    it('recognises sticker mentions inside ephemeral wrappers without relaxing the mention gate', async () => {
+        const botJid = '2348000000000@s.whatsapp.net';
+        identityMatch.mockResolvedValue(true);
+        addressGate.mockImplementation(({ isMention, isReplyToBot }) => Boolean(isMention || isReplyToBot));
+        const message = {
+            key: { remoteJid: 'media-group@g.us' },
+            message: {
+                ephemeralMessage: {
+                    message: {
+                        stickerMessage: { contextInfo: { mentionedJid: [botJid] } }
+                    }
+                }
+            }
+        };
+
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, message, 'media-group@g.us'))
+            .resolves.toBe(true);
+
+        identityMatch.mockResolvedValue(false);
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, message, 'media-group@g.us'))
+            .resolves.toBe(false);
+    });
+
+
     beforeEach(() => {
         settings.clear();
         axiosPost.mockReset();
+        addressGate.mockReset();
+        identityMatch.mockReset();
         vi.useRealTimers();
     });
 
