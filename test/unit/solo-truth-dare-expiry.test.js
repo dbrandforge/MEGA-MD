@@ -13,7 +13,8 @@ vi.mock('../../lib/whatsappIdentity.js', () => ({
 }));
 vi.mock('../../plugins/gender.js', () => ({ getUserGender: vi.fn() }));
 vi.mock('../../data/todLists.js', () => ({ getTruths: vi.fn(() => ['A truth']), getDares: vi.fn(() => ['A dare']), randomFrom: vi.fn(items => items[0]) }));
-vi.mock('../../plugins/isAdmin.js', () => ({ default: vi.fn(async () => ({ isSenderAdmin: false })) }));
+vi.mock('../../lib/isAdmin.js', () => ({ default: vi.fn(async () => ({ isSenderAdmin: false })) }));
+vi.mock('../../plugins/tod.js', () => ({ hasActiveTodSession: vi.fn(async () => false) }));
 vi.mock('../../plugins/daylock.js', () => ({ isGameAllowed: vi.fn(async () => ({ ok: true })) }));
 
 import {
