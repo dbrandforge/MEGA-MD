@@ -47,6 +47,20 @@ describe('multiplayer party-game registration', () => {
     expect(typeof restorePartyGameTimers).toBe('function');
   });
 
+  it('expires legacy party-game rooms when both activity timestamps are missing', async () => {
+    const stale = { id: 'ABC123', type: 'mafia', chatId: GROUP, status: 'active', players: [HOST] };
+    state.values.set(GROUP + ':partyGame_mafia', stale);
+    const sock = { sendMessage: vi.fn(async () => ({})) };
+    const message = { key: { remoteJid: GROUP, participant: HOST }, message: { conversation: '.mafia status' } };
+
+    await runPartyGame('mafia', sock, message, ['status'], {
+      chatId: GROUP, senderId: HOST, config: { prefix: '.' }, channelInfo: {}
+    });
+
+    expect(state.values.get(GROUP + ':partyGame_mafia').status).toBe('ended');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('expired after 12 hours'))).toBe(true);
+  });
+
   it('creates persistent lobbies for all five games with unique room IDs', async () => {
     const sock={sendMessage:vi.fn(async()=>({}))};
     const ids=[];
