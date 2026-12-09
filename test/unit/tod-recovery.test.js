@@ -90,7 +90,9 @@ describe('Truth or Dare inactivity recovery', () => {
     const sock = { sendMessage: vi.fn(async () => ({ key: { id: 'unexpected' } })) };
 
     expect(await resumeTodSessions(sock, chatId)).toBe(0);
-    expect(state.todSessions.tod_1.status).toBe('paused');
+    expect(state.todSessions.tod_1.status).toBe('ended');
+    expect(state.todSessions.tod_1.pauseReason).toBe('invalid-legacy-session');
+    expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('no valid activity timestamp was closed'))).toBe(true);
     expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('RESUMED'))).toBe(false);
   });
 
