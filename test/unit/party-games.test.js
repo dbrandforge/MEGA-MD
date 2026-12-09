@@ -5,7 +5,15 @@ vi.mock('../../lib/lightweight_store.js', () => ({
   default: {
     getSettingResult: vi.fn(async (chatId, key) => {
       const id = chatId + ':' + key;
-      return { ok:true, found:state.values.has(id), value:state.values.get(id) ?? null };
+      const value = state.values.get(id) ?? null;
+      // Real game creation always writes activity timestamps. Add those to
+      // hand-built non-regression fixtures; the explicit ABC123 fixture tests
+      // the missing-timestamp legacy cleanup path.
+      if (value && key.startsWith('partyGame_') && !value.createdAt && !value.updatedAt && value.id !== 'ABC123') {
+        value.createdAt = Date.now();
+        value.updatedAt = Date.now();
+      }
+      return { ok:true, found:state.values.has(id), value };
     }),
     saveSettingVerified: vi.fn(async (chatId, key, value) => {
       state.values.set(chatId + ':' + key, value);
@@ -57,7 +65,7 @@ describe('multiplayer party-game registration', () => {
       chatId: GROUP, senderId: HOST, config: { prefix: '.' }, channelInfo: {}
     });
 
-    expect(state.values.get(GROUP + ':partyGame_mafia').status).toBe('ended');
+    expect(state.values.get(GROUP + ':partyGame_mafia').status).toBe('finished');
     expect(sock.sendMessage.mock.calls.some(([, payload]) => payload.text?.includes('expired after 12 hours'))).toBe(true);
   });
 
