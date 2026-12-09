@@ -1,12 +1,10 @@
 import { canonicalWhatsAppUserId } from '../lib/whatsappIdentity.js';
 import { extractPhoneNumbers } from '../lib/groupTarget.js';
+import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { isRootCreator, addCreatorAccount, removeCreatorAccount, listCreatorAccounts } from '../lib/creatorRegistry.js';
 
 function getMentionedUsers(message) {
-    const info = message?.message?.extendedTextMessage?.contextInfo
-        || message?.message?.imageMessage?.contextInfo
-        || message?.message?.videoMessage?.contextInfo
-        || {};
+    const info = getPickYourSinMessageContext(message);
     return [...new Set((info.mentionedJid || []).filter(Boolean))];
 }
 
@@ -40,7 +38,7 @@ export default {
 
         if (!['add', 'remove'].includes(action)) {
             return sock.sendMessage(chatId, {
-                text: 'Usage:\n• *.creator add @user*\n• *.creator remove @user*\n• *.creator list*'
+                text: 'Usage:\n• *.creator add @user* or *.creator add 2348012345678*\n• *.creator remove @user* or *.creator remove 2348012345678*\n• *.creator list*'
             }, { quoted: message });
         }
 
