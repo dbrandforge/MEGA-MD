@@ -55,7 +55,7 @@ jobs:
           OCI_INSTANCE_NAME: ${{ vars.OCI_INSTANCE_NAME }}
           OCI_ASSIGN_PUBLIC_IP: ${{ vars.OCI_ASSIGN_PUBLIC_IP }}
           OCI_ALLOWED_SHAPES: ${{ vars.OCI_ALLOWED_SHAPES }}
-          # Use a smaller Always Free A1 configuration while capacity is scarce.
+          # Stay within the Free Tier Always Free A1 allowance; start small while capacity is scarce.
           OCI_A1_OCPUS: "1"
           OCI_A1_MEMORY_GB: "6"
           OCI_SSH_PUBLIC_KEY: ${{ secrets.OCI_SSH_PUBLIC_KEY }}
