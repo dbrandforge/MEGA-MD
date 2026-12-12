@@ -1,0 +1,42 @@
+name: Media provider smoke tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/media-provider-smoke.js'
+      - '.github/workflows/media-provider-smoke.yml'
+      - 'docs/media-downloader-provider-research.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-provider-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  provider-smoke:
+    name: QasimDev and SiputZX endpoint checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      QASIMDEV_API_KEY: ${{ vars.QASIMDEV_API_KEY || 'qasim-dev' }}
+      MEDIA_TEST_YOUTUBE_URL: ${{ vars.MEDIA_TEST_YOUTUBE_URL }}
+      MEDIA_TEST_TIKTOK_URL: ${{ secrets.MEDIA_TEST_TIKTOK_URL }}
+      MEDIA_TEST_INSTAGRAM_URL: ${{ secrets.MEDIA_TEST_INSTAGRAM_URL }}
+      MEDIA_TEST_TWITTER_URL: ${{ secrets.MEDIA_TEST_TWITTER_URL }}
+      MEDIA_LOLHUMAN_API_KEY: ${{ secrets.MEDIA_LOLHUMAN_API_KEY }}
+      MEDIA_DISCARD_API_KEY: ${{ secrets.MEDIA_DISCARD_API_KEY }}
+      MEDIA_TEST_FACEBOOK_URL: ${{ secrets.MEDIA_TEST_FACEBOOK_URL }}
+      MEDIA_TEST_SPOTIFY_URL: ${{ secrets.MEDIA_TEST_SPOTIFY_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run provider smoke matrix
+        run: node scripts/media-provider-smoke.js
