@@ -35,7 +35,7 @@ describe('Forge Guard group chatbot follow-up access', () => {
     expect(stripBotNameTrigger('Forge Guard abeg explain this')).toBe('explain this');
     expect(stripBotNameTrigger('Forge abeg explain this')).toBe('explain this');
     expect(stripBotNameTrigger('FG, check the group')).toBe('check the group');
-    expect(stripBotNameTrigger('Oga Bot please help')).toBe('please help');
+    expect(stripBotNameTrigger('Oga Bot please help')).toBe('help');
     expect(stripBotNameTrigger('My guy, please check this')).toBe('please check this');
   });
 
