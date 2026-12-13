@@ -5,7 +5,6 @@ const mocks = vi.hoisted(() => ({
     getCachedGroupMetadata: vi.fn(),
     getAnonymousSubmissionRecord: vi.fn(),
     findAnonymousSubmissionRecordsByText: vi.fn(),
-    findAnonymousSubmissionRecordsByText: vi.fn(),
     recordAnonymousAuditLookup: vi.fn()
 }));
 
@@ -13,14 +12,12 @@ vi.mock('../../config.js', () => ({
     default: { creatorNumber: '2349034451454', ownerNumber: '2349034451454' }
 }));
 vi.mock('../../lib/creatorRegistry.js', () => ({ isRootCreator: (value) => String(value || '').includes('2349034451454') }));
-vi.mock('../../lib/creatorRegistry.js', () => ({ isRootCreator: (value) => String(value || '').includes('2349034451454') }));
 vi.mock('../../lib/isOwner.js', () => ({
     isOwnerOnly: mocks.isOwnerOnly,
     getCachedGroupMetadata: mocks.getCachedGroupMetadata
 }));
 vi.mock('../../lib/anonymousAudit.js', () => ({
     getAnonymousSubmissionRecord: mocks.getAnonymousSubmissionRecord,
-    findAnonymousSubmissionRecordsByText: mocks.findAnonymousSubmissionRecordsByText,
     findAnonymousSubmissionRecordsByText: mocks.findAnonymousSubmissionRecordsByText,
     recordAnonymousAuditLookup: mocks.recordAnonymousAuditLookup
 }));
@@ -42,7 +39,6 @@ describe('creator-only anonymous forensic lookup', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mocks.isOwnerOnly.mockReturnValue(true);
-        mocks.findAnonymousSubmissionRecordsByText.mockResolvedValue([]);
         mocks.findAnonymousSubmissionRecordsByText.mockResolvedValue([]);
         mocks.getAnonymousSubmissionRecord.mockResolvedValue({
             submissionId: 'sub-123',
