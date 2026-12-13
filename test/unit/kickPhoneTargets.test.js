@@ -41,6 +41,22 @@ describe('.kick phone-number targets', () => {
         }), { quoted: message });
     });
 
+    it('includes a supplied reason in the kick confirmation', async () => {
+        const sock = {
+            user: { id: '2349034451454:1@s.whatsapp.net' },
+            groupMetadata: vi.fn(async () => ({
+                participants: [{ id: TARGET, phoneNumber: TARGET, admin: null }]
+            })),
+            groupParticipantsUpdate: vi.fn(async () => []),
+            sendMessage: vi.fn(async () => {})
+        };
+        const message = { key: { remoteJid: GROUP }, message: { conversation: '.kick 08012345678 spamming links' } };
+        await kick.handler(sock, message, ['08012345678', 'spamming', 'links'], {
+            chatId: GROUP, senderId: '2349034451454@s.whatsapp.net', isBotAdmin: true
+        });
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Reason: spamming links');
+    });
+
     it('does not remove anyone when the typed number is not a current group participant', async () => {
         const sock = {
             user: { id: '2349034451454:1@s.whatsapp.net' },

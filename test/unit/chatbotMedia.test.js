@@ -34,7 +34,8 @@ describe('chatbot media settings and audio handling', () => {
         await expect(getChatbotMediaModes('120363000000000000@g.us')).resolves.toEqual({
             stickers: false,
             voiceNotes: false,
-            images: false
+            images: false,
+            aiVoiceReplies: false
         });
     });
 
@@ -49,12 +50,14 @@ describe('chatbot media settings and audio handling', () => {
         await expect(getChatbotMediaModes(groupA)).resolves.toEqual({
             stickers: true,
             voiceNotes: true,
-            images: true
+            images: true,
+            aiVoiceReplies: false
         });
         await expect(getChatbotMediaModes(groupB)).resolves.toEqual({
             stickers: false,
             voiceNotes: false,
-            images: false
+            images: false,
+            aiVoiceReplies: false
         });
     });
 

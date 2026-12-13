@@ -23,6 +23,8 @@ import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
+import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, generateVoiceReply } from '../lib/voiceReplies.js';
+import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
@@ -323,9 +325,18 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             : (quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory)
                 ? `The user is asking you to answer the following quoted message: "${String(quotedText).slice(0, 1500)}". Their instruction: ${cleanForHistory}`
                 : cleanForHistory);
+        const singingRequested = isSingingRequest(cleanForHistory);
+        const voiceRequested = isVoiceReplyRequest(cleanForHistory) || singingRequested;
+        const userLyrics = singingRequested ? extractUserLyrics(cleanForHistory) : '';
+        const responseQuery = singingRequested
+            ? (userLyrics
+                ? `Perform these user-provided lyrics as a short, original vocal performance. Preserve the supplied words and do not add copyrighted lyrics. Lyrics: ${userLyrics}`
+                : 'Write a short, original 4-line song for the user, suitable for a playful Nigerian English singsong performance. Do not imitate an existing song or named artist. Keep it under 500 characters.')
+            : voiceRequested
+                ? `Answer the user's request naturally and concisely for a spoken reply. Keep the answer under 700 characters. Request: ${chatbotQuery}`
+                : chatbotQuery;
 
         if (!cleanForHistory) return;
-
         // Decide whether a group message is actually part of a Forge Guard conversation
         // before loading or mutating any persistent memory. Ordinary group chatter must
         // not create profiles, roster snapshots, or database reads/writes.
@@ -435,7 +446,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const profileIdentityReply = asksWhoAmI && !identity ? buildUserIdentityReply(userProfile, displayName) : null;
         const forgeKnowledgeReply = getForgeKnowledgeReply(chatbotQuery);
         const identityClaimReply = getIdentityClaimReply(cleanForHistory, identity);
-        let response = identityClaimReply || arithmeticReply || clockReply || identityReply || identityGreeting || profileIdentityReply || forgeKnowledgeReply;
+        let response = singingRequested ? null : identityClaimReply || arithmeticReply || clockReply || identityReply || identityGreeting || profileIdentityReply || forgeKnowledgeReply;
         if (!response) {
             // Current facts must be grounded in fresh search evidence, never a dated local answer bank.
             const contextualLiveQuery = resolveContextualBusinessFollowup(chatbotQuery, history.slice(0, -1));
@@ -447,13 +458,13 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     console.info(`[Chatbot Live] outcome=unavailable reason=${liveResult.reason} latency_ms=${Date.now() - liveStartedAt}`);
                 } else {
                     try {
-                        const liveReply = await askFastAI(chatbotQuery, {
+                        const liveReply = await askFastAI(responseQuery, {
                             timeoutMs: 7500,
                             history: history.slice(0, -1).slice(-8),
                             liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage
                         });
-                        response = sanitizeAIResponse(liveReply, chatbotQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
+                        response = sanitizeAIResponse(liveReply, responseQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
                         console.info(`[Chatbot Live] outcome=success sources=${liveResult.results.length} cached=${liveResult.cached} latency_ms=${Date.now() - liveStartedAt}`);
                     } catch (error) {
                         response = formatLiveKnowledgeEvidenceSummary(liveResult, responseLanguage) || getLocalizedSourceSummaryFailure(responseLanguage);
@@ -497,13 +508,13 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 if (CHATBOT_AI_ENABLED) {
                     const aiStartedAt = Date.now();
                     try {
-                        response = sanitizeAIResponse(await askFastAI(chatbotQuery, {
+                        response = sanitizeAIResponse(await askFastAI(responseQuery, {
                             timeoutMs: 7500,
                             history: priorTurns,
                             liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
                             responseMode: isStickerMedia ? 'sticker' : 'conversation'
-                        }), chatbotQuery);
+                        }), responseQuery);
                         console.info(`[Chatbot AI] outcome=success latency_ms=${Date.now() - aiStartedAt}`);
                     } catch (error) {
                         response = getChatbotFailureFallback(chatbotQuery, { language: responseLanguage, intent, chatId, previousReply: previousBotTurn?.text, gender: registeredGender, identityRole: identity?.role });
@@ -547,7 +558,44 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const controlChars = Array.from(response).filter(char => /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(char)).length;
         console.info(`[Chatbot Output Integrity] chars=${responseChars} replacement_chars=${replacementChars} control_chars=${controlChars} destination=group_or_dm`);
         const sendStartedAt = Date.now();
-        const sentMessage = await sock.sendMessage(chatId, { text: response }, { quoted: message });
+        let voiceReplyEnabled = false;
+        if (voiceRequested) {
+            try {
+                voiceReplyEnabled = (await getChatbotMediaModes(chatId)).aiVoiceReplies === true;
+            } catch (modeError) {
+                printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
+            }
+        }
+        let sentMessage;
+        if (voiceRequested && voiceReplyEnabled) {
+            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+            if (!quotaReserved) {
+                sentMessage = await sock.sendMessage(chatId, {
+                    text: response + '\n\n🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.'
+                }, { quoted: message });
+            } else {
+                try {
+                    const spoken = await generateVoiceReply(response, { singing: singingRequested });
+                    sentMessage = await sock.sendMessage(chatId, {
+                        audio: spoken.audio,
+                        mimetype: 'audio/wav',
+                        ptt: true
+                    }, { quoted: message });
+                    printLog('info', `[Chatbot Voice] sent gender=${spoken.gender} singing=${spoken.singing} segments=${spoken.segments}`);
+                } catch (voiceError) {
+                    await releaseMediaSlot(chatId, senderId, 'voiceReply');
+                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    sentMessage = await sock.sendMessage(chatId, {
+                        text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
+                    }, { quoted: message });
+                }
+            }
+        } else {
+            const textReply = voiceRequested
+                ? response + '\n\n🎙️ Voice replies are OFF in this chat. An admin can enable them with .aivoicemode on.'
+                : response;
+            sentMessage = await sock.sendMessage(chatId, { text: textReply }, { quoted: message });
+        }
         const sendLatencyMs = Date.now() - sendStartedAt;
         printLog('info', `[Chatbot DM] sendMessage resolved latency_ms=${sendLatencyMs} id=${sentMessage?.key?.id || 'missing'} destinationType=${sentMessage?.key?.remoteJid?.endsWith('@lid') ? 'LID' : 'other'}`);
         if (isGroup && sendLatencyMs >= 5000) {
