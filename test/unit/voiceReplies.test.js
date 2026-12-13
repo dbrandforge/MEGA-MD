@@ -40,7 +40,7 @@ describe('Forge Guard explicit voice and singing requests', () => {
     });
 
     it('builds a dedicated Orpheus singsong prompt for song-to-voice-note fallback', () => {
-        const result = buildOrpheusInput('[Verse 1] Hello Empire\\n[Chorus] Sing with me tonight', { singing: true });
+        const result = buildOrpheusInput('[Verse 1] Hello Empire\n[Chorus] Sing with me tonight', { singing: true });
         expect(result.direction).toBe('[singsong] ');
         expect(result.text).toBe('[singsong] Hello Empire. Sing with me tonight');
         expect(result.text).not.toContain('[Verse 1]');
