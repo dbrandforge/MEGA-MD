@@ -88,6 +88,15 @@ describe('zero-cost Groq media provider', () => {
         await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, unaddressedImage, 'media-group@g.us'))
             .resolves.toBe(false);
         expect(addressGate).toHaveBeenCalledWith(expect.objectContaining({ isMention: false, isReplyToBot: false }));
+
+        const repliedImage = {
+            key: { remoteJid: 'media-group@g.us' },
+            message: { imageMessage: { contextInfo: { participant: botJid } } }
+        };
+        identityMatch.mockResolvedValue(true);
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, repliedImage, 'media-group@g.us'))
+            .resolves.toBe(true);
+        expect(addressGate).toHaveBeenLastCalledWith(expect.objectContaining({ isMention: false, isReplyToBot: true }));
     });
 
     it('recognises sticker mentions inside ephemeral wrappers without relaxing the mention gate', async () => {
