@@ -22,7 +22,7 @@ const JOIN_BATCH_WINDOW_MS = 3 * 60 * 1000;
 const INTRO_REMINDER_DELAY_MS = 10 * 60 * 1000;
 const pendingBotKickRemovals = new Map();
 const BOT_KICK_MARKER_TTL_MS = 90 * 1000;
-function normalizeKickMarkerIdentity(value) { return String(value || '').trim().replace(/:\\d+(?=@)/, '').toLowerCase(); }
+function normalizeKickMarkerIdentity(value) { return String(value || '').trim().replace(/:\d+(?=@)/, '').toLowerCase(); }
 export function markBotKickRemoval(chatId, identities = [], reason = '') {
     const expiresAt = Date.now() + BOT_KICK_MARKER_TTL_MS;
     for (const identity of identities.filter(Boolean)) pendingBotKickRemovals.set(`${chatId}:${normalizeKickMarkerIdentity(identity)}`, { expiresAt, reason: String(reason || '').slice(0, 240) });
@@ -477,7 +477,7 @@ async function handleMemberDeparture(sock, chatId, update) {
         const selected = pickRotatingMessage(templateBank, indexes[key] ?? -1);
         indexes[key] = selected.index;
         await store.saveSetting(chatId, DEPARTURE_INDEX_KEY, indexes);
-        const text = selected.text.replaceAll('{name}', mention).replaceAll('{reason}', botKick?.reason || 'No reason was supplied.') + (botKick?.reason ? `\\nReason: ${botKick.reason}` : '');
+        const text = selected.text.replaceAll('{name}', mention).replaceAll('{reason}', botKick?.reason || 'No reason was supplied.') + (botKick?.reason ? `\nReason: ${botKick.reason}` : '');
         await sock.sendMessage(chatId, { text, mentions: [userId] });
         console.log(`[Welcome] ${departureType} departure announcement sent for ${userId}`);
     }
