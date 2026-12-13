@@ -83,7 +83,7 @@ export default {
         const reference = (Array.isArray(args) ? args.join(' ') : String(args || '')).trim() || getQuotedMessageId(message);
         if (!reference) {
             return sock.sendMessage(creatorJid, {
-                text: 'Usage: .anontrace <WhatsApp-message-ID>\nYou can also reply to an anonymous image with .anontrace.'
+                text: 'Usage: .anontrace <WhatsApp-message-ID or exact anonymous text>\nYou can also reply to an original anonymous image with .anontrace.'
             });
         }
         if (reference.length > 160 || /[\r\n]/.test(reference)) {
@@ -91,8 +91,15 @@ export default {
         }
 
         try {
-            const record = await getAnonymousSubmissionRecord(reference);
-            await recordAnonymousAuditLookup({ actorId: context?.senderId, reference, found: Boolean(record) });
+            let record = await getAnonymousSubmissionRecord(reference);
+            let matches = [];
+            if (!record) matches = await findAnonymousSubmissionRecordsByText(reference, 6);
+            await recordAnonymousAuditLookup({ actorId: context?.senderId, reference, found: Boolean(record || matches.length) });
+            if (!record && matches.length > 1) {
+                const choices = matches.map((item, index) => `${index + 1}. ${formatDate(item.submittedAt)} | ${item.groupId} | ID: ${item.submissionId}`).join('\n');
+                return sock.sendMessage(creatorJid, { text: `Multiple anonymous submissions match that exact text. Reply with one submission ID:\n\n${choices}` });
+            }
+            if (!record && matches.length === 1) record = matches[0];
             if (!record) {
                 return sock.sendMessage(creatorJid, {
                     text: 'No forensic record was found for that message. It may predate audit logging or the reference may be incorrect.'
