@@ -24,7 +24,7 @@ import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
-import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
+import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
