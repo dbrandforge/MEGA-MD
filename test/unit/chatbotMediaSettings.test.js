@@ -65,3 +65,47 @@ describe('AI voice replies share incoming voice-note daily quota', () => {
         expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(1);
     });
 });
+
+
+describe('music generation daily quota reservations', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
+    afterEach(() => vi.useRealTimers());
+
+    it('enforces a per-sender allowance across different chats and refunds confirmed failures', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        const sender = 'music-quota-member';
+        expect(await reserveMediaSlot('music-chat-a', sender, 'music', { senderLimit: 1 })).toBe(true);
+        expect(await reserveMediaSlot('music-chat-b', sender, 'music', { senderLimit: 1 })).toBe(false);
+        expect(await releaseMediaSlot('music-chat-a', sender, 'music')).toBe(true);
+        expect(await reserveMediaSlot('music-chat-b', sender, 'music', { senderLimit: 1 })).toBe(true);
+    });
+
+    it('allows two admin and three creator generations, while unlimited root reservations remain uncapped', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        const admin = 'music-quota-admin';
+        expect(await reserveMediaSlot('music-chat', admin, 'music', { senderLimit: 2 })).toBe(true);
+        vi.advanceTimersByTime(13_000);
+        expect(await reserveMediaSlot('music-chat', admin, 'music', { senderLimit: 2 })).toBe(true);
+        vi.advanceTimersByTime(13_000);
+        expect(await reserveMediaSlot('music-chat', admin, 'music', { senderLimit: 2 })).toBe(false);
+
+        const creator = 'music-quota-creator';
+        for (let i = 0; i < 3; i++) {
+            vi.advanceTimersByTime(13_000);
+            expect(await reserveMediaSlot('music-chat', creator, 'music', { senderLimit: 3 })).toBe(true);
+        }
+        vi.advanceTimersByTime(13_000);
+        expect(await reserveMediaSlot('music-chat', creator, 'music', { senderLimit: 3 })).toBe(false);
+
+        const root = 'music-quota-root';
+        for (let i = 0; i < 4; i++) {
+            vi.advanceTimersByTime(13_000);
+            expect(await reserveMediaSlot('music-chat', root, 'music', { senderLimit: null })).toBe(true);
+        }
+    });
+});
