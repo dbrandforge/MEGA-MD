@@ -19,7 +19,7 @@ export default {
         }
         const modes = await getChatbotMediaModes(chatId);
         return sock.sendMessage(chatId, {
-            text: `🖼️ *IMAGE INTELLIGENCE MODE*\\n\\nStatus: ${modes.images ? '🟢 ON' : '🔴 OFF'}\\n\\n${action === 'status' ? 'No setting changed.' : `Image understanding switched ${action.toUpperCase()} for this chat.`}\\n\\nImages up to 6 MB are downsampled before remote vision analysis. Daily caps: 10 per person, 20 per chat and 30 across the bot. The chatbot must also be enabled. In groups, Forge Guard only processes images when directly addressed by mention or reply.`
+            text: `🖼️ *IMAGE INTELLIGENCE MODE*\n\nStatus: ${modes.images ? '🟢 ON' : '🔴 OFF'}\n\n${action === 'status' ? 'No setting changed.' : `Image understanding switched ${action.toUpperCase()} for this chat.`}\n\nImages up to 6 MB are downsampled before remote vision analysis. Daily caps: 10 per person, 20 per chat and 30 across the bot. The chatbot must also be enabled. In groups, Forge Guard only processes images when directly addressed by mention or reply.`
         }, { quoted: message });
     }
 };
