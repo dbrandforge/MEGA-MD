@@ -337,15 +337,6 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 : chatbotQuery;
 
         if (!cleanForHistory) return;
-        let voiceReplyEnabled = false;
-        if (voiceRequested) {
-            try {
-                voiceReplyEnabled = (await getChatbotMediaModes(chatId)).aiVoiceReplies === true;
-            } catch (modeError) {
-                printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
-            }
-        }
-
         // Decide whether a group message is actually part of a Forge Guard conversation
         // before loading or mutating any persistent memory. Ordinary group chatter must
         // not create profiles, roster snapshots, or database reads/writes.
@@ -567,6 +558,14 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const controlChars = Array.from(response).filter(char => /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(char)).length;
         console.info(`[Chatbot Output Integrity] chars=${responseChars} replacement_chars=${replacementChars} control_chars=${controlChars} destination=group_or_dm`);
         const sendStartedAt = Date.now();
+        let voiceReplyEnabled = false;
+        if (voiceRequested) {
+            try {
+                voiceReplyEnabled = (await getChatbotMediaModes(chatId)).aiVoiceReplies === true;
+            } catch (modeError) {
+                printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
+            }
+        }
         let sentMessage;
         if (voiceRequested && voiceReplyEnabled) {
             const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
