@@ -10,6 +10,14 @@ describe('Forge Guard verified knowledge and group-aware conversation context', 
         expect(reply).toContain('Your brand should be hard to forget');
     });
 
+    it('explains BrandForge Intelligence as a separate product and distinguishes roadmap from shipped work', () => {
+        const reply = getForgeKnowledgeReply('What is BrandForge Intelligence?');
+        expect(reply).toContain('separate AI-powered business and marketing intelligence platform');
+        expect(reply).toContain('active development');
+        expect(reply).toContain('not yet production-ready');
+        expect(reply).toContain('Forge Guard is a separate WhatsApp bot');
+    });
+
     it('routes BrandForge company questions to the company answer, not the founder biography', () => {
         for (const question of [
             'Tell me about The BrandForge',
