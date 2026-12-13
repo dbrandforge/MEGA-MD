@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { generateVoiceReply } from '../../lib/voiceReplies.js';
 import {
     extractUserLyrics,
     buildSongLyricsPrompt,
@@ -48,5 +49,28 @@ describe('Forge Guard explicit voice and singing requests', () => {
         const chunks = splitSpeechText(text, 12);
         expect(chunks.every(chunk => chunk.length <= 12)).toBe(true);
         expect(chunks.join(' ')).toBe(text);
+    });
+});
+
+
+describe('voice replies never consume Free.ai TTS credits as a fallback', () => {
+    it('stops after Groq TTS fails instead of calling Free.ai', async () => {
+        const axios = (await import('axios')).default;
+        const originalPost = axios.post;
+        const originalGet = axios.get;
+        axios.post = vi.fn().mockRejectedValue(new Error('Groq unavailable'));
+        axios.get = vi.fn();
+        vi.stubEnv('GROQ_API_KEY', 'test-groq-key');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-free-ai-key');
+        try {
+            await expect(generateVoiceReply('A short test reply')).rejects.toThrow('Groq unavailable');
+            expect(axios.post).toHaveBeenCalledTimes(1);
+            expect(axios.post.mock.calls[0][0]).toContain('api.groq.com');
+            expect(axios.get).not.toHaveBeenCalled();
+        } finally {
+            axios.post = originalPost;
+            axios.get = originalGet;
+            vi.unstubAllEnvs();
+        }
     });
 });
