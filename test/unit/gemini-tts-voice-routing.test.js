@@ -71,16 +71,19 @@ describe('Gemini TTS voice provider routing', () => {
         expect(axiosMock.post.mock.calls[1][0]).toContain('api.groq.com');
     });
 
-    it('keeps singsong fallback on Groq instead of misusing speech-only Gemini TTS', async () => {
+    it('asks Gemini for melodic sing-song delivery before using Groq fallback', async () => {
         const wav = makeWav();
-        axiosMock.post.mockResolvedValueOnce({ data: wav });
+        axiosMock.post.mockResolvedValueOnce({
+            data: { output_audio: { data: wav.toString('base64') } }
+        });
 
         const result = await generateVoiceReply('Original song lyrics', { singing: true });
 
-        expect(result.provider).toBe('groq');
+        expect(result.provider).toBe('gemini');
         expect(result.singing).toBe(true);
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
-        expect(axiosMock.post.mock.calls[0][0]).toContain('api.groq.com');
+        expect(axiosMock.post.mock.calls[0][0]).toContain('generativelanguage.googleapis.com');
+        expect(axiosMock.post.mock.calls[0][1].input[0].content[0].annotations[0].style).toContain('melodic sing-song');
     });
 
     it('falls back to Groq when the Gemini key is absent', async () => {
