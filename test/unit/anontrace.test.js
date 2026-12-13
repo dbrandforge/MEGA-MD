@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
     getCachedGroupMetadata: vi.fn(),
     getAnonymousSubmissionRecord: vi.fn(),
     findAnonymousSubmissionRecordsByText: vi.fn(),
+    findAnonymousSubmissionRecordsByImageFingerprint: vi.fn(),
     recordAnonymousAuditLookup: vi.fn()
 }));
 
@@ -16,9 +17,12 @@ vi.mock('../../lib/isOwner.js', () => ({
     isOwnerOnly: mocks.isOwnerOnly,
     getCachedGroupMetadata: mocks.getCachedGroupMetadata
 }));
+vi.mock('@whiskeysockets/baileys', () => ({ downloadMediaMessage: vi.fn() }));
+vi.mock('../../lib/anonImage.js', () => ({ getAnonymousImageFingerprint: vi.fn() }));
 vi.mock('../../lib/anonymousAudit.js', () => ({
     getAnonymousSubmissionRecord: mocks.getAnonymousSubmissionRecord,
     findAnonymousSubmissionRecordsByText: mocks.findAnonymousSubmissionRecordsByText,
+    findAnonymousSubmissionRecordsByImageFingerprint: mocks.findAnonymousSubmissionRecordsByImageFingerprint,
     recordAnonymousAuditLookup: mocks.recordAnonymousAuditLookup
 }));
 
@@ -40,6 +44,7 @@ describe('creator-only anonymous forensic lookup', () => {
         vi.clearAllMocks();
         mocks.isOwnerOnly.mockReturnValue(true);
         mocks.findAnonymousSubmissionRecordsByText.mockResolvedValue([]);
+        mocks.findAnonymousSubmissionRecordsByImageFingerprint.mockResolvedValue([]);
         mocks.getAnonymousSubmissionRecord.mockResolvedValue({
             submissionId: 'sub-123',
             groupId: groupJid,
