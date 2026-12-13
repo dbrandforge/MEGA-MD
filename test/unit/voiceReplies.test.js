@@ -17,6 +17,7 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isVoiceReplyRequest('Explain marketing with a voice note')).toBe(true);
         expect(isVoiceReplyRequest('Tell me what branding means as a voice note')).toBe(true);
         expect(isVoiceReplyRequest('Give me a spoken explanation of branding')).toBe(true);
+        expect(isVoiceReplyRequest('Give me a spoken answer')).toBe(true);
         expect(isVoiceReplyRequest('Explain marketing in writing, no audio')).toBe(false);
     });
 
