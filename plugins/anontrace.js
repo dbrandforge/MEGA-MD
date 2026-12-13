@@ -3,7 +3,7 @@ import { downloadMediaMessage } from '@whiskeysockets/baileys';
 import { getAnonymousImageFingerprint } from '../lib/anonImage.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
-import { getAnonymousSubmissionRecord, findAnonymousSubmissionRecordsByText, getAnonymousSubmissionRecordByImageFingerprint, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
+import { getAnonymousSubmissionRecord, findAnonymousSubmissionRecordsByText, findAnonymousSubmissionRecordsByImageFingerprint, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
 
 function cleanNumber(value) {
     return String(value || '').replace(/\D/g, '');
@@ -96,6 +96,7 @@ export default {
             let record = null;
             let matches = [];
             let lookupReference = reference || '';
+            let lookupKind = 'text';
             if (attachedImage && !reference) {
                 const media = await downloadMediaMessage(message, 'buffer', {}, {
                     logger: console,
@@ -111,7 +112,8 @@ export default {
             await recordAnonymousAuditLookup({ actorId: context?.senderId, reference: lookupReference, found: Boolean(record || matches.length) });
             if (!record && matches.length > 1) {
                 const choices = matches.map((item, index) => `${index + 1}. ${formatDate(item.submittedAt)} | ${item.groupId} | ID: ${item.submissionId}`).join('\n');
-                return sock.sendMessage(creatorJid, { text: `Multiple anonymous submissions match that exact text. Reply with one submission ID:\n\n${choices}` });
+                const matchLabel = lookupKind === 'image' ? 'image fingerprint' : 'exact text';
+                return sock.sendMessage(creatorJid, { text: `Multiple anonymous submissions match that ${matchLabel}. Reply with one submission ID:\n\n${choices}` });
             }
             if (!record && matches.length === 1) record = matches[0];
             if (!record) {
