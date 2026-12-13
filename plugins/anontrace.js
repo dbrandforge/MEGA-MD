@@ -1,7 +1,9 @@
 import config from '../config.js';
+import { downloadMediaMessage } from '@whiskeysockets/baileys';
+import { getAnonymousImageFingerprint } from '../lib/anonImage.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
-import { getAnonymousSubmissionRecord, findAnonymousSubmissionRecordsByText, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
+import { getAnonymousSubmissionRecord, findAnonymousSubmissionRecordsByText, getAnonymousSubmissionRecordByImageFingerprint, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
 
 function cleanNumber(value) {
     return String(value || '').replace(/\D/g, '');
@@ -91,10 +93,22 @@ export default {
         }
 
         try {
-            let record = await getAnonymousSubmissionRecord(reference);
+            let record = null;
             let matches = [];
-            if (!record) matches = await findAnonymousSubmissionRecordsByText(reference, 6);
-            await recordAnonymousAuditLookup({ actorId: context?.senderId, reference, found: Boolean(record || matches.length) });
+            let lookupReference = reference || '';
+            if (attachedImage && !reference) {
+                const media = await downloadMediaMessage(message, 'buffer', {}, {
+                    logger: console,
+                    reuploadRequest: sock.updateMediaMessage
+                });
+                const fingerprint = await getAnonymousImageFingerprint(Buffer.from(media));
+                lookupReference = 'image:' + fingerprint;
+                record = await getAnonymousSubmissionRecordByImageFingerprint(fingerprint);
+            } else {
+                record = await getAnonymousSubmissionRecord(reference);
+                if (!record) matches = await findAnonymousSubmissionRecordsByText(reference, 6);
+            }
+            await recordAnonymousAuditLookup({ actorId: context?.senderId, reference: lookupReference, found: Boolean(record || matches.length) });
             if (!record && matches.length > 1) {
                 const choices = matches.map((item, index) => `${index + 1}. ${formatDate(item.submittedAt)} | ${item.groupId} | ID: ${item.submissionId}`).join('\n');
                 return sock.sendMessage(creatorJid, { text: `Multiple anonymous submissions match that exact text. Reply with one submission ID:\n\n${choices}` });
