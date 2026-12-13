@@ -27,7 +27,7 @@ describe('per-chat AI voice reply mode', () => {
         expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: true });
         expect(await getChatbotMediaModes('chat-b')).toMatchObject({ aiVoiceReplies: true });
         expect(await setChatbotMediaMode('chat-a', 'aiVoiceReplies', false)).toBe(true);
-        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: true });
+        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
     });
 
     it('exposes an admin-only on/off/status command', () => {
