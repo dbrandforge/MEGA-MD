@@ -1,0 +1,61 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const { settings } = vi.hoisted(() => ({ settings: {} }));
+vi.mock('../../lib/lightweight_store.js', () => ({
+    default: {
+        getSetting: vi.fn(async (_chatId, key) => settings[key] ?? null),
+        saveSettingVerified: vi.fn(async (_chatId, key, value) => {
+            settings[key] = structuredClone(value);
+            return true;
+        })
+    }
+}));
+
+import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot, setChatbotMediaMode } from '../../lib/chatbotMediaSettings.js';
+import voiceModeCommand from '../../plugins/aivoicemode.js';
+
+describe('per-chat AI voice reply mode', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
+    it('defaults to off and persists an independent per-chat switch', async () => {
+        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
+        expect(await setChatbotMediaMode('chat-a', 'aiVoiceReplies', true)).toBe(true);
+        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: true });
+        expect(await getChatbotMediaModes('chat-b')).toMatchObject({ aiVoiceReplies: false });
+        expect(await setChatbotMediaMode('chat-a', 'aiVoiceReplies', false)).toBe(true);
+        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
+    });
+
+    it('exposes an admin-only on/off/status command', () => {
+        expect(voiceModeCommand).toMatchObject({
+            command: 'aivoicemode',
+            aliases: ['aivoice', 'voiceoutmode'],
+            adminOnly: true,
+            usage: '.aivoicemode on|off|status'
+        });
+    });
+
+    it('shows status without changing the setting', async () => {
+        const sock = { sendMessage: vi.fn(async () => ({})) };
+        await voiceModeCommand.handler(sock, { key: { remoteJid: 'chat-a' } }, ['status'], { chatId: 'chat-a' });
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Status: 🔴 OFF');
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('20 per person');
+    });
+});
+
+describe('AI voice replies share incoming voice-note daily quota', () => {
+    it('counts outbound voice replies against the same sender/chat/global voice counters', async () => {
+        const chat = 'quota-test-chat-shared-voice';
+        const sender = 'quota-test-sender-shared-voice';
+        expect(await reserveMediaSlot(chat, sender, 'voiceReply')).toBe(true);
+        expect(await reserveMediaSlot(chat, sender, 'voice')).toBe(true);
+        const usage = settings.chatbotMediaUsage;
+        expect(usage.senders[sender].voice).toBe(2);
+        expect(usage.chats[chat].voice).toBe(2);
+        expect(usage.global.voice).toBe(2);
+        expect(await releaseMediaSlot(chat, sender, 'voiceReply')).toBe(true);
+        expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(1);
+    });
+});
