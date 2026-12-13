@@ -477,7 +477,7 @@ async function handleMemberDeparture(sock, chatId, update) {
         const selected = pickRotatingMessage(templateBank, indexes[key] ?? -1);
         indexes[key] = selected.index;
         await store.saveSetting(chatId, DEPARTURE_INDEX_KEY, indexes);
-        const text = selected.text.replaceAll('{name}', mention).replaceAll('{reason}', botKick?.reason || 'No reason was supplied.');
+        const text = selected.text.replaceAll('{name}', mention).replaceAll('{reason}', botKick?.reason || 'No reason was supplied.') + (botKick?.reason ? `\\nReason: ${botKick.reason}` : '');
         await sock.sendMessage(chatId, { text, mentions: [userId] });
         console.log(`[Welcome] ${departureType} departure announcement sent for ${userId}`);
     }
