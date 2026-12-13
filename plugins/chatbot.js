@@ -24,6 +24,7 @@ import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '.
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, generateVoiceReply } from '../lib/voiceReplies.js';
+import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
@@ -336,6 +337,14 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 : chatbotQuery;
 
         if (!cleanForHistory) return;
+        let voiceReplyEnabled = false;
+        if (voiceRequested) {
+            try {
+                voiceReplyEnabled = (await getChatbotMediaModes(chatId)).aiVoiceReplies === true;
+            } catch (modeError) {
+                printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
+            }
+        }
 
         // Decide whether a group message is actually part of a Forge Guard conversation
         // before loading or mutating any persistent memory. Ordinary group chatter must
@@ -559,23 +568,34 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         console.info(`[Chatbot Output Integrity] chars=${responseChars} replacement_chars=${replacementChars} control_chars=${controlChars} destination=group_or_dm`);
         const sendStartedAt = Date.now();
         let sentMessage;
-        if (voiceRequested) {
-            try {
-                const spoken = await generateVoiceReply(response, { singing: singingRequested });
+        if (voiceRequested && voiceReplyEnabled) {
+            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+            if (!quotaReserved) {
                 sentMessage = await sock.sendMessage(chatId, {
-                    audio: spoken.audio,
-                    mimetype: 'audio/wav',
-                    ptt: true
+                    text: response + '\n\n🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.'
                 }, { quoted: message });
-                printLog('info', `[Chatbot Voice] sent gender=${spoken.gender} singing=${spoken.singing} segments=${spoken.segments}`);
-            } catch (voiceError) {
-                printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
-                sentMessage = await sock.sendMessage(chatId, {
-                    text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
-                }, { quoted: message });
+            } else {
+                try {
+                    const spoken = await generateVoiceReply(response, { singing: singingRequested });
+                    sentMessage = await sock.sendMessage(chatId, {
+                        audio: spoken.audio,
+                        mimetype: 'audio/wav',
+                        ptt: true
+                    }, { quoted: message });
+                    printLog('info', `[Chatbot Voice] sent gender=${spoken.gender} singing=${spoken.singing} segments=${spoken.segments}`);
+                } catch (voiceError) {
+                    await releaseMediaSlot(chatId, senderId, 'voiceReply');
+                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    sentMessage = await sock.sendMessage(chatId, {
+                        text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
+                    }, { quoted: message });
+                }
             }
         } else {
-            sentMessage = await sock.sendMessage(chatId, { text: response }, { quoted: message });
+            const textReply = voiceRequested
+                ? response + '\n\n🎙️ Voice replies are OFF in this chat. An admin can enable them with .aivoicemode on.'
+                : response;
+            sentMessage = await sock.sendMessage(chatId, { text: textReply }, { quoted: message });
         }
         const sendLatencyMs = Date.now() - sendStartedAt;
         printLog('info', `[Chatbot DM] sendMessage resolved latency_ms=${sendLatencyMs} id=${sentMessage?.key?.id || 'missing'} destinationType=${sentMessage?.key?.remoteJid?.endsWith('@lid') ? 'LID' : 'other'}`);
