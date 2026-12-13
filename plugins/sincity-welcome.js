@@ -1,9 +1,10 @@
 import { introReminder } from '../data/welcomeData.js';
 import { dailyActivities } from '../data/dailyActivities.js';
 import store from '../lib/lightweight_store.js';
+import { consumeBotKickRemoval } from '../lib/groupRemovalIntent.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { logWelcome } from './welcomelog.js';
-import { memberLeftMessages, memberRemovedMessages, memberDepartureMessages, memberLeftReturnMessages, memberRemovedReturnMessages, pickRotatingMessage, classifyDeparture } from '../data/groupLifecycleMessages.js';
+import { memberLeftMessages, memberRemovedMessages, memberBotKickMessages, memberDepartureMessages, memberLeftReturnMessages, memberRemovedReturnMessages, pickRotatingMessage, classifyDeparture } from '../data/groupLifecycleMessages.js';
 import { buildWelcomeBatchMessage, isMemberAlreadyActive, mergeWelcomeParticipants, createOrExtendWelcomeBatch, getEligibleIntroReminderEntries, getNextIntroReminderAt, createWelcomeCampaign, isWelcomeCampaignActive, buildWelcomeCampaignMessage, getPendingIntroductionEntries, chunkPendingIntroductionEntries, buildPendingIntroductionReminder, formatPendingIntroductionList } from '../lib/groupWelcomeBatch.js';
 import { WELCOME_PACK_SETTING, normalizeWelcomePackConfig, renderWelcomePackMessage } from '../lib/groupWelcomePack.js';
 
@@ -20,7 +21,6 @@ const WELCOME_CAMPAIGN_KEY = 'welcomeCampaign_v1';
 const WELCOME_CAMPAIGN_INDEX_KEY = 'welcomeCampaignGroups_v1';
 const JOIN_BATCH_WINDOW_MS = 3 * 60 * 1000;
 const INTRO_REMINDER_DELAY_MS = 10 * 60 * 1000;
-
 async function saveJoinBatchIndex(chatId, add) {
     const current = await store.getSetting('global', JOIN_BATCH_INDEX_KEY);
     const groups = new Set(Array.isArray(current) ? current : []);
@@ -417,14 +417,17 @@ async function handleMemberDeparture(sock, chatId, update) {
         const userId = identities[0];
         if (!userId) continue;
 
-        const departureType = await classifyDepartureForSocket(sock, update, participant);
+        const botKick = consumeBotKickRemoval(chatId, identities);
+        const classifiedDepartureType = await classifyDepartureForSocket(sock, update, participant);
+        const departureType = botKick ? 'bot-kick' : classifiedDepartureType;
+        const historyDepartureType = departureType === 'bot-kick' ? 'removed' : departureType;
         const history = (await store.getSetting(chatId, MEMBER_HISTORY_KEY)) || {};
         const prior = history[userId] || history[userId.split('@')[0]] || { everJoined: true };
         history[userId] = {
             ...prior,
             everJoined: true,
             status: 'inactive',
-            lastDeparture: departureType,
+            lastDeparture: historyDepartureType,
             departedAt: Date.now()
         };
         await store.saveSetting(chatId, MEMBER_HISTORY_KEY, history);
@@ -442,15 +445,17 @@ async function handleMemberDeparture(sock, chatId, update) {
         const mention = `@${userId.split('@')[0]}`;
         const templateBank = departureType === 'left'
             ? memberLeftMessages
-            : departureType === 'removed'
-                ? memberRemovedMessages
-                : memberDepartureMessages;
+            : departureType === 'bot-kick'
+                ? memberBotKickMessages
+                : departureType === 'removed'
+                    ? memberRemovedMessages
+                    : memberDepartureMessages;
         const indexes = (await store.getSetting(chatId, DEPARTURE_INDEX_KEY)) || {};
         const key = departureType;
         const selected = pickRotatingMessage(templateBank, indexes[key] ?? -1);
         indexes[key] = selected.index;
         await store.saveSetting(chatId, DEPARTURE_INDEX_KEY, indexes);
-        const text = selected.text.replaceAll('{name}', mention);
+        const text = selected.text.replaceAll('{name}', mention).replaceAll('{reason}', botKick?.reason || 'No reason was supplied.') + (botKick?.reason ? `\nReason: ${botKick.reason}` : '');
         await sock.sendMessage(chatId, { text, mentions: [userId] });
         console.log(`[Welcome] ${departureType} departure announcement sent for ${userId}`);
     }

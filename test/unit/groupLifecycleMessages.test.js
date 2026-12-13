@@ -4,6 +4,7 @@ import {
   goodmorningMessages,
   memberLeftMessages,
   memberRemovedMessages,
+  memberBotKickMessages,
   memberDepartureMessages,
   pickRotatingMessage,
   classifyDeparture
@@ -23,6 +24,12 @@ describe('Sin City lifecycle message banks', () => {
     expect(memberRemovedMessages.some(message => /hear word|red card|escorted out/i.test(message))).toBe(true);
     expect(memberLeftMessages.every(message => message.includes('{name}'))).toBe(true);
     expect(memberRemovedMessages.every(message => message.includes('{name}'))).toBe(true);
+  });
+
+  it('keeps bot-initiated kick banter separate from manual admin removals', () => {
+    expect(memberBotKickMessages.length).toBeGreaterThanOrEqual(5);
+    expect(memberBotKickMessages.every(message => message.includes('{name}'))).toBe(true);
+    expect(memberBotKickMessages).not.toEqual(memberRemovedMessages);
   });
 
   it('distinguishes a voluntary leave from an admin or bot removal', () => {

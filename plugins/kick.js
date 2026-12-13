@@ -1,19 +1,21 @@
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { extractGroupTargetJids } from '../lib/groupTarget.js';
+import { markBotKickRemoval, clearBotKickRemoval } from '../lib/groupRemovalIntent.js';
 
 export default {
     command: 'kick',
     aliases: ['remove', 'fire'],
     category: 'admin',
     description: 'Remove user(s) from the group',
-    usage: '.kick @user or reply to message, or .kick 2348012345678',
+    usage: '.kick @user [reason], reply with .kick [reason], or .kick 2348012345678 [reason]',
     groupOnly: true,
     adminOnly: true,
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
         const usersToKick = extractGroupTargetJids(message, args, { multiple: true });
+        const reason = String(args.join(' ')).replace(/@[\w.-]+/g, ' ').replace(/\+?\d[\d\s()-]{7,}/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240);
         if (usersToKick.length === 0) {
             await sock.sendMessage(chatId, {
                 text: '❌ *Please mention, reply to, or enter a member’s phone number*\n\nUsage: `.kick @user`, `.kick 2348012345678`, or reply with `.kick`'
@@ -109,15 +111,19 @@ export default {
         }
         const resolvedKickTargets = matchedTargets.map(item => item.target.id || item.target.lid || item.userId);
         const mentionTargets = matchedTargets.map(item => item.target.phoneNumber || item.target.id || item.userId);
+        let removalSucceeded = false;
         try {
+            markBotKickRemoval(chatId, matchedTargets.flatMap(item => [item.userId, item.target?.id, item.target?.lid, item.target?.phoneNumber]), reason);
             await sock.groupParticipantsUpdate(chatId, resolvedKickTargets, 'remove');
+            removalSucceeded = true;
             const usernames = mentionTargets.map(jid => `@${String(jid).split('@')[0].split(':')[0]}`);
             await sock.sendMessage(chatId, {
-                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!`,
+                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!${reason ? `\nReason: ${reason}` : ''}`,
                 mentions: mentionTargets
             }, { quoted: message });
         }
         catch (error) {
+            if (!removalSucceeded) clearBotKickRemoval(chatId, matchedTargets.flatMap(item => [item.userId, item.target?.id, item.target?.lid, item.target?.phoneNumber]));
             console.error('Error in kick command:', error);
             await sock.sendMessage(chatId, {
                 text: '❌ *Failed to kick user(s)*\n\nMake sure the bot has sufficient permissions.'

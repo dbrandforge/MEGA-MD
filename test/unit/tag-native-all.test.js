@@ -41,6 +41,17 @@ describe('native @all tagging through the general tag command', () => {
         });
         expect(sock.sendMessage.mock.calls[0][1]).not.toHaveProperty('mentions');
     });
+    it('preserves custom text before the command when tagging ladies', async () => {
+        const sock = {
+            groupMetadata: vi.fn(async () => ({ participants: [{ id: 'lady-1@s.whatsapp.net' }] })),
+            sendMessage: vi.fn(async () => ({ key: { id: 'gender-tag' } }))
+        };
+        const message = { key: { remoteJid: GROUP }, message: { conversation: 'Meeting starts now .tag ladies' } };
+        await tagCommand.handler(sock, message, ['ladies'], { chatId: GROUP, channelInfo: {} });
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Meeting starts now');
+        expect(sock.sendMessage.mock.calls[0][1].mentions).toEqual(['lady-1@s.whatsapp.net']);
+    });
+
     it('prints and mentions every saved-gender match when tagging ladies', async () => {
         const sock = {
             groupMetadata: vi.fn(async () => ({ participants: [
