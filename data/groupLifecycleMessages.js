@@ -65,6 +65,15 @@ export const memberRemovedMessages = [
   'Sin City security don do their work. {name}, reflect on your choices abeg. 🫡🚪'
 ];
 
+export const memberBotKickMessages = [
+  '{name}, na Forge Guard itself escort you comot. Even the bot don tire to explain the rules. 😭🤖🚪',
+  'Forge Guard don process your exit personally, {name}. This one no be ordinary logout. 😂🚫',
+  '{name}, bot say make we help you take a short break from the group. No hard feelings o. 🤖😂',
+  'Automated gbas-gbos completed: {name} has been removed by Forge Guard. Please review your choices. 😭🚪',
+  'The bot don press the eject button for {name}. Maybe next time the rules go look familiar. 😂🛑',
+  '{name}, even the bot don involve itself in your matter. That is one serious performance review. 😭🤖'
+];
+
 export const memberDepartureMessages = [
   '{name} is no longer in the group. 👋',
   'One member don step out: {name}. Safe journey. 🚶🏽',
