@@ -21,9 +21,13 @@ vi.mock('../../lib/lightweight_store.js', () => ({
         }
     }
 }));
-vi.mock('../../lib/chatbotMediaSettings.js', () => ({
-    getChatbotMediaModes: vi.fn(async () => ({ stickers: false, voiceNotes: false, images: false }))
-}));
+vi.mock('../../lib/chatbotMediaSettings.js', async (importOriginal) => {
+    const actual = await importOriginal();
+    return {
+        ...actual,
+        getChatbotMediaModes: vi.fn(async () => ({ stickers: false, voiceNotes: false, images: false, aiVoiceReplies: false }))
+    };
+});
 vi.mock('../../plugins/chatbot.js', () => ({
     handleChatbotResponse: vi.fn(),
     isChatbotEnabledForMessage: vi.fn()
