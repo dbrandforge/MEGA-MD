@@ -33,7 +33,8 @@ describe('chatbot media settings and audio handling', () => {
     it('keeps both media features disabled by default', async () => {
         await expect(getChatbotMediaModes('120363000000000000@g.us')).resolves.toEqual({
             stickers: false,
-            voiceNotes: false
+            voiceNotes: false,
+            images: false
         });
     });
 
@@ -43,14 +44,17 @@ describe('chatbot media settings and audio handling', () => {
 
         await expect(setChatbotMediaMode(groupA, 'stickers', true)).resolves.toBe(true);
         await expect(setChatbotMediaMode(groupA, 'voiceNotes', true)).resolves.toBe(true);
+        await expect(setChatbotMediaMode(groupA, 'images', true)).resolves.toBe(true);
 
         await expect(getChatbotMediaModes(groupA)).resolves.toEqual({
             stickers: true,
-            voiceNotes: true
+            voiceNotes: true,
+            images: true
         });
         await expect(getChatbotMediaModes(groupB)).resolves.toEqual({
             stickers: false,
-            voiceNotes: false
+            voiceNotes: false,
+            images: false
         });
     });
 
@@ -105,6 +109,24 @@ describe('chatbot media settings and audio handling', () => {
         expect(buildLongVoiceNoteReply(81, 'lady')).toContain('SIS');
         expect(buildLongVoiceNoteReply(81, 'lady')).toContain('81 seconds');
         expect(buildLongVoiceNoteReply(90, null)).toContain('MY PERSON');
+    });
+
+    it('enforces image sender, chat, and global daily ceilings', async () => {
+        for (let i = 0; i < 20; i++) {
+            await expect(reserveMediaSlot('image-group-a', `image-member-${i}`, 'image')).resolves.toBe(true);
+        }
+        await expect(reserveMediaSlot('image-group-a', 'image-member-overflow', 'image')).resolves.toBe(false);
+        for (let i = 0; i < 10; i++) {
+            await expect(reserveMediaSlot(`image-group-${i + 1}`, `image-global-member-${i}`, 'image')).resolves.toBe(true);
+        }
+        await expect(reserveMediaSlot('image-global-overflow', 'image-global-overflow', 'image')).resolves.toBe(false);
+    });
+
+    it('enforces the image sender ceiling across multiple chats', async () => {
+        for (let i = 0; i < 10; i++) {
+            await expect(reserveMediaSlot(`image-sender-chat-${i}`, 'same-image-sender', 'image')).resolves.toBe(true);
+        }
+        await expect(reserveMediaSlot('image-sender-overflow', 'same-image-sender', 'image')).resolves.toBe(false);
     });
 
     it('rejects unknown media settings', async () => {
