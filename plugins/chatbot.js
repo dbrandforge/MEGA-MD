@@ -625,7 +625,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             ? '🎵 Your full-song generator is busy or its daily allowance is used. I could not create the Groq singsong voice note either, so here are the written lyrics.'
                             : `🎵 Your daily full-song allowance is ${musicDailyLimit} generation${musicDailyLimit === 1 ? '' : 's'} across all chats. The instrumental-backed song allowance is used. I could not create the Groq singsong voice note either, so here are the written lyrics.`)
                         : '🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.';
-                    sentMessage = await sock.sendMessage(chatId, { text: response + '\\n\\n' + quotaMessage }, { quoted: message });
+                    sentMessage = await sock.sendMessage(chatId, { text: response + '\n\n' + quotaMessage }, { quoted: message });
                 }
             } else {
                 try {
@@ -676,8 +676,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }
                     if (!sentMessage) {
                         const fallbackNotice = singingRequested
-                            ? '\\n\\n🎵 I could not generate the full song or a Groq singsong voice note this time, so here are the written lyrics.'
-                            : '\\n\\n🎙️ I could not generate the voice note this time, so here is the written reply.';
+                            ? '\n\n🎵 I could not generate the full song or a Groq singsong voice note this time, so here are the written lyrics.'
+                            : '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.';
                         sentMessage = await sock.sendMessage(chatId, {
                             text: response + fallbackNotice
                     }, { quoted: message });
