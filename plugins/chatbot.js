@@ -601,10 +601,12 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }
                 } catch (voiceError) {
                     await releaseMediaSlot(chatId, senderId, 'voiceReply');
-                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    const fallbackNotice = singingRequested
+                        ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
+                        : '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.';
                     sentMessage = await sock.sendMessage(chatId, {
-                        text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
-                    }, { quoted: message });
+                        text: response + fallbackNotice                    }, { quoted: message });
                 }
             }
         } else {
