@@ -91,11 +91,15 @@ describe('Forge Guard verified knowledge and group-aware conversation context', 
         expect(general).not.toContain('adult-oriented conversational culture');
     });
 
-    it('loads the verified creator profile only for the verified creator identity', () => {
-        const context = buildForgeKnowledgeContext('hello', { role: 'creator' });
-        expect(context).toContain('a person’s business or employer is not their personal name');
-        expect(context).toContain('verified Creator and Founder Forge');
-        expect(context).toContain('premium, modern, editorial and human-centered');
-        expect(context).toContain('generic AI-looking design');
+    it('keeps creator identity separate from the private creator profile', () => {
+        const generalContext = buildForgeKnowledgeContext('hello', { role: 'creator' });
+        expect(generalContext).toContain('a person’s business or employer is not their personal name');
+        expect(generalContext).toContain('verified Creator and Founder Forge');
+        expect(generalContext).not.toContain('VERIFIED CREATOR PROFILE');
+
+        const explicitContext = buildForgeKnowledgeContext('Tell me about your creator', { role: 'creator' });
+        expect(explicitContext).toContain('VERIFIED CREATOR PROFILE');
+        expect(explicitContext).toContain('premium, modern, editorial and human-centered');
+        expect(explicitContext).toContain('generic AI-looking design');
     });
 });
