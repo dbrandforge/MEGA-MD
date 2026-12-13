@@ -634,7 +634,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
                     }
                 } catch (voiceError) {
-                    if (!singingRequested || !musicGenerated) await releaseMediaSlot(chatId, senderId, quotaType);
+                    if (!singingRequested || !voiceError?.providerRequestStarted) await releaseMediaSlot(chatId, senderId, quotaType);
                     printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation or delivery failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     const fallbackNotice = singingRequested
                         ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
