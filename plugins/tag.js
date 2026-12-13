@@ -53,7 +53,7 @@ export default {
     adminOnly: true,
     async handler(sock, message, args, context) {
         const { chatId, channelInfo } = context;
-        const rawText = message.message?.conversation || message.message?.extendedTextMessage?.text || '';
+        const rawText = message.message?.conversation || message.message?.extendedTextMessage?.text || message.message?.imageMessage?.caption || message.message?.videoMessage?.caption || '';
         const requestedGender = (args[0] || '').toLowerCase();
         const genderAliases = {
             ladies: 'lady', lady: 'lady', girls: 'lady', women: 'lady', female: 'lady', females: 'lady',
