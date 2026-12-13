@@ -35,7 +35,7 @@ describe('chatbot media settings and audio handling', () => {
             stickers: false,
             voiceNotes: false,
             images: false,
-            aiVoiceReplies: false
+            aiVoiceReplies: true
         });
     });
 
@@ -51,13 +51,13 @@ describe('chatbot media settings and audio handling', () => {
             stickers: true,
             voiceNotes: true,
             images: true,
-            aiVoiceReplies: false
+            aiVoiceReplies: true
         });
         await expect(getChatbotMediaModes(groupB)).resolves.toEqual({
             stickers: false,
             voiceNotes: false,
             images: false,
-            aiVoiceReplies: false
+            aiVoiceReplies: true
         });
     });
 
