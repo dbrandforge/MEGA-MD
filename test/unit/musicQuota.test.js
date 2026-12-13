@@ -7,7 +7,7 @@ vi.mock('../../lib/creatorRegistry.js', () => ({
     isCreatorAccount: vi.fn(senderId => roleState.roots.has(String(senderId)) || roleState.creators.has(String(senderId)))
 }));
 
-import { getMusicDailyLimit, isGroupAdminParticipant } from '../../lib/musicQuota.js';
+import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../../lib/musicQuota.js';
 
 describe('music quota role resolution', () => {
     it('applies root, creator, group admin and member precedence', async () => {
@@ -29,5 +29,7 @@ describe('music quota role resolution', () => {
         expect(isGroupAdminParticipant(metadata, '2348000000000@s.whatsapp.net')).toBe(true);
         expect(isGroupAdminParticipant(metadata, '333@s.whatsapp.net')).toBe(false);
         expect(isGroupAdminParticipant(metadata, '444@s.whatsapp.net')).toBe(false);
+        expect(resolveMusicQuotaIdentity(metadata, '222@lid')).toBe('2348000000000@s.whatsapp.net');
+        expect(resolveMusicQuotaIdentity(metadata, '111@s.whatsapp.net')).toBe('111:4@s.whatsapp.net');
     });
 });
