@@ -444,6 +444,8 @@ describe('Personal profile context relevance boundary', () => {
     expect(shouldUseUserProfileContext('Explain business strategy with a voice note')).toBe(false);
     expect(shouldUseUserProfileContext('What is brand positioning?')).toBe(false);
     expect(shouldUseUserProfileContext('Explain marketing strategy')).toBe(false);
+    expect(shouldUseUserProfileContext('Sing a love song for me')).toBe(false);
+    expect(shouldUseUserProfileContext('Explain business strategy for me')).toBe(false);
   });
 
   it('uses saved profile context only when the user asks for personal or BrandForge-specific relevance', () => {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     extractUserLyrics,
+    buildSongLyricsPrompt,
     isSingingRequest,
     isVoiceReplyRequest,
     splitSpeechText
@@ -33,6 +34,13 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isSingingRequest("Don't sing this")).toBe(false);
         expect(extractUserLyrics('Sing this: Happy birthday to you, my friend')).toBe('Happy birthday to you, my friend');
         expect(extractUserLyrics('Sing for me')).toBe('');
+    });
+
+    it('preserves the actual song request, including names and genre, in the lyrics prompt', () => {
+        const prompt = buildSongLyricsPrompt('Sing a love song with the name Empire');
+        expect(prompt).toContain('USER SONG REQUEST: Sing a love song with the name Empire');
+        expect(prompt).toContain('Include each requested name exactly as written');
+        expect(buildSongLyricsPrompt('Sing this', 'My own lyrics here')).toContain('My own lyrics here');
     });
 
     it('splits speech into provider-safe chunks without losing words', () => {
