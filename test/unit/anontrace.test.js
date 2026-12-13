@@ -27,6 +27,8 @@ vi.mock('../../lib/anonymousAudit.js', () => ({
 }));
 
 import anontrace from '../../plugins/anontrace.js';
+import { downloadMediaMessage } from '@whiskeysockets/baileys';
+import { getAnonymousImageFingerprint } from '../../lib/anonImage.js';
 
 const creatorJid = '2349034451454@s.whatsapp.net';
 const groupJid = '120363412352644891@g.us';
@@ -124,6 +126,29 @@ describe('creator-only anonymous forensic lookup', () => {
         expect(sock.sendMessage.mock.calls[0][0]).toBe(groupJid);
         expect(sock.sendMessage.mock.calls[0][1].text).not.toContain('203.0.113.10');
     });
+    it('finds a submission from a re-uploaded image without requiring text arguments', async () => {
+        const sock = { sendMessage: vi.fn().mockResolvedValue({}), updateMediaMessage: vi.fn() };
+        const imageRecord = {
+            submissionId: 'sub-image-1',
+            groupId: groupJid,
+            submittedAt: new Date('2026-12-12T23:42:00Z'),
+            status: 'sent',
+            ipAddress: '203.0.113.12',
+            client: { browser: 'Chrome', os: 'Android', deviceType: 'mobile', deviceModel: 'SM-A217F' }
+        };
+        vi.mocked(downloadMediaMessage).mockResolvedValueOnce(Buffer.from('image-bytes'));
+        vi.mocked(getAnonymousImageFingerprint).mockResolvedValueOnce('0123456789abcdef');
+        mocks.findAnonymousSubmissionRecordsByImageFingerprint.mockResolvedValueOnce([imageRecord]);
+        await anontrace.handler(sock, makeMessage({ message: { imageMessage: { mimetype: 'image/jpeg' } } }), [], {
+            chatId: groupJid, senderId: creatorJid
+        });
+        expect(downloadMediaMessage).toHaveBeenCalledTimes(1);
+        expect(mocks.findAnonymousSubmissionRecordsByImageFingerprint).toHaveBeenCalledWith('0123456789abcdef', 6);
+        expect(sock.sendMessage).toHaveBeenCalledTimes(1);
+        expect(sock.sendMessage.mock.calls[0][0]).toBe(creatorJid);
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Public IP: 203.0.113.12');
+    });
+
     it('finds a single submission by exact extracted text and privately returns its forensic report', async () => {
         const sock = { sendMessage: vi.fn().mockResolvedValue({}) };
         mocks.getAnonymousSubmissionRecord.mockResolvedValueOnce(null);

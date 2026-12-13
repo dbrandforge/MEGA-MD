@@ -94,12 +94,12 @@ export default {
         const creatorJid = creatorNumber + '@s.whatsapp.net';
         const attachedImage = Boolean(getAttachedImageMessage(message));
         const reference = (Array.isArray(args) ? args.join(' ') : String(args || '')).trim() || getQuotedMessageId(message);
-        if (!reference) {
+        if (!reference && !attachedImage) {
             return sock.sendMessage(creatorJid, {
                 text: 'Usage: .anontrace <WhatsApp-message-ID or exact anonymous text>\nYou can also reply to an original anonymous image with .anontrace.'
             });
         }
-        if (reference.length > 160 || /[\r\n]/.test(reference)) {
+        if (reference && (reference.length > 160 || /[\r\n]/.test(reference))) {
             return sock.sendMessage(creatorJid, { text: 'Invalid message reference.' });
         }
 
