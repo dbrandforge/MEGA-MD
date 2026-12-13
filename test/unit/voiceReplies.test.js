@@ -1,11 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import {
-    extractUserLyrics,
-    buildSongLyricsPrompt,
-    isSingingRequest,
-    isVoiceReplyRequest,
-    splitSpeechText
-} from '../../lib/voiceReplies.js';
+import { describe, expect, it, vi } from 'vitest';
+import { generateVoiceReply, extractUserLyrics, buildSongLyricsPrompt, buildOrpheusInput, isSingingRequest, isVoiceReplyRequest, splitSpeechText } from '../../lib/voiceReplies.js';
+
+vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => 'female') } }));
 
 describe('Forge Guard explicit voice and singing requests', () => {
     it('only switches to voice when the user explicitly asks', () => {
@@ -43,10 +39,48 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(buildSongLyricsPrompt('Sing this', 'My own lyrics here')).toContain('My own lyrics here');
     });
 
+    it('builds a dedicated Orpheus singsong prompt for song-to-voice-note fallback', () => {
+        const result = buildOrpheusInput('[Verse 1] Hello Empire\n[Chorus] Sing with me tonight', { singing: true });
+        expect(result.direction).toBe('[singsong] ');
+        expect(result.text).toBe('[singsong] Hello Empire. Sing with me tonight');
+        expect(result.text).not.toContain('[Verse 1]');
+        expect(result.text).not.toContain('[Chorus]');
+    });
+
+    it('keeps ordinary spoken replies in the normal speech direction', () => {
+        const result = buildOrpheusInput('Explain marketing clearly.');
+        expect(result.direction).toContain('clear, natural standard English pronunciation');
+        expect(result.text).toContain('Explain marketing clearly.');
+        expect(result.text).not.toContain('[singsong]');
+    });
+
     it('splits speech into provider-safe chunks without losing words', () => {
         const text = 'one two three four five six seven eight nine ten';
         const chunks = splitSpeechText(text, 12);
         expect(chunks.every(chunk => chunk.length <= 12)).toBe(true);
         expect(chunks.join(' ')).toBe(text);
+    });
+});
+
+
+describe('voice replies never consume Free.ai TTS credits as a fallback', () => {
+    it('stops after Groq TTS fails instead of calling Free.ai', async () => {
+        const axios = (await import('axios')).default;
+        const originalPost = axios.post;
+        const originalGet = axios.get;
+        axios.post = vi.fn().mockRejectedValue(new Error('Groq unavailable'));
+        axios.get = vi.fn();
+        vi.stubEnv('GROQ_API_KEY', 'test-groq-key');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-free-ai-key');
+        try {
+            await expect(generateVoiceReply('A short test reply')).rejects.toThrow('Groq unavailable');
+            expect(axios.post).toHaveBeenCalledTimes(1);
+            expect(axios.post.mock.calls[0][0]).toContain('api.groq.com');
+            expect(axios.get).not.toHaveBeenCalled();
+        } finally {
+            axios.post = originalPost;
+            axios.get = originalGet;
+            vi.unstubAllEnvs();
+        }
     });
 });
