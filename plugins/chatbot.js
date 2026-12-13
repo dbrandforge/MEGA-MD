@@ -594,7 +594,6 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     : '🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.';
                 sentMessage = await sock.sendMessage(chatId, { text: response + '\n\n' + quotaMessage }, { quoted: message });
             } else {
-                let musicGenerated = false;
                 try {
                     if (singingRequested) {
                         await sock.sendMessage(chatId, { text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.' }, { quoted: message });
@@ -603,7 +602,6 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             lyrics: response,
                             instrumental: false
                         });
-                        musicGenerated = true;
                         const ackTracker = createOutboundAckTracker(sock.ev);
                         try {
                             sentMessage = await sock.sendMessage(chatId, {
