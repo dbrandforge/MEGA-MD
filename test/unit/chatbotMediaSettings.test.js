@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { settings } = vi.hoisted(() => ({ settings: {} }));
 vi.mock('../../lib/lightweight_store.js', () => ({
@@ -18,6 +18,8 @@ describe('per-chat AI voice reply mode', () => {
     beforeEach(() => {
         for (const key of Object.keys(settings)) delete settings[key];
     });
+
+    afterEach(() => vi.useRealTimers());
 
     it('defaults to off and persists an independent per-chat switch', async () => {
         expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
@@ -46,15 +48,19 @@ describe('per-chat AI voice reply mode', () => {
 });
 
 describe('AI voice replies share incoming voice-note daily quota', () => {
-    it('counts outbound voice replies against the same sender/chat/global voice counters', async () => {
+    it('counts outbound voice replies against the same sender/chat/global voice counters and cooldown', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
         const chat = 'quota-test-chat-shared-voice';
         const sender = 'quota-test-sender-shared-voice';
         expect(await reserveMediaSlot(chat, sender, 'voiceReply')).toBe(true);
+        expect(await reserveMediaSlot(chat, sender, 'voice')).toBe(false);
+        expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(1);
+        expect(settings.chatbotMediaUsage.chats[chat].voice).toBe(1);
+        expect(settings.chatbotMediaUsage.global.voice).toBe(1);
+        vi.advanceTimersByTime(13_000);
         expect(await reserveMediaSlot(chat, sender, 'voice')).toBe(true);
-        const usage = settings.chatbotMediaUsage;
-        expect(usage.senders[sender].voice).toBe(2);
-        expect(usage.chats[chat].voice).toBe(2);
-        expect(usage.global.voice).toBe(2);
+        expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(2);
         expect(await releaseMediaSlot(chat, sender, 'voiceReply')).toBe(true);
         expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(1);
     });
