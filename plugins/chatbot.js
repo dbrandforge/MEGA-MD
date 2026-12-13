@@ -26,6 +26,7 @@ import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js'
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
+import { getMusicDailyLimit, isGroupAdminParticipant } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
@@ -570,12 +571,30 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
         let sentMessage;
         if (voiceRequested && voiceReplyEnabled) {
-            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+            let musicDailyLimit = null;
+            if (singingRequested) {
+                let isGroupAdmin = false;
+                if (isGroup) {
+                    try {
+                        isGroupAdmin = isGroupAdminParticipant(await sock.groupMetadata(chatId), senderId);
+                    } catch (metadataError) {
+                        printLog('warning', `[Chatbot Music] Could not verify group-admin status; applying member allowance: ${String(metadataError?.message || metadataError).slice(0, 120)}`);
+                    }
+                }
+                musicDailyLimit = await getMusicDailyLimit(senderId, { isGroupAdmin });
+            }
+            const quotaType = singingRequested ? 'music' : 'voiceReply';
+            const quotaOptions = singingRequested ? { senderLimit: musicDailyLimit } : undefined;
+            const quotaReserved = await reserveMediaSlot(chatId, senderId, quotaType, quotaOptions);
             if (!quotaReserved) {
-                sentMessage = await sock.sendMessage(chatId, {
-                    text: response + '\n\n🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.'
-                }, { quoted: message });
+                const quotaMessage = singingRequested
+                    ? (musicDailyLimit === null
+                        ? '🎵 A music request is already being processed for your account. Please wait a few seconds and try again.'
+                        : `🎵 Your daily music allowance is ${musicDailyLimit} generation${musicDailyLimit === 1 ? '' : 's'} across all chats. It has been used, or another request is still processing. Here are the written lyrics instead.`)
+                    : '🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.';
+                sentMessage = await sock.sendMessage(chatId, { text: response + '\n\n' + quotaMessage }, { quoted: message });
             } else {
+                let musicGenerated = false;
                 try {
                     if (singingRequested) {
                         await sock.sendMessage(chatId, { text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.' }, { quoted: message });
@@ -584,6 +603,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             lyrics: response,
                             instrumental: false
                         });
+                        musicGenerated = true;
                         const ackTracker = createOutboundAckTracker(sock.ev);
                         try {
                             sentMessage = await sock.sendMessage(chatId, {
@@ -614,13 +634,14 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
                     }
                 } catch (voiceError) {
-                    await releaseMediaSlot(chatId, senderId, 'voiceReply');
-                    printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    if (!singingRequested || !musicGenerated) await releaseMediaSlot(chatId, senderId, quotaType);
+                    printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation or delivery failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     const fallbackNotice = singingRequested
                         ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
                         : '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.';
                     sentMessage = await sock.sendMessage(chatId, {
-                        text: response + fallbackNotice                    }, { quoted: message });
+                        text: response + fallbackNotice
+                    }, { quoted: message });
                 }
             }
         } else {
