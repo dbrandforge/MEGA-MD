@@ -13,7 +13,8 @@ import { getIdentityClaimReply, buildGenderInteractionContext, buildTaggedPeople
 import { getDMChatbotPermission, migrateDMChatbotDefault } from '../lib/dmAccess.js';
 import { isExplicitlyAddressedInGroup, hasActiveGroupFollowup, jidMatchesAnyBotIdentity, isBotNameTrigger, stripBotNameTrigger } from '../lib/chatbotAccess.js';
 import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory } from '../lib/chatbotConversationMemory.js';
-import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply } from '../lib/chatbotUserProfile.js';
+import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply, shouldUseUserProfileContext } from '../lib/chatbotUserProfile.js';
+import { createOutboundAckTracker } from '../lib/outboundDelivery.js';
 import { buildForgeKnowledgeContext, buildGroupConversationModeContext, getForgeKnowledgeReply } from '../lib/forgeKnowledge.js';
 import { getChatbotFailureFallback } from '../lib/chatbotFailureFallback.js';
 import { askFastAI, sanitizeAIResponse, sanitizeChatbotReply, shouldUseAutomaticAI, shouldUseLiveSearchForMessage } from '../lib/aiService.js';
@@ -389,7 +390,9 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         ].join(String.fromCharCode(10));
         const userProfile = (!identity || message.key.fromMe) ? null
             : await updateUserProfileFromMessage(senderId, profileSourceText, { language: profileLanguage, scopeChatId: isGroup ? chatId : null });
-        const userProfileContext = buildUserProfileContext(userProfile);
+        const userProfileContext = shouldUseUserProfileContext(chatbotQuery)
+            ? buildUserProfileContext(userProfile)
+            : '';
 
         // Keep ownership/build inquiries about this specific bot out of the AI
         // context in both DMs and addressed group conversations.
@@ -583,13 +586,26 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             lyrics: response,
                             instrumental: false
                         });
-                        sentMessage = await sock.sendMessage(chatId, {
-                            audio: music.audio,
-                            mimetype: music.mimetype,
-                            fileName: music.fileName,
-                            ptt: false
-                        }, { quoted: message });
-                        printLog('info', '[Chatbot Music] original vocal song generated and delivered.');
+                        const ackTracker = createOutboundAckTracker(sock.ev);
+                        try {
+                            sentMessage = await sock.sendMessage(chatId, {
+                                audio: music.audio,
+                                mimetype: music.mimetype,
+                                fileName: music.fileName,
+                                ptt: false
+                            }, { quoted: message });
+                            const ackStatus = await ackTracker.waitFor(sentMessage?.key?.id, 15000);
+                            if (ackStatus === null) {
+                                printLog('warning', `[Chatbot Music] audio send accepted but no WhatsApp acknowledgement arrived; bytes=${music.audio.length}`);
+                                sentMessage = await sock.sendMessage(chatId, {
+                                    text: '🎵 I finished generating the song, but WhatsApp did not confirm that the audio reached you. If no playable audio appeared, please ask me to retry.'
+                                }, { quoted: message });
+                            } else {
+                                printLog('info', `[Chatbot Music] audio send acknowledged status=${ackStatus} bytes=${music.audio.length}`);
+                            }
+                        } finally {
+                            ackTracker.close();
+                        }
                     } else {
                         const spoken = await generateVoiceReply(response);
                         sentMessage = await sock.sendMessage(chatId, {

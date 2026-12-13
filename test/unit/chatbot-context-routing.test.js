@@ -3,6 +3,7 @@ import { getIdentityGreeting } from '../../lib/identity.js';
 import { isExplicitlyAddressedInGroup } from '../../lib/chatbotAccess.js';
 import { sanitizeAIResponse } from '../../plugins/ai-gpt.js';
 import { shouldUseAutomaticAI, buildConversationPrompt, sanitizeChatbotReply, isUsefulAutomaticAnswer } from '../../lib/aiService.js';
+import { shouldUseUserProfileContext } from '../../lib/chatbotUserProfile.js';
 import { classifyIntent, pickSubstantiveReply, pickLibraryReply, getQuestionFallback } from '../../data/chatbotResponseLibrary.js';
 import { pickDualReply } from '../../data/chatDual/dualBankSelector.js';
 import { pickPersonalityReply, classifyPersonalityCategory } from '../../data/forgeBotPersonalityBank.js';
@@ -433,5 +434,21 @@ describe('Multi-turn clarification continuity', () => {
       { name: 'Forge Bot', text: 'Say am clear.' }
     ];
     expect(shouldUseAutomaticAI('Oya wa malo', 'pidgin', history)).toBe(false);
+  });
+});
+
+
+describe('Personal profile context relevance boundary', () => {
+  it('keeps general educational and voice-note requests neutral', () => {
+    expect(shouldUseUserProfileContext('Explain business strategy with a voice note')).toBe(false);
+    expect(shouldUseUserProfileContext('What is brand positioning?')).toBe(false);
+    expect(shouldUseUserProfileContext('Explain marketing strategy')).toBe(false);
+  });
+
+  it('uses saved profile context only when the user asks for personal or BrandForge-specific relevance', () => {
+    expect(shouldUseUserProfileContext('How can I grow my business?')).toBe(true);
+    expect(shouldUseUserProfileContext('Build a marketing strategy for my company')).toBe(true);
+    expect(shouldUseUserProfileContext('How should The BrandForge position its services?')).toBe(true);
+    expect(shouldUseUserProfileContext('What do you know about me?')).toBe(true);
   });
 });
