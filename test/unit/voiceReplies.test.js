@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { generateVoiceReply, extractUserLyrics, buildSongLyricsPrompt, isSingingRequest, isVoiceReplyRequest, splitSpeechText } from '../../lib/voiceReplies.js';
 
 vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => 'female') } }));
