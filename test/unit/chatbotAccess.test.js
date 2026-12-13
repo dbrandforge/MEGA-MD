@@ -25,7 +25,7 @@ describe('Forge Guard group chatbot follow-up access', () => {
     for (const text of ['Forge, explain this', 'Forge Guard abeg', 'Forge abeg', 'FG help me', 'Guard, listen', 'The Bot please check', 'My Bot explain', 'Our Bot', 'Bot Guy', 'Oga Bot', 'Hey Forge', 'Hi Guard Bot']) {
       expect(isBotNameTrigger(text)).toBe(true);
     }
-    for (const text of ['I bought a robot', 'that guy is funny', 'my guy how far', 'I use AI daily', 'this is a botany book', 'we need an assistant']) {
+    for (const text of ['I bought a robot', 'that guy is funny', 'my guy how far', 'Forge is a company', 'bot is offline', 'I use AI daily', 'this is a botany book', 'we need an assistant']) {
       expect(isBotNameTrigger(text)).toBe(false);
     }
     expect(isBotNameTrigger('My guy, please check this')).toBe(true);
