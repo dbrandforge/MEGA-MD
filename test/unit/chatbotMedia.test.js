@@ -122,6 +122,13 @@ describe('chatbot media settings and audio handling', () => {
         await expect(reserveMediaSlot('image-global-overflow', 'image-global-overflow', 'image')).resolves.toBe(false);
     });
 
+    it('enforces the image sender ceiling across multiple chats', async () => {
+        for (let i = 0; i < 10; i++) {
+            await expect(reserveMediaSlot(`image-sender-chat-${i}`, 'same-image-sender', 'image')).resolves.toBe(true);
+        }
+        await expect(reserveMediaSlot('image-sender-overflow', 'same-image-sender', 'image')).resolves.toBe(false);
+    });
+
     it('rejects unknown media settings', async () => {
         await expect(setChatbotMediaMode('chat', 'video', true)).resolves.toBe(false);
     });
