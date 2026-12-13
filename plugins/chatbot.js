@@ -332,9 +332,9 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const responseQuery = singingRequested
             ? (userLyrics
                 ? `Perform these user-provided lyrics as a short, original vocal performance. Preserve the supplied words and do not add copyrighted lyrics. Lyrics: ${userLyrics}`
-                : 'Write original song lyrics for a short, complete vocal track. Use clear [Verse 1] and [Chorus] sections, 8–12 lines total, with a memorable repeatable hook. Include every person or name requested exactly (for example, Empire). Match the requested genre and use natural Nigerian English or Pidgin when appropriate. Do not imitate an existing song or named artist. Keep the lyrics under 900 characters.')
+                : 'Write original song lyrics for a short, complete vocal track. Use clear [Verse 1] and [Chorus] sections, 8–12 lines total, with a memorable repeatable hook. Include every person or name requested exactly. Match the requested genre and write entirely in clear, natural standard English. Do not use Nigerian Pidgin, slang, or code-switching. Do not imitate an existing song or named artist. Keep the lyrics under 900 characters.')
             : voiceRequested
-                ? `Answer the user's request naturally and concisely for a spoken reply. Keep the answer under 700 characters. Request: ${chatbotQuery}`
+                ? `Answer the user's request in clear, natural standard English only. Do not use Nigerian Pidgin, slang, Yoruba, Igbo, or code-switching. Keep it concise and suitable for speech, under 700 characters. Request: ${chatbotQuery}`
                 : chatbotQuery;
 
         if (!cleanForHistory) return;
@@ -427,7 +427,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
-        const responseLanguage = detectMessageLanguage(languageInput, history.slice(0, -1));
+        const responseLanguage = (voiceRequested || message?.mediaType === 'voice') ? 'english' : detectMessageLanguage(languageInput, history.slice(0, -1));
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
         const clockReply = getLagosClockReply(chatbotQuery, new Date(), responseLanguage);
@@ -601,10 +601,12 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }
                 } catch (voiceError) {
                     await releaseMediaSlot(chatId, senderId, 'voiceReply');
-                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    const fallbackNotice = singingRequested
+                        ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
+                        : '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.';
                     sentMessage = await sock.sendMessage(chatId, {
-                        text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
-                    }, { quoted: message });
+                        text: response + fallbackNotice                    }, { quoted: message });
                 }
             }
         } else {
