@@ -116,7 +116,7 @@ export default {
             await sock.groupParticipantsUpdate(chatId, resolvedKickTargets, 'remove');
             const usernames = mentionTargets.map(jid => `@${String(jid).split('@')[0].split(':')[0]}`);
             await sock.sendMessage(chatId, {
-                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!${reason ? `\\nReason: ${reason}` : ''}`,
+                text: `🚫 *User${resolvedKickTargets.length > 1 ? 's' : ''} Removed*\n\n${usernames.join(', ')} ${resolvedKickTargets.length > 1 ? 'have' : 'has'} been kicked from the group!${reason ? `\nReason: ${reason}` : ''}`,
                 mentions: mentionTargets
             }, { quoted: message });
         }
