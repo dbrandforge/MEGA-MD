@@ -1,6 +1,7 @@
 import { introReminder } from '../data/welcomeData.js';
 import { dailyActivities } from '../data/dailyActivities.js';
 import store from '../lib/lightweight_store.js';
+import { consumeBotKickRemoval } from '../lib/groupRemovalIntent.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { logWelcome } from './welcomelog.js';
 import { memberLeftMessages, memberRemovedMessages, memberBotKickMessages, memberDepartureMessages, memberLeftReturnMessages, memberRemovedReturnMessages, pickRotatingMessage, classifyDeparture } from '../data/groupLifecycleMessages.js';
@@ -20,29 +21,6 @@ const WELCOME_CAMPAIGN_KEY = 'welcomeCampaign_v1';
 const WELCOME_CAMPAIGN_INDEX_KEY = 'welcomeCampaignGroups_v1';
 const JOIN_BATCH_WINDOW_MS = 3 * 60 * 1000;
 const INTRO_REMINDER_DELAY_MS = 10 * 60 * 1000;
-const pendingBotKickRemovals = new Map();
-const BOT_KICK_MARKER_TTL_MS = 90 * 1000;
-function normalizeKickMarkerIdentity(value) { return String(value || '').trim().replace(/:\d+(?=@)/, '').toLowerCase(); }
-export function markBotKickRemoval(chatId, identities = [], reason = '') {
-    const expiresAt = Date.now() + BOT_KICK_MARKER_TTL_MS;
-    for (const identity of identities.filter(Boolean)) pendingBotKickRemovals.set(`${chatId}:${normalizeKickMarkerIdentity(identity)}`, { expiresAt, reason: String(reason || '').slice(0, 240) });
-}
-export function clearBotKickRemoval(chatId, identities = []) {
-    for (const identity of identities.filter(Boolean)) pendingBotKickRemovals.delete(`${chatId}:${normalizeKickMarkerIdentity(identity)}`);
-}
-function consumeBotKickRemoval(chatId, identities = []) {
-    const now = Date.now();
-    for (const [key, value] of pendingBotKickRemovals) if (value.expiresAt <= now) pendingBotKickRemovals.delete(key);
-    for (const identity of identities) {
-        const key = `${chatId}:${normalizeKickMarkerIdentity(identity)}`;
-        const marker = pendingBotKickRemovals.get(key);
-        if (!marker) continue;
-        for (const alias of identities) pendingBotKickRemovals.delete(`${chatId}:${normalizeKickMarkerIdentity(alias)}`);
-        return marker;
-    }
-    return null;
-}
-
 async function saveJoinBatchIndex(chatId, add) {
     const current = await store.getSetting('global', JOIN_BATCH_INDEX_KEY);
     const groups = new Set(Array.isArray(current) ? current : []);
