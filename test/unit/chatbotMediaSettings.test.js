@@ -74,14 +74,14 @@ describe('music generation daily quota reservations', () => {
 
     afterEach(() => vi.useRealTimers());
 
-    it('enforces a per-sender allowance across different chats and refunds confirmed failures', async () => {
+    it('counts provider-submitted attempts against the sender allowance across different chats', async () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
         const sender = 'music-quota-member';
         expect(await reserveMediaSlot('music-chat-a', sender, 'music', { senderLimit: 1 })).toBe(true);
         expect(await reserveMediaSlot('music-chat-b', sender, 'music', { senderLimit: 1 })).toBe(false);
-        expect(await releaseMediaSlot('music-chat-a', sender, 'music')).toBe(true);
-        expect(await reserveMediaSlot('music-chat-b', sender, 'music', { senderLimit: 1 })).toBe(true);
+        // A provider-submitted failure still consumes the allowance because Free.ai may debit it.
+        expect(await reserveMediaSlot('music-chat-b', sender, 'music', { senderLimit: 1 })).toBe(false);
     });
 
     it('allows two admin and three creator generations, while unlimited root reservations remain uncapped', async () => {
