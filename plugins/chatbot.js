@@ -351,7 +351,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 ? `The user is asking you to answer the following quoted message: "${String(quotedText).slice(0, 1500)}". Their instruction: ${cleanForHistory}`
                 : cleanForHistory);
         const singingRequested = isSingingRequest(cleanForHistory);
-        const voiceRequested = message?.mediaType === 'voice' || isVoiceReplyRequest(cleanForHistory) || singingRequested;
+        const voiceRequested = shouldReplyWithVoice(cleanForHistory, message?.mediaType) || singingRequested;
         const userLyrics = singingRequested ? extractUserLyrics(cleanForHistory) : '';
         const responseQuery = singingRequested
             ? buildSongLyricsPrompt(cleanForHistory, userLyrics)
