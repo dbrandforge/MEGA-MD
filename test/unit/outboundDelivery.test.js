@@ -36,8 +36,6 @@ describe('WhatsApp outbound acknowledgement tracking', () => {
         await expect(tracker.waitFor('missing-ack', 1000)).resolves.toBeNull();
         tracker.close();
     });
-});
-
     it('ignores acknowledgements for messages sent by other participants', async () => {
         const events = new EventEmitter();
         const tracker = createOutboundAckTracker(events);
@@ -45,3 +43,4 @@ describe('WhatsApp outbound acknowledgement tracking', () => {
         await expect(tracker.waitFor('other-message', 1000)).resolves.toBeNull();
         tracker.close();
     });
+});
