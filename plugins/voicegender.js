@@ -6,7 +6,7 @@ const SETTING_KEY = 'forgeGuardVoiceGender';
 
 export default {
     command: 'voicegender',
-    aliases: ['botvoice', 'voicegender'],
+    aliases: ['botvoice'],
     category: 'admin',
     description: 'View the Forge Guard voice or change its male/female voice (root creators only).',
     usage: '.voicegender status|male|female',
