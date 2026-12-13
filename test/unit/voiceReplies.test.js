@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { generateVoiceReply, extractUserLyrics, buildSongLyricsPrompt, buildOrpheusInput, isSingingRequest, isVoiceReplyRequest, splitSpeechText } from '../../lib/voiceReplies.js';
+import { generateVoiceReply, extractUserLyrics, buildSongLyricsPrompt, buildOrpheusInput, isSingingRequest, isVoiceReplyRequest, shouldReplyWithVoice, splitSpeechText } from '../../lib/voiceReplies.js';
 
 vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => 'female') } }));
 
@@ -16,6 +16,12 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isVoiceReplyRequest('Give me a spoken explanation of branding')).toBe(true);
         expect(isVoiceReplyRequest('Give me a spoken answer')).toBe(true);
         expect(isVoiceReplyRequest('Explain marketing in writing, no audio')).toBe(false);
+    });
+
+    it('automatically selects voice output for incoming voice notes', () => {
+        expect(shouldReplyWithVoice('What time is it?', 'voice')).toBe(true);
+        expect(shouldReplyWithVoice('What time is it?', 'image')).toBe(false);
+        expect(shouldReplyWithVoice('Explain marketing with a voice note', '')).toBe(true);
     });
 
     it('recognizes singing requests and extracts user-supplied lyrics', () => {
