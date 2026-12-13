@@ -571,7 +571,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             } catch (voiceError) {
                 printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                 sentMessage = await sock.sendMessage(chatId, {
-                    text: response + '\\n\\n🎙️ I could not generate the voice note this time, so here is the written reply.'
+                    text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
                 }, { quoted: message });
             }
         } else {
