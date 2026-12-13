@@ -4,6 +4,7 @@ import { isExplicitlyAddressedInGroup } from '../../lib/chatbotAccess.js';
 import { sanitizeAIResponse } from '../../plugins/ai-gpt.js';
 import { shouldUseAutomaticAI, buildConversationPrompt, sanitizeChatbotReply, isUsefulAutomaticAnswer } from '../../lib/aiService.js';
 import { shouldUseUserProfileContext } from '../../lib/chatbotUserProfile.js';
+import { buildForgeKnowledgeContext } from '../../lib/forgeKnowledge.js';
 import { classifyIntent, pickSubstantiveReply, pickLibraryReply, getQuestionFallback } from '../../data/chatbotResponseLibrary.js';
 import { pickDualReply } from '../../data/chatDual/dualBankSelector.js';
 import { pickPersonalityReply, classifyPersonalityCategory } from '../../data/forgeBotPersonalityBank.js';
@@ -450,5 +451,19 @@ describe('Personal profile context relevance boundary', () => {
     expect(shouldUseUserProfileContext('Build a marketing strategy for my company')).toBe(true);
     expect(shouldUseUserProfileContext('How should The BrandForge position its services?')).toBe(true);
     expect(shouldUseUserProfileContext('What do you know about me?')).toBe(true);
+  });
+});
+
+
+describe('Creator identity context boundary', () => {
+  it('does not inject creator or BrandForge biography into unrelated questions', () => {
+    const context = buildForgeKnowledgeContext('Explain business strategy with a voice note', { role: 'creator' });
+    expect(context).not.toContain('VERIFIED CREATOR PROFILE');
+    expect(context).not.toContain('The BrandForge, operating under AB BRANDFORGE ENTERPRISE');
+  });
+
+  it('still supplies creator context for a direct creator question', () => {
+    const context = buildForgeKnowledgeContext('Tell me about your creator', { role: 'creator' });
+    expect(context).toContain('VERIFIED CREATOR PROFILE');
   });
 });
