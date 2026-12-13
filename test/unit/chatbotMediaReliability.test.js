@@ -22,7 +22,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
     }
 }));
 vi.mock('../../lib/chatbotMediaSettings.js', () => ({
-    getChatbotMediaModes: vi.fn(async () => ({ stickers: false, voiceNotes: false }))
+    getChatbotMediaModes: vi.fn(async () => ({ stickers: false, voiceNotes: false, images: false }))
 }));
 vi.mock('../../plugins/chatbot.js', () => ({
     handleChatbotResponse: vi.fn(),
@@ -64,6 +64,30 @@ describe('zero-cost Groq media provider', () => {
         await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, message, 'media-group@g.us'))
             .resolves.toBe(true);
         expect(addressGate).toHaveBeenCalledWith(expect.objectContaining({ isMention: true }));
+    });
+
+    it('requires a direct mention or bot reply before processing an image in a group', async () => {
+        const botJid = '2348000000000@s.whatsapp.net';
+        identityMatch.mockResolvedValue(true);
+        addressGate.mockImplementation(({ isMention, isReplyToBot }) => Boolean(isMention || isReplyToBot));
+        const mentionedImage = {
+            key: { remoteJid: 'media-group@g.us' },
+            message: {
+                imageMessage: { mimetype: 'image/jpeg' },
+                messageContextInfo: { mentionedJid: [botJid] }
+            }
+        };
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, mentionedImage, 'media-group@g.us'))
+            .resolves.toBe(true);
+
+        const unaddressedImage = {
+            key: { remoteJid: 'media-group@g.us' },
+            message: { imageMessage: { mimetype: 'image/jpeg' } }
+        };
+        addressGate.mockClear();
+        await expect(isMediaAddressedToBot({ user: { id: '2348000000000:1@s.whatsapp.net' } }, unaddressedImage, 'media-group@g.us'))
+            .resolves.toBe(false);
+        expect(addressGate).toHaveBeenCalledWith(expect.objectContaining({ isMention: false, isReplyToBot: false }));
     });
 
     it('recognises sticker mentions inside ephemeral wrappers without relaxing the mention gate', async () => {
