@@ -53,6 +53,7 @@ export default {
     adminOnly: true,
     async handler(sock, message, args, context) {
         const { chatId, channelInfo } = context;
+        const rawText = message.message?.conversation || message.message?.extendedTextMessage?.text || '';
         const requestedGender = (args[0] || '').toLowerCase();
         const genderAliases = {
             ladies: 'lady', lady: 'lady', girls: 'lady', women: 'lady', female: 'lady', females: 'lady',
@@ -120,8 +121,15 @@ export default {
         }
 
         const mentionText = formatMentions(mentionedJidList);
-        const tagText = args.slice(1).join(' ').trim();
         const quotedText = getQuotedText(replyMessage);
+        let tagText = args.slice(1).join(' ').trim();
+        const commandMatch = rawText.match(/(?:^|\s)([.!/#]tag)\s+(ladies|lady|girls|women|female|females|guys|guy|men|male|males)\b/i);
+        if (commandMatch) {
+            const commandStart = commandMatch.index + commandMatch[0].lastIndexOf(commandMatch[1]);
+            const commandEnd = commandMatch.index + commandMatch[0].length;
+            const surroundingText = [rawText.slice(0, commandStart).trim(), rawText.slice(commandEnd).trim()].filter(Boolean).join(' ').trim();
+            if (surroundingText) tagText = surroundingText;
+        }
         const captionWithMentions = [tagText || quotedText, mentionText].filter(Boolean).join('\n\n');
         if (replyMessage) {
             let messageContent = {};
@@ -132,7 +140,7 @@ export default {
                 const filePath = await downloadMediaMessage(replyMessage.videoMessage, 'video');
                 messageContent = { video: { url: filePath }, caption: captionWithMentions, mentions: mentionedJidList, ...channelInfo };
             } else if (replyMessage.conversation || replyMessage.extendedTextMessage) {
-                messageContent = { text: [quotedText, mentionText].filter(Boolean).join('\n\n'), mentions: mentionedJidList, ...channelInfo };
+                messageContent = { text: [tagText || quotedText, mentionText].filter(Boolean).join('\n\n'), mentions: mentionedJidList, ...channelInfo };
             } else if (replyMessage.documentMessage) {
                 const filePath = await downloadMediaMessage(replyMessage.documentMessage, 'document');
                 messageContent = { document: { url: filePath }, fileName: replyMessage.documentMessage.fileName, caption: captionWithMentions, mentions: mentionedJidList, ...channelInfo };
