@@ -31,6 +31,28 @@ import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
+async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId, reason = 'music quota unavailable') {
+    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+    if (!voiceSlotReserved) {
+        printLog('warning', '[Chatbot Music Fallback] Groq singsong fallback skipped because the voice-note allowance is also exhausted.');
+        return null;
+    }
+    try {
+        const spoken = await generateVoiceReply(lyrics, { singing: true });
+        const sent = await sock.sendMessage(chatId, {
+            audio: spoken.audio,
+            mimetype: spoken.mimetype || 'audio/ogg; codecs=opus',
+            ptt: true
+        }, { quoted: message });
+        printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong segments=${spoken.segments} reason=${reason}`);
+        return sent;
+    } catch (error) {
+        await releaseMediaSlot(chatId, senderId, 'voiceReply');
+        printLog('warning', `[Chatbot Music Fallback] Groq singsong fallback failed: ${String(error?.message || error).slice(0, 160)}`);
+        return null;
+    }
+}
+
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
 const MYSQL_URL = process.env.MYSQL_URL;
@@ -591,12 +613,20 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             const quotaSenderId = singingRequested ? musicQuotaSenderId : senderId;
             const quotaReserved = await reserveMediaSlot(chatId, quotaSenderId, quotaType, quotaOptions);
             if (!quotaReserved) {
-                const quotaMessage = singingRequested
-                    ? (musicDailyLimit === null
-                        ? '🎵 A music request is already being processed for your account. Please wait a few seconds and try again.'
-                        : `🎵 Your daily music allowance is ${musicDailyLimit} generation${musicDailyLimit === 1 ? '' : 's'} across all chats. It has been used, or another request is still processing. Here are the written lyrics instead.`)
-                    : '🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.';
-                sentMessage = await sock.sendMessage(chatId, { text: response + '\n\n' + quotaMessage }, { quoted: message });
+                if (singingRequested) {
+                    sentMessage = await sendSingsongVoiceFallback(
+                        sock, chatId, message, response, senderId,
+                        musicDailyLimit === null ? 'music generation already active' : 'daily music allowance exhausted'
+                    );
+                }
+                if (!sentMessage) {
+                    const quotaMessage = singingRequested
+                        ? (musicDailyLimit === null
+                            ? '🎵 Your full-song generator is busy or its daily allowance is used. I could not create the Groq singsong voice note either, so here are the written lyrics.'
+                            : `🎵 Your daily full-song allowance is ${musicDailyLimit} generation${musicDailyLimit === 1 ? '' : 's'} across all chats. The instrumental-backed song allowance is used. I could not create the Groq singsong voice note either, so here are the written lyrics.`)
+                        : '🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.';
+                    sentMessage = await sock.sendMessage(chatId, { text: response + '\\n\\n' + quotaMessage }, { quoted: message });
+                }
             } else {
                 try {
                     if (singingRequested) {
@@ -638,11 +668,18 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 } catch (voiceError) {
                     if (!singingRequested || !voiceError?.providerRequestStarted) await releaseMediaSlot(chatId, quotaSenderId, quotaType);
                     printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation or delivery failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
-                    const fallbackNotice = singingRequested
-                        ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
-                        : '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.';
-                    sentMessage = await sock.sendMessage(chatId, {
-                        text: response + fallbackNotice
+                    if (singingRequested) {
+                        sentMessage = await sendSingsongVoiceFallback(
+                            sock, chatId, message, response, senderId,
+                            voiceError?.providerRequestStarted ? 'full-song provider failed after submission' : 'full-song generation failed'
+                        );
+                    }
+                    if (!sentMessage) {
+                        const fallbackNotice = singingRequested
+                            ? '\\n\\n🎵 I could not generate the full song or a Groq singsong voice note this time, so here are the written lyrics.'
+                            : '\\n\\n🎙️ I could not generate the voice note this time, so here is the written reply.';
+                        sentMessage = await sock.sendMessage(chatId, {
+                            text: response + fallbackNotice
                     }, { quoted: message });
                 }
             }
