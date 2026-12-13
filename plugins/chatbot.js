@@ -332,7 +332,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const responseQuery = singingRequested
             ? (userLyrics
                 ? `Perform these user-provided lyrics as a short, original vocal performance. Preserve the supplied words and do not add copyrighted lyrics. Lyrics: ${userLyrics}`
-                : 'Write a short, original 4-line song for the user, suitable for a playful Nigerian English singsong performance. Do not imitate an existing song or named artist. Keep it under 500 characters.')
+                : 'Write original song lyrics for a short, complete vocal track. Use clear [Verse 1] and [Chorus] sections, 8–12 lines total, with a memorable repeatable hook. Include every person or name requested exactly (for example, Empire). Match the requested genre and use natural Nigerian English or Pidgin when appropriate. Do not imitate an existing song or named artist. Keep the lyrics under 900 characters.')
             : voiceRequested
                 ? `Answer the user's request naturally and concisely for a spoken reply. Keep the answer under 700 characters. Request: ${chatbotQuery}`
                 : chatbotQuery;
