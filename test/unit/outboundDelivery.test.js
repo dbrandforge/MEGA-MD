@@ -37,3 +37,11 @@ describe('WhatsApp outbound acknowledgement tracking', () => {
         tracker.close();
     });
 });
+
+    it('ignores acknowledgements for messages sent by other participants', async () => {
+        const events = new EventEmitter();
+        const tracker = createOutboundAckTracker(events);
+        events.emit('messages.update', [{ key: { id: 'other-message', fromMe: false }, update: { status: 3 } }]);
+        await expect(tracker.waitFor('other-message', 1000)).resolves.toBeNull();
+        tracker.close();
+    });
