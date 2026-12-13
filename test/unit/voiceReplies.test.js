@@ -1,12 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { generateVoiceReply } from '../../lib/voiceReplies.js';
-import {
-    extractUserLyrics,
-    buildSongLyricsPrompt,
-    isSingingRequest,
-    isVoiceReplyRequest,
-    splitSpeechText
-} from '../../lib/voiceReplies.js';
+import { generateVoiceReply, extractUserLyrics, buildSongLyricsPrompt, isSingingRequest, isVoiceReplyRequest, splitSpeechText } from '../../lib/voiceReplies.js';
+
+vi.mock('../../lib/lightweight_store.js', () => ({ default: { getSetting: vi.fn(async () => 'female') } }));
 
 describe('Forge Guard explicit voice and singing requests', () => {
     it('only switches to voice when the user explicitly asks', () => {
