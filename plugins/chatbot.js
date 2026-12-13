@@ -683,6 +683,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }, { quoted: message });
                 }
             }
+            }
         } else {
             const textReply = voiceRequested
                 ? response + '\n\n🎙️ Voice replies are OFF in this chat. An admin can enable them with .aivoicemode on.'
