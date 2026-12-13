@@ -26,7 +26,7 @@ import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js'
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
-import { getMusicDailyLimit, isGroupAdminParticipant } from '../lib/musicQuota.js';
+import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
@@ -572,20 +572,24 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         let sentMessage;
         if (voiceRequested && voiceReplyEnabled) {
             let musicDailyLimit = null;
+            let musicQuotaSenderId = senderId;
             if (singingRequested) {
                 let isGroupAdmin = false;
                 if (isGroup) {
                     try {
-                        isGroupAdmin = isGroupAdminParticipant(await sock.groupMetadata(chatId), senderId);
+                        const groupMetadata = await sock.groupMetadata(chatId);
+                        isGroupAdmin = isGroupAdminParticipant(groupMetadata, senderId);
+                        musicQuotaSenderId = resolveMusicQuotaIdentity(groupMetadata, senderId) || senderId;
                     } catch (metadataError) {
-                        printLog('warning', `[Chatbot Music] Could not verify group-admin status; applying member allowance: ${String(metadataError?.message || metadataError).slice(0, 120)}`);
+                        printLog('warning', `[Chatbot Music] Could not verify group role or phone identity; applying member allowance: ${String(metadataError?.message || metadataError).slice(0, 120)}`);
                     }
                 }
-                musicDailyLimit = await getMusicDailyLimit(senderId, { isGroupAdmin });
+                musicDailyLimit = await getMusicDailyLimit(musicQuotaSenderId, { isGroupAdmin });
             }
             const quotaType = singingRequested ? 'music' : 'voiceReply';
             const quotaOptions = singingRequested ? { senderLimit: musicDailyLimit } : undefined;
-            const quotaReserved = await reserveMediaSlot(chatId, senderId, quotaType, quotaOptions);
+            const quotaSenderId = singingRequested ? musicQuotaSenderId : senderId;
+            const quotaReserved = await reserveMediaSlot(chatId, quotaSenderId, quotaType, quotaOptions);
             if (!quotaReserved) {
                 const quotaMessage = singingRequested
                     ? (musicDailyLimit === null
@@ -632,7 +636,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
                     }
                 } catch (voiceError) {
-                    if (!singingRequested || !voiceError?.providerRequestStarted) await releaseMediaSlot(chatId, senderId, quotaType);
+                    if (!singingRequested || !voiceError?.providerRequestStarted) await releaseMediaSlot(chatId, quotaSenderId, quotaType);
                     printLog('warning', `[Chatbot ${singingRequested ? 'Music' : 'Voice'}] generation or delivery failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     const fallbackNotice = singingRequested
                         ? '\n\n🎵 I could not generate the song this time, so here are the written lyrics.'
