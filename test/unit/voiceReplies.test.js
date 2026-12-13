@@ -14,10 +14,18 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isVoiceReplyRequest('What is branding?')).toBe(false);
         expect(isVoiceReplyRequest("I don't want a voice note reply")).toBe(false);
         expect(isVoiceReplyRequest('Send audio')).toBe(true);
+        expect(isVoiceReplyRequest('Explain marketing with a voice note')).toBe(true);
+        expect(isVoiceReplyRequest('Tell me what branding means as a voice note')).toBe(true);
+        expect(isVoiceReplyRequest('Give me a spoken explanation of branding')).toBe(true);
+        expect(isVoiceReplyRequest('Give me a spoken answer')).toBe(true);
+        expect(isVoiceReplyRequest('Explain marketing in writing, no audio')).toBe(false);
     });
 
     it('recognizes singing requests and extracts user-supplied lyrics', () => {
         expect(isSingingRequest('Sing for me')).toBe(true);
+        expect(isSingingRequest('Sing a love song with the name Empire')).toBe(true);
+        expect(isSingingRequest('Make a song for Tessy')).toBe(true);
+        expect(isSingingRequest('Compose an Afrobeats track')).toBe(true);
         expect(isSingingRequest('Sing this: Happy birthday to you, my friend')).toBe(true);
         expect(isSingingRequest("Don't sing this")).toBe(false);
         expect(extractUserLyrics('Sing this: Happy birthday to you, my friend')).toBe('Happy birthday to you, my friend');

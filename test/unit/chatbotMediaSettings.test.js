@@ -21,11 +21,11 @@ describe('per-chat AI voice reply mode', () => {
 
     afterEach(() => vi.useRealTimers());
 
-    it('defaults to off and persists an independent per-chat switch', async () => {
-        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
+    it('defaults on for explicit voice requests and persists an independent per-chat opt-out', async () => {
+        expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: true });
         expect(await setChatbotMediaMode('chat-a', 'aiVoiceReplies', true)).toBe(true);
         expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: true });
-        expect(await getChatbotMediaModes('chat-b')).toMatchObject({ aiVoiceReplies: false });
+        expect(await getChatbotMediaModes('chat-b')).toMatchObject({ aiVoiceReplies: true });
         expect(await setChatbotMediaMode('chat-a', 'aiVoiceReplies', false)).toBe(true);
         expect(await getChatbotMediaModes('chat-a')).toMatchObject({ aiVoiceReplies: false });
     });
@@ -42,7 +42,7 @@ describe('per-chat AI voice reply mode', () => {
     it('shows status without changing the setting', async () => {
         const sock = { sendMessage: vi.fn(async () => ({})) };
         await voiceModeCommand.handler(sock, { key: { remoteJid: 'chat-a' } }, ['status'], { chatId: 'chat-a' });
-        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Status: 🔴 OFF');
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Status: 🟢 ON');
         expect(sock.sendMessage.mock.calls[0][1].text).toContain('20 per person');
     });
 });

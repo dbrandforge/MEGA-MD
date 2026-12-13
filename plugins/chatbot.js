@@ -24,6 +24,7 @@ import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '.
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, generateVoiceReply } from '../lib/voiceReplies.js';
+import { generateMusicTrack } from '../lib/musicGeneration.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
@@ -331,7 +332,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const responseQuery = singingRequested
             ? (userLyrics
                 ? `Perform these user-provided lyrics as a short, original vocal performance. Preserve the supplied words and do not add copyrighted lyrics. Lyrics: ${userLyrics}`
-                : 'Write a short, original 4-line song for the user, suitable for a playful Nigerian English singsong performance. Do not imitate an existing song or named artist. Keep it under 500 characters.')
+                : 'Write original song lyrics for a short, complete vocal track. Use clear [Verse 1] and [Chorus] sections, 8–12 lines total, with a memorable repeatable hook. Include every person or name requested exactly (for example, Empire). Match the requested genre and use natural Nigerian English or Pidgin when appropriate. Do not imitate an existing song or named artist. Keep the lyrics under 900 characters.')
             : voiceRequested
                 ? `Answer the user's request naturally and concisely for a spoken reply. Keep the answer under 700 characters. Request: ${chatbotQuery}`
                 : chatbotQuery;
@@ -575,13 +576,29 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 }, { quoted: message });
             } else {
                 try {
-                    const spoken = await generateVoiceReply(response, { singing: singingRequested });
-                    sentMessage = await sock.sendMessage(chatId, {
-                        audio: spoken.audio,
-                        mimetype: 'audio/wav',
-                        ptt: true
-                    }, { quoted: message });
-                    printLog('info', `[Chatbot Voice] sent gender=${spoken.gender} singing=${spoken.singing} segments=${spoken.segments}`);
+                    if (singingRequested) {
+                        await sock.sendMessage(chatId, { text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.' }, { quoted: message });
+                        const music = await generateMusicTrack({
+                            prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
+                            lyrics: response,
+                            instrumental: false
+                        });
+                        sentMessage = await sock.sendMessage(chatId, {
+                            audio: music.audio,
+                            mimetype: music.mimetype,
+                            fileName: music.fileName,
+                            ptt: false
+                        }, { quoted: message });
+                        printLog('info', '[Chatbot Music] original vocal song generated and delivered.');
+                    } else {
+                        const spoken = await generateVoiceReply(response);
+                        sentMessage = await sock.sendMessage(chatId, {
+                            audio: spoken.audio,
+                            mimetype: spoken.mimetype || 'audio/wav',
+                            ptt: true
+                        }, { quoted: message });
+                        printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
+                    }
                 } catch (voiceError) {
                     await releaseMediaSlot(chatId, senderId, 'voiceReply');
                     printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
