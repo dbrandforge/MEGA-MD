@@ -49,6 +49,16 @@ async function isVerifiedCreator(sock, message, context) {
     }
 }
 
+function getAttachedImageMessage(message) {
+    const content = message?.message || {};
+    return content.imageMessage
+        || content.viewOnceMessage?.message?.imageMessage
+        || content.viewOnceMessageV2?.message?.imageMessage
+        || content.ephemeralMessage?.message?.imageMessage
+        || content.documentWithCaptionMessage?.message?.imageMessage
+        || null;
+}
+
 function formatDate(value) {
     if (!value) return 'Not recorded';
     const date = new Date(value);
@@ -82,6 +92,7 @@ export default {
             }, { quoted: message });
         }
         const creatorJid = creatorNumber + '@s.whatsapp.net';
+        const attachedImage = Boolean(getAttachedImageMessage(message));
         const reference = (Array.isArray(args) ? args.join(' ') : String(args || '')).trim() || getQuotedMessageId(message);
         if (!reference) {
             return sock.sendMessage(creatorJid, {
@@ -104,7 +115,9 @@ export default {
                 });
                 const fingerprint = await getAnonymousImageFingerprint(Buffer.from(media));
                 lookupReference = 'image:' + fingerprint;
-                record = await getAnonymousSubmissionRecordByImageFingerprint(fingerprint);
+                lookupKind = 'image';
+                matches = await findAnonymousSubmissionRecordsByImageFingerprint(fingerprint, 6);
+                if (matches.length === 1) record = matches[0];
             } else {
                 record = await getAnonymousSubmissionRecord(reference);
                 if (!record) matches = await findAnonymousSubmissionRecordsByText(reference, 6);
