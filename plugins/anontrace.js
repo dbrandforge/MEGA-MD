@@ -1,7 +1,7 @@
 import config from '../config.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { getCachedGroupMetadata } from '../lib/isOwner.js';
-import { getAnonymousSubmissionRecord, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
+import { getAnonymousSubmissionRecord, findAnonymousSubmissionRecordsByText, recordAnonymousAuditLookup } from '../lib/anonymousAudit.js';
 
 function cleanNumber(value) {
     return String(value || '').replace(/\D/g, '');
@@ -63,7 +63,7 @@ export default {
     category: 'owner',
     rootOnly: true,
     description: 'Privately retrieve forensic metadata for an anonymous submission',
-    usage: '.anontrace <WhatsApp-message-ID> (or reply to an anonymous image)',
+    usage: '.anontrace <WhatsApp-message-ID | exact anonymous text> (or reply to an anonymous image)',
     async handler(sock, message, args, context) {
         const chatId = context?.chatId || message?.key?.remoteJid || '';
         const authorized = await isVerifiedCreator(sock, message, context);
