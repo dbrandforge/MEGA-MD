@@ -21,6 +21,23 @@ describe('Forge Guard group chatbot follow-up access', () => {
     expect(stripBotNameTrigger('What is branding?')).toBe('What is branding?');
   });
 
+  it('recognizes the agreed Forge Guard names without matching ordinary uses of generic words', () => {
+    for (const text of ['Forge, explain this', 'Forge Guard abeg', 'FG help me', 'Guard, listen', 'The Bot please check', 'My Bot explain', 'Our Bot', 'Bot Guy', 'Oga Bot', 'Hey Forge', 'Hi Guard Bot']) {
+      expect(isBotNameTrigger(text)).toBe(true);
+    }
+    for (const text of ['I bought a robot', 'that guy is funny', 'my guy how far', 'I use AI daily', 'this is a botany book', 'we need an assistant']) {
+      expect(isBotNameTrigger(text)).toBe(false);
+    }
+    expect(isBotNameTrigger('My guy, please check this')).toBe(true);
+  });
+
+  it('strips Forge Guard aliases before AI processing', () => {
+    expect(stripBotNameTrigger('Forge Guard abeg explain this')).toBe('explain this');
+    expect(stripBotNameTrigger('FG, check the group')).toBe('check the group');
+    expect(stripBotNameTrigger('Oga Bot please help')).toBe('please help');
+    expect(stripBotNameTrigger('My guy, please check this')).toBe('please check this');
+  });
+
   it('matches bot reply and mention identities across PN/LID aliases', async () => {
     const sock = {
       signalRepository: {
