@@ -1,7 +1,7 @@
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { extractGroupTargetJids } from '../lib/groupTarget.js';
-import { markBotKickRemoval, clearBotKickRemoval } from './sincity-welcome.js';
+import { markBotKickRemoval, clearBotKickRemoval } from '../lib/groupRemovalIntent.js';
 
 export default {
     command: 'kick',
