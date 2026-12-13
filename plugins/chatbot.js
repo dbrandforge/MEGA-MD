@@ -427,7 +427,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
-        const responseLanguage = voiceRequested ? 'english' : detectMessageLanguage(languageInput, history.slice(0, -1));
+        const responseLanguage = (voiceRequested || message?.mediaType === 'voice') ? 'english' : detectMessageLanguage(languageInput, history.slice(0, -1));
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
         const clockReply = getLagosClockReply(chatbotQuery, new Date(), responseLanguage);
