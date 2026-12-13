@@ -351,7 +351,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 ? `The user is asking you to answer the following quoted message: "${String(quotedText).slice(0, 1500)}". Their instruction: ${cleanForHistory}`
                 : cleanForHistory);
         const singingRequested = isSingingRequest(cleanForHistory);
-        const voiceRequested = isVoiceReplyRequest(cleanForHistory) || singingRequested;
+        const voiceRequested = message?.mediaType === 'voice' || isVoiceReplyRequest(cleanForHistory) || singingRequested;
         const userLyrics = singingRequested ? extractUserLyrics(cleanForHistory) : '';
         const responseQuery = singingRequested
             ? buildSongLyricsPrompt(cleanForHistory, userLyrics)
@@ -562,7 +562,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         response = sanitizeChatbotReply(response);
         // Keep media allowances visible but unobtrusive, attached to the actual reply.
         if (message?.mediaType === 'sticker') response += '\n\n🖼️ Daily sticker allowance: 30 per person per day across all chats.';
-        if (message?.mediaType === 'voice') response += '\n\n🎙️ Daily voice-note allowance: 20 per person per day across all chats.';
+        if (message?.mediaType === 'voice' && !voiceRequested) response += '\n\n🎙️ Daily voice-note allowance: 20 per person per day across all chats.';
         const freshBotSession = !previousBotTurn || (previousBotTurn.at && Date.now() - previousBotTurn.at > GROUP_FOLLOWUP_WINDOW_MS);
         if ((isMention || nameTrigger) && freshBotSession && !identity) {
             const greeting = displayName ? `${displayName}, you’re live. Welcome aboard.` : 'You’re live. Welcome aboard.';
