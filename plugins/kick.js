@@ -1,6 +1,7 @@
 import { isConfiguredOwner } from '../lib/isOwner.js';
 import { isRootCreator } from '../lib/creatorRegistry.js';
 import { extractGroupTargetJids } from '../lib/groupTarget.js';
+import { markBotKickRemoval, clearBotKickRemoval } from './sincity-welcome.js';
 
 export default {
     command: 'kick',
@@ -14,6 +15,7 @@ export default {
         const chatId = context.chatId || message.key.remoteJid;
         const isBotAdmin = context.isBotAdmin;
         const usersToKick = extractGroupTargetJids(message, args, { multiple: true });
+        const reason = String(args.join(' ')).replace(/@[\w.-]+/g, ' ').replace(/\+?\d[\d\s()-]{7,}/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240);
         if (usersToKick.length === 0) {
             await sock.sendMessage(chatId, {
                 text: '❌ *Please mention, reply to, or enter a member’s phone number*\n\nUsage: `.kick @user`, `.kick 2348012345678`, or reply with `.kick`'
@@ -110,6 +112,7 @@ export default {
         const resolvedKickTargets = matchedTargets.map(item => item.target.id || item.target.lid || item.userId);
         const mentionTargets = matchedTargets.map(item => item.target.phoneNumber || item.target.id || item.userId);
         try {
+            markBotKickRemoval(chatId, matchedTargets.flatMap(item => [item.userId, item.target?.id, item.target?.lid, item.target?.phoneNumber]), reason);
             await sock.groupParticipantsUpdate(chatId, resolvedKickTargets, 'remove');
             const usernames = mentionTargets.map(jid => `@${String(jid).split('@')[0].split(':')[0]}`);
             await sock.sendMessage(chatId, {
@@ -118,6 +121,7 @@ export default {
             }, { quoted: message });
         }
         catch (error) {
+            clearBotKickRemoval(chatId, matchedTargets.flatMap(item => [item.userId, item.target?.id, item.target?.lid, item.target?.phoneNumber]));
             console.error('Error in kick command:', error);
             await sock.sendMessage(chatId, {
                 text: '❌ *Failed to kick user(s)*\n\nMake sure the bot has sufficient permissions.'
