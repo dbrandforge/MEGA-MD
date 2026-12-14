@@ -32,4 +32,8 @@ describe('Forge Guard voice, context and media regressions', () => {
     const refs = collectAudioReferences([{ path: '/tmp/gradio/abc/track.wav', orig_name: 'track.wav' }]);
     expect(refs).toContain('/gradio_api/file=/tmp/gradio/abc/track.wav');
   });
+  it('recognizes absolute Gradio file URLs even when they have no extension metadata', () => {
+    const refs = collectAudioReferences([{ url: 'https://forge-music.hf.space/gradio_api/file=/tmp/gradio/track', meta: { _type: 'gradio.FileData' } }]);
+    expect(refs).toContain('https://forge-music.hf.space/gradio_api/file=/tmp/gradio/track');
+  });
 });
