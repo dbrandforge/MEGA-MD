@@ -79,17 +79,15 @@ describe('Gemini TTS routing on the production branch', () => {
         expect(config.headers['x-goog-api-key']).toBe('test-gemini-key');
     });
 
-    it('asks Gemini for melodic sing-song delivery before falling back to Orpheus', async () => {
+    it('keeps the short sing-song voice-note fallback on Orpheus', async () => {
         const wav = makeWav();
-        axiosMock.post.mockResolvedValueOnce({
-            data: { output_audio: { data: wav.toString('base64') } }
-        });
+        axiosMock.post.mockResolvedValueOnce({ data: wav });
 
-        const result = await generateVoiceReply('Write a short original song for Empire.', { singing: true });
+        const result = await generateVoiceReply('A short original sing-song fallback for Empire.', { singing: true });
 
-        expect(result.provider).toBe('gemini');
+        expect(result.provider).toBe('groq');
         expect(result.singing).toBe(true);
-        expect(axiosMock.post.mock.calls[0][1].input[0].content[0].annotations[0].style).toContain('melodic sing-song');
+        expect(axiosMock.post.mock.calls[0][0]).toContain('api.groq.com');
         expect(spawnMock).toHaveBeenCalled();
     });
 
