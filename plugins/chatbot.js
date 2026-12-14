@@ -44,11 +44,11 @@ async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId
             mimetype: spoken.mimetype || 'audio/wav',
             ptt: true
         }, { quoted: message });
-        printLog('info', \`[Chatbot Music Fallback] sent provider=\${spoken.provider || 'groq'} mode=singsong reason=\${reason}\`);
+        printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong reason=${reason}`);
         return sent;
     } catch (error) {
         await releaseMediaSlot(chatId, senderId, 'voiceReply');
-        printLog('warning', \`[Chatbot Music Fallback] Orpheus singsong fallback failed: \${String(error?.message || error).slice(0, 160)}\`);
+        printLog('warning', `[Chatbot Music Fallback] Orpheus singsong fallback failed: ${String(error?.message || error).slice(0, 160)}`);
         return null;
     }
 }
@@ -356,7 +356,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const responseQuery = musicRequested
             ? buildSongLyricsPrompt(cleanForHistory, userLyrics)
             : voiceRequested
-                ? \`Answer the user's request in clear, natural standard English only. Do not use Nigerian Pidgin, slang, Yoruba, Igbo, or code-switching. Keep it concise and suitable for speech, under 700 characters. Request: \${chatbotQuery}\`
+                ? `Answer the user's request in clear, natural standard English only. Do not use Nigerian Pidgin, slang, Yoruba, Igbo, or code-switching. Keep it concise and suitable for speech, under 700 characters. Request: ${chatbotQuery}`
                 : chatbotQuery;
 
         if (!cleanForHistory) return;
@@ -600,7 +600,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     isGroupAdmin = isGroupAdminParticipant(groupMetadata, senderId);
                     musicQuotaSenderId = resolveMusicQuotaIdentity(groupMetadata, senderId) || senderId;
                 } catch (metadataError) {
-                    printLog('warning', \`[Chatbot Music] Could not verify group role or canonical phone identity; applying member allowance: \${String(metadataError?.message || metadataError).slice(0, 120)}\`);
+                    printLog('warning', `[Chatbot Music] Could not verify group role or canonical phone identity; applying member allowance: ${String(metadataError?.message || metadataError).slice(0, 120)}`);
                 }
             }
             musicDailyLimit = await getMusicDailyLimit(musicQuotaSenderId, { isGroupAdmin });
@@ -633,12 +633,12 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         fileName: music.fileName || 'forge-guard-original-song.wav',
                         ptt: false
                     }, { quoted: message });
-                    printLog('info', \`[Chatbot Music] sent provider=\${music.provider} bytes=\${music.audio.length}\`);
+                    printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length}`);
                 } catch (musicError) {
                     if (!musicGenerated && !musicError?.providerRequestStarted) {
                         await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
                     }
-                    printLog('warning', \`[Chatbot Music] full-song generation or delivery failed; trying Orpheus sing-song fallback: \${String(musicError?.message || musicError).slice(0, 180)}\`);
+                    printLog('warning', `[Chatbot Music] full-song generation or delivery failed; trying Orpheus sing-song fallback: ${String(musicError?.message || musicError).slice(0, 180)}`);
                     sentMessage = await sendSingsongVoiceFallback(
                         sock, chatId, message, response, senderId,
                         musicGenerated ? 'full-song generated but delivery failed' : 'full-song providers failed'
@@ -664,10 +664,10 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         mimetype: spoken.mimetype || 'audio/wav',
                         ptt: true
                     }, { quoted: message });
-                    printLog('info', \`[Chatbot Voice] sent provider=\${spoken.provider || 'groq'} gender=\${spoken.gender} segments=\${spoken.segments}\`);
+                    printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
                 } catch (voiceError) {
                     await releaseMediaSlot(chatId, senderId, 'voiceReply');
-                    printLog('warning', \`[Chatbot Voice] generation failed; falling back to text: \${String(voiceError?.message || voiceError).slice(0, 180)}\`);
+                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     sentMessage = await sock.sendMessage(chatId, {
                         text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
                     }, { quoted: message });
