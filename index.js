@@ -81,6 +81,20 @@ const incomingMessageQueue = createPerChatMessageQueue({
                 if (isMessageTooOld(mek)) recordStaleMessageDrop();
                 return;
             }
+            // Claim only after the bounded queue has accepted the message. This
+            // avoids permanently consuming an identity when queue backpressure
+            // rejects it. The atomic claim still precedes every message handler.
+            let claimed = false;
+            try {
+                claimed = await claimInboundMessage(mek);
+            } catch (ledgerError) {
+                printLog('error', `[message-ledger] Claim unavailable; queued message rejected fail-closed: ${String(ledgerError?.message || 'unknown error').slice(0, 180)}`);
+                return;
+            }
+            if (!claimed) {
+                printLog('warning', '[message-ledger] Duplicate inbound message rejected before handlers.');
+                return;
+            }
             const handlerStartedAt = process.hrtime.bigint();
             const queueWaitMs = Math.max(0, Date.now() - (Number.isFinite(queuedAt) ? queuedAt : Date.now()));
             await runWithMessageScope(sock, mek, () => handleMessages(sock, update));
@@ -1038,21 +1052,6 @@ async function startQasimDev() {
                         continue;
                     }
 
-                    // Durable idempotency gate: every live inbound identity must
-                    // be claimed in MongoDB before status, command, chatbot, or
-                    // automatic-reply handlers can run. DB errors fail closed.
-                    let claimed = false;
-                    try {
-                        claimed = await claimInboundMessage(mek);
-                    } catch (ledgerError) {
-                        printLog('error', `[message-ledger] Claim unavailable; message rejected fail-closed: ${String(ledgerError?.message || 'unknown error').slice(0, 180)}`);
-                        continue;
-                    }
-                    if (!claimed) {
-                        printLog('warning', '[message-ledger] Duplicate inbound message rejected before handlers.');
-                        continue;
-                    }
-
                     if (debugEvents) {
                         const rawTimestamp = mek?.messageTimestamp && typeof mek.messageTimestamp.toNumber === 'function'
                             ? mek.messageTimestamp.toNumber()
@@ -1068,6 +1067,19 @@ async function startQasimDev() {
 
                     const singleUpdate = { ...chatUpdate, messages: [mek] };
                     if (mek.key.remoteJid === 'status@broadcast') {
+                        // Status updates bypass the message queue, so claim them
+                        // here immediately before their dedicated handler.
+                        let claimed = false;
+                        try {
+                            claimed = await claimInboundMessage(mek);
+                        } catch (ledgerError) {
+                            printLog('error', `[message-ledger] Status claim unavailable; rejected fail-closed: ${String(ledgerError?.message || 'unknown error').slice(0, 180)}`);
+                            continue;
+                        }
+                        if (!claimed) {
+                            printLog('warning', '[message-ledger] Duplicate status update rejected.');
+                            continue;
+                        }
                         await handleStatus(QasimDev, singleUpdate);
                         continue;
                     }
