@@ -12,7 +12,7 @@ import { resolveIdentity, getIdentityReply, getIdentityGreeting, getIdentityAckn
 import { getIdentityClaimReply, buildGenderInteractionContext, buildTaggedPeopleContext } from '../lib/chatbotConversationEnhancements.js';
 import { getDMChatbotPermission, migrateDMChatbotDefault } from '../lib/dmAccess.js';
 import { isExplicitlyAddressedInGroup, hasActiveGroupFollowup, jidMatchesAnyBotIdentity, isBotNameTrigger, stripBotNameTrigger } from '../lib/chatbotAccess.js';
-import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory } from '../lib/chatbotConversationMemory.js';
+import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, shouldUseConversationHistory } from '../lib/chatbotConversationMemory.js';
 import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply } from '../lib/chatbotUserProfile.js';
 import { buildForgeKnowledgeContext, buildGroupConversationModeContext, getForgeKnowledgeReply } from '../lib/forgeKnowledge.js';
 import { getChatbotFailureFallback } from '../lib/chatbotFailureFallback.js';
@@ -23,7 +23,7 @@ import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
-import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
+import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
@@ -351,7 +351,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 ? `The user is asking you to answer the following quoted message: "${String(quotedText).slice(0, 1500)}". Their instruction: ${cleanForHistory}`
                 : cleanForHistory);
         const musicRequested = isSingingRequest(cleanForHistory);
-        const voiceRequested = !musicRequested && isVoiceReplyRequest(cleanForHistory);
+        const voiceRequested = !musicRequested && shouldReplyWithVoice(cleanForHistory, message?.mediaType);
         const userLyrics = musicRequested ? extractUserLyrics(cleanForHistory) : '';
         const responseQuery = musicRequested
             ? buildSongLyricsPrompt(cleanForHistory, userLyrics)
@@ -449,7 +449,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
-        const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, history.slice(0, -1));
+        const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, contextualPriorTurns);
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
         const clockReply = getLagosClockReply(chatbotQuery, new Date(), responseLanguage);
@@ -498,12 +498,12 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 }
             } else {
             const intent = classifyIntent(chatbotQuery);
-            const substantiveReply = pickSubstantiveReply(chatbotQuery, history.slice(0, -1).slice(-8).map(item => item.text));
+            const substantiveReply = pickSubstantiveReply(chatbotQuery, contextualPriorTurns.map(item => item.text));
             // Exact knowledge-bank matches outrank broad topic banks and contextual suggestions.
             // This prevents a new definition or financial question inheriting an old topic.
-            const libraryReply = pickLibraryReply(chatbotQuery, previousBotReply);
+            const libraryReply = pickLibraryReply(chatbotQuery, contextualPriorTurns.length ? previousBotReply : '');
             // ChatDual handles relevant advice-shaped/contextual intents; personality bank remains the fallback.
-            const priorTurns = history.slice(0, -1).slice(-8);
+            const priorTurns = history.slice(0, -1).slice(-8);\n            const contextualPriorTurns = message?.mediaType === 'sticker' || shouldUseConversationHistory(cleanForHistory, priorTurns)\n                ? priorTurns.slice(-4)\n                : [];
             // Gemini is the primary conversation engine while enabled. The system prompt
             // preserves Forge Guard's personality; curated banks remain available
             // as the non-AI fallback and never intercept an active Gemini turn.
@@ -533,14 +533,14 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     try {
                         response = sanitizeAIResponse(await askFastAI(responseQuery, {
                             timeoutMs: 7500,
-                            history: priorTurns,
+                            history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
                             responseMode: isStickerMedia ? 'sticker' : 'conversation'
                         }), responseQuery);
                         console.info(`[Chatbot AI] outcome=success latency_ms=${Date.now() - aiStartedAt}`);
                     } catch (error) {
-                        response = getChatbotFailureFallback(chatbotQuery, { language: responseLanguage, intent, chatId, previousReply: previousBotTurn?.text, gender: registeredGender, identityRole: identity?.role });
+                        response = getChatbotFailureFallback(chatbotQuery, { language: responseLanguage, intent, chatId, previousReply: contextualPriorTurns.length ? previousBotTurn?.text : '', gender: registeredGender, identityRole: identity?.role });
                         const reason = String(error?.code || error?.message || 'unknown').slice(0, 100).replaceAll(String.fromCharCode(10), ' ').replaceAll(String.fromCharCode(13), ' ');
                         console.warn(`[Chatbot AI] outcome=unavailable latency_ms=${Date.now() - aiStartedAt} reason=${reason}`);
                     }
@@ -560,7 +560,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         response = sanitizeChatbotReply(response);
         // Keep media allowances visible but unobtrusive, attached to the actual reply.
         if (message?.mediaType === 'sticker') response += '\n\n🖼️ Daily sticker allowance: 30 per person per day across all chats.';
-        if (message?.mediaType === 'voice') response += '\n\n🎙️ Daily voice-note allowance: 20 per person per day across all chats.';
+        if (message?.mediaType === 'voice' && !voiceRequested) response += '\n\n🎙️ Daily voice-note allowance: 20 per person per day across all chats.';
         const freshBotSession = !previousBotTurn || (previousBotTurn.at && Date.now() - previousBotTurn.at > GROUP_FOLLOWUP_WINDOW_MS);
         if ((isMention || nameTrigger) && freshBotSession && !identity) {
             const greeting = displayName ? `${displayName}, you’re live. Welcome aboard.` : 'You’re live. Welcome aboard.';
@@ -584,7 +584,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         let voiceReplyEnabled = false;
         if (voiceRequested) {
             try {
-                voiceReplyEnabled = (await getChatbotMediaModes(chatId)).aiVoiceReplies === true;
+                const mediaModes = await getChatbotMediaModes(chatId);\n                // Incoming voice notes retain automatic spoken replies; this toggle controls text-originated voice requests.\n                voiceReplyEnabled = message?.mediaType === 'voice' || mediaModes.aiVoiceReplies === true;
             } catch (modeError) {
                 printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
             }
