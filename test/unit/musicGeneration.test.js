@@ -150,6 +150,28 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.get.mock.calls[1][0]).toBe('https://api.free.ai/generated/song.wav');
     });
 
+    it('uses the documented status endpoint when FreeAI omits poll_url', async () => {
+        const wav = makeWav();
+        vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+        axiosMock.post.mockResolvedValueOnce({ data: { job_id: 'freeai-default-poll' } });
+        axiosMock.get
+            .mockResolvedValueOnce({
+                data: {
+                    job_id: 'freeai-default-poll',
+                    status: 'completed',
+                    output_url: 'https://api.free.ai/generated/default.wav'
+                }
+            })
+            .mockResolvedValueOnce({ data: wav });
+
+        const result = await generateMusicTrack({ prompt: 'Afrobeats instrumental', instrumental: true });
+
+        expect(result.provider).toBe('free-ai');
+        expect(axiosMock.get.mock.calls[0][0]).toBe('https://api.free.ai/v1/status/freeai-default-poll/');
+        expect(result.audio).toEqual(wav);
+    });
+
     it('uses the generic Free.ai music route for instrumental-only fallback', async () => {
         const wav = makeWav();
         vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
