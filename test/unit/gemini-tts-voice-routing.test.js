@@ -1,12 +1,27 @@
+import { EventEmitter } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { axiosMock } = vi.hoisted(() => ({ axiosMock: { post: vi.fn() } }));
+const { axiosMock, spawnMock } = vi.hoisted(() => ({ axiosMock: { post: vi.fn() }, spawnMock: vi.fn() }));
 vi.mock('axios', () => ({ default: axiosMock }));
+vi.mock('node:child_process', () => ({ spawn: spawnMock }));
 vi.mock('../../lib/lightweight_store.js', () => ({
     default: { getSetting: vi.fn(async () => 'female') }
 }));
 
 import { generateVoiceReply } from '../../lib/voiceReplies.js';
+function mockFfmpeg() {
+    spawnMock.mockImplementation(() => {
+        const child = new EventEmitter();
+        child.stdout = new EventEmitter();
+        child.stdin = { end: vi.fn(() => {
+            const ogg = Buffer.alloc(160);
+            ogg.write('OggS', 0, 'ascii');
+            queueMicrotask(() => { child.stdout.emit('data', ogg); child.emit('close', 0); });
+        }) };
+        return child;
+    });
+}
+
 
 function makeWav() {
     const buffer = Buffer.alloc(48);
@@ -31,6 +46,8 @@ function makeWav() {
 describe('Gemini TTS voice provider routing', () => {
     beforeEach(() => {
         axiosMock.post.mockReset();
+        spawnMock.mockReset();
+        mockFfmpeg();
         vi.stubEnv('GEMINI_API_KEY', 'test-gemini-key');
         vi.stubEnv('GEMINI_TTS_MODEL', '');
         vi.stubEnv('GROQ_API_KEY', 'test-groq-key');
@@ -48,7 +65,8 @@ describe('Gemini TTS voice provider routing', () => {
 
         expect(result.provider).toBe('gemini');
         expect(result.voice).toBe('Kore');
-        expect(result.audio.subarray(0, 4).toString('ascii')).toBe('RIFF');
+        expect(result.audio.subarray(0, 4).toString('ascii')).toBe('OggS');
+        expect(result.mimetype).toBe('audio/ogg; codecs=opus');
         const [url, body, config] = axiosMock.post.mock.calls[0];
         expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/interactions');
         expect(body.model).toBe('gemini-3.8-flash-lite-tts');
@@ -71,7 +89,7 @@ describe('Gemini TTS voice provider routing', () => {
         expect(axiosMock.post.mock.calls[1][0]).toContain('api.groq.com');
     });
 
-    it('keeps singsong fallback on Groq instead of misusing speech-only Gemini TTS', async () => {
+    it('keeps short sing-song fallback on Groq instead of misusing full-song Gemini TTS', async () => {
         const wav = makeWav();
         axiosMock.post.mockResolvedValueOnce({ data: wav });
 
