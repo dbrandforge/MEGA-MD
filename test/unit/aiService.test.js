@@ -160,6 +160,12 @@ describe('Gemini automatic-answer relevance checks', () => {
     expect(isUsefulAutomaticAnswer('Proces involved in marketing are?', answer)).toBe(true);
   });
 
+  it('does not mistake creator or clock context for evidence that a greeting answers a definition', () => {
+    const systemContext = 'AUTHORITATIVE CURRENT LOCAL TIME: Monday, Lagos. CURRENT SENDER IDENTITY: verified Creator Forge.';
+    expect(isUsefulAutomaticAnswer('What is marketing?', 'Morning, Forge. What are we building or breaking today?', systemContext)).toBe(false);
+    expect(isUsefulAutomaticAnswer('What is marketing?', 'Marketing is the process of identifying customer needs and creating, communicating and delivering value to satisfy them.', systemContext)).toBe(true);
+  });
+
   it('continues to reject explicit non-answers and filler', () => {
     expect(isUsefulAutomaticAnswer('What is photosynthesis?', "I couldn't produce a reliable answer to that just now. Please try again shortly.")).toBe(false);
     expect(isUsefulAutomaticAnswer('What is marketing?', 'Interesting, tell me more about what you mean.')).toBe(false);
