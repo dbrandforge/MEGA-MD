@@ -587,7 +587,9 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         let voiceReplyEnabled = false;
         if (voiceRequested) {
             try {
-                const mediaModes = await getChatbotMediaModes(chatId);\n                // Incoming voice notes retain automatic spoken replies; this toggle controls text-originated voice requests.\n                voiceReplyEnabled = message?.mediaType === 'voice' || mediaModes.aiVoiceReplies === true;
+                const mediaModes = await getChatbotMediaModes(chatId);
+                // Incoming voice notes retain automatic spoken replies; this toggle controls text-originated voice requests.
+                voiceReplyEnabled = message?.mediaType === 'voice' || mediaModes.aiVoiceReplies === true;
             } catch (modeError) {
                 printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
             }
