@@ -694,7 +694,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     } else {
                         printLog('warning', '[Chatbot Music] WhatsApp audio send resolved without a message ID; delivery is unconfirmed.');
                     }
-                } catch (musicError) {
+                    return sentMessage;
+                    } catch (musicError) {
                     if (!musicGenerated && !musicError?.providerRequestStarted) {
                         await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
                     }
