@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import axios from 'axios';
-import { isUsefulAutomaticAnswer, buildConversationPrompt, buildFallbackPrompt, shouldUseLiveSearchForMessage, askFastAI, interpretCreatorCommand } from '../../lib/aiService.js';
+import { isUsefulAutomaticAnswer, buildConversationPrompt, buildFallbackPrompt, shouldUseLiveSearchForMessage, askFastAI, interpretCreatorCommand, isFalseVoiceCapabilityClaim } from '../../lib/aiService.js';
 
 vi.mock('axios', () => ({ default: { post: vi.fn(), get: vi.fn() } }));
 
@@ -191,6 +191,19 @@ describe('Sticker reaction mode', () => {
     expect(prompt).toContain('usually one natural sentence');
     expect(prompt).toContain('Never say “this sticker shows”');
     expect(prompt).toContain('Respond to the person as if they had made a conversational remark');
+  });
+
+  it('teaches voice-mode responses that Forge Guard can send WhatsApp voice notes', () => {
+    const prompt = buildConversationPrompt('Can you abuse Jason using voice note?', [], '', 'english', 'voice');
+    expect(prompt).toContain('Forge Guard can generate and send WhatsApp voice notes');
+    expect(prompt).toContain('Never claim you are text-only');
+    expect(prompt).not.toContain('I can type it instead');
+  });
+
+  it('detects false text-only capability claims before audio delivery', () => {
+    expect(isFalseVoiceCapabilityClaim("I'm strictly text-based. No voice notes from this end.")).toBe(true);
+    expect(isFalseVoiceCapabilityClaim("I can't send voice notes.")).toBe(true);
+    expect(isFalseVoiceCapabilityClaim('Here is the spoken answer.')).toBe(false);
   });
 
   it('keeps normal conversational prompts unchanged', () => {
