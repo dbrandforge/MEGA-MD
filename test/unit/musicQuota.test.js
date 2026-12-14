@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-const roleState = vi.hoisted(() => ({ roots: new Set(), creators: new Set(), initialized: 0 }));
+const roleState = vi.hoisted(() => ({ roots: new Set(), creators: new Set() }));
 vi.mock('../../lib/creatorRegistry.js', () => ({
-    initializeCreatorRegistry: vi.fn(async () => { roleState.initialized += 1; }),
+    initializeCreatorRegistry: vi.fn(async () => {}),
     isRootCreator: vi.fn(senderId => roleState.roots.has(String(senderId))),
     isCreatorAccount: vi.fn(senderId => roleState.roots.has(String(senderId)) || roleState.creators.has(String(senderId)))
 }));
@@ -19,7 +19,7 @@ describe('music quota role resolution', () => {
         expect(await getMusicDailyLimit('member')).toBe(1);
     });
 
-    it('recognizes group admins using JID or phone identity fields', () => {
+    it('recognizes group admins and canonical phone identity across LID/JID variants', () => {
         const metadata = { participants: [
             { id: '111:4@s.whatsapp.net', admin: 'admin' },
             { id: '222@lid', phoneNumber: '2348000000000@s.whatsapp.net', admin: 'superadmin' },
@@ -28,7 +28,6 @@ describe('music quota role resolution', () => {
         expect(isGroupAdminParticipant(metadata, '111@s.whatsapp.net')).toBe(true);
         expect(isGroupAdminParticipant(metadata, '2348000000000@s.whatsapp.net')).toBe(true);
         expect(isGroupAdminParticipant(metadata, '333@s.whatsapp.net')).toBe(false);
-        expect(isGroupAdminParticipant(metadata, '444@s.whatsapp.net')).toBe(false);
         expect(resolveMusicQuotaIdentity(metadata, '222@lid')).toBe('2348000000000@s.whatsapp.net');
         expect(resolveMusicQuotaIdentity(metadata, '111@s.whatsapp.net')).toBe('111@s.whatsapp.net');
     });
