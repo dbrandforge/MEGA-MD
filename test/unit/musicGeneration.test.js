@@ -86,6 +86,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.get.mock.calls[0][0]).toContain('/gradio_api/info');
         expect(axiosMock.get.mock.calls[1][0]).toContain('/config');
         expect(axiosMock.post.mock.calls[1][0]).toContain('/gradio_api/queue/join');
+        expect(axiosMock.post.mock.calls[1][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
         expect(axiosMock.post.mock.calls[1][1]).toMatchObject({
             fn_index: 7,
             data: ['Nigerian Afrobeats love song', '[Verse 1]\\nTessy, you light up my world', 120, false]
