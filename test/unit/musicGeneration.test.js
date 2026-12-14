@@ -69,10 +69,25 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
-        expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
         expect(axiosMock.post.mock.calls[1][1].duration).toBe(120);
         expect(axiosMock.post.mock.calls[1][1].lyrics).toBe('Original full-song lyrics');
-        expect(axiosMock.post.mock.calls[1][1].instrumental).toBe(false);
+        expect(axiosMock.post.mock.calls[1][1]).not.toHaveProperty('instrumental');
+    });
+
+    it('uses the generic Free.ai music route for instrumental-only fallback', async () => {
+        const wav = makeWav();
+        vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+        axiosMock.post.mockResolvedValueOnce({ data: { audio_url: 'https://api.free.ai/instrumental.wav' } });
+        axiosMock.get.mockResolvedValueOnce({ data: wav });
+
+        const result = await generateMusicTrack({ prompt: 'Warm instrumental backing', lyrics: '', instrumental: true });
+
+        expect(result.provider).toBe('free-ai');
+        expect(result.instrumental).toBe(true);
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[0][1]).toEqual({ prompt: 'Warm instrumental backing', duration: 120 });
     });
 
     it('marks a submitted Hugging Face job as consumed when polling fails', async () => {
