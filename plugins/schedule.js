@@ -6,6 +6,7 @@ import { FEATURE_GROUPS, loadFeatureGroups } from '../lib/featureGroups.js';
 import { hasMaturedMindedFeatures } from '../lib/groupFeatureAccess.js';
 import { checkBirthdayGreetings } from '../lib/birthdayService.js';
 import { createOneShotTimerRegistry } from '../lib/oneShotTimerRegistry.js';
+import { partitionScheduledMessages } from '../lib/scheduledMessagePolicy.js';
 import { withGroupControlLock } from '../lib/groupControlQueue.js';
 import { sendGroupAll } from '../lib/groupMentions.js';
 
@@ -364,11 +365,17 @@ async function runScheduledMessagesLane(sock) {
     const now = Date.now();
     const schedules = await loadSchedules();
     if (!schedules.length) return;
-    const due = schedules.filter(item => now >= Number(item.sendAt));
-    if (!due.length) return;
-    const dueIds = new Set(due.map(item => item.id));
+
+    // Never replay a backlog of missed scheduled messages after an outage.
+    // Only deliver items that became due recently, and at most one per tick.
+    const { due, expired, remaining } = partitionScheduledMessages(schedules, now, {
+        maxLatenessMs: 3 * 60 * 1000,
+        maxPerTick: 1
+    });
+    if (!due.length && !expired.length) return;
+
     const failed = [];
-    await forEachBounded(due, 3, async item => {
+    for (const item of due) {
         try {
             await sock.sendMessage(item.chatId, { text: item.message });
             console.log(`[SCHEDULE] Sent message ID:${item.id}`);
@@ -376,9 +383,12 @@ async function runScheduledMessagesLane(sock) {
             failed.push(item);
             console.error(`[SCHEDULE] Failed ID:${item.id}; retaining for retry: ${error.message}`);
         }
-    });
-    const remaining = schedules.filter(item => !dueIds.has(item.id)).concat(failed);
-    await saveSchedules(remaining);
+    }
+
+    await saveSchedules(remaining.concat(failed));
+    if (expired.length) {
+        console.warn(`[SCHEDULE] Discarded ${expired.length} expired scheduled message(s); late deliveries are capped at 3 minutes.`);
+    }
 }
 
 async function runGroupLifecycleLane(sock) {
