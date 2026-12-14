@@ -4,7 +4,9 @@ import {
     buildSongLyricsPrompt,
     isSingingRequest,
     isVoiceReplyRequest,
-    splitSpeechText
+    splitSpeechText,
+    buildSingsongFallbackText,
+    canSendVoiceReply
 } from '../../lib/voiceReplies.js';
 
 describe('Forge Guard explicit voice and singing requests', () => {
@@ -15,6 +17,16 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isVoiceReplyRequest('What is branding?')).toBe(false);
         expect(isVoiceReplyRequest("I don't want a voice note reply")).toBe(false);
         expect(isVoiceReplyRequest('Send audio')).toBe(true);
+        expect(isVoiceReplyRequest('You did well, reply using voice note')).toBe(true);
+        expect(isVoiceReplyRequest('Can you abuse Jason using voice note')).toBe(true);
+    });
+
+    it('allows explicit voice replies for the Creator while preserving other chat toggles', () => {
+        expect(canSendVoiceReply({ identityRole: 'creator' })).toBe(true);
+        expect(canSendVoiceReply({ aiVoiceReplies: true })).toBe(true);
+        expect(canSendVoiceReply({ mediaType: 'voice' })).toBe(true);
+        expect(canSendVoiceReply({ identityRole: 'standard' })).toBe(false);
+        expect(canSendVoiceReply({ identityRole: 'queen' })).toBe(false);
     });
 
     it('recognizes singing requests and extracts user-supplied lyrics', () => {
@@ -27,6 +39,14 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(buildSongLyricsPrompt('Sing a love song with the name Empire')).toContain('2–3 minutes');
         expect(buildSongLyricsPrompt('Sing a love song with the name Empire')).toContain('[Final Chorus]');
         expect(buildSongLyricsPrompt('Sing this: My own original lyric line', 'My own original lyric line')).toContain('My own original lyric line');
+    });
+
+    it('keeps the sing-song fallback within Orpheus limits by selecting a verse and chorus', () => {
+        const lyrics = ['[Verse 1]', 'A short verse', '[Chorus]', 'A catchy chorus', '[Verse 2]', 'A long second verse'].join(String.fromCharCode(10));
+        expect(buildSingsongFallbackText(lyrics)).toContain('A short verse');
+        expect(buildSingsongFallbackText(lyrics)).toContain('A catchy chorus');
+        expect(buildSingsongFallbackText(lyrics)).not.toContain('A long second verse');
+        expect(buildSingsongFallbackText('x'.repeat(3000))).toHaveLength(1200);
     });
 
     it('splits speech into provider-safe chunks without losing words', () => {

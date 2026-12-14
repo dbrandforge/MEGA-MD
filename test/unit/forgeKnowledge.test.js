@@ -33,6 +33,13 @@ describe('Forge Guard verified knowledge and group-aware conversation context', 
         }
     });
 
+    it('does not turn a generic business definition into a BrandForge profile answer', () => {
+        expect(getForgeKnowledgeReply('What is business?')).toBeNull();
+        expect(getForgeKnowledgeReply('What is the business?')).toBeNull();
+        expect(getForgeKnowledgeReply('What is a marketing agency?')).toBeNull();
+        expect(getForgeKnowledgeReply('What is marketing?')).toBeNull();
+    });
+
     it('keeps explicit founder questions routed to the founder profile', () => {
         expect(getForgeKnowledgeReply('Tell me about Forge')).toContain('Creative Director, business owner');
         expect(getForgeKnowledgeReply('Tell me about Abraham')).toContain('Creative Director');

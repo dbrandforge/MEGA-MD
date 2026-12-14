@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import axios from 'axios';
-import { isUsefulAutomaticAnswer, buildConversationPrompt, buildFallbackPrompt, shouldUseLiveSearchForMessage, askFastAI, interpretCreatorCommand } from '../../lib/aiService.js';
+import { isUsefulAutomaticAnswer, buildConversationPrompt, buildFallbackPrompt, shouldUseLiveSearchForMessage, askFastAI, interpretCreatorCommand, isFalseVoiceCapabilityClaim } from '../../lib/aiService.js';
 
 vi.mock('axios', () => ({ default: { post: vi.fn(), get: vi.fn() } }));
 
@@ -160,6 +160,12 @@ describe('Gemini automatic-answer relevance checks', () => {
     expect(isUsefulAutomaticAnswer('Proces involved in marketing are?', answer)).toBe(true);
   });
 
+  it('does not mistake creator or clock context for evidence that a greeting answers a definition', () => {
+    const systemContext = 'AUTHORITATIVE CURRENT LOCAL TIME: Monday, Lagos. CURRENT SENDER IDENTITY: verified Creator Forge.';
+    expect(isUsefulAutomaticAnswer('What is marketing?', 'Morning, Forge. What are we building or breaking today?', systemContext)).toBe(false);
+    expect(isUsefulAutomaticAnswer('What is marketing?', 'Marketing is the process of identifying customer needs and creating, communicating and delivering value to satisfy them.', systemContext)).toBe(true);
+  });
+
   it('continues to reject explicit non-answers and filler', () => {
     expect(isUsefulAutomaticAnswer('What is photosynthesis?', "I couldn't produce a reliable answer to that just now. Please try again shortly.")).toBe(false);
     expect(isUsefulAutomaticAnswer('What is marketing?', 'Interesting, tell me more about what you mean.')).toBe(false);
@@ -191,6 +197,19 @@ describe('Sticker reaction mode', () => {
     expect(prompt).toContain('usually one natural sentence');
     expect(prompt).toContain('Never say “this sticker shows”');
     expect(prompt).toContain('Respond to the person as if they had made a conversational remark');
+  });
+
+  it('teaches voice-mode responses that Forge Guard can send WhatsApp voice notes', () => {
+    const prompt = buildConversationPrompt('Can you abuse Jason using voice note?', [], '', 'english', 'voice');
+    expect(prompt).toContain('Forge Guard can generate and send WhatsApp voice notes');
+    expect(prompt).toContain('Never claim you are text-only');
+    expect(prompt).toContain('Do not say “I can type it instead”');
+  });
+
+  it('detects false text-only capability claims before audio delivery', () => {
+    expect(isFalseVoiceCapabilityClaim("I'm strictly text-based. No voice notes from this end.")).toBe(true);
+    expect(isFalseVoiceCapabilityClaim("I can't send voice notes.")).toBe(true);
+    expect(isFalseVoiceCapabilityClaim('Here is the spoken answer.')).toBe(false);
   });
 
   it('keeps normal conversational prompts unchanged', () => {
