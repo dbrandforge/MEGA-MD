@@ -449,6 +449,10 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
+        const priorTurns = history.slice(0, -1).slice(-8);
+        const contextualPriorTurns = message?.mediaType === 'sticker' || shouldUseConversationHistory(cleanForHistory, priorTurns)
+            ? priorTurns.slice(-4)
+            : [];
         const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, contextualPriorTurns);
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
@@ -483,7 +487,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     try {
                         const liveReply = await askFastAI(responseQuery, {
                             timeoutMs: 7500,
-                            history: history.slice(0, -1).slice(-8),
+                            history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage
                         });
@@ -503,11 +507,10 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             // This prevents a new definition or financial question inheriting an old topic.
             const libraryReply = pickLibraryReply(chatbotQuery, contextualPriorTurns.length ? previousBotReply : '');
             // ChatDual handles relevant advice-shaped/contextual intents; personality bank remains the fallback.
-            const priorTurns = history.slice(0, -1).slice(-8);\n            const contextualPriorTurns = message?.mediaType === 'sticker' || shouldUseConversationHistory(cleanForHistory, priorTurns)\n                ? priorTurns.slice(-4)\n                : [];
             // Gemini is the primary conversation engine while enabled. The system prompt
             // preserves Forge Guard's personality; curated banks remain available
             // as the non-AI fallback and never intercept an active Gemini turn.
-            const needsKnowledgeAnswer = CHATBOT_AI_ENABLED || shouldUseAutomaticAI(chatbotQuery, intent, priorTurns);
+            const needsKnowledgeAnswer = CHATBOT_AI_ENABLED || shouldUseAutomaticAI(chatbotQuery, intent, contextualPriorTurns);
 
             // Never let a deterministic topic/personality bank replace a genuine
             // question. This keeps the AI path general-purpose rather than sample-specific.
@@ -545,7 +548,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         console.warn(`[Chatbot AI] outcome=unavailable latency_ms=${Date.now() - aiStartedAt} reason=${reason}`);
                     }
                 } else {
-                    response = getChatbotFailureFallback(chatbotQuery, { language: responseLanguage, intent, chatId, previousReply: previousBotTurn?.text, gender: registeredGender, identityRole: identity?.role });
+                    response = getChatbotFailureFallback(chatbotQuery, { language: responseLanguage, intent, chatId, previousReply: contextualPriorTurns.length ? previousBotTurn?.text : '', gender: registeredGender, identityRole: identity?.role });
                 }
             }
 
