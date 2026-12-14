@@ -561,7 +561,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             }
         }
         if (voiceRequested && isFalseVoiceCapabilityClaim(response) && CHATBOT_AI_ENABLED) {
-            const correctionPrompt = responseQuery + '\\n\\nCAPABILITY CORRECTION: Forge Guard can send WhatsApp voice notes. Do not discuss or deny this capability. Answer the user's original request directly in concise, natural English, ready to be spoken.';
+            const correctionPrompt = responseQuery + String.fromCharCode(10, 10) + 'CAPABILITY CORRECTION: Forge Guard can send WhatsApp voice notes. Do not discuss or deny this capability. Answer the user original request directly in concise, natural English, ready to be spoken.';
             try {
                 response = sanitizeAIResponse(await askFastAI(correctionPrompt, {
                     timeoutMs: 7500,
