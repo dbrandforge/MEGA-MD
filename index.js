@@ -31,6 +31,7 @@ import { writeErrorLog } from './lib/logger.js';
 import { handleMessages, handleGroupParticipantUpdate, handleStatus, handleCall } from './lib/messageHandler.js';
 import commandHandler from './lib/commandHandler.js';
 import { shouldProcessMessageUpsert, isMessageTooOld, setMessageProcessingCutoff, markMessageRevoked, isMessageRevoked } from './lib/messageEventPolicy.js';
+import { claimInboundMessage } from './lib/durableMessageLedger.js';
 import { startSchedulerEngine, trackGroup } from './plugins/schedule.js';
 import { FEATURE_GROUPS } from './lib/featureGroups.js';
 import { getCachedGroupMetadata } from './lib/isOwner.js';
@@ -1034,6 +1035,21 @@ async function startQasimDev() {
                             const jidKind = mek?.key?.remoteJid?.endsWith('@g.us') ? 'group' : 'direct';
                             printLog('warning', `[Inbound guard] dropped stale event type=${chatUpdate?.type || 'unknown'} age_seconds=${ageSeconds} jid_kind=${jidKind} id=${String(mek?.key?.id || 'unknown').slice(0, 16)}`);
                         }
+                        continue;
+                    }
+
+                    // Durable idempotency gate: every live inbound identity must
+                    // be claimed in MongoDB before status, command, chatbot, or
+                    // automatic-reply handlers can run. DB errors fail closed.
+                    let claimed = false;
+                    try {
+                        claimed = await claimInboundMessage(mek);
+                    } catch (ledgerError) {
+                        printLog('error', `[message-ledger] Claim unavailable; message rejected fail-closed: ${String(ledgerError?.message || 'unknown error').slice(0, 180)}`);
+                        continue;
+                    }
+                    if (!claimed) {
+                        printLog('warning', '[message-ledger] Duplicate inbound message rejected before handlers.');
                         continue;
                     }
 
