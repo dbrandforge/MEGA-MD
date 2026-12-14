@@ -203,7 +203,7 @@ describe('Sticker reaction mode', () => {
     const prompt = buildConversationPrompt('Can you abuse Jason using voice note?', [], '', 'english', 'voice');
     expect(prompt).toContain('Forge Guard can generate and send WhatsApp voice notes');
     expect(prompt).toContain('Never claim you are text-only');
-    expect(prompt).not.toContain('I can type it instead');
+    expect(prompt).toContain('Do not say “I can type it instead”');
   });
 
   it('detects false text-only capability claims before audio delivery', () => {
