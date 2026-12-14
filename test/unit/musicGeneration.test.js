@@ -48,6 +48,8 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.post.mock.calls[0][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
         expect(axiosMock.get.mock.calls[0][0]).toContain('/v1/jobs/job-1');
         expect(axiosMock.get.mock.calls[1][0]).toContain('/v1/audio?path=');
+        expect(axiosMock.get.mock.calls[1][1].maxContentLength).toBe(40 * 1024 * 1024);
+        expect(axiosMock.get.mock.calls[1][1].maxBodyLength).toBe(40 * 1024 * 1024);
     });
 
     it('resolves native ACE-Step audio paths and Gradio FileData references', () => {
