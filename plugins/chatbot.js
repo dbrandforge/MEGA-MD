@@ -45,7 +45,11 @@ async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId
             mimetype: spoken.mimetype || 'audio/wav',
             ptt: true
         }, { quoted: message });
-        printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong reason=${reason}`);
+        if (sent?.key?.id) {
+            printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong reason=${reason} id=${sent.key.id}`);
+        } else {
+            printLog('warning', '[Chatbot Music Fallback] WhatsApp send resolved without a message ID; delivery is unconfirmed.');
+        }
         return sent;
     } catch (error) {
         await releaseMediaSlot(chatId, senderId, 'singingFallback');
@@ -680,7 +684,11 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             caption: '🎵 Saved to your Forge Guard song library. ID: ' + archivedSong.shortId + '\\nUse .mysongs to view it or .mysongs ' + archivedSong.shortId + ' to replay it.'
                         } : {})
                     }, { quoted: message });
-                    printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length}`);
+                    if (sentMessage?.key?.id) {
+                        printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length} id=${sentMessage.key.id}`);
+                    } else {
+                        printLog('warning', '[Chatbot Music] WhatsApp audio send resolved without a message ID; delivery is unconfirmed.');
+                    }
                 } catch (musicError) {
                     if (!musicGenerated && !musicError?.providerRequestStarted) {
                         await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
@@ -727,7 +735,11 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             sentMessage = await sock.sendMessage(chatId, { text: textReply }, { quoted: message });
         }
         const sendLatencyMs = Date.now() - sendStartedAt;
-        printLog('info', `[Chatbot DM] sendMessage resolved latency_ms=${sendLatencyMs} id=${sentMessage?.key?.id || 'missing'} destinationType=${sentMessage?.key?.remoteJid?.endsWith('@lid') ? 'LID' : 'other'}`);
+        if (sentMessage?.key?.id) {
+            printLog('info', `[Chatbot DM] sendMessage confirmed latency_ms=${sendLatencyMs} id=${sentMessage.key.id} destinationType=${sentMessage.key.remoteJid?.endsWith('@lid') ? 'LID' : 'other'}`);
+        } else {
+            printLog('warning', `[Chatbot DM] sendMessage resolved without a message ID; delivery is unconfirmed latency_ms=${sendLatencyMs} requestedDestinationType=${chatId.endsWith('@lid') ? 'LID' : 'PN_or_group'}`);
+        }
         if (isGroup && sendLatencyMs >= 5000) {
             printLog('warning', `[Chatbot Group Send] slow outbound send latency_ms=${sendLatencyMs} destination=group`);
         }
