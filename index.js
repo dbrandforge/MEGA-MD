@@ -95,6 +95,9 @@ const incomingMessageQueue = createPerChatMessageQueue({
                 printLog('warning', '[message-ledger] Duplicate inbound message rejected before handlers.');
                 return;
             }
+            // The connection may have been invalidated while MongoDB was
+            // resolving the claim. Never let old-generation work reach handlers.
+            if (!queueContext?.isCurrent()) return;
             const handlerStartedAt = process.hrtime.bigint();
             const queueWaitMs = Math.max(0, Date.now() - (Number.isFinite(queuedAt) ? queuedAt : Date.now()));
             await runWithMessageScope(sock, mek, () => handleMessages(sock, update));
