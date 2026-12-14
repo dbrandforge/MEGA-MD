@@ -53,6 +53,47 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.get.mock.calls[1][1].timeout).toBe(90000);
     });
 
+    it('falls back to the authenticated Gradio queue when the Space native route returns 405', async () => {
+        const wav = makeWav();
+        const methodNotAllowed = new Error('Method Not Allowed');
+        methodNotAllowed.response = { status: 405 };
+        axiosMock.post
+            .mockRejectedValueOnce(methodNotAllowed)
+            .mockResolvedValueOnce({ data: { event_id: 'event-123' } });
+        axiosMock.get
+            .mockResolvedValueOnce({ data: { named_endpoints: {
+                '/generate_music': {
+                    parameters: [
+                        { parameter_name: 'caption' },
+                        { parameter_name: 'lyrics' },
+                        { parameter_name: 'audio_duration' },
+                        { parameter_name: 'instrumental' }
+                    ],
+                    returns: [{ component: 'Audio' }]
+                }
+            } } })
+            .mockResolvedValueOnce({ data: { dependencies: [{ id: 7, api_name: '/generate_music' }] } })
+            .mockResolvedValueOnce({ data: 'event: complete\\ndata: [{"path":"/tmp/gradio/generated.wav","meta":{"_type":"gradio.FileData"}}]\\n\\n' })
+            .mockResolvedValueOnce({ data: wav });
+
+        const result = await generateMusicTrack({
+            prompt: 'Nigerian Afrobeats love song',
+            lyrics: '[Verse 1]\\nTessy, you light up my world'
+        });
+
+        expect(result.provider).toBe('huggingface');
+        expect(result.audio).toEqual(wav);
+        expect(axiosMock.get.mock.calls[0][0]).toContain('/gradio_api/info');
+        expect(axiosMock.get.mock.calls[1][0]).toContain('/config');
+        expect(axiosMock.post.mock.calls[1][0]).toContain('/gradio_api/queue/join');
+        expect(axiosMock.post.mock.calls[1][1]).toMatchObject({
+            fn_index: 7,
+            data: ['Nigerian Afrobeats love song', '[Verse 1]\\nTessy, you light up my world', 120, false]
+        });
+        expect(axiosMock.get.mock.calls[2][0]).toContain('/gradio_api/queue/data');
+        expect(axiosMock.get.mock.calls[3][0]).toContain('/gradio_api/file=/tmp/gradio/generated.wav');
+    });
+
     it('resolves native ACE-Step audio paths and Gradio FileData references', () => {
         expect(collectAudioReferences({ first_audio_path: '/tmp/generated_1.mp3' }))
             .toContain('/v1/audio?path=%2Ftmp%2Fgenerated_1.mp3');
