@@ -47,6 +47,32 @@ describe('per-chat AI voice reply mode', () => {
     });
 });
 
+describe('full-song quota is separate from voice-note quota', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
+    it('enforces a sender-wide daily music allowance across chats and supports release', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        expect(await reserveMediaSlot('music-chat-a', 'music-sender-a', 'music', { senderLimit: 1 })).toBe(true);
+        vi.advanceTimersByTime(13_000);
+        expect(await reserveMediaSlot('music-chat-b', 'music-sender-a', 'music', { senderLimit: 1 })).toBe(false);
+        expect(settings.chatbotMediaUsage.senders['music-sender-a'].music).toBe(1);
+        expect(await releaseMediaSlot('music-chat-a', 'music-sender-a', 'music')).toBe(true);
+        expect(await reserveMediaSlot('music-chat-b', 'music-sender-a', 'music', { senderLimit: 1 })).toBe(true);
+    });
+
+    it('allows unlimited root-creator reservations without imposing chat or global caps', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        expect(await reserveMediaSlot('music-chat-root', 'music-root', 'music', { senderLimit: null })).toBe(true);
+        vi.advanceTimersByTime(13_000);
+        expect(await reserveMediaSlot('music-chat-root', 'music-root', 'music', { senderLimit: null })).toBe(true);
+        expect(settings.chatbotMediaUsage.senders['music-root'].music).toBe(2);
+    });
+});
+
 describe('AI voice replies share incoming voice-note daily quota', () => {
     it('counts outbound voice replies against the same sender/chat/global voice counters and cooldown', async () => {
         vi.useFakeTimers();
