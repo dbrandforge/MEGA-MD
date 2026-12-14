@@ -107,6 +107,10 @@ describe('music singing fallback has an independent allowance', () => {
 });
 
 describe('AI voice replies share incoming voice-note daily quota', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
     it('counts outbound voice replies against the same sender/chat/global voice counters and cooldown', async () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
