@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { axiosMock } = vi.hoisted(() => ({ axiosMock: { post: vi.fn(), get: vi.fn() } }));
 vi.mock('axios', () => ({ default: axiosMock }));
 
-import { generateMusicTrack } from '../../lib/musicGeneration.js';
+import { collectAudioReferences, generateMusicTrack } from '../../lib/musicGeneration.js';
 
 function makeWav() {
     const buffer = Buffer.alloc(256);
@@ -12,21 +12,7 @@ function makeWav() {
     return buffer;
 }
 
-const spaceInfo = {
-    named_endpoints: {
-        '/generate_music': {
-            parameters: [
-                { parameter_name: 'captions', parameter_default: '' },
-                { parameter_name: 'lyrics', parameter_default: '' },
-                { parameter_name: 'vocal_language', parameter_default: 'en' },
-                { parameter_name: 'audio_duration', parameter_default: 30 }
-            ],
-            returns: [{ component: 'audio' }]
-        }
-    }
-};
-
-describe('Hugging Face primary music provider with FreeAI fallback', () => {
+describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
     beforeEach(() => {
         axiosMock.post.mockReset();
         axiosMock.get.mockReset();
@@ -39,62 +25,65 @@ describe('Hugging Face primary music provider with FreeAI fallback', () => {
 
     afterEach(() => vi.unstubAllEnvs());
 
-    it('discovers the hosted Space API, submits lyrics and returns its audio', async () => {
+    it('submits vocal lyrics to the documented ACE-Step job API and downloads the native audio path', async () => {
         const wav = makeWav();
-        axiosMock.get.mockImplementation(async url => {
-            if (url.endsWith('/gradio_api/info')) return { data: spaceInfo };
-            if (url.includes('/gradio_api/call/generate_music/')) {
-                return { data: 'event: complete\ndata: [{"url":"/gradio_api/file=track.wav","mime_type":"audio/wav"}]\n\n' };
-            }
-            if (url.includes('/gradio_api/file=track.wav')) return { data: wav };
-            throw new Error('Unexpected GET ' + url);
-        });
-        axiosMock.post.mockResolvedValueOnce({ data: { event_id: 'job-1' } });
+        axiosMock.post.mockResolvedValueOnce({ data: { job_id: 'job-1', status: 'queued' } });
+        axiosMock.get
+            .mockResolvedValueOnce({ data: { job_id: 'job-1', status: 'succeeded', result: { first_audio_path: '/tmp/generated_1.mp3' } } })
+            .mockResolvedValueOnce({ data: wav });
 
         const result = await generateMusicTrack({ prompt: 'Warm Nigerian soul ballad', lyrics: '[Verse 1]\nOriginal lyrics' });
 
         expect(result.provider).toBe('huggingface');
-        expect(result.mimetype).toBe('audio/wav');
         expect(result.audio).toEqual(wav);
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
-        expect(axiosMock.post.mock.calls[0][1].data.slice(0, 2)).toEqual(['Warm Nigerian soul ballad', '[Verse 1]\nOriginal lyrics']);
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://ace-music-ace-step-v1-5.hf.space/v1/music/generate');
+        expect(axiosMock.post.mock.calls[0][1]).toMatchObject({
+            caption: 'Warm Nigerian soul ballad',
+            lyrics: '[Verse 1]\nOriginal lyrics',
+            task_type: 'text2music',
+            vocal_language: 'en',
+            audio_format: 'mp3'
+        });
         expect(axiosMock.post.mock.calls[0][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
+        expect(axiosMock.get.mock.calls[0][0]).toContain('/v1/jobs/job-1');
+        expect(axiosMock.get.mock.calls[1][0]).toContain('/v1/audio?path=');
     });
 
-    it('falls back to the documented FreeAI music endpoint when Hugging Face is unavailable', async () => {
+    it('resolves native ACE-Step audio paths and Gradio FileData references', () => {
+        expect(collectAudioReferences({ first_audio_path: '/tmp/generated_1.mp3' }))
+            .toContain('/v1/audio?path=%2Ftmp%2Fgenerated_1.mp3');
+        expect(collectAudioReferences({ path: '/tmp/gradio/track.wav', meta: { _type: 'gradio.FileData' } }))
+            .toContain('/gradio_api/file=/tmp/gradio/track.wav');
+    });
+
+    it('uses Free.ai official music endpoint when Hugging Face submission is unavailable', async () => {
         const wav = makeWav();
         vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
-        axiosMock.get.mockImplementation(async url => {
-            if (url.endsWith('/gradio_api/info')) throw new Error('Hugging Face Space unavailable');
-            if (url === 'https://api.free.ai/fallback-track.wav') return { data: wav };
-            throw new Error('Unexpected GET ' + url);
-        });
-        axiosMock.post.mockResolvedValueOnce({
-            data: { audio_url: 'https://api.free.ai/fallback-track.wav' }
-        });
+        axiosMock.post
+            .mockRejectedValueOnce(new Error('Hugging Face Space unavailable'))
+            .mockResolvedValueOnce({ data: { audio_url: 'https://api.free.ai/fallback-track.wav' } });
+        axiosMock.get.mockResolvedValueOnce({ data: wav });
 
         const result = await generateMusicTrack({ prompt: 'Warm soul ballad', lyrics: 'Original full-song lyrics' });
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
-        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
-        expect(axiosMock.post.mock.calls[0][1].duration).toBe(120);
-        expect(axiosMock.post.mock.calls[0][1].lyrics).toBe('Original full-song lyrics');
+        expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[1][1].duration).toBe(120);
+        expect(axiosMock.post.mock.calls[1][1].lyrics).toBe('Original full-song lyrics');
+        expect(axiosMock.post.mock.calls[1][1].instrumental).toBe(false);
     });
 
     it('marks a submitted Hugging Face job as consumed when polling fails', async () => {
-        axiosMock.get.mockImplementation(async url => {
-            if (url.endsWith('/gradio_api/info')) return { data: spaceInfo };
-            if (url.includes('/gradio_api/call/generate_music/')) throw new Error('poll timeout');
-            throw new Error('Unexpected GET ' + url);
-        });
-        axiosMock.post.mockResolvedValueOnce({ data: { event_id: 'job-2' } });
+        axiosMock.post.mockResolvedValueOnce({ data: { job_id: 'job-2' } });
+        axiosMock.get.mockRejectedValueOnce(new Error('poll timeout'));
 
         await expect(generateMusicTrack({ prompt: 'Soul song', lyrics: 'Original lyrics' }))
             .rejects.toMatchObject({ providerRequestStarted: true });
     });
 
-    it('falls back cleanly when Hugging Face credentials and FreeAI credentials are absent', async () => {
+    it('fails clearly when both provider credentials are absent', async () => {
         vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
         await expect(generateMusicTrack({ prompt: 'Soul song', lyrics: 'Original lyrics' }))
             .rejects.toMatchObject({ providerRequestStarted: false });
@@ -110,5 +99,6 @@ describe('Hugging Face primary music provider with FreeAI fallback', () => {
         await expect(generateMusicTrack({ prompt: 'Soul song', lyrics: 'Original lyrics' }))
             .rejects.toMatchObject({ providerRequestStarted: true });
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
     });
 });
