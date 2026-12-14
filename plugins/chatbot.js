@@ -23,7 +23,7 @@ import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
-import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, generateVoiceReply } from '../lib/voiceReplies.js';
+import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
@@ -600,12 +600,17 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const controlChars = Array.from(response).filter(char => /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(char)).length;
         console.info(`[Chatbot Output Integrity] chars=${responseChars} replacement_chars=${replacementChars} control_chars=${controlChars} destination=group_or_dm`);
         const sendStartedAt = Date.now();
-        let voiceReplyEnabled = false;
+        let voiceReplyEnabled = voiceRequested && canSendVoiceReply({ mediaType: message?.mediaType, identityRole: identity?.role });
         if (voiceRequested) {
             try {
                 const mediaModes = await getChatbotMediaModes(chatId);
-                // Incoming voice notes retain automatic spoken replies; this toggle controls text-originated voice requests.
-                voiceReplyEnabled = message?.mediaType === 'voice' || mediaModes.aiVoiceReplies === true;
+                // Incoming voice notes and verified Creator requests retain spoken replies;
+                // other text-originated requests obey the chat's explicit voice-mode toggle.
+                voiceReplyEnabled = canSendVoiceReply({
+                    mediaType: message?.mediaType,
+                    aiVoiceReplies: mediaModes.aiVoiceReplies === true,
+                    identityRole: identity?.role
+                });
             } catch (modeError) {
                 printLog('warning', `[Chatbot Voice] Could not verify voice-reply mode: ${String(modeError?.message || modeError).slice(0, 140)}`);
             }
