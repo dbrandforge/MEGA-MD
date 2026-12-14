@@ -33,7 +33,7 @@ describe('Forge Guard explicit voice and singing requests', () => {
     });
 
     it('keeps the sing-song fallback within Orpheus limits by selecting a verse and chorus', () => {
-        const lyrics = '[Verse 1]\\nA short verse\\n[Chorus]\\nA catchy chorus\\n[Verse 2]\\nA long second verse';
+        const lyrics = ['[Verse 1]', 'A short verse', '[Chorus]', 'A catchy chorus', '[Verse 2]', 'A long second verse'].join('\\n');
         expect(buildSingsongFallbackText(lyrics)).toContain('A short verse');
         expect(buildSingsongFallbackText(lyrics)).toContain('A catchy chorus');
         expect(buildSingsongFallbackText(lyrics)).not.toContain('A long second verse');
