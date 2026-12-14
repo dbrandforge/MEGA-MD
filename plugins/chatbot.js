@@ -23,10 +23,35 @@ import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
-import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, generateVoiceReply } from '../lib/voiceReplies.js';
+import { isVoiceReplyRequest, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, generateVoiceReply } from '../lib/voiceReplies.js';
+import { generateMusicTrack } from '../lib/musicGeneration.js';
+import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
+
+
+async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId, reason = 'music quota unavailable') {
+    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+    if (!voiceSlotReserved) {
+        printLog('warning', '[Chatbot Music Fallback] Orpheus singsong fallback skipped because the voice-note allowance is exhausted.');
+        return null;
+    }
+    try {
+        const spoken = await generateVoiceReply(lyrics, { singing: true });
+        const sent = await sock.sendMessage(chatId, {
+            audio: spoken.audio,
+            mimetype: spoken.mimetype || 'audio/wav',
+            ptt: true
+        }, { quoted: message });
+        printLog('info', \`[Chatbot Music Fallback] sent provider=\${spoken.provider || 'groq'} mode=singsong reason=\${reason}\`);
+        return sent;
+    } catch (error) {
+        await releaseMediaSlot(chatId, senderId, 'voiceReply');
+        printLog('warning', \`[Chatbot Music Fallback] Orpheus singsong fallback failed: \${String(error?.message || error).slice(0, 160)}\`);
+        return null;
+    }
+}
 
 const MONGO_URL = process.env.MONGO_URL;
 const POSTGRES_URL = process.env.POSTGRES_URL;
@@ -325,15 +350,13 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             : (quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory)
                 ? `The user is asking you to answer the following quoted message: "${String(quotedText).slice(0, 1500)}". Their instruction: ${cleanForHistory}`
                 : cleanForHistory);
-        const singingRequested = isSingingRequest(cleanForHistory);
-        const voiceRequested = isVoiceReplyRequest(cleanForHistory) || singingRequested;
-        const userLyrics = singingRequested ? extractUserLyrics(cleanForHistory) : '';
-        const responseQuery = singingRequested
-            ? (userLyrics
-                ? `Perform these user-provided lyrics as a short, original vocal performance. Preserve the supplied words and do not add copyrighted lyrics. Lyrics: ${userLyrics}`
-                : 'Write a short, original 4-line song for the user, suitable for a playful Nigerian English singsong performance. Do not imitate an existing song or named artist. Keep it under 500 characters.')
+        const musicRequested = isSingingRequest(cleanForHistory);
+        const voiceRequested = !musicRequested && isVoiceReplyRequest(cleanForHistory);
+        const userLyrics = musicRequested ? extractUserLyrics(cleanForHistory) : '';
+        const responseQuery = musicRequested
+            ? buildSongLyricsPrompt(cleanForHistory, userLyrics)
             : voiceRequested
-                ? `Answer the user's request naturally and concisely for a spoken reply. Keep the answer under 700 characters. Request: ${chatbotQuery}`
+                ? \`Answer the user's request in clear, natural standard English only. Do not use Nigerian Pidgin, slang, Yoruba, Igbo, or code-switching. Keep it concise and suitable for speech, under 700 characters. Request: \${chatbotQuery}\`
                 : chatbotQuery;
 
         if (!cleanForHistory) return;
@@ -426,7 +449,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         }
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
-        const responseLanguage = detectMessageLanguage(languageInput, history.slice(0, -1));
+        const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, history.slice(0, -1));
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
         const clockReply = getLagosClockReply(chatbotQuery, new Date(), responseLanguage);
@@ -446,7 +469,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         const profileIdentityReply = asksWhoAmI && !identity ? buildUserIdentityReply(userProfile, displayName) : null;
         const forgeKnowledgeReply = getForgeKnowledgeReply(chatbotQuery);
         const identityClaimReply = getIdentityClaimReply(cleanForHistory, identity);
-        let response = singingRequested ? null : identityClaimReply || arithmeticReply || clockReply || identityReply || identityGreeting || profileIdentityReply || forgeKnowledgeReply;
+        let response = musicRequested ? null : identityClaimReply || arithmeticReply || clockReply || identityReply || identityGreeting || profileIdentityReply || forgeKnowledgeReply;
         if (!response) {
             // Current facts must be grounded in fresh search evidence, never a dated local answer bank.
             const contextualLiveQuery = resolveContextualBusinessFollowup(chatbotQuery, history.slice(0, -1));
@@ -567,7 +590,67 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             }
         }
         let sentMessage;
-        if (voiceRequested && voiceReplyEnabled) {
+        if (musicRequested) {
+            let musicDailyLimit = null;
+            let musicQuotaSenderId = senderId;
+            let isGroupAdmin = false;
+            if (isGroup) {
+                try {
+                    const groupMetadata = await sock.groupMetadata(chatId);
+                    isGroupAdmin = isGroupAdminParticipant(groupMetadata, senderId);
+                    musicQuotaSenderId = resolveMusicQuotaIdentity(groupMetadata, senderId) || senderId;
+                } catch (metadataError) {
+                    printLog('warning', \`[Chatbot Music] Could not verify group role or canonical phone identity; applying member allowance: \${String(metadataError?.message || metadataError).slice(0, 120)}\`);
+                }
+            }
+            musicDailyLimit = await getMusicDailyLimit(musicQuotaSenderId, { isGroupAdmin });
+            const quotaReserved = await reserveMediaSlot(chatId, musicQuotaSenderId, 'music', { senderLimit: musicDailyLimit });
+            if (!quotaReserved) {
+                sentMessage = await sendSingsongVoiceFallback(
+                    sock, chatId, message, response, senderId,
+                    musicDailyLimit === null ? 'music generator busy' : 'daily full-song allowance exhausted'
+                );
+                if (!sentMessage) {
+                    sentMessage = await sock.sendMessage(chatId, {
+                        text: response + '\n\n🎵 The full-song allowance is used or the generator is busy, and the separate Orpheus sing-song voice-note allowance is also unavailable. Here are the lyrics in text.'
+                    }, { quoted: message });
+                }
+            } else {
+                let musicGenerated = false;
+                try {
+                    await sock.sendMessage(chatId, {
+                        text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
+                    }, { quoted: message });
+                    const music = await generateMusicTrack({
+                        prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
+                        lyrics: response,
+                        instrumental: false
+                    });
+                    musicGenerated = true;
+                    sentMessage = await sock.sendMessage(chatId, {
+                        audio: music.audio,
+                        mimetype: music.mimetype || 'audio/wav',
+                        fileName: music.fileName || 'forge-guard-original-song.wav',
+                        ptt: false
+                    }, { quoted: message });
+                    printLog('info', \`[Chatbot Music] sent provider=\${music.provider} bytes=\${music.audio.length}\`);
+                } catch (musicError) {
+                    if (!musicGenerated && !musicError?.providerRequestStarted) {
+                        await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
+                    }
+                    printLog('warning', \`[Chatbot Music] full-song generation or delivery failed; trying Orpheus sing-song fallback: \${String(musicError?.message || musicError).slice(0, 180)}\`);
+                    sentMessage = await sendSingsongVoiceFallback(
+                        sock, chatId, message, response, senderId,
+                        musicGenerated ? 'full-song generated but delivery failed' : 'full-song providers failed'
+                    );
+                    if (!sentMessage) {
+                        sentMessage = await sock.sendMessage(chatId, {
+                            text: response + '\n\n🎵 I could not deliver a full song or create the separate sing-song voice note this time. Here are the written lyrics.'
+                        }, { quoted: message });
+                    }
+                }
+            }
+        } else if (voiceRequested && voiceReplyEnabled) {
             const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
             if (!quotaReserved) {
                 sentMessage = await sock.sendMessage(chatId, {
@@ -575,16 +658,16 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 }, { quoted: message });
             } else {
                 try {
-                    const spoken = await generateVoiceReply(response, { singing: singingRequested });
+                    const spoken = await generateVoiceReply(response);
                     sentMessage = await sock.sendMessage(chatId, {
                         audio: spoken.audio,
-                        mimetype: 'audio/wav',
+                        mimetype: spoken.mimetype || 'audio/wav',
                         ptt: true
                     }, { quoted: message });
-                    printLog('info', `[Chatbot Voice] sent gender=${spoken.gender} singing=${spoken.singing} segments=${spoken.segments}`);
+                    printLog('info', \`[Chatbot Voice] sent provider=\${spoken.provider || 'groq'} gender=\${spoken.gender} segments=\${spoken.segments}\`);
                 } catch (voiceError) {
                     await releaseMediaSlot(chatId, senderId, 'voiceReply');
-                    printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
+                    printLog('warning', \`[Chatbot Voice] generation failed; falling back to text: \${String(voiceError?.message || voiceError).slice(0, 180)}\`);
                     sentMessage = await sock.sendMessage(chatId, {
                         text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
                     }, { quoted: message });
