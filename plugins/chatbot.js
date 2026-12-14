@@ -454,7 +454,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             ? priorTurns.slice(-4)
             : [];
         const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, contextualPriorTurns);
-        const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, history.slice(0, -1));
+        const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, contextualPriorTurns);
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
         const clockReply = getLagosClockReply(chatbotQuery, new Date(), responseLanguage);
         const identityReply = responseLanguage === 'english' ? getIdentityReply(cleanForHistory, undefined, identity) : null;
@@ -476,7 +476,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
         let response = musicRequested ? null : identityClaimReply || arithmeticReply || clockReply || identityReply || identityGreeting || profileIdentityReply || forgeKnowledgeReply;
         if (!response) {
             // Current facts must be grounded in fresh search evidence, never a dated local answer bank.
-            const contextualLiveQuery = resolveContextualBusinessFollowup(chatbotQuery, history.slice(0, -1));
+            const contextualLiveQuery = resolveContextualBusinessFollowup(chatbotQuery, contextualPriorTurns);
             if (shouldUseLiveSearchForMessage(message) && CHATBOT_AI_ENABLED && (isTimeSensitiveQuestion(chatbotQuery) || contextualLiveQuery)) {
                 const liveStartedAt = Date.now();
                 const liveResult = await searchLiveKnowledge(contextualLiveQuery || chatbotQuery, { timeoutMs: 5000 });
