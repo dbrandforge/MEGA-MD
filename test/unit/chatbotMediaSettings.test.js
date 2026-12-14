@@ -73,6 +73,39 @@ describe('full-song quota is separate from voice-note quota', () => {
     });
 });
 
+describe('music singing fallback has an independent allowance', () => {
+    it('remains available after the normal voice-note allowance is exhausted', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        const chat = 'quota-test-chat-independent-singing';
+        const sender = 'quota-test-sender-independent-singing';
+        for (let i = 0; i < 20; i++) {
+            expect(await reserveMediaSlot(chat, sender, 'voice')).toBe(true);
+            vi.advanceTimersByTime(13_000);
+        }
+        expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(20);
+        expect(await reserveMediaSlot(chat, sender, 'singingFallback')).toBe(true);
+        expect(settings.chatbotMediaUsage.senders[sender].singingFallback).toBe(1);
+        expect(settings.chatbotMediaUsage.global.singingFallback).toBe(1);
+        expect(await releaseMediaSlot(chat, sender, 'singingFallback')).toBe(true);
+        expect(settings.chatbotMediaUsage.senders[sender].singingFallback).toBe(0);
+        expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(20);
+    });
+
+    it('applies a separate five-per-sender daily cap to singing fallback', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        const chat = 'quota-test-chat-singing-cap';
+        const sender = 'quota-test-sender-singing-cap';
+        for (let i = 0; i < 5; i++) {
+            expect(await reserveMediaSlot(chat, sender, 'singingFallback')).toBe(true);
+            vi.advanceTimersByTime(13_000);
+        }
+        expect(await reserveMediaSlot(chat, sender, 'singingFallback')).toBe(false);
+        expect(settings.chatbotMediaUsage.senders[sender].singingFallback).toBe(5);
+    });
+});
+
 describe('AI voice replies share incoming voice-note daily quota', () => {
     it('counts outbound voice replies against the same sender/chat/global voice counters and cooldown', async () => {
         vi.useFakeTimers();
