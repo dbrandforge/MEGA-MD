@@ -1,5 +1,6 @@
 import { canonicalWhatsAppUserId } from '../lib/whatsappIdentity.js';
 import { listGeneratedSongs, getGeneratedSong, getGeneratedSongAudio } from '../lib/musicLibrary.js';
+import { isMusicGenerationInProgress } from '../lib/musicGeneration.js';
 
 function formatDate(value) {
     const date = new Date(value);
@@ -48,8 +49,11 @@ export default {
 
             const songs = await listGeneratedSongs(ownerId, 10);
             if (!songs.length) {
+                const pending = isMusicGenerationInProgress();
                 return sock.sendMessage(chatId, {
-                    text: '🎵 Your Forge Guard song library is empty for now. Successfully generated songs will be saved automatically.\n\nUse .mysongs to view your library and .mysongs <ID> to replay a saved track.',
+                    text: pending
+                        ? '🎵 A full song is still being generated. It will appear in your library automatically after the audio is completed and saved. Please check .mysongs again after the completion message.'
+                        : '🎵 Your Forge Guard song library is empty for now. Successfully generated songs will be saved automatically.\n\nUse .mysongs to view your library and .mysongs <ID> to replay a saved track.',
                 }, { quoted: message });
             }
             const lines = songs.map((song, index) =>
