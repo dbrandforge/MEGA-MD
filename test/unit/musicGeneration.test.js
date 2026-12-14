@@ -61,6 +61,27 @@ describe('Hugging Face primary music provider with FreeAI fallback', () => {
         expect(axiosMock.post.mock.calls[0][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
     });
 
+    it('falls back to the documented FreeAI music endpoint when Hugging Face is unavailable', async () => {
+        const wav = makeWav();
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+        axiosMock.get.mockImplementation(async url => {
+            if (url.endsWith('/gradio_api/info')) throw new Error('Hugging Face Space unavailable');
+            if (url === 'https://api.free.ai/fallback-track.wav') return { data: wav };
+            throw new Error('Unexpected GET ' + url);
+        });
+        axiosMock.post.mockResolvedValueOnce({
+            data: { audio_url: 'https://api.free.ai/fallback-track.wav' }
+        });
+
+        const result = await generateMusicTrack({ prompt: 'Warm soul ballad', lyrics: 'Original full-song lyrics' });
+
+        expect(result.provider).toBe('free-ai');
+        expect(result.audio).toEqual(wav);
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[0][1].duration).toBe(120);
+        expect(axiosMock.post.mock.calls[0][1].lyrics).toBe('Original full-song lyrics');
+    });
+
     it('marks a submitted Hugging Face job as consumed when polling fails', async () => {
         axiosMock.get.mockImplementation(async url => {
             if (url.endsWith('/gradio_api/info')) return { data: spaceInfo };
