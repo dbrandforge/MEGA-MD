@@ -5,7 +5,8 @@ import {
     isSingingRequest,
     isVoiceReplyRequest,
     splitSpeechText,
-    buildSingsongFallbackText
+    buildSingsongFallbackText,
+    canSendVoiceReply
 } from '../../lib/voiceReplies.js';
 
 describe('Forge Guard explicit voice and singing requests', () => {
@@ -18,6 +19,14 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isVoiceReplyRequest('Send audio')).toBe(true);
         expect(isVoiceReplyRequest('You did well, reply using voice note')).toBe(true);
         expect(isVoiceReplyRequest('Can you abuse Jason using voice note')).toBe(true);
+    });
+
+    it('allows explicit voice replies for the Creator while preserving other chat toggles', () => {
+        expect(canSendVoiceReply({ identityRole: 'creator' })).toBe(true);
+        expect(canSendVoiceReply({ aiVoiceReplies: true })).toBe(true);
+        expect(canSendVoiceReply({ mediaType: 'voice' })).toBe(true);
+        expect(canSendVoiceReply({ identityRole: 'standard' })).toBe(false);
+        expect(canSendVoiceReply({ identityRole: 'queen' })).toBe(false);
     });
 
     it('recognizes singing requests and extracts user-supplied lyrics', () => {
