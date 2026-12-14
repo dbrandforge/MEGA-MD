@@ -97,12 +97,12 @@ describe('music singing fallback has an independent allowance', () => {
         vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
         const chat = 'quota-test-chat-singing-cap';
         const sender = 'quota-test-sender-singing-cap';
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 20; i++) {
             expect(await reserveMediaSlot(chat, sender, 'singingFallback')).toBe(true);
             vi.advanceTimersByTime(13_000);
         }
         expect(await reserveMediaSlot(chat, sender, 'singingFallback')).toBe(false);
-        expect(settings.chatbotMediaUsage.senders[sender].singingFallback).toBe(5);
+        expect(settings.chatbotMediaUsage.senders[sender].singingFallback).toBe(20);
     });
 });
 
