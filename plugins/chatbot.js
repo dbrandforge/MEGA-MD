@@ -638,15 +638,18 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
             musicDailyLimit = await getMusicDailyLimit(musicQuotaSenderId, { isGroupAdmin });
             const quotaReserved = await reserveMediaSlot(chatId, musicQuotaSenderId, 'music', { senderLimit: musicDailyLimit });
             if (!quotaReserved) {
-                sentMessage = await sendSingsongVoiceFallback(
-                    sock, chatId, message, response, senderId,
-                    musicDailyLimit === null ? 'music generator busy' : 'daily full-song allowance exhausted'
-                );
-                if (!sentMessage) {
-                    sentMessage = await sock.sendMessage(chatId, {
-                        text: response + '\n\n🎵 The full-song allowance is used or the generator is busy, and the separate Orpheus sing-song voice-note allowance is also unavailable. Here are the lyrics in text.'
-                    }, { quoted: message });
-                }
+                sentMessage = await runWithOutboundGuard(sock, () => !isMessageRevoked(message), async () => {
+                    let fallbackSent = await sendSingsongVoiceFallback(
+                        sock, chatId, message, response, senderId,
+                        musicDailyLimit === null ? 'music generator busy' : 'daily full-song allowance exhausted'
+                    );
+                    if (!fallbackSent) {
+                        fallbackSent = await sock.sendMessage(chatId, {
+                            text: response + '\n\n🎵 The full-song allowance is used or the generator is busy, and the separate Orpheus sing-song voice-note allowance is also unavailable. Here are the lyrics in text.'
+                        }, { quoted: message });
+                    }
+                    return fallbackSent;
+                });
             } else {
                 await sock.sendMessage(chatId, {
                     text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
