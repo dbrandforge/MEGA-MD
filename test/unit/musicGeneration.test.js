@@ -77,7 +77,7 @@ describe('Hugging Face primary music provider with FreeAI fallback', () => {
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
-        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
         expect(axiosMock.post.mock.calls[0][1].duration).toBe(120);
         expect(axiosMock.post.mock.calls[0][1].lyrics).toBe('Original full-song lyrics');
     });
