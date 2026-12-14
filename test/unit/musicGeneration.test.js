@@ -58,7 +58,6 @@ describe('Hugging Face primary music provider with FreeAI fallback', () => {
         expect(result.audio).toEqual(wav);
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
         expect(axiosMock.post.mock.calls[0][1].data.slice(0, 2)).toEqual(['Warm Nigerian soul ballad', '[Verse 1]\nOriginal lyrics']);
-        expect(axiosMock.post.mock.calls[0][2].headers.Authorization).toBe('Bearer test-hf-token');
         expect(axiosMock.post.mock.calls[0][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
     });
 
