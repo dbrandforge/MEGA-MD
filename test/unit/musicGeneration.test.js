@@ -73,12 +73,12 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
                 }
             } } })
             .mockResolvedValueOnce({ data: { dependencies: [{ id: 7, api_name: '/generate_music' }] } })
-            .mockResolvedValueOnce({ data: 'event: complete\\ndata: [{"path":"/tmp/gradio/generated.wav","meta":{"_type":"gradio.FileData"}}]\\n\\n' })
+            .mockResolvedValueOnce({ data: 'event: complete\ndata: [{"path":"/tmp/gradio/generated.wav","meta":{"_type":"gradio.FileData"}}]\n\n' })
             .mockResolvedValueOnce({ data: wav });
 
         const result = await generateMusicTrack({
             prompt: 'Nigerian Afrobeats love song',
-            lyrics: '[Verse 1]\\nTessy, you light up my world'
+            lyrics: '[Verse 1]\nTessy, you light up my world'
         });
 
         expect(result.provider).toBe('huggingface');
