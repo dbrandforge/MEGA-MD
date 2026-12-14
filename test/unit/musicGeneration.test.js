@@ -72,7 +72,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
-        expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
+        expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/');
         expect(axiosMock.post.mock.calls[1][1].duration).toBe(120);
         expect(axiosMock.post.mock.calls[1][1].lyrics).toBe('Original full-song lyrics');
         expect(axiosMock.post.mock.calls[1][1]).not.toHaveProperty('instrumental');
@@ -117,6 +117,6 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         await expect(generateMusicTrack({ prompt: 'Soul song', lyrics: 'Original lyrics' }))
             .rejects.toMatchObject({ providerRequestStarted: true });
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
-        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
     });
 });
