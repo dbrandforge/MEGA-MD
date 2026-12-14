@@ -25,6 +25,7 @@ import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js'
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
+import { saveGeneratedSong } from '../lib/musicLibrary.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
 
@@ -653,11 +654,31 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                         instrumental: false
                     });
                     musicGenerated = true;
+                    let archivedSong = null;
+                    try {
+                        archivedSong = await saveGeneratedSong({
+                            ownerId: musicQuotaSenderId,
+                            chatId,
+                            title: String(cleanForHistory || 'Original Forge Guard song').slice(0, 140),
+                            prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
+                            lyrics: response,
+                            provider: music.provider,
+                            audio: music.audio,
+                            mimetype: music.mimetype || 'audio/mpeg',
+                            fileName: music.fileName || 'forge-guard-original-song.mp3'
+                        });
+                        printLog('info', '[Chatbot Music] archived song id=' + archivedSong.shortId + ' bytes=' + music.audio.length);
+                    } catch (archiveError) {
+                        printLog('warning', '[Chatbot Music] generated audio could not be archived: ' + String(archiveError?.message || archiveError).slice(0, 160));
+                    }
                     sentMessage = await sock.sendMessage(chatId, {
                         audio: music.audio,
-                        mimetype: music.mimetype || 'audio/wav',
-                        fileName: music.fileName || 'forge-guard-original-song.wav',
-                        ptt: false
+                        mimetype: music.mimetype || 'audio/mpeg',
+                        fileName: music.fileName || 'forge-guard-original-song.mp3',
+                        ptt: false,
+                        ...(archivedSong ? {
+                            caption: '🎵 Saved to your Forge Guard song library. ID: ' + archivedSong.shortId + '\\nUse .mysongs to view it or .mysongs ' + archivedSong.shortId + ' to replay it.'
+                        } : {})
                     }, { quoted: message });
                     printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length}`);
                 } catch (musicError) {
