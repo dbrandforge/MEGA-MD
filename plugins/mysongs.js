@@ -17,8 +17,15 @@ export default {
     usage: '.mysongs | .mysongs <song ID>',
     async handler(sock, message, args, context) {
         const chatId = context.chatId || message.key.remoteJid;
+        const isGroup = context.isGroup ?? chatId.endsWith('@g.us');
+        if (isGroup) {
+            return sock.sendMessage(chatId, {
+                text: '🔒 Your saved-song library is private. Open Forge Guard in a direct message and use .mysongs there.',
+            }, { quoted: message });
+        }
         const rawSender = context.senderId || message.key.participant || chatId;
-        const ownerId = await canonicalWhatsAppUserId(sock, rawSender) || rawSender;
+        let ownerId = rawSender;
+        try { ownerId = await canonicalWhatsAppUserId(sock, rawSender) || rawSender; } catch {}
         const songId = String(args?.[0] || '').trim();
 
         try {
