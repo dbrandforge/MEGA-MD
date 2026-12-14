@@ -489,7 +489,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             timeoutMs: 7500,
                             history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
-                            language: responseLanguage
+                            language: responseLanguage,
+                            responseMode: voiceRequested ? 'voice' : 'conversation'
                         });
                         response = sanitizeAIResponse(liveReply, responseQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
                         console.info(`[Chatbot Live] outcome=success sources=${liveResult.results.length} cached=${liveResult.cached} latency_ms=${Date.now() - liveStartedAt}`);
