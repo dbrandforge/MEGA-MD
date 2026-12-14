@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     extractUserLyrics,
+    buildSongLyricsPrompt,
     isSingingRequest,
     isVoiceReplyRequest,
     splitSpeechText
@@ -23,6 +24,9 @@ describe('Forge Guard explicit voice and singing requests', () => {
         expect(isSingingRequest("Don't sing this")).toBe(false);
         expect(extractUserLyrics('Sing this: Happy birthday to you, my friend')).toBe('Happy birthday to you, my friend');
         expect(extractUserLyrics('Sing for me')).toBe('');
+        expect(buildSongLyricsPrompt('Sing a love song with the name Empire')).toContain('2–3 minutes');
+        expect(buildSongLyricsPrompt('Sing a love song with the name Empire')).toContain('[Final Chorus]');
+        expect(buildSongLyricsPrompt('Sing this: My own original lyric line', 'My own original lyric line')).toContain('My own original lyric line');
     });
 
     it('splits speech into provider-safe chunks without losing words', () => {
