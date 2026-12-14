@@ -18,6 +18,6 @@ describe('FreeAI music provider timeout and quota safety', () => {
     await expect(generateWithFreeAi({ prompt: 'A test song', lyrics: 'Original test lyrics', instrumental: false }))
       .rejects.toMatchObject({ providerRequestStarted: true, code: 'ECONNABORTED' });
     expect(axiosMock.post).toHaveBeenCalledTimes(1);
-    expect(axiosMock.post.mock.calls[0][2].timeout).toBe(30000);
+    expect(axiosMock.post.mock.calls[0][2].timeout).toBe(150000);
   });
 });
