@@ -85,13 +85,12 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(result.audio).toEqual(wav);
         expect(axiosMock.get.mock.calls[0][0]).toContain('/gradio_api/info');
         expect(axiosMock.get.mock.calls[1][0]).toContain('/config');
-        expect(axiosMock.post.mock.calls[1][0]).toContain('/gradio_api/queue/join');
+        expect(axiosMock.post.mock.calls[1][0]).toContain('/gradio_api/call/generate_music');
         expect(axiosMock.post.mock.calls[1][2].headers['X-HF-Authorization']).toBe('Bearer test-hf-token');
-        expect(axiosMock.post.mock.calls[1][1]).toMatchObject({
-            fn_index: 7,
+        expect(axiosMock.post.mock.calls[1][1]).toEqual({
             data: ['Nigerian Afrobeats love song', '[Verse 1]\nTessy, you light up my world', 120, false]
         });
-        expect(axiosMock.get.mock.calls[2][0]).toContain('/gradio_api/queue/data');
+        expect(axiosMock.get.mock.calls[2][0]).toContain('/gradio_api/call/generate_music/event-123');
         expect(axiosMock.get.mock.calls[3][0]).toContain('/gradio_api/file=/tmp/gradio/generated.wav');
     });
 
@@ -119,6 +118,36 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.post.mock.calls[1][1].lyrics).toBe('Original full-song lyrics');
         expect(axiosMock.post.mock.calls[1][2].timeout).toBe(150000);
         expect(axiosMock.post.mock.calls[1][1]).not.toHaveProperty('instrumental');
+    });
+
+    it('polls the exact Free.ai poll_url until a completed output_url is available', async () => {
+        const wav = makeWav();
+        vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+        axiosMock.post.mockResolvedValueOnce({
+            data: {
+                queued: true,
+                job_id: 'freeai-job-123',
+                poll_url: 'https://api.free.ai/v1/status/custom/freeai-job-123',
+                estimated_wait_seconds: 1
+            }
+        });
+        axiosMock.get
+            .mockResolvedValueOnce({
+                data: {
+                    job_id: 'freeai-job-123',
+                    status: 'completed',
+                    output_url: 'https://api.free.ai/generated/song.wav'
+                }
+            })
+            .mockResolvedValueOnce({ data: wav });
+
+        const result = await generateMusicTrack({ prompt: 'Romantic Afrobeats', lyrics: 'Tessy, you are my love' });
+
+        expect(result.provider).toBe('free-ai');
+        expect(result.audio).toEqual(wav);
+        expect(axiosMock.get.mock.calls[0][0]).toBe('https://api.free.ai/v1/status/custom/freeai-job-123');
+        expect(axiosMock.get.mock.calls[1][0]).toBe('https://api.free.ai/generated/song.wav');
     });
 
     it('uses the generic Free.ai music route for instrumental-only fallback', async () => {
