@@ -86,7 +86,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
 
         expect(result.provider).toBe('free-ai');
         expect(result.instrumental).toBe(true);
-        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
+        expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/ace-step/');
         expect(axiosMock.post.mock.calls[0][1]).toEqual({ prompt: 'Warm instrumental backing', duration: 120 });
     });
 
