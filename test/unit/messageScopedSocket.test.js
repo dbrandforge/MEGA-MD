@@ -138,6 +138,21 @@ describe('message-scoped outbound protection', () => {
         expect(sendMessage.mock.calls[0][1].text).toBe('current prompt');
     });
 
+    it('allows a long-running song completion after the normal reply window while preserving revocation checks', async () => {
+        const sendMessage = vi.fn().mockResolvedValue({ key: { id: 'song-complete-1' } });
+        const sock = { sendMessage };
+        const stale = makeMessage({ ageMs: 240000 });
+
+        const result = await runWithMessageScope(sock, stale, async () =>
+            runWithOutboundGuard(sock, () => true, () =>
+                sock.sendMessage(stale.key.remoteJid, { audio: Buffer.from('song') }, { quoted: stale })
+            )
+        );
+
+        expect(result).toMatchObject({ key: { id: 'song-complete-1' } });
+        expect(sendMessage).toHaveBeenCalledOnce();
+    });
+
     it('still allows independent scheduled sends outside a message scope', async () => {
         const sendMessage = vi.fn();
         const sock = { sendMessage };
