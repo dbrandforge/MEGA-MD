@@ -22,6 +22,7 @@ import { detectMessageLanguage, getLocalizedAnswerPrefix, getLocalizedSourceSumm
 import { isTimeSensitiveQuestion, searchLiveKnowledge, buildLiveKnowledgeContext, formatLiveKnowledgeSources, formatLiveKnowledgeEvidenceSummary, formatLiveKnowledgeUnavailable, resolveContextualBusinessFollowup } from '../lib/liveKnowledge.js';
 import { isForgeGuardReplicationRequest, FORGE_GUARD_REPLICATION_REPLY } from '../lib/botProtection.js';
 import { isMessageTooOld, isMessageRevoked } from '../lib/messageEventPolicy.js';
+import { runWithOutboundGuard } from '../lib/messageScopedSocket.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
@@ -647,11 +648,15 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }, { quoted: message });
                 }
             } else {
-                let musicGenerated = false;
-                try {
-                    await sock.sendMessage(chatId, {
-                        text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
-                    }, { quoted: message });
+                await sock.sendMessage(chatId, {
+                    text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
+                }, { quoted: message });
+                // Full-song jobs may take longer than the normal 180-second inbound
+                // reply window. Detach only this job's outbound sends from that age
+                // check, while still fencing socket replacement and message revocation.
+                sentMessage = await runWithOutboundGuard(sock, () => !isMessageRevoked(message), async () => {
+                    let musicGenerated = false;
+                    try {
                     const music = await generateMusicTrack({
                         prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
                         lyrics: response,
@@ -703,7 +708,9 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             text: response + '\n\n🎵 I could not deliver a full song or create the separate sing-song voice note this time. Here are the written lyrics.'
                         }, { quoted: message });
                     }
-                }
+                    return sentMessage;
+                    }
+                });
             }
         } else if (voiceRequested && voiceReplyEnabled) {
             const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
