@@ -18,6 +18,7 @@ describe('Forge Guard explicit voice and singing requests', () => {
 
     it('recognizes singing requests and extracts user-supplied lyrics', () => {
         expect(isSingingRequest('Sing for me')).toBe(true);
+        expect(isSingingRequest('Sing a love song with the name Empire')).toBe(true);
         expect(isSingingRequest('Sing this: Happy birthday to you, my friend')).toBe(true);
         expect(isSingingRequest("Don't sing this")).toBe(false);
         expect(extractUserLyrics('Sing this: Happy birthday to you, my friend')).toBe('Happy birthday to you, my friend');
