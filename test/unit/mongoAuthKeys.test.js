@@ -356,6 +356,23 @@ describe('mongo auth key store', () => {
         expect(JSON.parse(model.db.get('session-299.json')).ratchet).toBe('advanced');
     });
 
+    it('does not rewrite auth keys when only object property insertion order changes', async () => {
+        const model = fakeModel();
+        const store = createMongoKeyStore({
+            getModel: async () => model, BufferJSON, proto: null,
+            flushMs: 10000, batchCooldownMs: 0,
+        });
+        await store.set({ session: { recipient: { ratchet: { counter: 4, key: 'same' }, indexInfo: { first: 1, second: 2 } } } });
+        await store.flush();
+        expect(model.stats.bulk).toBe(1);
+
+        await store.set({ session: { recipient: { indexInfo: { second: 2, first: 1 }, ratchet: { key: 'same', counter: 4 } } } });
+        expect(store.pendingCount()).toBe(0);
+        await store.flush();
+        expect(model.stats.bulk).toBe(1);
+        store.close();
+    });
+
     it('does not rewrite keys whose content is unchanged and reports key types in the log', async () => {
         const logs = [];
         const model = fakeModel();
