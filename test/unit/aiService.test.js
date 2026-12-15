@@ -314,6 +314,8 @@ describe('root creator answer priority and conversational relevance', () => {
   it('adds a high-priority root creator instruction to both AI prompts', () => {
     expect(buildConversationPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
       .toContain('VERIFIED ROOT CREATOR MODE (HIGH PRIORITY)');
+    expect(buildConversationPrompt('Can a filter be bypassed?', [], '', 'english', 'conversation', true))
+      .toContain('Do not coach users to bypass safeguards');
     expect(buildFallbackPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
       .toContain('VERIFIED ROOT CREATOR MODE');
   });
