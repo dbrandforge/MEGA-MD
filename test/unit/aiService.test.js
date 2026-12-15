@@ -217,3 +217,64 @@ describe('Sticker reaction mode', () => {
     expect(prompt).not.toContain('STICKER REACTION MODE');
   });
 });
+
+
+describe('root creator answer priority and conversational relevance', () => {
+  it('rejects the recurring unrelated Abeg how is life topic reset', () => {
+    expect(isUsefulAutomaticAnswer(
+      'It has been a long time since I caught a crush on someone.',
+      "Abeg, how's life?"
+    )).toBe(false);
+  });
+
+  it('allows a root creator answer through the ordinary-member relevance heuristic', () => {
+    expect(isUsefulAutomaticAnswer(
+      'Can the filter be bypassed when a user urgently needs information?',
+      'A reliable answer should explain what the filter does, when it can be challenged, and what alternatives remain.',
+      '',
+      { creatorMode: true }
+    )).toBe(true);
+  });
+
+  it('does not let creator mode accept empty, explicit failure, or canned filler replies', () => {
+    expect(isUsefulAutomaticAnswer('Explain this topic.', '', '', { creatorMode: true })).toBe(false);
+    expect(isUsefulAutomaticAnswer('Explain this topic.', "I couldn't produce a reliable answer to that just now.", '', { creatorMode: true })).toBe(false);
+    expect(isUsefulAutomaticAnswer('Continue our conversation.', "Abeg, how's life?", '', { creatorMode: true })).toBe(false);
+  });
+
+  it('adds a high-priority root creator instruction to both AI prompts', () => {
+    expect(buildConversationPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
+      .toContain('VERIFIED ROOT CREATOR MODE (HIGH PRIORITY)');
+    expect(buildFallbackPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
+      .toContain('VERIFIED ROOT CREATOR MODE');
+  });
+
+  it('tries Gemini 3.8 Flash after the configured Flash-Lite model returns 503', async () => {
+    const originalModel = process.env.GEMINI_MODEL;
+    const originalFallback = process.env.GEMINI_FALLBACK_MODEL;
+    process.env.GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    process.env.GEMINI_FALLBACK_MODEL = 'gemini-3.8-flash';
+    try {
+      const overloaded = Object.assign(new Error('service overloaded'), {
+        response: { status: 503 }
+      });
+      axios.post
+        .mockRejectedValueOnce(overloaded)
+        .mockResolvedValueOnce({
+          data: { candidates: [{ content: { parts: [{ text: 'The requested explanation is available from the fallback Gemini model.' }] } }] }
+        });
+
+      const answer = await askFastAI('Explain the issue.', { timeoutMs: 15000, creatorMode: true });
+
+      expect(answer).toContain('fallback Gemini model');
+      expect(axios.post).toHaveBeenCalledTimes(2);
+      expect(axios.post.mock.calls[0][0]).toContain('/gemini-3.5-flash-lite:generateContent');
+      expect(axios.post.mock.calls[1][0]).toContain('/gemini-3.8-flash:generateContent');
+    } finally {
+      if (originalModel === undefined) delete process.env.GEMINI_MODEL;
+      else process.env.GEMINI_MODEL = originalModel;
+      if (originalFallback === undefined) delete process.env.GEMINI_FALLBACK_MODEL;
+      else process.env.GEMINI_FALLBACK_MODEL = originalFallback;
+    }
+  });
+});
