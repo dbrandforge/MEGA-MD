@@ -1,5 +1,6 @@
 import { askFastAI, sanitizeAIResponse } from '../lib/aiService.js';
 import { detectMessageLanguage, getLocalizedFailureReply } from '../lib/chatbotLanguage.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 export { sanitizeAIResponse };
 
 export default {
@@ -21,7 +22,9 @@ export default {
         const language = detectMessageLanguage(query);
         try {
             await sock.sendMessage(chatId, { react: { text: '🤖', key: message.key } });
-            const answer = sanitizeAIResponse(await askFastAI(query, { timeoutMs: 15000, language }), query);
+            const senderId = context.senderId || message.key.participant || chatId;
+            const creatorMode = isRootCreator(senderId);
+            const answer = sanitizeAIResponse(await askFastAI(query, { timeoutMs: 15000, language, creatorMode }), query);
             await sock.sendMessage(chatId, { text: answer }, { quoted: message });
         } catch (error) {
             console.error('AI Command Error:', error.message);
