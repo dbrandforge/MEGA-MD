@@ -36,7 +36,8 @@ const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
 
 async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId, reason = 'music quota unavailable', { mediaLockHeld = false } = {}) {
-    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'singingFallback');
+    const rootCreatorVoiceBypass = isRootCreator(senderId);
+    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'singingFallback', { rootCreator: rootCreatorVoiceBypass });
     if (!voiceSlotReserved) {
         printLog('warning', '[Chatbot Music Fallback] Separate sing-song fallback allowance is exhausted.');
         return null;
@@ -59,7 +60,7 @@ async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId
     try {
         return mediaLockHeld ? await send() : await withMediaJobLock(senderId, send);
     } catch (error) {
-        await releaseMediaSlot(chatId, senderId, 'singingFallback');
+        if (!rootCreatorVoiceBypass) await releaseMediaSlot(chatId, senderId, 'singingFallback');
         printLog('warning', `[Chatbot Music Fallback] Orpheus singsong fallback failed: ${String(error?.message || error).slice(0, 160)}`);
         return null;
     }
