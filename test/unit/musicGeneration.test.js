@@ -161,15 +161,27 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
             .mockResolvedValueOnce({ data: { audio_url: 'https://api.free.ai/fallback-track.wav' } });
         axiosMock.get.mockResolvedValueOnce({ data: wav });
 
-        const result = await generateMusicTrack({ prompt: 'Warm soul ballad', lyrics: 'Original full-song lyrics' });
+        const result = await generateMusicTrack({ prompt: 'Warm instrumental soul backing', instrumental: true });
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
         expect(axiosMock.post.mock.calls[1][0]).toBe('https://api.free.ai/v1/music/generate/');
         expect(axiosMock.post.mock.calls[1][1].duration).toBe(120);
-        expect(axiosMock.post.mock.calls[1][1].lyrics).toBe('Original full-song lyrics');
+        expect(axiosMock.post.mock.calls[1][1]).not.toHaveProperty('lyrics');
         expect(axiosMock.post.mock.calls[1][2].timeout).toBe(150000);
         expect(axiosMock.post.mock.calls[1][1]).not.toHaveProperty('instrumental');
+    });
+
+    it('does not substitute generic FreeAI music output for a requested vocal full song', async () => {
+        vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+
+        await expect(generateMusicTrack({
+            prompt: 'Warm soul ballad',
+            lyrics: 'Original full-song lyrics',
+            instrumental: false
+        })).rejects.toThrow('All full-song providers failed.');
+        expect(axiosMock.post).not.toHaveBeenCalled();
     });
 
     it('polls the exact Free.ai poll_url until a completed output_url is available', async () => {
