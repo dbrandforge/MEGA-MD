@@ -284,6 +284,11 @@ describe('root creator answer priority and conversational relevance', () => {
     )).toBe(true);
   });
 
+  it('accepts concise definitions and direct yes-or-no answers', () => {
+    expect(isUsefulAutomaticAnswer('What is artificial intelligence?', 'AI is the simulation of human intelligence by machines.')).toBe(true);
+    expect(isUsefulAutomaticAnswer('Can a filter make a mistake?', 'Yes, it can.')).toBe(true);
+  });
+
   it('rejects the recurring unrelated Abeg how is life topic reset', () => {
     expect(isUsefulAutomaticAnswer(
       'It has been a long time since I caught a crush on someone.',
