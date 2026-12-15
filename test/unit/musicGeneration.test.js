@@ -206,7 +206,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
             })
             .mockResolvedValueOnce({ data: wav });
 
-        const result = await generateMusicTrack({ prompt: 'Romantic Afrobeats', lyrics: 'Tessy, you are my love' });
+        const result = await generateMusicTrack({ prompt: 'Romantic instrumental Afrobeats backing', instrumental: true });
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
@@ -237,7 +237,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
             })
             .mockResolvedValueOnce({ data: wav });
 
-        const result = await generateMusicTrack({ prompt: 'Warm Nigerian soul', lyrics: 'Original lyrics' });
+        const result = await generateMusicTrack({ prompt: 'Warm Nigerian instrumental soul', instrumental: true });
 
         expect(result.provider).toBe('free-ai');
         expect(result.audio).toEqual(wav);
@@ -303,7 +303,7 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         axiosMock.post.mockResolvedValueOnce({ data: { job_id: 'freeai-job' } });
         axiosMock.get.mockRejectedValueOnce(new Error('status unavailable'));
 
-        await expect(generateMusicTrack({ prompt: 'Soul song', lyrics: 'Original lyrics' }))
+        await expect(generateMusicTrack({ prompt: 'Soul instrumental', instrumental: true }))
             .rejects.toMatchObject({ providerRequestStarted: true });
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
         expect(axiosMock.post.mock.calls[0][0]).toBe('https://api.free.ai/v1/music/generate/');
