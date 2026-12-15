@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { getSetting, setVoiceGender, isRootCreator } = vi.hoisted(() => ({
+const { getSetting, setVoiceGender, getGeminiVoiceName, setGeminiVoiceName, isRootCreator } = vi.hoisted(() => ({
     getSetting: vi.fn(async () => 'female'),
     setVoiceGender: vi.fn(async () => true),
+    getGeminiVoiceName: vi.fn(async () => 'Kore'),
+    setGeminiVoiceName: vi.fn(async () => true),
     isRootCreator: vi.fn(senderId => senderId === '2349034451454@s.whatsapp.net')
 }));
 
@@ -10,7 +12,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
     default: { getSetting }
 }));
 vi.mock('../../lib/creatorRegistry.js', () => ({ isRootCreator }));
-vi.mock('../../lib/voiceReplies.js', () => ({ setVoiceGender }));
+vi.mock('../../lib/voiceReplies.js', () => ({ setVoiceGender, getGeminiVoiceName, setGeminiVoiceName, GEMINI_VOICES: { female: ['Kore'], male: ['Puck'] } }));
 
 import voiceGenderCommand from '../../plugins/voicegender.js';
 
@@ -25,6 +27,7 @@ describe('.voicegender root-only control', () => {
             chatId: GROUP, senderId: '2348000000000@s.whatsapp.net'
         });
         expect(sock.sendMessage.mock.calls[0][1].text).toContain('female');
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Groq Orpheus backup is disabled');
         expect(setVoiceGender).not.toHaveBeenCalled();
     });
 

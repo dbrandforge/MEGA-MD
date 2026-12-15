@@ -4,7 +4,8 @@ import {
     getCachedConversationHistory,
     getConversationMemoryKey,
     setCachedConversationHistory,
-    normalizeConversationParticipant
+    normalizeConversationParticipant,
+    selectConversationContext
 } from '../../lib/chatbotConversationMemory.js';
 
 describe('Forge Guard individual conversation memory scopes', () => {
@@ -101,5 +102,48 @@ describe('bounded chatbot conversation history cache', () => {
         const loaded = new Set();
         setCachedConversationHistory(messages, loaded, 'empty', [], 5);
         expect(getCachedConversationHistory(messages, loaded, 'empty')).toEqual([]);
+    });
+});
+
+
+describe('active conversation context selection', () => {
+    const now = 1_800_000_000_000;
+    const history = [
+        { name: 'Forge Bot', text: 'That smile clearly got your attention.', at: now - 4 * 60_000 },
+        { name: 'Casey', text: 'Should I describe him?', at: now - 3 * 60_000 },
+        { name: 'Forge Bot', text: 'Of course. Tell me what he looks like.', at: now - 2 * 60_000 }
+    ];
+
+    it('carries natural follow-ups in an active group thread even when they do not match a phrase list', () => {
+        expect(selectConversationContext('He is tall and brown-skinned.', history, {
+            isGroup: true, explicitlyAddressed: true, now
+        })).toEqual(history);
+    });
+
+    it('carries recent DM context without requiring an explicit follow-up phrase', () => {
+        expect(selectConversationContext('I finally saw him again.', history, {
+            isGroup: false, now
+        })).toEqual(history);
+    });
+
+    it('keeps only the latest eight recent turns', () => {
+        const many = Array.from({ length: 12 }, (_, index) => ({
+            name: index % 2 ? 'Casey' : 'Forge Bot',
+            text: 'turn ' + index,
+            at: now - (12 - index) * 1000
+        }));
+        const selected = selectConversationContext('And then?', many, {
+            isGroup: true, activeFollowup: true, now
+        });
+        expect(selected).toHaveLength(8);
+        expect(selected[0].text).toBe('turn 4');
+        expect(selected[7].text).toBe('turn 11');
+    });
+
+    it('does not carry stale history into a new conversation', () => {
+        const stale = history.map(item => ({ ...item, at: now - 3 * 60 * 60 * 1000 }));
+        expect(selectConversationContext('What is artificial intelligence?', stale, {
+            isGroup: false, now
+        })).toEqual([]);
     });
 });

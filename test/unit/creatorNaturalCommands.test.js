@@ -179,4 +179,20 @@ describe('creator natural-language command routing', () => {
         expect(parseHumanDuration('200 hours')).toBeNull();
     });
 
+    it.each([
+        ['Play some ambient music', 'play', ['ambient']],
+        ['Discover new music', 'discover', []],
+        ['Discover music for jazz', 'discover', ['jazz']],
+        ['Show trending music', 'topmusic', []],
+        ['Find me a radio station for rock', 'radio', ['rock']],
+        ['Find playlists jazz', 'playlist', ['jazz']],
+        ['Find similar tracks to Daft Punk', 'similar', ['daft', 'punk']],
+        ['Find artist Bonobo', 'artist', ['bonobo']],
+        ['Play music by Daft Punk', 'play', ['daft', 'punk']],
+        ['Play truth or dare', 'tod', []],
+        ['Find music for a happy mood', 'mood', ['happy']]
+    ])('routes creator music instruction "%s"', (phrase, command, args) => {
+        expect(parseCreatorNaturalCommand(phrase, { addressedToBot: true })).toMatchObject({ command, args });
+    });
+
 });

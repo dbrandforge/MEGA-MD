@@ -128,3 +128,47 @@ describe('AI voice replies share incoming voice-note daily quota', () => {
         expect(settings.chatbotMediaUsage.senders[sender].voice).toBe(1);
     });
 });
+
+
+describe('protected root creator voice quota bypass', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
+    it('allows root creator voice replies even after member caps are full without changing shared counts', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-13T12:00:00.000Z'));
+        settings.chatbotMediaUsage = {
+            day: '2026-12-13',
+            global: { voice: 45 },
+            chats: { 'root-chat': { voice: 30 } },
+            senders: { 'root-sender': { voice: 20 } }
+        };
+
+        expect(await reserveMediaSlot('root-chat', 'root-sender', 'voiceReply', { rootCreator: true })).toBe(true);
+        expect(settings.chatbotMediaUsage.global.voice).toBe(45);
+        expect(settings.chatbotMediaUsage.chats['root-chat'].voice).toBe(30);
+        expect(settings.chatbotMediaUsage.senders['root-sender'].voice).toBe(20);
+    });
+});
+
+
+describe('root creator sing-song fallback quota bypass', () => {
+    beforeEach(() => {
+        for (const key of Object.keys(settings)) delete settings[key];
+    });
+
+    it('allows root creator sing-song fallback without consuming member counters', async () => {
+        settings.chatbotMediaUsage = {
+            day: '2026-12-13',
+            global: { singingFallback: 45 },
+            chats: { 'root-chat': { singingFallback: 30 } },
+            senders: { 'root-sender': { singingFallback: 20 } }
+        };
+
+        expect(await reserveMediaSlot('root-chat', 'root-sender', 'singingFallback', { rootCreator: true })).toBe(true);
+        expect(settings.chatbotMediaUsage.global.singingFallback).toBe(45);
+        expect(settings.chatbotMediaUsage.chats['root-chat'].singingFallback).toBe(30);
+        expect(settings.chatbotMediaUsage.senders['root-sender'].singingFallback).toBe(20);
+    });
+});

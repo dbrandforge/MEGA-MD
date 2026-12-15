@@ -8,7 +8,7 @@ describe('bounded automatic AI provider failover', () => {
   const originalKey = process.env.GEMINI_API_KEY;
 
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     process.env.GEMINI_API_KEY = 'test-gemini-key';
   });
 
@@ -46,6 +46,63 @@ describe('bounded automatic AI provider failover', () => {
     expect(axios.post).toHaveBeenCalledTimes(3);
     pending.forEach(resolve => resolve());
     await expect(Promise.all(requests)).resolves.toHaveLength(3);
+  });
+
+  it('reserves one additional automatic-AI slot for the root creator', async () => {
+    const pending = [];
+    axios.post.mockImplementation(() => new Promise(resolve => pending.push(() => resolve({
+      data: { candidates: [{ content: { parts: [{ text: 'Photosynthesis is how plants use light to make food.' }] } }] }
+    }))));
+    const requests = [
+      askFastAI('What is photosynthesis?', { timeoutMs: 5000 }),
+      askFastAI('Explain photosynthesis.', { timeoutMs: 5000 }),
+      askFastAI('How do plants make food?', { timeoutMs: 5000 })
+    ];
+    const creatorRequest = askFastAI('Explain the same topic clearly.', { timeoutMs: 15000, creatorMode: true });
+
+    expect(axios.post).toHaveBeenCalledTimes(4);
+    await expect(askFastAI('Another normal request.', { timeoutMs: 5000 }))
+      .rejects.toMatchObject({ code: 'AI_CAPACITY' });
+    await expect(askFastAI('A second creator request.', { timeoutMs: 15000, creatorMode: true }))
+      .rejects.toMatchObject({ code: 'AI_CAPACITY' });
+
+    pending.forEach(resolve => resolve());
+    await expect(Promise.all([...requests, creatorRequest])).resolves.toHaveLength(4);
+  });
+
+  it('uses the existing Free.ai self-hosted Qwen model only as the root creator last resort', async () => {
+    const originalFreeAiKey = process.env.FREE_AI_API_KEY;
+    const originalFreeAiAlias = process.env.FREEAI_API_KEY;
+    process.env.FREE_AI_API_KEY = 'test-freeai-key';
+    delete process.env.FREEAI_API_KEY;
+    try {
+      const overloaded = Object.assign(new Error('service overloaded'), { response: { status: 503 } });
+      axios.post
+        .mockRejectedValueOnce(overloaded)
+        .mockRejectedValueOnce(overloaded)
+        .mockResolvedValueOnce({
+          data: { choices: [{ message: { content: 'The filter can be explained by separating model policy, application checks and provider failures.' } }] }
+        });
+      axios.get
+        .mockRejectedValueOnce(new Error('backup provider one unavailable'))
+        .mockRejectedValueOnce(new Error('backup provider two unavailable'));
+
+      const answer = await askFastAI('Explain why an AI filter may reject a question.', {
+        timeoutMs: 15000,
+        creatorMode: true
+      });
+
+      expect(answer).toContain('application checks');
+      expect(axios.post).toHaveBeenCalledTimes(3);
+      expect(axios.post.mock.calls[2][0]).toBe('https://api.free.ai/v1/chat/');
+      expect(axios.post.mock.calls[2][1].model).toBe('qwen7b');
+      expect(axios.post.mock.calls[2][2].headers.Authorization).toBe('Bearer test-freeai-key');
+    } finally {
+      if (originalFreeAiKey === undefined) delete process.env.FREE_AI_API_KEY;
+      else process.env.FREE_AI_API_KEY = originalFreeAiKey;
+      if (originalFreeAiAlias === undefined) delete process.env.FREEAI_API_KEY;
+      else process.env.FREEAI_API_KEY = originalFreeAiAlias;
+    }
   });
 
   it('does not call a second backup after the first backup succeeds', async () => {
@@ -215,5 +272,89 @@ describe('Sticker reaction mode', () => {
   it('keeps normal conversational prompts unchanged', () => {
     const prompt = buildConversationPrompt('What is marketing?');
     expect(prompt).not.toContain('STICKER REACTION MODE');
+  });
+});
+
+
+describe('root creator answer priority and conversational relevance', () => {
+  it('accepts concise developed answers that paraphrase a knowledge question', () => {
+    expect(isUsefulAutomaticAnswer(
+      'Why do AI filters sometimes block legitimate requests?',
+      'AI filters can misread requests and block legitimate questions when the context is missing or unclear.'
+    )).toBe(true);
+  });
+
+  it('accepts concise definitions and direct yes-or-no answers', () => {
+    expect(isUsefulAutomaticAnswer('What is artificial intelligence?', 'AI is the simulation of human intelligence by machines.')).toBe(true);
+    expect(isUsefulAutomaticAnswer('Can a filter make a mistake?', 'Yes, it can.')).toBe(true);
+  });
+
+  it('rejects the recurring unrelated Abeg how is life topic reset', () => {
+    expect(isUsefulAutomaticAnswer(
+      'It has been a long time since I caught a crush on someone.',
+      "Abeg, how's life?"
+    )).toBe(false);
+  });
+
+  it('allows a root creator answer through the ordinary-member relevance heuristic', () => {
+    expect(isUsefulAutomaticAnswer(
+      'Can the filter be bypassed when a user urgently needs information?',
+      'A reliable answer should explain what the filter does, when it can be challenged, and what alternatives remain.',
+      '',
+      { creatorMode: true }
+    )).toBe(true);
+  });
+
+  it('does not let creator mode accept empty, explicit failure, or canned filler replies', () => {
+    expect(isUsefulAutomaticAnswer('Explain this topic.', '', '', { creatorMode: true })).toBe(false);
+    expect(isUsefulAutomaticAnswer('Explain this topic.', "I couldn't produce a reliable answer to that just now.", '', { creatorMode: true })).toBe(false);
+    expect(isUsefulAutomaticAnswer('Continue our conversation.', "Abeg, how's life?", '', { creatorMode: true })).toBe(false);
+  });
+
+  it('adds a high-priority root creator instruction to both AI prompts', () => {
+    expect(buildConversationPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
+      .toContain('VERIFIED ROOT CREATOR MODE (HIGH PRIORITY)');
+    expect(buildConversationPrompt('Can a filter be bypassed?', [], '', 'english', 'conversation', true))
+      .toContain('Do not coach users to bypass safeguards');
+    expect(buildFallbackPrompt('Explain the issue.', [], '', 'english', 'conversation', true))
+      .toContain('VERIFIED ROOT CREATOR MODE');
+  });
+
+  it('tries Gemini 3.8 Flash after the configured Flash-Lite model returns 503', async () => {
+    const originalModel = process.env.GEMINI_MODEL;
+    const originalFallback = process.env.GEMINI_FALLBACK_MODEL;
+    const originalFreeAiKey = process.env.FREE_AI_API_KEY;
+    const originalFreeAiAlias = process.env.FREEAI_API_KEY;
+    process.env.GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    process.env.GEMINI_FALLBACK_MODEL = 'gemini-3.8-flash';
+    process.env.FREE_AI_API_KEY = '';
+    process.env.FREEAI_API_KEY = '';
+    try {
+      const overloaded = Object.assign(new Error('service overloaded'), {
+        response: { status: 503 }
+      });
+      axios.post
+        .mockRejectedValueOnce(overloaded)
+        .mockResolvedValueOnce({
+          data: { candidates: [{ content: { parts: [{ text: 'An AI filter evaluates a request against application and model rules. It can reject legitimate questions when context is missing or the classifier is too broad.' }] } }] }
+        });
+
+      const answer = await askFastAI('Explain the issue.', { timeoutMs: 15000, creatorMode: true });
+
+      expect(answer).toContain('An AI filter evaluates a request');
+      const geminiCalls = axios.post.mock.calls
+        .filter(call => String(call[0]).includes('generativelanguage.googleapis.com/v1beta/models/'));
+      expect(geminiCalls.some(call => String(call[0]).includes('/gemini-3.5-flash-lite:generateContent'))).toBe(true);
+      expect(geminiCalls.some(call => String(call[0]).includes('/gemini-3.8-flash:generateContent'))).toBe(true);
+    } finally {
+      if (originalModel === undefined) delete process.env.GEMINI_MODEL;
+      else process.env.GEMINI_MODEL = originalModel;
+      if (originalFallback === undefined) delete process.env.GEMINI_FALLBACK_MODEL;
+      else process.env.GEMINI_FALLBACK_MODEL = originalFallback;
+      if (originalFreeAiKey === undefined) delete process.env.FREE_AI_API_KEY;
+      else process.env.FREE_AI_API_KEY = originalFreeAiKey;
+      if (originalFreeAiAlias === undefined) delete process.env.FREEAI_API_KEY;
+      else process.env.FREEAI_API_KEY = originalFreeAiAlias;
+    }
   });
 });

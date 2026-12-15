@@ -9,10 +9,11 @@ import { getUserGender } from './gender.js';
 import { printLog } from '../lib/print.js';
 import { PRIMARY_FEATURE_GROUP } from '../lib/featureGroups.js';
 import { resolveIdentity, getIdentityReply, getIdentityGreeting, getIdentityAcknowledgement, getIdentityConversationContext } from '../lib/identity.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 import { getIdentityClaimReply, buildGenderInteractionContext, buildTaggedPeopleContext } from '../lib/chatbotConversationEnhancements.js';
 import { getDMChatbotPermission, migrateDMChatbotDefault } from '../lib/dmAccess.js';
 import { isExplicitlyAddressedInGroup, hasActiveGroupFollowup, jidMatchesAnyBotIdentity, isBotNameTrigger, stripBotNameTrigger } from '../lib/chatbotAccess.js';
-import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, shouldUseConversationHistory } from '../lib/chatbotConversationMemory.js';
+import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, selectConversationContext } from '../lib/chatbotConversationMemory.js';
 import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply } from '../lib/chatbotUserProfile.js';
 import { buildForgeKnowledgeContext, buildGroupConversationModeContext, getForgeKnowledgeReply } from '../lib/forgeKnowledge.js';
 import { getChatbotFailureFallback } from '../lib/chatbotFailureFallback.js';
@@ -26,6 +27,7 @@ import { runWithOutboundGuard } from '../lib/messageScopedSocket.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
+import { withMediaJobLock } from '../lib/mediaJobGate.js';
 import { saveGeneratedSong } from '../lib/musicLibrary.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
@@ -33,27 +35,32 @@ import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib
 const CHATBOT_AI_ENABLED = process.env.CHATBOT_AI_ENABLED === 'true';
 
 
-async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId, reason = 'music quota unavailable') {
-    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'singingFallback');
+async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId, reason = 'music quota unavailable', { mediaLockHeld = false } = {}) {
+    const rootCreatorVoiceBypass = isRootCreator(senderId);
+    const voiceSlotReserved = await reserveMediaSlot(chatId, senderId, 'singingFallback', { rootCreator: rootCreatorVoiceBypass });
     if (!voiceSlotReserved) {
         printLog('warning', '[Chatbot Music Fallback] Separate sing-song fallback allowance is exhausted.');
         return null;
     }
-    try {
+    const send = async () => {
         const spoken = await generateVoiceReply(buildSingsongFallbackText(lyrics), { singing: true });
-        const sent = await sock.sendMessage(chatId, {
+        return sock.sendMessage(chatId, {
             audio: spoken.audio,
             mimetype: spoken.mimetype || 'audio/wav',
             ptt: true
-        }, { quoted: message });
-        if (sent?.key?.id) {
-            printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong reason=${reason} id=${sent.key.id}`);
-        } else {
-            printLog('warning', '[Chatbot Music Fallback] WhatsApp send resolved without a message ID; delivery is unconfirmed.');
-        }
-        return sent;
+        }, { quoted: message }).then(sent => {
+            if (sent?.key?.id) {
+                printLog('info', `[Chatbot Music Fallback] sent provider=${spoken.provider || 'groq'} mode=singsong reason=${reason} id=${sent.key.id}`);
+            } else {
+                printLog('warning', '[Chatbot Music Fallback] WhatsApp send resolved without a message ID; delivery is unconfirmed.');
+            }
+            return sent;
+        });
+    };
+    try {
+        return mediaLockHeld ? await send() : await withMediaJobLock(senderId, send);
     } catch (error) {
-        await releaseMediaSlot(chatId, senderId, 'singingFallback');
+        if (!rootCreatorVoiceBypass) await releaseMediaSlot(chatId, senderId, 'singingFallback');
         printLog('warning', `[Chatbot Music Fallback] Orpheus singsong fallback failed: ${String(error?.message || error).slice(0, 160)}`);
         return null;
     }
@@ -456,9 +463,13 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
         const priorTurns = history.slice(0, -1).slice(-8);
-        const contextualPriorTurns = message?.mediaType === 'sticker' || shouldUseConversationHistory(cleanForHistory, priorTurns)
-            ? priorTurns.slice(-4)
-            : [];
+        const contextualPriorTurns = selectConversationContext(cleanForHistory, priorTurns, {
+            isGroup,
+            explicitlyAddressed,
+            activeFollowup,
+            mediaType: message?.mediaType,
+            now: Date.now()
+        });
         const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, contextualPriorTurns);
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, contextualPriorTurns);
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
@@ -496,7 +507,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
-                            responseMode: voiceRequested ? 'voice' : 'conversation'
+                            responseMode: voiceRequested ? 'voice' : 'conversation',
+                            creatorMode: isRootCreator(senderId)
                         });
                         response = sanitizeAIResponse(liveReply, responseQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
                         console.info(`[Chatbot Live] outcome=success sources=${liveResult.results.length} cached=${liveResult.cached} latency_ms=${Date.now() - liveStartedAt}`);
@@ -546,7 +558,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
-                            responseMode: isStickerMedia ? 'sticker' : voiceRequested ? 'voice' : 'conversation'
+                            responseMode: isStickerMedia ? 'sticker' : voiceRequested ? 'voice' : 'conversation',
+                            creatorMode: isRootCreator(senderId)
                         }), responseQuery);
                         console.info(`[Chatbot AI] outcome=success latency_ms=${Date.now() - aiStartedAt}`);
                     } catch (error) {
@@ -574,7 +587,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     history: contextualPriorTurns,
                     liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                     language: responseLanguage,
-                    responseMode: 'voice'
+                    responseMode: 'voice',
+                    creatorMode: isRootCreator(senderId)
                 }), correctionPrompt);
                 console.info('[Chatbot Voice] corrected a false text-only capability claim before TTS delivery.');
             } catch (voiceCorrectionError) {
@@ -651,88 +665,113 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     return fallbackSent;
                 });
             } else {
-                await sock.sendMessage(chatId, {
-                    text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
-                }, { quoted: message });
-                // Full-song jobs may take longer than the normal 180-second inbound
-                // reply window. Detach only this job's outbound sends from that age
-                // check, while still fencing socket replacement and message revocation.
-                sentMessage = await runWithOutboundGuard(sock, () => !isMessageRevoked(message), async () => {
-                    let musicGenerated = false;
-                    try {
-                    const music = await generateMusicTrack({
-                        prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
-                        lyrics: response,
-                        instrumental: false
-                    });
-                    musicGenerated = true;
-                    let archivedSong = null;
-                    try {
-                        archivedSong = await saveGeneratedSong({
-                            ownerId: musicQuotaSenderId,
-                            chatId,
-                            title: String(cleanForHistory || 'Original Forge Guard song').slice(0, 140),
-                            prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
-                            lyrics: response,
-                            provider: music.provider,
-                            audio: music.audio,
-                            mimetype: music.mimetype || 'audio/mpeg',
-                            fileName: music.fileName || 'forge-guard-original-song.mp3'
+                let musicGenerated = false;
+                let musicRequestStarted = false;
+                let musicQuotaReleased = false;
+                try {
+                    // Hold the shared media lock through generation, archive and WhatsApp
+                    // delivery. This keeps a 50 MB .play transfer from overlapping a song upload.
+                    await withMediaJobLock(senderId, async () => {
+                        await sock.sendMessage(chatId, {
+                            text: '🎵 I’m producing an original song with vocals and instrumental backing now. This may take a little while.'
+                        }, { quoted: message });
+                        // Full-song jobs may take longer than the normal 180-second inbound
+                        // reply window. Detach only this job's outbound sends from that age
+                        // check, while still fencing socket replacement and message revocation.
+                        sentMessage = await runWithOutboundGuard(sock, () => !isMessageRevoked(message), async () => {
+                            try {
+                                const music = await generateMusicTrack({
+                                    prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
+                                    lyrics: response,
+                                    instrumental: false
+                                });
+                                musicGenerated = true;
+                                let archivedSong = null;
+                                try {
+                                    archivedSong = await saveGeneratedSong({
+                                        ownerId: musicQuotaSenderId,
+                                        chatId,
+                                        title: String(cleanForHistory || 'Original Forge Guard song').slice(0, 140),
+                                        prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
+                                        lyrics: response,
+                                        provider: music.provider,
+                                        audio: music.audio,
+                                        mimetype: music.mimetype || 'audio/mpeg',
+                                        fileName: music.fileName || 'forge-guard-original-song.mp3'
+                                    });
+                                    printLog('info', '[Chatbot Music] archived song id=' + archivedSong.shortId + ' bytes=' + music.audio.length);
+                                } catch (archiveError) {
+                                    printLog('warning', '[Chatbot Music] generated audio could not be archived: ' + String(archiveError?.message || archiveError).slice(0, 160));
+                                }
+                                sentMessage = await sock.sendMessage(chatId, {
+                                    audio: music.audio,
+                                    mimetype: music.mimetype || 'audio/mpeg',
+                                    fileName: music.fileName || 'forge-guard-original-song.mp3',
+                                    ptt: false,
+                                    ...(archivedSong ? {
+                                        caption: '🎵 Saved to your Forge Guard song library. ID: ' + archivedSong.shortId + '\\nUse .mysongs to view it or .mysongs ' + archivedSong.shortId + ' to replay it.'
+                                    } : {})
+                                }, { quoted: message });
+                                if (sentMessage?.key?.id) {
+                                    printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length} id=${sentMessage.key.id}`);
+                                } else {
+                                    printLog('warning', '[Chatbot Music] WhatsApp audio send resolved without a message ID; delivery is unconfirmed.');
+                                }
+                                return sentMessage;
+                            } catch (musicError) {
+                                if (musicError?.providerRequestStarted) musicRequestStarted = true;
+                                if (!musicGenerated && !musicRequestStarted) {
+                                    await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
+                                    musicQuotaReleased = true;
+                                }
+                                printLog('warning', `[Chatbot Music] full-song generation or delivery failed; trying Orpheus sing-song fallback: ${String(musicError?.message || musicError).slice(0, 180)}`);
+                                sentMessage = await sendSingsongVoiceFallback(
+                                    sock, chatId, message, response, senderId,
+                                    musicGenerated ? 'full-song generated but delivery failed' : 'full-song providers failed',
+                                    { mediaLockHeld: true }
+                                );
+                                if (!sentMessage) {
+                                    sentMessage = await sock.sendMessage(chatId, {
+                                        text: response + '\n\n🎵 I could not deliver a full song or create the separate sing-song voice note this time. Here are the written lyrics.'
+                                    }, { quoted: message });
+                                }
+                                return sentMessage;
+                            }
                         });
-                        printLog('info', '[Chatbot Music] archived song id=' + archivedSong.shortId + ' bytes=' + music.audio.length);
-                    } catch (archiveError) {
-                        printLog('warning', '[Chatbot Music] generated audio could not be archived: ' + String(archiveError?.message || archiveError).slice(0, 160));
-                    }
-                    sentMessage = await sock.sendMessage(chatId, {
-                        audio: music.audio,
-                        mimetype: music.mimetype || 'audio/mpeg',
-                        fileName: music.fileName || 'forge-guard-original-song.mp3',
-                        ptt: false,
-                        ...(archivedSong ? {
-                            caption: '🎵 Saved to your Forge Guard song library. ID: ' + archivedSong.shortId + '\\nUse .mysongs to view it or .mysongs ' + archivedSong.shortId + ' to replay it.'
-                        } : {})
-                    }, { quoted: message });
-                    if (sentMessage?.key?.id) {
-                        printLog('info', `[Chatbot Music] sent provider=${music.provider} bytes=${music.audio.length} id=${sentMessage.key.id}`);
-                    } else {
-                        printLog('warning', '[Chatbot Music] WhatsApp audio send resolved without a message ID; delivery is unconfirmed.');
-                    }
-                    return sentMessage;
-                    } catch (musicError) {
-                    if (!musicGenerated && !musicError?.providerRequestStarted) {
+                    });
+                } catch (mediaLockError) {
+                    if (!musicGenerated && !musicRequestStarted && !musicQuotaReleased) {
                         await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
                     }
-                    printLog('warning', `[Chatbot Music] full-song generation or delivery failed; trying Orpheus sing-song fallback: ${String(musicError?.message || musicError).slice(0, 180)}`);
-                    sentMessage = await sendSingsongVoiceFallback(
-                        sock, chatId, message, response, senderId,
-                        musicGenerated ? 'full-song generated but delivery failed' : 'full-song providers failed'
-                    );
-                    if (!sentMessage) {
-                        sentMessage = await sock.sendMessage(chatId, {
-                            text: response + '\n\n🎵 I could not deliver a full song or create the separate sing-song voice note this time. Here are the written lyrics.'
-                        }, { quoted: message });
-                    }
-                    return sentMessage;
-                    }
-                });
+                    const mediaBusy = /another media job is already processing|already have a download processing/i.test(String(mediaLockError?.message || ''));
+                    printLog('warning', '[Chatbot Music] media job could not start: ' + String(mediaLockError?.message || mediaLockError).slice(0, 160));
+                    sentMessage = await sock.sendMessage(chatId, {
+                        text: mediaBusy
+                            ? '⏳ Another audio or download job is already processing. Your request has not been queued; please try again shortly.'
+                            : '❌ The audio task could not start safely. Your request was not queued; please try again shortly.'
+                    }, { quoted: message });
+                }
             }
         } else if (voiceRequested && voiceReplyEnabled) {
-            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+            const rootCreatorVoiceBypass = isRootCreator(senderId);
+            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply', { rootCreator: rootCreatorVoiceBypass });
             if (!quotaReserved) {
                 sentMessage = await sock.sendMessage(chatId, {
                     text: response + '\n\n🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.'
                 }, { quoted: message });
             } else {
                 try {
-                    const spoken = await generateVoiceReply(response);
-                    sentMessage = await sock.sendMessage(chatId, {
-                        audio: spoken.audio,
-                        mimetype: spoken.mimetype || 'audio/wav',
-                        ptt: true
-                    }, { quoted: message });
-                    printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
+                    await withMediaJobLock(senderId, async () => {
+                        const spoken = await generateVoiceReply(response);
+                        sentMessage = await sock.sendMessage(chatId, {
+                            audio: spoken.audio,
+                            mimetype: spoken.mimetype || 'audio/wav',
+                            ptt: true
+                        }, { quoted: message });
+                        printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
+                    });
                 } catch (voiceError) {
-                    await releaseMediaSlot(chatId, senderId, 'voiceReply');
+                    if (!rootCreatorVoiceBypass) await releaseMediaSlot(chatId, senderId, 'voiceReply');
                     printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     sentMessage = await sock.sendMessage(chatId, {
                         text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
