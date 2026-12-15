@@ -8,7 +8,7 @@ describe('bounded automatic AI provider failover', () => {
   const originalKey = process.env.GEMINI_API_KEY;
 
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     process.env.GEMINI_API_KEY = 'test-gemini-key';
   });
 
