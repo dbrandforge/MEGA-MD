@@ -9,6 +9,7 @@ vi.mock('../../lib/lightweight_store.js', () => ({
 }));
 
 import { generateVoiceReply } from '../../lib/voiceReplies.js';
+import { withMediaJobLock } from '../../lib/mediaJobGate.js';
 function mockFfmpeg() {
     spawnMock.mockImplementation(() => {
         const child = new EventEmitter();
@@ -44,6 +45,15 @@ function makeWav() {
 }
 
 describe('Gemini TTS voice provider routing', () => {
+    it('does not overlap voice synthesis with an active music/download media job', async () => {
+        await withMediaJobLock('2348000000001@s.whatsapp.net', async () => {
+            await expect(generateVoiceReply('Hey mama, good morning.', {
+                senderId: '2348000000002@s.whatsapp.net'
+            })).rejects.toThrow('Another media job is already processing.');
+        });
+        expect(axiosMock.post).not.toHaveBeenCalled();
+    });
+
     beforeEach(() => {
         axiosMock.post.mockReset();
         spawnMock.mockReset();
