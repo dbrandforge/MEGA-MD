@@ -4,6 +4,7 @@ const { axiosMock } = vi.hoisted(() => ({ axiosMock: { post: vi.fn(), get: vi.fn
 vi.mock('axios', () => ({ default: axiosMock }));
 
 import { collectAudioReferences, extractInlineAudio, generateMusicTrack } from '../../lib/musicGeneration.js';
+import { withMediaJobLock } from '../../lib/mediaJobGate.js';
 
 function makeWav() {
     const buffer = Buffer.alloc(256);
@@ -24,6 +25,17 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
     });
 
     afterEach(() => vi.unstubAllEnvs());
+
+    it('does not start a full-song provider while another media transfer holds the global lock', async () => {
+        await withMediaJobLock('2348000000001@s.whatsapp.net', async () => {
+            await expect(generateMusicTrack({
+                prompt: 'Warm Nigerian soul ballad',
+                lyrics: 'Original lyrics',
+                senderId: '2348000000002@s.whatsapp.net'
+            })).rejects.toThrow('Another media job is already processing.');
+        });
+        expect(axiosMock.post).not.toHaveBeenCalled();
+    });
 
     it('submits vocal lyrics to the documented ACE-Step job API and downloads the native audio path', async () => {
         const wav = makeWav();
