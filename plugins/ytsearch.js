@@ -15,7 +15,7 @@
 import yts from 'yt-search';
 export default {
     command: 'ytsearch',
-    aliases: ['yts', 'playlist', 'playlista'],
+    aliases: ['yts', 'ytplaylist', 'playlista'],
     category: 'music',
     description: 'Search YouTube',
     usage: '.yts [query]',
