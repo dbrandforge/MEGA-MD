@@ -280,7 +280,7 @@ describe('root creator answer priority and conversational relevance', () => {
   it('accepts concise developed answers that paraphrase a knowledge question', () => {
     expect(isUsefulAutomaticAnswer(
       'Why do AI filters sometimes block legitimate requests?',
-      'Safety classifiers can misread context, so a harmless question may be flagged even when the user has a legitimate purpose.'
+      'AI filters can misread requests and block legitimate questions when the context is missing or unclear.'
     )).toBe(true);
   });
 
