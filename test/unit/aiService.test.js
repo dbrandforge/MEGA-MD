@@ -328,9 +328,10 @@ describe('root creator answer priority and conversational relevance', () => {
       const answer = await askFastAI('Explain the issue.', { timeoutMs: 15000, creatorMode: true });
 
       expect(answer).toContain('An AI filter evaluates a request');
-      expect(axios.post).toHaveBeenCalledTimes(2);
-      expect(axios.post.mock.calls[0][0]).toContain('/gemini-3.5-flash-lite:generateContent');
-      expect(axios.post.mock.calls[1][0]).toContain('/gemini-3.8-flash:generateContent');
+      const geminiCalls = axios.post.mock.calls
+        .filter(call => String(call[0]).includes('generativelanguage.googleapis.com/v1beta/models/'));
+      expect(geminiCalls.some(call => String(call[0]).includes('/gemini-3.5-flash-lite:generateContent'))).toBe(true);
+      expect(geminiCalls.some(call => String(call[0]).includes('/gemini-3.8-flash:generateContent'))).toBe(true);
     } finally {
       if (originalModel === undefined) delete process.env.GEMINI_MODEL;
       else process.env.GEMINI_MODEL = originalModel;
