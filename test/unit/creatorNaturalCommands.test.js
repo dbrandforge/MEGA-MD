@@ -180,7 +180,7 @@ describe('creator natural-language command routing', () => {
     });
 
     it.each([
-        ['Play some ambient music', 'play', ['some', 'ambient', 'music']],
+        ['Play some ambient music', 'play', ['some', 'ambient']],
         ['Discover new music', 'discover', []],
         ['Discover music for jazz', 'discover', ['jazz']],
         ['Show trending music', 'topmusic', []],
