@@ -9,10 +9,11 @@ import { getUserGender } from './gender.js';
 import { printLog } from '../lib/print.js';
 import { PRIMARY_FEATURE_GROUP } from '../lib/featureGroups.js';
 import { resolveIdentity, getIdentityReply, getIdentityGreeting, getIdentityAcknowledgement, getIdentityConversationContext } from '../lib/identity.js';
+import { isRootCreator } from '../lib/creatorRegistry.js';
 import { getIdentityClaimReply, buildGenderInteractionContext, buildTaggedPeopleContext } from '../lib/chatbotConversationEnhancements.js';
 import { getDMChatbotPermission, migrateDMChatbotDefault } from '../lib/dmAccess.js';
 import { isExplicitlyAddressedInGroup, hasActiveGroupFollowup, jidMatchesAnyBotIdentity, isBotNameTrigger, stripBotNameTrigger } from '../lib/chatbotAccess.js';
-import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, shouldUseConversationHistory } from '../lib/chatbotConversationMemory.js';
+import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, selectConversationContext } from '../lib/chatbotConversationMemory.js';
 import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply } from '../lib/chatbotUserProfile.js';
 import { buildForgeKnowledgeContext, buildGroupConversationModeContext, getForgeKnowledgeReply } from '../lib/forgeKnowledge.js';
 import { getChatbotFailureFallback } from '../lib/chatbotFailureFallback.js';
@@ -456,9 +457,13 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
 
         const languageInput = quotedText && /^(answer this|answer|explain this|tell me about this|what about this|help me with this)[.!?\s👇]*$/i.test(cleanForHistory) ? quotedText : cleanForHistory;
         const priorTurns = history.slice(0, -1).slice(-8);
-        const contextualPriorTurns = message?.mediaType === 'sticker' || shouldUseConversationHistory(cleanForHistory, priorTurns)
-            ? priorTurns.slice(-4)
-            : [];
+        const contextualPriorTurns = selectConversationContext(cleanForHistory, priorTurns, {
+            isGroup,
+            explicitlyAddressed,
+            activeFollowup,
+            mediaType: message?.mediaType,
+            now: Date.now()
+        });
         const responseLanguage = musicRequested ? 'english' : detectMessageLanguage(languageInput, contextualPriorTurns);
         const arithmeticValue = evaluateArithmetic(chatbotQuery) ?? evaluateArithmeticFollowup(chatbotQuery, contextualPriorTurns);
         const arithmeticReply = arithmeticValue === null ? null : getLocalizedAnswerPrefix(responseLanguage) + ' *' + formatArithmeticAnswer(arithmeticValue) + '*.';
@@ -496,7 +501,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), buildLiveKnowledgeContext(liveResult), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
-                            responseMode: voiceRequested ? 'voice' : 'conversation'
+                            responseMode: voiceRequested ? 'voice' : 'conversation',
+                            creatorMode: isRootCreator(senderId)
                         });
                         response = sanitizeAIResponse(liveReply, responseQuery) + formatLiveKnowledgeSources(liveResult, new Date(), responseLanguage);
                         console.info(`[Chatbot Live] outcome=success sources=${liveResult.results.length} cached=${liveResult.cached} latency_ms=${Date.now() - liveStartedAt}`);
@@ -546,7 +552,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                             history: contextualPriorTurns,
                             liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                             language: responseLanguage,
-                            responseMode: isStickerMedia ? 'sticker' : voiceRequested ? 'voice' : 'conversation'
+                            responseMode: isStickerMedia ? 'sticker' : voiceRequested ? 'voice' : 'conversation',
+                            creatorMode: isRootCreator(senderId)
                         }), responseQuery);
                         console.info(`[Chatbot AI] outcome=success latency_ms=${Date.now() - aiStartedAt}`);
                     } catch (error) {
@@ -574,7 +581,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     history: contextualPriorTurns,
                     liveContext: [getLagosClockContext(new Date()), combinedProfileContext].filter(Boolean).join(String.fromCharCode(10, 10)),
                     language: responseLanguage,
-                    responseMode: 'voice'
+                    responseMode: 'voice',
+                    creatorMode: isRootCreator(senderId)
                 }), correctionPrompt);
                 console.info('[Chatbot Voice] corrected a false text-only capability claim before TTS delivery.');
             } catch (voiceCorrectionError) {
