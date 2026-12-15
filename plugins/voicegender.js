@@ -26,8 +26,9 @@ export default {
             const saved = await store.getSetting('global', SETTING_KEY);
             const gender = saved === 'male' ? 'male' : 'female';
             const name = await getGeminiVoiceName(gender);
+            const groqBackupEnabled = process.env.GROQ_TTS_ENABLED === 'true' && Boolean(process.env.GROQ_API_KEY);
             return sock.sendMessage(chatId, {
-                text: `🎙️ Forge Guard voice: *${gender}* — ${name} (Gemini), with Groq Orpheus as backup. Only root creators can change this setting.`
+                text: `🎙️ Forge Guard voice: *${gender}* — ${name} (Gemini). ${groqBackupEnabled ? 'Groq Orpheus backup is enabled.' : 'Groq Orpheus backup is disabled unless its usage is explicitly enabled.'} Only root creators can change this setting.`
             }, { quoted: message });
         }
         if (!isRootCreator(context.senderId || message.key.participant || '')) {
