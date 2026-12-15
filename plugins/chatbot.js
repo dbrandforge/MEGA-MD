@@ -725,7 +725,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 });
             }
         } else if (voiceRequested && voiceReplyEnabled) {
-            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply');
+            const rootCreatorVoiceBypass = isRootCreator(senderId);
+            const quotaReserved = await reserveMediaSlot(chatId, senderId, 'voiceReply', { rootCreator: rootCreatorVoiceBypass });
             if (!quotaReserved) {
                 sentMessage = await sock.sendMessage(chatId, {
                     text: response + '\n\n🎙️ The daily voice-note allowance has been reached (20 per person, 30 per chat and 45 across the bot). Here is the written reply instead.'
@@ -740,7 +741,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     }, { quoted: message });
                     printLog('info', `[Chatbot Voice] sent provider=${spoken.provider || 'groq'} gender=${spoken.gender} segments=${spoken.segments}`);
                 } catch (voiceError) {
-                    await releaseMediaSlot(chatId, senderId, 'voiceReply');
+                    if (!rootCreatorVoiceBypass) await releaseMediaSlot(chatId, senderId, 'voiceReply');
                     printLog('warning', `[Chatbot Voice] generation failed; falling back to text: ${String(voiceError?.message || voiceError).slice(0, 180)}`);
                     sentMessage = await sock.sendMessage(chatId, {
                         text: response + '\n\n🎙️ I could not generate the voice note this time, so here is the written reply.'
