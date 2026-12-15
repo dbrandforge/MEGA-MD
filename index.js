@@ -1418,19 +1418,26 @@ async function main() {
             return;
         }
         const currentSessionPath = path.join(__dirname, 'session');
-        if (existsSync(currentSessionPath)) {
-            const archivePath = path.join(__dirname, `session-preserved-${Date.now()}`);
-            try {
-                fs.renameSync(currentSessionPath, archivePath);
-                printLog('success', 'Existing local WhatsApp session preserved in a separate directory; fresh pairing directory will be created.');
-            } catch (error) {
-                printLog('error', `Could not preserve existing local session; pairing aborted without deleting it: ${error.message}`);
-                process.exit(1);
-                return;
+        // A true relink must not leave any previous local auth files available
+        // for a later startup. Remove the active session directory and archives
+        // created by older non-destructive pairing attempts. MongoDB backups are
+        // deliberately retained in their old namespace and are not restored.
+        try {
+            rmSync(currentSessionPath, { recursive: true, force: true });
+            let removedArchives = 0;
+            for (const entry of fs.readdirSync(__dirname, { withFileTypes: true })) {
+                if (!entry.isDirectory() || !entry.name.startsWith('session-preserved-')) continue;
+                rmSync(path.join(__dirname, entry.name), { recursive: true, force: true });
+                removedArchives++;
             }
+            mkdirSync(currentSessionPath, { recursive: true });
+            printLog('success', `Fresh relink cleanup complete: active local session cleared; removed ${removedArchives} preserved session archive(s); new session directory created.`);
+        } catch (error) {
+            printLog('error', `Fresh relink cleanup failed; refusing to start pairing: ${error.message}`);
+            process.exit(1);
+            return;
         }
-        mkdirSync(currentSessionPath, { recursive: true });
-        printLog('warning', `Non-destructive pairing mode enabled; MongoDB auth namespace is isolated as ${namespace}.`);
+        printLog('warning', `Fresh pairing mode enabled; old MongoDB auth backups remain isolated in their original namespace; new namespace is ${namespace}.`);
     }
     // Establish a single writer before touching or restoring any auth state.
     // Newer Render processes supersede older ones through a MongoDB lease.
