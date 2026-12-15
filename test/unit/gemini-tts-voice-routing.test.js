@@ -61,6 +61,7 @@ describe('Gemini TTS voice provider routing', () => {
         vi.stubEnv('GEMINI_API_KEY', 'test-gemini-key');
         vi.stubEnv('GEMINI_TTS_MODEL', '');
         vi.stubEnv('GROQ_API_KEY', 'test-groq-key');
+        vi.stubEnv('GROQ_TTS_ENABLED', 'true');
     });
 
     afterEach(() => vi.unstubAllEnvs());
@@ -109,6 +110,16 @@ describe('Gemini TTS voice provider routing', () => {
         expect(result.singing).toBe(true);
         expect(axiosMock.post).toHaveBeenCalledTimes(1);
         expect(axiosMock.post.mock.calls[0][0]).toContain('api.groq.com');
+    });
+
+    it('does not call paid Groq TTS unless explicitly enabled', async () => {
+        vi.stubEnv('GROQ_TTS_ENABLED', 'false');
+        axiosMock.post.mockRejectedValueOnce(new Error('Gemini temporarily unavailable'));
+
+        await expect(generateVoiceReply('A short spoken reply.'))
+            .rejects.toMatchObject({ code: 'GROQ_TTS_DISABLED' });
+        expect(axiosMock.post).toHaveBeenCalledTimes(1);
+        expect(axiosMock.post.mock.calls[0][0]).toContain('generativelanguage.googleapis.com');
     });
 
     it('falls back to Groq when the Gemini key is absent', async () => {
