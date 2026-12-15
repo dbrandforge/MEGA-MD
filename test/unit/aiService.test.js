@@ -309,8 +309,12 @@ describe('root creator answer priority and conversational relevance', () => {
   it('tries Gemini 3.8 Flash after the configured Flash-Lite model returns 503', async () => {
     const originalModel = process.env.GEMINI_MODEL;
     const originalFallback = process.env.GEMINI_FALLBACK_MODEL;
+    const originalFreeAiKey = process.env.FREE_AI_API_KEY;
+    const originalFreeAiAlias = process.env.FREEAI_API_KEY;
     process.env.GEMINI_MODEL = 'gemini-3.5-flash-lite';
     process.env.GEMINI_FALLBACK_MODEL = 'gemini-3.8-flash';
+    process.env.FREE_AI_API_KEY = '';
+    process.env.FREEAI_API_KEY = '';
     try {
       const overloaded = Object.assign(new Error('service overloaded'), {
         response: { status: 503 }
@@ -318,12 +322,12 @@ describe('root creator answer priority and conversational relevance', () => {
       axios.post
         .mockRejectedValueOnce(overloaded)
         .mockResolvedValueOnce({
-          data: { candidates: [{ content: { parts: [{ text: 'The requested explanation is available from the fallback Gemini model.' }] } }] }
+          data: { candidates: [{ content: { parts: [{ text: 'An AI filter evaluates a request against application and model rules. It can reject legitimate questions when context is missing or the classifier is too broad.' }] } }] }
         });
 
       const answer = await askFastAI('Explain the issue.', { timeoutMs: 15000, creatorMode: true });
 
-      expect(answer).toContain('fallback Gemini model');
+      expect(answer).toContain('An AI filter evaluates a request');
       expect(axios.post).toHaveBeenCalledTimes(2);
       expect(axios.post.mock.calls[0][0]).toContain('/gemini-3.5-flash-lite:generateContent');
       expect(axios.post.mock.calls[1][0]).toContain('/gemini-3.8-flash:generateContent');
@@ -332,6 +336,10 @@ describe('root creator answer priority and conversational relevance', () => {
       else process.env.GEMINI_MODEL = originalModel;
       if (originalFallback === undefined) delete process.env.GEMINI_FALLBACK_MODEL;
       else process.env.GEMINI_FALLBACK_MODEL = originalFallback;
+      if (originalFreeAiKey === undefined) delete process.env.FREE_AI_API_KEY;
+      else process.env.FREE_AI_API_KEY = originalFreeAiKey;
+      if (originalFreeAiAlias === undefined) delete process.env.FREEAI_API_KEY;
+      else process.env.FREEAI_API_KEY = originalFreeAiAlias;
     }
   });
 });
