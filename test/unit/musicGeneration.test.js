@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { axiosMock } = vi.hoisted(() => ({ axiosMock: { post: vi.fn(), get: vi.fn() } }));
 vi.mock('axios', () => ({ default: axiosMock }));
 
-import { collectAudioReferences, generateMusicTrack } from '../../lib/musicGeneration.js';
+import { collectAudioReferences, extractInlineAudio, generateMusicTrack } from '../../lib/musicGeneration.js';
 
 function makeWav() {
     const buffer = Buffer.alloc(256);
@@ -94,6 +94,46 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(axiosMock.get.mock.calls[3][0]).toContain('/gradio_api/file=/tmp/gradio/generated.wav');
     });
 
+    it('extracts bounded inline audio data returned by the Gradio completion payload', () => {
+        const wav = makeWav();
+        const result = extractInlineAudio(['generated metadata', 'data:audio/wav;base64,' + wav.toString('base64')]);
+        expect(result.audio).toEqual(wav);
+        expect(result.mimetype).toBe('audio/wav');
+        expect(result.extension).toBe('wav');
+    });
+
+    it('uses inline audio returned by the Gradio job without attempting a second download', async () => {
+        const wav = makeWav();
+        const methodNotAllowed = new Error('Method Not Allowed');
+        methodNotAllowed.response = { status: 405 };
+        axiosMock.post
+            .mockRejectedValueOnce(methodNotAllowed)
+            .mockResolvedValueOnce({ data: { event_id: 'event-inline' } });
+        axiosMock.get
+            .mockResolvedValueOnce({ data: { named_endpoints: {
+                '/generate_music': {
+                    parameters: [
+                        { parameter_name: 'caption' },
+                        { parameter_name: 'lyrics' },
+                        { parameter_name: 'audio_duration' },
+                        { parameter_name: 'instrumental' }
+                    ],
+                    returns: [{ component: 'Audio' }]
+                }
+            } } })
+            .mockResolvedValueOnce({ data: { dependencies: [{ id: 7, api_name: '/generate_music' }] } })
+            .mockResolvedValueOnce({ data: 'event: complete\\ndata: ["generated metadata","data:audio/wav;base64,' + wav.toString('base64') + '"]\\n\\n' });
+
+        const result = await generateMusicTrack({
+            prompt: 'Nigerian Afrobeats love song',
+            lyrics: '[Verse 1]\\nTessy, you light up my world'
+        });
+
+        expect(result.provider).toBe('huggingface');
+        expect(result.audio).toEqual(wav);
+        expect(axiosMock.get).toHaveBeenCalledTimes(3);
+    });
+
     it('resolves native ACE-Step audio paths and Gradio FileData references', () => {
         expect(collectAudioReferences({ first_audio_path: '/tmp/generated_1.mp3' }))
             .toContain('/v1/audio?path=%2Ftmp%2Fgenerated_1.mp3');
@@ -148,6 +188,37 @@ describe('Hugging Face ACE-Step native API with FreeAI fallback', () => {
         expect(result.audio).toEqual(wav);
         expect(axiosMock.get.mock.calls[0][0]).toBe('https://api.free.ai/v1/status/custom/freeai-job-123');
         expect(axiosMock.get.mock.calls[1][0]).toBe('https://api.free.ai/generated/song.wav');
+    });
+
+    it('falls back to FreeAI documented status route when a supplied poll_url returns 404', async () => {
+        const wav = makeWav();
+        vi.stubEnv('HUGGINGFACE_API_TOKEN', '');
+        vi.stubEnv('FREE_AI_API_KEY', 'test-freeai-key');
+        axiosMock.post.mockResolvedValueOnce({
+            data: {
+                job_id: 'freeai-job-404',
+                poll_url: 'https://api.free.ai/v1/status/custom/freeai-job-404'
+            }
+        });
+        const notFound = new Error('Not Found');
+        notFound.response = { status: 404 };
+        axiosMock.get
+            .mockRejectedValueOnce(notFound)
+            .mockResolvedValueOnce({
+                data: {
+                    job_id: 'freeai-job-404',
+                    status: 'completed',
+                    output_url: 'https://api.free.ai/generated/recovered.wav'
+                }
+            })
+            .mockResolvedValueOnce({ data: wav });
+
+        const result = await generateMusicTrack({ prompt: 'Warm Nigerian soul', lyrics: 'Original lyrics' });
+
+        expect(result.provider).toBe('free-ai');
+        expect(result.audio).toEqual(wav);
+        expect(axiosMock.get.mock.calls[0][0]).toBe('https://api.free.ai/v1/status/custom/freeai-job-404');
+        expect(axiosMock.get.mock.calls[1][0]).toBe('https://api.free.ai/v1/status/freeai-job-404/');
     });
 
     it('uses the documented status endpoint when FreeAI omits poll_url', async () => {
