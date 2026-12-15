@@ -56,6 +56,7 @@ describe('Gemini TTS routing on the production branch', () => {
         vi.stubEnv('GEMINI_API_KEY', 'test-gemini-key');
         vi.stubEnv('GEMINI_TTS_MODEL', '');
         vi.stubEnv('GROQ_API_KEY', 'test-groq-key');
+        vi.stubEnv('GROQ_TTS_ENABLED', 'true');
         mockFfmpeg();
     });
 
