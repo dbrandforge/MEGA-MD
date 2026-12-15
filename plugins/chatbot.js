@@ -27,7 +27,6 @@ import { runWithOutboundGuard } from '../lib/messageScopedSocket.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
-import { withMediaJobLock } from '../lib/mediaJobGate.js';
 import { saveGeneratedSong } from '../lib/musicLibrary.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
