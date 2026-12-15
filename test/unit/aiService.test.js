@@ -277,6 +277,13 @@ describe('Sticker reaction mode', () => {
 
 
 describe('root creator answer priority and conversational relevance', () => {
+  it('accepts concise developed answers that paraphrase a knowledge question', () => {
+    expect(isUsefulAutomaticAnswer(
+      'Why do AI filters sometimes block legitimate requests?',
+      'Safety classifiers can misread context, so a harmless question may be flagged even when the user has a legitimate purpose.'
+    )).toBe(true);
+  });
+
   it('rejects the recurring unrelated Abeg how is life topic reset', () => {
     expect(isUsefulAutomaticAnswer(
       'It has been a long time since I caught a crush on someone.',
