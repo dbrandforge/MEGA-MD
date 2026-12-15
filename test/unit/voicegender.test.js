@@ -27,6 +27,7 @@ describe('.voicegender root-only control', () => {
             chatId: GROUP, senderId: '2348000000000@s.whatsapp.net'
         });
         expect(sock.sendMessage.mock.calls[0][1].text).toContain('female');
+        expect(sock.sendMessage.mock.calls[0][1].text).toContain('Groq Orpheus backup is disabled');
         expect(setVoiceGender).not.toHaveBeenCalled();
     });
 
