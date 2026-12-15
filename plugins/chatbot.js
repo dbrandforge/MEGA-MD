@@ -27,6 +27,7 @@ import { runWithOutboundGuard } from '../lib/messageScopedSocket.js';
 import { getPickYourSinMessageContext } from '../lib/pickYourSinResponse.js';
 import { shouldReplyWithVoice, isSingingRequest, extractUserLyrics, buildSongLyricsPrompt, buildSingsongFallbackText, canSendVoiceReply, generateVoiceReply } from '../lib/voiceReplies.js';
 import { generateMusicTrack } from '../lib/musicGeneration.js';
+import { withMediaJobLock } from '../lib/mediaJobGate.js';
 import { saveGeneratedSong } from '../lib/musicLibrary.js';
 import { getMusicDailyLimit, isGroupAdminParticipant, resolveMusicQuotaIdentity } from '../lib/musicQuota.js';
 import { getChatbotMediaModes, reserveMediaSlot, releaseMediaSlot } from '../lib/chatbotMediaSettings.js';
@@ -41,7 +42,7 @@ async function sendSingsongVoiceFallback(sock, chatId, message, lyrics, senderId
         return null;
     }
     try {
-        const spoken = await generateVoiceReply(buildSingsongFallbackText(lyrics), { singing: true });
+        const spoken = await generateVoiceReply(buildSingsongFallbackText(lyrics), { singing: true, senderId });
         const sent = await sock.sendMessage(chatId, {
             audio: spoken.audio,
             mimetype: spoken.mimetype || 'audio/wav',
@@ -671,7 +672,8 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     const music = await generateMusicTrack({
                         prompt: String(cleanForHistory || 'Original Nigerian pop love song').slice(0, 900),
                         lyrics: response,
-                        instrumental: false
+                        instrumental: false,
+                        senderId
                     });
                     musicGenerated = true;
                     let archivedSong = null;
@@ -733,7 +735,7 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                 }, { quoted: message });
             } else {
                 try {
-                    const spoken = await generateVoiceReply(response);
+                    const spoken = await generateVoiceReply(response, { senderId });
                     sentMessage = await sock.sendMessage(chatId, {
                         audio: spoken.audio,
                         mimetype: spoken.mimetype || 'audio/wav',
