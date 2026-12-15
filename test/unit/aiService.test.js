@@ -48,6 +48,63 @@ describe('bounded automatic AI provider failover', () => {
     await expect(Promise.all(requests)).resolves.toHaveLength(3);
   });
 
+  it('reserves one additional automatic-AI slot for the root creator', async () => {
+    const pending = [];
+    axios.post.mockImplementation(() => new Promise(resolve => pending.push(() => resolve({
+      data: { candidates: [{ content: { parts: [{ text: 'Photosynthesis is how plants use light to make food.' }] } }] }
+    }))));
+    const requests = [
+      askFastAI('What is photosynthesis?', { timeoutMs: 5000 }),
+      askFastAI('Explain photosynthesis.', { timeoutMs: 5000 }),
+      askFastAI('How do plants make food?', { timeoutMs: 5000 })
+    ];
+    const creatorRequest = askFastAI('Explain the same topic clearly.', { timeoutMs: 15000, creatorMode: true });
+
+    expect(axios.post).toHaveBeenCalledTimes(4);
+    await expect(askFastAI('Another normal request.', { timeoutMs: 5000 }))
+      .rejects.toMatchObject({ code: 'AI_CAPACITY' });
+    await expect(askFastAI('A second creator request.', { timeoutMs: 15000, creatorMode: true }))
+      .rejects.toMatchObject({ code: 'AI_CAPACITY' });
+
+    pending.forEach(resolve => resolve());
+    await expect(Promise.all([...requests, creatorRequest])).resolves.toHaveLength(4);
+  });
+
+  it('uses the existing Free.ai self-hosted Qwen model only as the root creator last resort', async () => {
+    const originalFreeAiKey = process.env.FREE_AI_API_KEY;
+    const originalFreeAiAlias = process.env.FREEAI_API_KEY;
+    process.env.FREE_AI_API_KEY = 'test-freeai-key';
+    delete process.env.FREEAI_API_KEY;
+    try {
+      const overloaded = Object.assign(new Error('service overloaded'), { response: { status: 503 } });
+      axios.post
+        .mockRejectedValueOnce(overloaded)
+        .mockRejectedValueOnce(overloaded)
+        .mockResolvedValueOnce({
+          data: { choices: [{ message: { content: 'The filter can be explained by separating model policy, application checks and provider failures.' } }] }
+        });
+      axios.get
+        .mockRejectedValueOnce(new Error('backup provider one unavailable'))
+        .mockRejectedValueOnce(new Error('backup provider two unavailable'));
+
+      const answer = await askFastAI('Explain why an AI filter may reject a question.', {
+        timeoutMs: 15000,
+        creatorMode: true
+      });
+
+      expect(answer).toContain('application checks');
+      expect(axios.post).toHaveBeenCalledTimes(3);
+      expect(axios.post.mock.calls[2][0]).toBe('https://api.free.ai/v1/chat/');
+      expect(axios.post.mock.calls[2][1].model).toBe('qwen7b');
+      expect(axios.post.mock.calls[2][2].headers.Authorization).toBe('Bearer test-freeai-key');
+    } finally {
+      if (originalFreeAiKey === undefined) delete process.env.FREE_AI_API_KEY;
+      else process.env.FREE_AI_API_KEY = originalFreeAiKey;
+      if (originalFreeAiAlias === undefined) delete process.env.FREEAI_API_KEY;
+      else process.env.FREEAI_API_KEY = originalFreeAiAlias;
+    }
+  });
+
   it('does not call a second backup after the first backup succeeds', async () => {
     axios.post.mockRejectedValueOnce(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' }));
     axios.get.mockResolvedValueOnce({ data: { data: { response: 'Photosynthesis allows green plants to convert light energy, water and carbon dioxide into glucose and oxygen.' } } });
