@@ -742,8 +742,12 @@ async function handleChatbotResponseForConversation(sock, chatId, message, userM
                     if (!musicGenerated && !musicRequestStarted && !musicQuotaReleased) {
                         await releaseMediaSlot(chatId, musicQuotaSenderId, 'music');
                     }
+                    const mediaBusy = /another media job is already processing|already have a download processing/i.test(String(mediaLockError?.message || ''));
+                    printLog('warning', '[Chatbot Music] media job could not start: ' + String(mediaLockError?.message || mediaLockError).slice(0, 160));
                     sentMessage = await sock.sendMessage(chatId, {
-                        text: '⏳ Another audio or download job is already processing. Your request has not been queued; please try again shortly.'
+                        text: mediaBusy
+                            ? '⏳ Another audio or download job is already processing. Your request has not been queued; please try again shortly.'
+                            : '❌ The audio task could not start safely. Your request was not queued; please try again shortly.'
                     }, { quoted: message });
                 }
             }
