@@ -6,15 +6,19 @@ vi.mock('axios', () => ({ default: { post: vi.fn(), get: vi.fn() } }));
 
 describe('bounded automatic AI provider failover', () => {
   const originalKey = process.env.GEMINI_API_KEY;
+  const originalGroqKey = process.env.GROQ_API_KEY;
 
   beforeEach(() => {
     vi.resetAllMocks();
     process.env.GEMINI_API_KEY = 'test-gemini-key';
+    delete process.env.GROQ_API_KEY;
   });
 
   afterEach(() => {
     if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
     else process.env.GEMINI_API_KEY = originalKey;
+    if (originalGroqKey === undefined) delete process.env.GROQ_API_KEY;
+    else process.env.GROQ_API_KEY = originalGroqKey;
   });
 
   it('falls through to the first backup when Gemini times out', async () => {
@@ -30,6 +34,23 @@ describe('bounded automatic AI provider failover', () => {
     expect(axios.get.mock.calls[0][0].length).toBeLessThan(12000);
   });
 
+
+  it('uses Groq as the fast independent fallback after Gemini fails', async () => {
+    process.env.GROQ_API_KEY = 'test-groq-key';
+    axios.post
+      .mockRejectedValueOnce(Object.assign(new Error('Gemini timeout'), { code: 'ECONNABORTED' }))
+      .mockResolvedValueOnce({
+        data: { choices: [{ message: { content: 'Photosynthesis is how green plants use sunlight to convert water and carbon dioxide into sugars and oxygen.' } }] }
+      });
+
+    const answer = await askFastAI('What is photosynthesis?', { timeoutMs: 7500 });
+
+    expect(answer).toContain('Photosynthesis');
+    expect(axios.post).toHaveBeenCalledTimes(2);
+    expect(axios.post.mock.calls[1][0]).toBe('https://api.groq.com/openai/v1/chat/completions');
+    expect(axios.post.mock.calls[1][1].model).toBe('openai/gpt-oss-20b');
+    expect(axios.post.mock.calls[1][2].headers.Authorization).toBe('Bearer test-groq-key');
+  });
 
   it('caps simultaneous automatic AI requests to protect the bot process', async () => {
     const pending = [];
