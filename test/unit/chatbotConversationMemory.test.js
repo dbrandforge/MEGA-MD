@@ -120,10 +120,25 @@ describe('active conversation context selection', () => {
         })).toEqual(history);
     });
 
-    it('carries recent DM context without requiring an explicit follow-up phrase', () => {
+    it('carries natural DM statements without requiring an explicit follow-up phrase', () => {
         expect(selectConversationContext('I finally saw him again.', history, {
             isGroup: false, now
         })).toEqual(history);
+    });
+
+    it('starts a clean context for a standalone factual DM question', () => {
+        expect(selectConversationContext('What is artificial intelligence?', history, {
+            isGroup: false, now
+        })).toEqual([]);
+    });
+
+    it('carries a short answer to the bot’s immediately preceding question', () => {
+        const awaitingAnswer = [
+            { name: 'Forge Bot', text: 'What kind of business are you starting?', at: now - 1000 }
+        ];
+        expect(selectConversationContext('Streetwear', awaitingAnswer, {
+            isGroup: false, now
+        })).toEqual(awaitingAnswer);
     });
 
     it('keeps only the latest eight recent turns', () => {
