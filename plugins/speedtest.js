@@ -14,25 +14,22 @@ export default {
             text: '🔄 *Testing internet speed...*\n\nPlease wait, this may take a moment.',
             ...channelInfo
         }, { quoted: message });
-        try {
-            const { stdout, stderr } = await execAsync('python3 lib/speed.py', { timeout: 120000 });
-            const result = (stdout || stderr || '').trim();
-            if (!result) {
-                return await sock.sendMessage(chatId, {
-                    text: '❌ No output from speed test.',
+
+        // Keep a slow diagnostic task outside the per-chat inbound message queue.
+        void (async () => {
+            try {
+                const { stdout, stderr } = await execAsync('python3 lib/speed.py', { timeout: 120000 });
+                const result = (stdout || stderr || '').trim();
+                await sock.sendMessage(chatId, {
+                    text: result || '❌ No output from speed test.',
                     ...channelInfo
                 }, { quoted: message });
+            } catch (error) {
+                await sock.sendMessage(chatId, {
+                    text: `❌ Speed test failed: ${String(error?.message || error).slice(0, 300)}`,
+                    ...channelInfo
+                }, { quoted: message }).catch(() => {});
             }
-            await sock.sendMessage(chatId, {
-                text: result,
-                ...channelInfo
-            }, { quoted: message });
-        }
-        catch (error) {
-            await sock.sendMessage(chatId, {
-                text: `❌ Speed test failed: ${error.message}`,
-                ...channelInfo
-            }, { quoted: message });
-        }
+        })();
     }
 };

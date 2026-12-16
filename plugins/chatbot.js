@@ -14,6 +14,7 @@ import { getIdentityClaimReply, buildGenderInteractionContext, buildTaggedPeople
 import { getDMChatbotPermission, migrateDMChatbotDefault } from '../lib/dmAccess.js';
 import { isExplicitlyAddressedInGroup, hasActiveGroupFollowup, jidMatchesAnyBotIdentity, isBotNameTrigger, stripBotNameTrigger } from '../lib/chatbotAccess.js';
 import { createKeyedSerialExecutor, getCachedConversationHistory, getConversationMemoryKey, setCachedConversationHistory, selectConversationContext } from '../lib/chatbotConversationMemory.js';
+import { createConversationMemoryBatchWriter } from '../lib/chatbotMemoryBatchWriter.js';
 import { updateUserProfileFromMessage, buildUserProfileContext, buildUserIdentityReply } from '../lib/chatbotUserProfile.js';
 import { buildForgeKnowledgeContext, buildGroupConversationModeContext, getForgeKnowledgeReply } from '../lib/forgeKnowledge.js';
 import { getChatbotFailureFallback } from '../lib/chatbotFailureFallback.js';
@@ -88,6 +89,40 @@ const chatMemory = { messages: new Map(), loaded: new Set() };
 global.__forgeChatbotCacheStats = () => ({ histories: chatMemory.messages.size, loaded: chatMemory.loaded.size });
 const runConversationSerial = createKeyedSerialExecutor();
 const runLocalMemoryWriteSerial = createKeyedSerialExecutor();
+const memoryBatchWriter = createConversationMemoryBatchWriter({
+    intervalMs: 5 * 60 * 1000,
+    safetyFlushMs: 15 * 60 * 1000,
+    quietStartHour: 1,
+    quietEndHour: 5,
+    maxPending: MAX_CACHED_CONVERSATIONS,
+    concurrency: 2,
+    onError: error => console.warn('[Chatbot Memory] batch persistence deferred:', String(error?.message || error).slice(0, 160)),
+    flushRecord: async (memoryKey, fresh) => {
+        if (HAS_DB) {
+            if (!await store.saveSettingVerified(memoryKey, MEMORY_SETTING, fresh)) {
+                throw new Error('Persistent conversation memory could not be verified after batch save.');
+            }
+            return;
+        }
+        await runLocalMemoryWriteSerial('chatbot-memory-file', async () => {
+            const dir = path.dirname(CHAT_MEMORY_FILE);
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            let allGroups = {};
+            try {
+                if (fs.existsSync(CHAT_MEMORY_FILE)) {
+                    const parsed = JSON.parse(fs.readFileSync(CHAT_MEMORY_FILE, 'utf8'));
+                    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) allGroups = parsed;
+                }
+            } catch (readError) {
+                throw new Error(`Existing conversation memory file could not be read safely: ${readError.message}`);
+            }
+            allGroups[memoryKey] = fresh;
+            const tempFile = CHAT_MEMORY_FILE + '.tmp';
+            fs.writeFileSync(tempFile, JSON.stringify(allGroups));
+            fs.renameSync(tempFile, CHAT_MEMORY_FILE);
+        });
+    }
+});
 const MEMORY_SETTING = 'chatbotConversationMemory';
 const MAX_HISTORY_MESSAGES = 16;
 const MAX_HISTORY_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -250,40 +285,14 @@ async function saveChatHistory(memoryKey, history, allowPersistentMemory = true)
         setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, [], MAX_CACHED_CONVERSATIONS);
         return;
     }
-    try {
-        const fresh = history
-            .filter(item => item && typeof item.text === 'string' &&
-                (!item.at || Date.now() - item.at <= MAX_HISTORY_AGE_MS))
-            .slice(-MAX_HISTORY_MESSAGES);
-        if (HAS_DB) {
-            if (!await store.saveSettingVerified(memoryKey, MEMORY_SETTING, fresh)) {
-                throw new Error('Persistent conversation memory could not be verified after saving.');
-            }
-        } else {
-            // Different participants can save concurrently; serialize the shared JSON-file
-            // read/modify/write so one person's update cannot overwrite another's.
-            await runLocalMemoryWriteSerial('chatbot-memory-file', async () => {
-                const dir = path.dirname(CHAT_MEMORY_FILE);
-                if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-                let allGroups = {};
-                try {
-                    if (fs.existsSync(CHAT_MEMORY_FILE)) {
-                        const parsed = JSON.parse(fs.readFileSync(CHAT_MEMORY_FILE, 'utf8'));
-                        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) allGroups = parsed;
-                    }
-                } catch (readError) {
-                    throw new Error(`Existing conversation memory file could not be read safely: ${readError.message}`);
-                }
-                allGroups[memoryKey] = fresh;
-                const tempFile = CHAT_MEMORY_FILE + '.tmp';
-                fs.writeFileSync(tempFile, JSON.stringify(allGroups));
-                fs.renameSync(tempFile, CHAT_MEMORY_FILE);
-            });
-        }
-        setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
-    } catch (error) {
-        console.warn('[Chatbot] Could not save persistent conversation memory:', error.message);
-    }
+    const fresh = history
+        .filter(item => item && typeof item.text === 'string' &&
+            (!item.at || Date.now() - item.at <= MAX_HISTORY_AGE_MS))
+        .slice(-MAX_HISTORY_MESSAGES);
+    // Keep the newest per-person snapshot in a bounded RAM queue. Persistence
+    // is coalesced and flushed in batches instead of writing on every turn.
+    memoryBatchWriter.enqueue(memoryKey, fresh);
+    setCachedConversationHistory(chatMemory.messages, chatMemory.loaded, memoryKey, fresh, MAX_CACHED_CONVERSATIONS);
 }
 
 // Serialize turns per person/chat. Different group members remain fully independent.
