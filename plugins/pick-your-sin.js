@@ -794,7 +794,10 @@ async function beginPickYourSinSessionLocked(sock, chatId, players, startedBy) {
     usedPromptKeys: [],
     usedPromptIds: []
   };
-  const sessions = await getSessions(chatId);
+  // Claim persisted sessions for this process before mutating the session map.
+  // A normal read intentionally preserves the previous runtime fence; writing
+  // that stale map would be rejected by saveSetting as a stale game-session write.
+  const sessions = await getSessions(chatId, { allowResume: true });
   if (Object.values(sessions).some(item => item.status === 'active')) {
     throw new Error('Another PICK YOUR SIN session is already active in this group.');
   }
