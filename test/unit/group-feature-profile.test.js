@@ -19,7 +19,7 @@ describe('Matured Minded and general group feature packages', () => {
   it('keeps the exclusive welcome/lifecycle settings separate from general switches', () => {
     expect(MATURED_MIND_EXCLUSIVE_MAPS).toEqual(['welcome', 'goodbye']);
     expect(GENERAL_GROUP_MAPS).toEqual(['chatbot', 'antilink', 'antibadword', 'antitag']);
-    expect(MATURED_MIND_EXCLUSIVE_FEATURES).toContain('Three-message welcome pack and group rules');
+    expect(MATURED_MIND_EXCLUSIVE_FEATURES).toContain('Two-message welcome pack and group rules');
     expect(GENERAL_GROUP_FEATURES).toContain('Group chatbot');
   });
 
